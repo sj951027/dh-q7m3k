@@ -158,7 +158,10 @@ RETIRED = {"lv_c", "lv_d", "lv_a3", "lv_short", "hv_a", "mom_b"}
 #   --run / --full / 증분 어느 길로도 이 run 의 행은 지우지도 새로 쓰지도 않는다(새 모델 백필 포함).
 #   근거: DECISIONS_LOG D50 · research/handoff/REPLY_20261126b_roe_backfill.md ·
 #   원래 값 사본 research/frozen_snapshots/lowvol_scores_20261123.csv. 풀려면 이 집합에서 지운다(사용자 결정 필요).
-PROTECTED_RUNS = {"20261123"}
+#   [2026-11-29 D55] 20260824 추가 — 그날도 KRX 로그인 실패로 ROE 없이 채점·동결됐고 ROE 는 다음 날(8/25) 배치가 채웠다.
+#   ROE 를 비우고 다시 매기면 동결 점수와 192행(lv_a·lv_b) 전부 일치, 지금 칸 그대로면 190행이 다르다
+#   (research/RESEARCH_frozen_repro_cause_20261129.md §4). 사본 research/frozen_snapshots/lowvol_scores_20260824.csv.
+PROTECTED_RUNS = {"20260824", "20261123"}
 
 def spec_hash(model_id):
     """모델별 spec_hash. 원본 모델은 변형 추가와 무관하게 항상 동일 해시.
@@ -305,7 +308,7 @@ def run(mode_full=False, only_run=None):
     # [2026-11-26] 보호 run: 지우지도 새로 쓰지도 않는다(PROTECTED_RUNS 설명 참조).
     if only_run and str(only_run) in PROTECTED_RUNS:
         print(f"[보호] --run {only_run}: 동결 점수를 다시 쓰지 않는 날 — 아무것도 하지 않음 "
-              f"(PROTECTED_RUNS · D50)")
+              f"(PROTECTED_RUNS · D50·D55)")
         con.close()
         return
     prot = sorted(PROTECTED_RUNS & set(df.run_id.astype(str).unique()))

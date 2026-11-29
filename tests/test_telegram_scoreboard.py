@@ -7,6 +7,8 @@
   B. 본문: [2026-10-20 밤] 매일 알림 기본은 성적표 블록 없음(SCOREBOARD_DAILY_V3=False, 링크로 대체) · 스위치를 켜면 종전대로 나온다 · '최근 1개월' 블록은 없다.
   C. 맨 아래 링크는 성적표가 먼저이고, 표시 모델의 목록 페이지가 뒤따른다.
   D. 깨진 입력에도 예외 없이 None/폴백.
+  G. [2026-11-29] KRX 비밀번호 기한 알림: 기한 파일(krx_password_due.txt)의 날짜까지 남은 날 3·2 는 열쇠 표시, 1·0·지남과 금요일은 ⚠️, 그보다 멀거나 파일이 없으면 없음.
+  F. [2026-11-29] 그날 v3 가 가치 자료 없이 채점됐으면(보관 파일 value_source 가 전부 UNAVAILABLE_OFFLINE) 경고 한 줄 → 첫 줄이 ⚠️.
   E. [2026-11-27] 대형 트랙(ls_t1)의 '판정 가능'은 거래일 수가 아니라 상태 파일의 h60 라벨로(창 닫힌 주간 앵커 8개 전에는 줄 없음).
 실행: python tests/test_telegram_scoreboard.py
 """
@@ -83,6 +85,48 @@ _lg_line = lambda t: [x for x in t.split("\n") if "ls_t1" in x and "판정 가�
 check("대기면 'ls_t1 → 판정 가능' 줄 없음", not _lg_line(_t_wait))
 check("상태 파일이 없어도 줄 없음(예외 없음)", not _lg_line(_t_none) and "만들기 실패" not in _t_none)
 check("라벨이 붙으면(주간 앵커 8개) '판정 가능' 줄" + ("" if _has_large else " — 현역 대형 모델 없음, 건너뜀"), (not _has_large) or bool(_lg_line(_t_done)))
+
+print("F. 가치 자료 없이 채점된 날 경고")
+W = nt._value_missing_warning
+_origA = nt.V3_ARCHIVE
+with _tf.TemporaryDirectory() as _d:
+    nt.V3_ARCHIVE = Path(_d)
+    def _mk(rid, mkt, vals):
+        (Path(_d) / f"v3_{mkt}_{rid}.csv").write_text("ticker,value_score,value_source\n" + "".join(f"{i:06d},0,{v}\n" for i, v in enumerate(vals)), encoding="utf-8")
+    _mk("20990101", "kospi", ["UNAVAILABLE_OFFLINE"] * 3); _mk("20990101", "kosdaq", ["UNAVAILABLE_OFFLINE"] * 4)
+    _mk("20990102", "kospi", ["PYKRX"] * 3); _mk("20990102", "kosdaq", ["PYKRX"] * 4)
+    _mk("20990103", "kospi", ["UNAVAILABLE_OFFLINE"] * 3); _mk("20990103", "kosdaq", ["PYKRX", "UNAVAILABLE_OFFLINE"])
+    _mk("20990104", "kospi", ["UNAVAILABLE_OFFLINE"] * 3)
+    (Path(_d) / "v3_kospi_20990105.csv").write_text("ticker,value_score\n000001,0\n", encoding="utf-8")
+    check("두 시장 모두 가치 자료 없음 → 경고 한 줄(⚠️ 로 시작)", len(W("20990101")) == 1 and W("20990101")[0].startswith("⚠️"))
+    check("평소 날 → 경고 없음", W("20990102") == [])
+    check("한 시장만 없거나 일부만 없음 → 경고 없음", W("20990103") == [])
+    check("보관 파일이 한 시장뿐이고 그게 전부 없음 → 경고", len(W("20990104")) == 1)
+    check("보관 파일 없음·칸 없음 → 판단하지 않음(예외 없음)", W("20990199") == [] and W("20990105") == [])
+    check("경고 문구는 어림 폭 34 이하(휴대폰)", sum(2 if ord(c) > 0x2E7F else 1 for c in "🔔 " + W("20990101")[0]) <= 34)
+nt.V3_ARCHIVE = _origA
+check("실제 보관 파일: 20260824·20261123 은 경고, 20261127 은 없음", bool(W("20260824")) and bool(W("20261123")) and W("20261127") == [])
+
+print("G. KRX 비밀번호 기한 알림")
+import datetime as _dt
+K = nt._krx_password_reminder
+with _tf.TemporaryDirectory() as _d:
+    _f = Path(_d) / "due.txt"
+    _f.write_text("# KRX 비밀번호 기한\n20270224  # 수요일\n", encoding="utf-8")
+    D = lambda y, m, d: _dt.date(y, m, d)
+    check("4일 전 → 없음", K(D(2027, 2, 20), _f) == [])
+    check("3일 전(일요일) → 열쇠 표시, 첫 줄은 그대로", K(D(2027, 2, 21), _f) == ["🔑 KRX 비밀번호 D-3(2/24)"])
+    check("2일 전 → 열쇠 표시", K(D(2027, 2, 22), _f) == ["🔑 KRX 비밀번호 D-2(2/24)"])
+    check("하루 전 → ⚠️", K(D(2027, 2, 23), _f) == ["⚠️ KRX 비밀번호 D-1(2/24)"])
+    check("당일 → ⚠️ 오늘", K(D(2027, 2, 24), _f) == ["⚠️ KRX 비밀번호 오늘(2/24)"])
+    check("지난 뒤 → ⚠️ 지남", K(D(2027, 2, 26), _f) == ["⚠️ KRX 비밀번호 지남(2/24)"])
+    _f.write_text("20270222\n", encoding="utf-8")   # 월요일이 기한
+    check("기한이 월요일이면 금요일(3일 전)에 ⚠️ — 주말엔 배치가 없다", K(D(2027, 2, 19), _f) == ["⚠️ KRX 비밀번호 D-3(2/22)"])
+    check("'-' 가 든 날짜도 읽는다", (_f.write_text("2027-02-22\n", encoding="utf-8"), K(D(2027, 2, 21), _f))[1] == ["⚠️ KRX 비밀번호 D-1(2/22)"])
+    check("파일 없음·깨진 내용 → 없음(예외 없음)", K(D(2027, 2, 21), Path(_d) / "none.txt") == [] and (_f.write_text("내일\n", encoding="utf-8"), K(D(2027, 2, 21), _f))[1] == [])
+    _w = lambda s: sum(2 if ord(c) > 0x2E7F else 1 for c in s)
+    _f.write_text("20271231\n", encoding="utf-8")
+    check("문구는 어림 폭 34 이하(가장 긴 날짜 12/31 로)", all(_w("🔔 " + K(D(2027, 12, 31) - _dt.timedelta(days=k), _f)[0]) <= 34 for k in (3, 2, 1, 0, -2)))
 
 print(("\n❌ 실패 %d건" % fails) if fails else "\n✅ test_telegram_scoreboard 통과")
 sys.exit(1 if fails else 0)

@@ -757,6 +757,76 @@ def _input_coverage_warnings():
     return out
 
 
+V3_ARCHIVE = HERE / "v3_archive"   # v3_rescore.py 가 그날 점수와 함께 남기는 보관 파일(value_source 칸)
+
+
+def _value_missing_warning(run_id=None):
+    """[2026-11-29 D55 ③] 그날 v3 가 가치 자료 없이 채점됐으면 경고 한 줄(없으면 빈 목록). 표시 전용 — 점수·판정·보류 무관.
+    왜: 2026-08-24 · 2026-11-23 두 날 KRX 로그인 실패로 가치 점수 0(v3)·ROE 중립값(lowvol)으로 채점됐는데 알림은 "이상 없음"이었다
+    (8/24 는 석 달 뒤에야 알았다 — research/RESEARCH_frozen_repro_cause_20261129.md §4).
+    기준: 그날 보관 파일 v3_{시장}_{run}.csv 의 value_source 가 **있는 시장 모두** 전부 'UNAVAILABLE_OFFLINE'(v3_rescore.attach_valuation 이 가치 파일이 없을 때 찍는 값).
+    보관 파일이 없거나 칸이 없으면 판단하지 않는다(경고 없음). 문구는 휴대폰에서 꺾이지 않게 짧게."""
+    try:
+        import csv
+        rid = run_id or _run_id_v3()
+        seen = miss = 0
+        for mkt in ("kospi", "kosdaq"):
+            p = V3_ARCHIVE / f"v3_{mkt}_{rid}.csv"
+            if not p.exists():
+                continue
+            with open(p, encoding="utf-8-sig", newline="") as f:
+                rd = csv.DictReader(f)
+                if "value_source" not in (rd.fieldnames or []):
+                    continue
+                vals = [r.get("value_source") for r in rd]
+            if vals:
+                seen += 1
+                miss += all(v == "UNAVAILABLE_OFFLINE" for v in vals)
+        if seen and miss == seen:
+            return ["⚠️ 가치 자료 없음(KRX 로그인)"]
+    except Exception:
+        pass
+    return []
+
+
+KRX_PW_DUE_FILE = HERE / "krx_password_due.txt"   # 한 줄: YYYYMMDD(KRX 비밀번호를 바꾸거나 연장해야 하는 날). '#' 줄은 설명. 이 PC 에만 둔다(.gitignore)
+KRX_PW_REMIND_DAYS = 3                              # 며칠 전부터 알릴지 — 금요일 배치 뒤 주말을 넘겨 월요일에 닿는 기한까지 덮는 값
+
+
+def _krx_password_reminder(today=None, path=None):
+    """[2026-11-29 사용자 요청] KRX 비밀번호 변경·연장 기한이 다가오면 한 줄(없으면 빈 목록). 표시 전용.
+    왜: 2026-08-24 · 2026-11-23 의 KRX 로그인 실패(11/23 은 비밀번호 변경 요구)로 그날 점수가 가치 자료 없이 채점됐다 —
+        기한 전에 알림이 뜨면 그날 연장해 막을 수 있다.
+    기한은 파일에 사람이 적는다(이 코드는 KRX 에 접속하지 않는다). 연장하면 파일의 날짜를 새 기한으로 고친다.
+    규칙: 남은 날 3·2 → 열쇠 표시만(첫 줄은 그대로) · 남은 날 1·0·지남 → ⚠️(첫 줄이 '확인 필요') ·
+          금요일이고 남은 날이 3 이하면 ⚠️(주말엔 배치가 없어 그날이 마지막 알림).
+    파일이 없거나 날짜를 못 읽으면 아무것도 안 띄운다. 문구는 휴대폰에서 꺾이지 않게 짧게."""
+    try:
+        p = Path(path) if path else KRX_PW_DUE_FILE
+        if not p.exists():
+            return []
+        due = None
+        for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+            ln = ln.split("#", 1)[0].strip().replace("-", "")
+            if len(ln) == 8 and ln.isdigit():
+                due = datetime.strptime(ln, "%Y%m%d").date(); break
+        if due is None:
+            return []
+        t = today or datetime.now().date()
+        left = (due - t).days
+        if left > KRX_PW_REMIND_DAYS:
+            return []
+        md = f"{due.month}/{due.day}"
+        if left < 0:
+            return [f"⚠️ KRX 비밀번호 지남({md})"]
+        if left == 0:
+            return [f"⚠️ KRX 비밀번호 오늘({md})"]
+        urgent = left <= 1 or t.weekday() == 4
+        return [f"{'⚠️' if urgent else '🔑'} KRX 비밀번호 D-{left}({md})"]
+    except Exception:
+        return []
+
+
 def _change_events_v3(act, min_oos, need):
     """어제와 달라진 것 + 데이터 신선도 경고. v2 의 ④ 블록과 같은 규칙(표시 전용)."""
     by = {m["model"]: m for m in act}
@@ -789,6 +859,8 @@ def _change_events_v3(act, min_oos, need):
         ev += _input_coverage_warnings()     # [2026-09-13] 수급·재무 커버리지 급감(경고만)
     except Exception:
         pass
+    ev += _value_missing_warning()           # [2026-11-29 D55 ③] 가치 자료 없이 채점된 날(안에서 예외를 삼킨다)
+    ev += _krx_password_reminder()           # [2026-11-29] KRX 비밀번호 기한 알림(파일 없으면 아무것도 안 함)
     # [2026-09-13] 배치 단계 실패(run_all_and_diversify.bat 이 종료코드를 모아 batch_failed.flag 에 씀)
     try:
         bf = HERE / "batch_failed.flag"

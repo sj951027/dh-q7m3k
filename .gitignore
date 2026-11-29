@@ -131,3 +131,6 @@ research/handoff/**/baseline/
 
 # 연구 중간 패널(153MB 등) — 재생성 가능
 research/**/*.pkl
+
+# KRX 비밀번호 기한 알림용 날짜 파일(이 PC 에만 — notify_telegram._krx_password_reminder)
+krx_password_due.txt

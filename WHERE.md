@@ -39,5 +39,6 @@
 | 누가 올리나 | `docs/` 는 배치가 스스로 커밋·푸시("Auto update 날짜 시각", 하루 두 번쯤). 코드·문서는 사용자가(GitHub Desktop) 또는 사용자가 시킬 때 Claude 가 `git push` — 코드 파일만 골라서, 줄바꿈만 바뀐 파일·`research/large_verdict_status.md`(배치가 바꿈)·`.codex/` 는 빼고 |
 | 자동 작업 | `.github/workflows/deploy-pages.yml`(푸시에 `docs/` 변경이 있으면 페이지 배포 · 실패하면 텔레그램 알림 · 손으로 돌리면 `test_alert` 로 알림 시험) · `batch_watch.yml`(배치가 안 돌았을 때 알림) |
 | 이 PC 의 `gh` 도구 | 저장소 주인이 아닌 계정으로 로그인돼 있다 → **읽기는 된다**(`gh run list` · `gh run view` · `gh repo view`), **작업 실행·다시 돌리기는 안 된다**(403 "Must have admin rights"). `git push` 는 된다. 계정·권한을 바꾸는 것은 하드 경계 — 우회하지 않는다 |
+| KRX 비밀번호 기한 | `krx_password_due.txt`(저장소 루트 · git 에 올리지 않음 — 한 줄 YYYYMMDD). 텔레그램이 3일 전부터 🔔 줄에 알린다(`notify_telegram._krx_password_reminder`). **사용자가 KRX 에서 연장·변경하면 이 파일의 날짜를 새 기한으로 고친다**(Claude 에게 날짜만 말해 줘도 된다). KRX 로그인·비밀번호 입력은 하드 경계 — 사용자가 직접 |
 | 사용자가 직접 할 것 | 배포 다시 돌리기·알림 시험: GitHub 사이트 → 저장소 → Actions → "Deploy Pages (lightweight)" → Run workflow(또는 실패한 실행의 Re-run all jobs). 로그인·secret 설정·권한도 사용자 |
 | 푸시와 배포 | 푸시에 `docs/` 변경이 없으면 배포는 돌지 않는다. 배포 확인 = `gh run list --limit 5` 의 "Deploy Pages" 줄 |
