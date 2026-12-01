@@ -1,6 +1,6 @@
 # REQUEST — 운용 채택 돈 잣대 §1 계산의 독립 재현 (P17 · 2026-11-29 Claude 작성 · 눈가림)
 
-> 상태: **보내기로 함(사용자 2026-11-29 "이번 주에 보내기" — D55 ④)**. 사용자가 Codex 앱에 "research/handoff 의 열린 REQUEST 를 처리해"라고 말하면 시작된다.
+> 상태: **닫음(2026-12-01)** — 답 `REPLY_20261129_ops_adoption_repro.md` · Claude 확인 `CHECK_20261129_ops_adoption_repro.md` · 결론 K48 · 남은 결정은 `DECISIONS_PENDING.md` 16. (앞 상태: 보내기로 함 — 사용자 2026-11-29 "이번 주에 보내기" — D55 ④.) 사용자가 Codex 앱에 "research/handoff 의 열린 REQUEST 를 처리해"라고 말하면 시작된다.
 > 근거: `PREREGISTER_ops_adoption.md` §8-2 "독립 재현: 등록 후 첫 코호트가 닫히면(약 2026-11) 외부 구현으로 §1 계산 재현 요청" · 약속 P17.
 > **눈가림**: `research/handoff/CLAUDE_20261129_ops_adoption_values.md` 는 답(`REPLY_20261129_ops_adoption_repro.md`)을 다 쓰기 전에는 열지 않는다. `research/shadow_ops_portfolio.py` 와 `research/out_shadow/` 도 답을 쓰기 전에는 읽지 않는다 — **사전등록 문서 §1 의 글만 보고** 따로 구현한다(문서가 모호해서 구현을 봐야만 알 수 있는 곳이 있으면 그것 자체가 이번 재현의 발견이다 — 어디가 모호했는지 적어 달라).
 
