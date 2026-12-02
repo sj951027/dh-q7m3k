@@ -26,6 +26,12 @@ import universe_ohlcv as U          # fetch_ohlcv / _safe_int / DB_PATH 재사�
 
 TABLE = "daily_ohlcv_extra"
 INCREMENTAL_WINDOW = 7
+# [2026-12-02 · D57] 상장목록에서 '새 대상'을 받을지. False = 보충표를 지금 있는 종목(136)으로 묶어 둔다.
+#   왜: 평소에는 시세 수집이 걸러 낸 목록을 캐시에 먼저 덮어써서 새 대상이 늘 0 이다. 그런데 FDR 이 죽은 날
+#   (또는 배치 밖에서 따로 돌릴 때)에는 캐시가 전날 대형 트랙 단계의 넓은 목록이라 신규 코드 종목이 새 대상으로
+#   잡힌다(12/02 기준 12종목 — 그중 1종목은 ls_t1 점수 32행). 들어오면 계속 받게 되어 대형 판정(≈12/28) 표본이
+#   서버 상태에 따라 달라진다. 신규 코드도 받을지는 대형 판정 뒤에 다시 정한다(PROMISES P26) — 그때 True 로.
+ACCEPT_NEW_FROM_LISTING = False
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS {TABLE} (
@@ -63,6 +69,12 @@ def target_tickers(con):
     rows, at = listing_cache.load("KRX")
     have = {r[0] for r in con.execute("SELECT DISTINCT ticker FROM daily_ohlcv")}
     out = [r for r in (rows or []) if r.get("market") in ("KOSPI", "KOSDAQ") and r.get("code") and r["code"] not in have]
+    n_held = 0
+    if not ACCEPT_NEW_FROM_LISTING:
+        # 새 대상은 받지 않는다(D57). 이미 보충표에 있는 종목은 아래 ②가 평소 날과 똑같이(표의 마지막 행 기준) 잡는다.
+        in_table = {r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM {TABLE}")}
+        n_held = sum(1 for r in out if r["code"] not in in_table)
+        out = []
     seen = {r["code"] for r in out}
     n_list = len(out)
     for code, market, shares in con.execute(
@@ -74,7 +86,8 @@ def target_tickers(con):
         seen.add(code)
     if not out and not rows:
         raise SystemExit("listing_cache 비어 있음 — 배치가 한 번 돌아 캐시가 있어야 한다")
-    print(f"  대상 구성: 상장목록 기준 {n_list}종목 + 보충표 기존 {len(out) - n_list}종목")
+    print(f"  대상 구성: 상장목록 기준 {n_list}종목 + 보충표 기존 {len(out) - n_list}종목"
+          + (f" · 상장목록의 새 대상 {n_held}종목은 받지 않음(D57 — 보충표 묶어 둠)" if n_held else ""))
     return out, at
 
 

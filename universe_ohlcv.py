@@ -77,6 +77,43 @@ def ensure_schema(con):
     con.commit()
 
 
+def restrict_fallback_to_main(rows, db_path=None, window=None):
+    """[2026-12-02] 예비 상장목록(listing_cache)을 '본 표(daily_ohlcv)에 최근까지 있던 종목'으로 좁힌다.
+
+    왜: 예비 목록은 그날 마지막으로 저장한 단계의 것이라(대형 트랙 large_universe.py 가 KOSPI·KOSDAQ 행을 덮어씀)
+        정상 경로가 거르는 코스닥 글로벌·영문 섞인 코드까지 KOSPI/KOSDAQ 로 들어 있다. 2026-12-02 FDR 404 날에
+        그 목록을 그대로 써서 본 표에 148종목(보충표 136 + 신규 코드 12)이 섞였고, 보충표가 멈추고 전체종목(wu)
+        유니버스가 936 → 1,020 으로 달라졌다(patch_note/20261202_listing_fallback_mix.md).
+    어떻게: 본 표의 최근 window 거래일(기본 = 증분 재확인 창 INCREMENTAL_WINDOW) 안에 행이 있는 종목만 남긴다
+        = '어제까지의 본 표 유니버스'. 새로 상장한 종목은 종전 안내대로 FDR 이 살아난 날 들어온다.
+        본 표가 없거나 비어 있으면(첫 적재) 정상 경로의 코드 조건(숫자 6자리)만 적용한다.
+    반환: (좁힌 목록, 뺀 종목 수, 기준 설명). 정상인 날(FDR 성공)에는 불리지 않는다."""
+    window = INCREMENTAL_WINDOW if window is None else window
+    path = db_path or DB_PATH
+    have = None
+    try:
+        if os.path.exists(path):
+            con = sqlite3.connect(f"file:{os.path.abspath(path)}?mode=ro".replace("\\", "/"), uri=True)
+            try:
+                dates = [d for (d,) in con.execute(
+                    "SELECT DISTINCT date FROM daily_ohlcv ORDER BY date DESC LIMIT ?", (int(window),))]
+                if dates:
+                    have = {t for (t,) in con.execute(
+                        "SELECT DISTINCT ticker FROM daily_ohlcv WHERE date >= ?", (min(dates),))}
+            finally:
+                con.close()
+    except Exception as e:
+        print(f"  ⚠️ 본 표 조회 실패(예비 목록을 코드 조건으로만 거름): {str(e)[:80]}")
+        have = None
+    if have:
+        kept = [r for r in rows if r["code"] in have]
+        basis = f"본 표 최근 {window}거래일에 있던 종목만"
+    else:
+        kept = [r for r in rows if len(str(r["code"])) == 6 and str(r["code"]).isdigit()]
+        basis = "본 표 없음 → 숫자 6자리 코드만"
+    return kept, len(rows) - len(kept), basis
+
+
 def get_universe():
     """FDR 종목마스터에서 전체 KOSPI/KOSDAQ 리스트 + 시총/주식수.
     반환: list of dict(code, name, market, shares, marcap)."""
@@ -100,7 +137,9 @@ def get_universe():
         out = [{"code": r["code"], "name": r["name"], "market": r["market"],
                 "shares": r["shares"], "marcap": r["marcap"]}
                for r in rows if r["market"] in ("KOSPI", "KOSDAQ")]
-        print(f"  → [예비] listing_cache({at}) {len(out)}종목 (KOSPI/KOSDAQ) — 신규 상장은 다음 성공 시 반영")
+        out, n_cut, basis = restrict_fallback_to_main(out)
+        print(f"  → [예비] listing_cache({at}) {len(out)}종목 (KOSPI/KOSDAQ · {basis} · 그 밖 {n_cut}종목 제외)"
+              f" — 신규 상장은 다음 성공 시 반영")
         return out
     # 컬럼: Code, Name, Market, Stocks, Marcap, ... (실측 확인됨)
     out = []

@@ -1,6 +1,6 @@
 # patch_note/ — 변경 이력 (2026-08-16 도입)
 
-**현재 버전: 2026.12.1** (버전 = 최신 패치노트의 버전)
+**현재 버전: 2026.12.2** (버전 = 최신 패치노트의 버전)
 
 > **역할 분담**: 지식 문서(PROJECT_KNOWLEDGE 등)는 "현재 상태·설계 결정"의 정본,
 > `patch_note/`는 "무엇이 언제 왜 어떻게 바뀌었나"의 이력. 연구 산출물은 research/ (별개).
@@ -24,6 +24,7 @@
 - 소급 작성은 하지 않는다(2026-08-11 이전 이력은 코드 주석·VERDICT·git이 담당).
   단 도입 주간(08-11~15)은 시작 사료로 백필돼 있음.
 
+- [20261202_listing_fallback_mix.md](20261202_listing_fallback_mix.md) — **2026.12.2** FDR 목록 404 날 예비 목록이 본 시세 표에 148종목을 섞음(보충표 멈춤 · wu 유니버스 936 → 1,020) → 본 표 정리 · 예비 경로를 '어제까지의 본 표 종목'으로 좁힘 · 12/02 le_a·qs_a·px_a·lv_e 다시 적재(D56). 평소 날 0-diff
 - [20261201_batch_watch_due_day.md](20261201_batch_watch_due_day.md) — **2026.12.1** 배치 밖 미실행 감시를 '지금 기준'에서 '볼 날 기준'으로(12/01 13:47 가짜 경고 — GitHub 예약이 14시간 20분 늦게 돎 · 금요일 감시는 토요일에 돌아 건너뛰고 있었다) — `.github/workflows/batch_watch.yml`·`.github/scripts/batch_watch_decide.py`·시험 23항목 · 판정·점수 0-diff
 - [20261129_protect_0824_value_missing_alert.md](20261129_protect_0824_value_missing_alert.md) — **2026.11.28** lowvol 8/24 동결 점수 보호(11/23 과 같은 방식 — 그날도 KRX 로그인 실패였다) · 가치 자료 없이 채점된 날 텔레그램 ⚠️(D55) — `lowvol_score.py` 재적재 길·`notify_telegram.py` 문구만, 평소 배치 0-diff · v30 2차 창 판정문 추기(라벨 불변) · **KRX 비밀번호 기한 알림**(기한 파일 `krx_password_due.txt` — 3일 전부터 🔔 줄에)
 - [20261127_telegram_lines_large_ready.md](20261127_telegram_lines_large_ready.md) — **2026.11.27** 텔레그램 🧭 긴 줄을 둘로(휴대폰에서 여전히 꺾임 — D54 가 D49 형식을 고침) · "ls_t1 → 판정 가능"은 주간 앵커 8개가 찰 때만(11/11 부터 틀린 안내였다) — `buy_context.py`·`notify_telegram.py` 문구만, 판정·점수 0-diff

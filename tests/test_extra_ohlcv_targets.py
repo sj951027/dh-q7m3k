@@ -8,6 +8,8 @@
   B. 보충표에 이미 있는 종목은 상장목록에서 사라져도 계속 대상 — 시장·주식수는 표의 마지막 행에서.
   C. 본 표(daily_ohlcv)에 생긴 종목은 둘 중 어디에 있어도 빠진다(읽는 쪽 본 표 우선).
   D. 중복 없음 · 상장목록 캐시가 비어도 보충표 종목이 있으면 진행, 둘 다 없으면 종전처럼 멈춤.
+  E. (2026-12-02 · D57) 기본값 ACCEPT_NEW_FROM_LISTING=False: 상장목록의 '새 대상'은 받지 않는다 — 보충표에 이미 있는 종목만,
+     평소 날과 똑같이 표의 마지막 행 기준으로. 넓은 예비 목록인 날(FDR 404)에도 대상이 늘지 않는다. A~D 는 True 일 때의 계약.
 실행: python tests/test_extra_ohlcv_targets.py
 """
 import contextlib
@@ -61,7 +63,8 @@ def targets():
     return out, at, buf.getvalue()
 
 
-print("[A·B·C·D] 대상 선정")
+print("[A·B·C·D] 대상 선정 — 새 대상을 받는 설정(ACCEPT_NEW_FROM_LISTING=True)")
+X.ACCEPT_NEW_FROM_LISTING = True
 out, at, log = targets()
 codes = [r["code"] for r in out]
 check("A. 목록에 있고 본 표에 없는 0126Z0 은 종전대로 대상(목록 행 그대로: 주식수 20)", "0126Z0" in codes and next(r for r in out if r["code"] == "0126Z0")["shares"] == 20)
@@ -70,6 +73,24 @@ check("B. 목록에서 빠진 보충표 종목 196170 도 대상 — 시장·주
 check("C. 본 표에 생긴 000660(보충표에 있어도)·005930(목록에 있어도)은 빠진다", "000660" not in codes and "005930" not in codes)
 check("시장 밖(KONEX)은 종전대로 제외 · 중복 없음 · 캐시 시각 전달", "999999" not in codes and len(codes) == len(set(codes)) == 2 and at == FAKE["at"])
 check("구성 로그 한 줄(목록 1 + 기존 1)", "상장목록 기준 1종목 + 보충표 기존 1종목" in log, log)
+
+print("[E] 기본값(False) — 보충표를 묶어 둔다")
+X.ACCEPT_NEW_FROM_LISTING = False
+con.execute(f"DELETE FROM {X.TABLE} WHERE ticker='0126Z0'"); con.commit()      # 0126Z0 을 '목록에만 있는 새 대상'으로
+out, at, log = targets()
+check("E1 새 대상 0126Z0 은 받지 않는다 · 보충표 종목 196170 만", [r["code"] for r in out] == ["196170"], str(out))
+check("E2 보충표 종목은 표의 마지막 행 기준(평소 날과 같음)", out[0] == {"code": "196170", "market": "KOSDAQ", "shares": 222, "name": ""}, str(out))
+check("E3 로그에 받지 않은 수", "상장목록 기준 0종목 + 보충표 기존 1종목" in log and "새 대상 1종목은 받지 않음" in log, log)
+FAKE["rows"] = LISTING + [{"code": "196170", "market": "KOSDAQ", "shares": 999, "name": "G"}]   # 넓은 예비 목록에 보충표 종목이 들어 있는 날
+out, at, log = targets()
+check("E4 목록에 보충표 종목이 있어도 표 기준 그대로(주식수 222) · 대상 수 그대로", [(r["code"], r["shares"]) for r in out] == [("196170", 222)], str(out))
+FAKE["rows"] = [r for r in LISTING if r["code"] != "0126Z0"]                                # 평소 날: 새 대상 없음
+out, at, log = targets()
+check("E5 평소 날 로그는 종전 그대로(덧붙는 말 없음)", log.strip() == "대상 구성: 상장목록 기준 0종목 + 보충표 기존 1종목", log)
+check("E6 기본값은 False", __import__("importlib").reload(X).ACCEPT_NEW_FROM_LISTING is False)
+X.ACCEPT_NEW_FROM_LISTING = True
+con.execute(f"INSERT INTO {X.TABLE} (ticker,date,close,shares,market) VALUES ('0126Z0','20261002',8,444,'KOSDAQ')"); con.commit()
+FAKE["rows"] = LISTING
 
 print("[D] 목록이 비었을 때")
 FAKE["rows"] = None
