@@ -64,6 +64,9 @@ DETAIL_COLS = {
 }
 # 대금 컬럼은 _qty → _val 로 파생(아래 parse 에서 함께 채움)
 KIS_REQ_INTERVAL = 0.55                                # 호출 간격(초) — 트래커와 동일
+# [2026-12-05] 토큰 요청이 '접속 자체'에 실패했을 때 다시 걸기 전 기다리는 초(차례대로 · 다 쓰면 포기).
+#   12/04 는 한 번 시간 초과로 그날 수급이 통째로 빠졌다. 합쳐 3분 20초 — 배치(40~90분)에 부담 없는 길이.
+TOKEN_NET_WAITS = (20, 60, 120)
 TOKEN_MIN_LEFT = 1800                                  # 잔여 30분 미만이면 재발급
 
 TABLE_SQL = """
@@ -140,12 +143,24 @@ def get_token(app_key, app_secret, path=TOKEN_CACHE):
         return tok
     import requests
     print("   • 접근토큰 발급 요청 (캐시 만료/부재 — 1분당 1회 제한 유의)")
+    net_fail = 0
     for attempt in (1, 2):
-        r = requests.post(f"{BASE}/oauth2/tokenP",
-                          headers={"content-type": "application/json"},
-                          data=json.dumps({"grant_type": "client_credentials",
-                                           "appkey": app_key, "appsecret": app_secret}),
-                          timeout=10)
+        # [2026-12-05] 접속 시간 초과·연결 끊김이면 기다렸다 다시 건다. 12/04 20:16 에 이 요청 한 번이 시간 초과돼
+        #   그날 수급 단계가 통째로 빠졌다(같은 배치 24분 뒤 같은 요청은 됨 — 순간 장애). 서버가 답을 준 경우는 종전 그대로.
+        while True:
+            try:
+                r = requests.post(f"{BASE}/oauth2/tokenP",
+                                  headers={"content-type": "application/json"},
+                                  data=json.dumps({"grant_type": "client_credentials",
+                                                   "appkey": app_key, "appsecret": app_secret}),
+                                  timeout=10)
+                break
+            except requests.exceptions.RequestException as e:
+                if net_fail >= len(TOKEN_NET_WAITS):
+                    raise
+                wait = TOKEN_NET_WAITS[net_fail]; net_fail += 1
+                print(f"   • 토큰 요청 접속 실패({type(e).__name__}) — {wait}초 뒤 다시 건다 ({net_fail}/{len(TOKEN_NET_WAITS)})")
+                time.sleep(wait)
         try:
             j = r.json()
         except Exception:

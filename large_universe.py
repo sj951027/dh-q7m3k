@@ -127,6 +127,19 @@ def fetch_listing():
             'market': market.lower(),
         })
         print(f"   ✓ {market}: {len(out)}개 (시총 컬럼={marcap_col})")
+        # [2026-12-05] 시총 칸이 빈 채로 온 날(12/03·12/04)엔 전 종목이 '무효시총'으로 빠져 유니버스가 0행이었다.
+        #   빈 종목만 종가×주식수로 채운다(목록의 종가 → 없으면 ohlcv.db 최신 종가). 시총이 멀쩡한 날엔 그대로다.
+        try:
+            import listing_cache
+            _filled, _info = listing_cache.fill_marcap(
+                out['ticker'].tolist(), out['marcap'].tolist(), out['close'].tolist(), out['stocks'].tolist(),
+                step=f"large:{market}")
+            if _info["n_blank"]:
+                out['marcap'] = pd.to_numeric(pd.Series(_filled, index=out.index), errors='coerce')
+                print(f"   ⚠️ {market}: 상장목록 시총 칸 {_info['n_blank']}/{_info['n_total']}개 비어 있음 → 종가×주식수로 대신 계산"
+                      f"(목록 {_info['n_listing']} · DB {_info['n_db']} · 못 채움 {_info['n_left']})")
+        except Exception as _e:
+            print(f"   ⚠️ 시총 보정 생략: {str(_e)[:60]}")
         frames.append(out)
         try:                                   # 성공분 저장(비치명)
             import listing_cache
@@ -292,6 +305,11 @@ def main():
 
     listing = fetch_listing()
     df = build_universe(listing, load_sector_map())
+    # [2026-12-05] 유효 종목이 적재 개수에도 못 미치면(12/03·12/04: 0개) 0행을 조용히 적재하지 않고 실패로 끝낸다
+    #   → 배치가 'large_universe' 를 실패 단계로 모아 텔레그램에 ⚠️ 가 뜬다. DB·CSV 는 건드리지 않는다.
+    if len(df) < args.store_top:
+        print(f"❌ 유효 시총 종목 {len(df)}개 < 적재 개수 {args.store_top} — 상장목록 이상으로 보고 적재하지 않음(실패 처리)")
+        sys.exit(1)
     report_distribution(df)
     save_csv(df, run_id)
     if not args.no_db:

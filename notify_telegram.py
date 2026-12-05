@@ -432,6 +432,20 @@ def _freshness_warnings():
     except Exception:
         pass
     try:
+        # [2026-12-05] 상장목록의 시총 칸이 빈 채로 온 날 — 종가×주식수로 대신 계산했음을 알린다(12/03·12/04 는 이틀 동안
+        #   아무 알림 없이 외인 점수와 대형 유니버스가 틀렸다). 다 채웠으면 ⚠️ 없이(첫 줄 '이상 없음' 유지), 못 채운 것이 있으면 ⚠️.
+        import listing_cache
+        steps = listing_cache.marcap_blank_today()
+        if steps:
+            blank = max(int(v.get("n_blank", 0)) for v in steps.values())
+            left = sum(int(v.get("n_left", 0)) for v in steps.values())
+            if left:
+                out.append(f"⚠️ 상장목록 시총 칸이 비어 옴 — {left}종목은 대신 계산도 못 함(외인 점수·대형 유니버스 확인)")
+            else:
+                out.append(f"상장목록 시총 칸이 비어 옴({blank}종목) → 종가×주식수로 대신 계산함")
+    except Exception:
+        pass
+    try:
         lc = HERE / ".." / "dh-q7m3k-data" / "listing_cache.json"
         if lc.exists():
             d = json.loads(lc.read_text(encoding="utf-8"))

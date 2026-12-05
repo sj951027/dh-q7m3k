@@ -263,7 +263,7 @@ def _get_foreign_flow_proxy_tickers(cfg, limit=10):
         if not code_col or not name_col or not marcap_col:
             raise ValueError('required columns not found')
 
-        rows = []
+        cand = []
         for _, row in listing.iterrows():
             code = str(row[code_col]).zfill(6)
             name = str(row[name_col])
@@ -274,8 +274,26 @@ def _get_foreign_flow_proxy_tickers(cfg, limit=10):
             try:
                 marcap = float(row[marcap_col])
             except Exception:
-                continue
-            rows.append((marcap, code, name))
+                marcap = float('nan')
+            cand.append((marcap, code, name, row.get('Close'), row.get('Stocks')))
+
+        # [2026-12-05] 시총 칸이 빈 채로 온 날(12/03·12/04)엔 빈 값끼리 정렬돼 엉뚱한 10종목이 뽑혔다
+        #   (외인 점수 +2/+1 → 0 · 종합 30점 컷에서 stage2 후보가 줄었으나 stage3 는 그대로였다). 빈 종목만 종가×주식수로 채우고, 그래도 빈 것은 뺀다.
+        #   시총이 멀쩡한 날엔 결과가 그대로다(tests/test_marcap_blank.py).
+        if marcap_col in ('Marcap', 'MarketCap'):
+            try:
+                import listing_cache
+                filled, info = listing_cache.fill_marcap(
+                    [c[1] for c in cand], [c[0] for c in cand], [c[3] for c in cand], [c[4] for c in cand],
+                    step=f"screener:{cfg['listing']}")
+                if info["n_blank"]:
+                    print(f"   ⚠️  상장목록 시총 칸 {info['n_blank']}/{info['n_total']}개 비어 있음 → 종가×주식수로 대신 계산"
+                          f"(목록 {info['n_listing']} · DB {info['n_db']} · 못 채움 {info['n_left']})")
+                cand = [(m,) + c[1:] for m, c in zip(filled, cand)]
+            except Exception as _e:
+                print(f"   ⚠️  시총 보정 생략: {str(_e)[:60]}")
+        rows = [(m, code, name) for m, code, name, _c, _s in cand
+                if m is not None and m == m and m > 0]
 
         rows.sort(reverse=True)
         picked = [(code, name) for _, code, name in rows[:limit]]

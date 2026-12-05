@@ -85,6 +85,104 @@ def load(market="KRX"):
         return None, None
 
 
+# ─── [2026-12-05] 상장목록의 시총 칸이 비어 올 때의 대비 ───────────────────────────────
+# 사건: FDR 목록이 12/02 밤 404 에서 돌아온 뒤 12/03·12/04 배치 시간(20:1x~20:4x)에 받은 목록은 시총(Marcap)이
+#   전부 비어 있었다(주식 수는 정상 · 12/02 밤과 12/05 아침에는 시총도 정상 — 까닭 모름). 그 결과
+#   ① 스크리너의 '시총 상위 10 외국인 수급'이 엉뚱한 10종목으로 계산돼 외인 점수가 +2/+1 → 0 이 됐고
+#      (종합 30점 컷에서 stage2 후보가 줄었으나 그 종목들은 과매도 40점 미만이라 stage3·점수에는 영향 없었다) ② 대형 트랙 유니버스가 '유효 0개'로 이틀 0행이었다.
+# 대비: 시총이 빈 종목만 종가×주식수로 채운다(목록의 종가 → 없으면 ohlcv.db 최신 종가). 시총이 멀쩡한 날엔 아무것도 안 바뀐다.
+MARCAP_FLAG = os.path.join(DATA_DIR, "listing_marcap_blank.json")
+
+
+def _pos(v):
+    """양수인 유한 실수면 그 값, 아니면 None."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if (f == f and f > 0 and f != float("inf")) else None
+
+
+def latest_close_shares(ohlcv_db=None):
+    """ohlcv.db 본 표 + 보충표의 '각 표 최신일' 종가·주식수 → {ticker: (close, shares)}. 읽기 전용, 실패하면 {}."""
+    out = {}
+    try:
+        p = os.path.abspath(ohlcv_db or OHLCV_DB).replace("\\", "/")
+        con = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+        try:
+            for tb in ("daily_ohlcv_extra", "daily_ohlcv"):          # 본 표를 뒤에 읽어 겹치면 본 표가 이긴다
+                if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tb,)).fetchone():
+                    continue
+                last = con.execute(f"SELECT MAX(date) FROM {tb}").fetchone()[0]
+                for t, c, s in con.execute(f"SELECT ticker, close, shares FROM {tb} WHERE date=?", (last,)):
+                    out[str(t).zfill(6)] = (c, s)
+        finally:
+            con.close()
+    except Exception:
+        return {}
+    return out
+
+
+def fill_marcap(codes, marcap, close=None, shares=None, step="", ohlcv_db=None, note=True):
+    """시총이 빈(빈 값·0 이하) 종목만 종가×주식수로 채운다. 멀쩡한 값은 건드리지 않는다.
+    순서: ① 목록의 종가×주식수 ② ohlcv.db 최신 종가 × (목록 주식수, 없으면 DB 주식수). 그래도 없으면 None.
+    반환: (시총 list — 못 채운 자리는 None, 정보 {n_total, n_blank, n_listing, n_db, n_left}).
+    빈 것이 하나라도 있었으면 그날 표식 파일(MARCAP_FLAG)에 적는다 — 텔레그램이 읽는다(note=False 면 안 적음)."""
+    n = len(codes)
+    close = list(close) if close is not None else [None] * n
+    shares = list(shares) if shares is not None else [None] * n
+    out, info = [], {"n_total": n, "n_blank": 0, "n_listing": 0, "n_db": 0, "n_left": 0}
+    db = None
+    for code, m, c, s in zip(codes, marcap, close, shares):
+        v = _pos(m)
+        if v is not None:
+            out.append(v); continue
+        info["n_blank"] += 1
+        c1, s1 = _pos(c), _pos(s)
+        if c1 is not None and s1 is not None:
+            out.append(c1 * s1); info["n_listing"] += 1; continue
+        if db is None:
+            db = latest_close_shares(ohlcv_db)
+        dc, ds = db.get(str(code).zfill(6), (None, None))
+        c2, s2 = _pos(dc), (s1 if s1 is not None else _pos(ds))
+        if c2 is not None and s2 is not None:
+            out.append(c2 * s2); info["n_db"] += 1
+        else:
+            out.append(None); info["n_left"] += 1
+    if info["n_blank"] and note:
+        _note_marcap_blank(step, info)
+    return out, info
+
+
+def _note_marcap_blank(step, info):
+    """표식 파일에 오늘 날짜로 덧붙인다(같은 날 여러 단계가 적는다). 실패해도 예외 없음."""
+    try:
+        today = datetime.now().strftime("%Y%m%d")
+        d = {}
+        if os.path.exists(MARCAP_FLAG):
+            with open(MARCAP_FLAG, encoding="utf-8") as f:
+                d = json.load(f)
+        if d.get("date") != today:
+            d = {"date": today, "steps": {}}
+        d["steps"][str(step or "?")] = dict(info, at=datetime.now().strftime("%H:%M"))
+        tmp = MARCAP_FLAG + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False)
+        os.replace(tmp, MARCAP_FLAG)
+    except Exception:
+        pass
+
+
+def marcap_blank_today(today=None):
+    """오늘 표식이 있으면 {단계: 정보}, 없으면 {}."""
+    try:
+        with open(MARCAP_FLAG, encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("steps", {}) if d.get("date") == (today or datetime.now().strftime("%Y%m%d")) else {}
+    except Exception:
+        return {}
+
+
 def seed_from_db(force=False):
     """캐시가 없을 때 DB 로 만든다(네트워크 0). 이름은 history.db(stage1_oversold 최신·large_universe)에서,
     업종은 sector_cache.json 에서. 이름 없는 종목은 '' (스크리너의 금융/리츠 이름 필터는 그 종목엔 안 걸림)."""
