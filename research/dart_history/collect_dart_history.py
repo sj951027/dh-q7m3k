@@ -51,6 +51,22 @@ def in_batch_window(now=None):
     return now.weekday() < 5 and (now.hour, now.minute) >= (19, 55) and (now.hour, now.minute) <= (22, 40)
 
 
+def in_safe_window(now=None, logs=None):
+    """[2026-12-07] 배치와 하루 한도를 나눠 쓰지 않는 시간인가 — 그날 배치가 끝난 뒤부터 자정 전까지만(한도는 자정에 새로 찬다).
+    평일: 22:45~23:50 이고 그날 배치 로그에 끝 줄('[OK] Done.')이 있거나 건너뜀 로그가 있을 때. 토·일: 배치가 없으니 23:50 까지 종일."""
+    now = now or datetime.now(); hm = (now.hour, now.minute)
+    if hm > (23, 50): return False
+    if now.weekday() >= 5: return True
+    if hm < (22, 45): return False
+    logs = Path(logs) if logs else REPO / "logs"; d = now.strftime("%Y%m%d")
+    try:
+        if any(logs.glob(f"auto_run_{d}_*_SKIPPED.log")): return True
+        runs = sorted(list(logs.glob(f"auto_run_{d}_*.log")) + list(logs.glob(f"manual_run_{d}_*.log")), key=lambda f: f.stat().st_mtime)
+        return bool(runs) and "[OK] Done." in runs[-1].read_text(encoding="utf-8", errors="ignore")[-4000:]
+    except Exception:
+        return False
+
+
 def ensure_db():
     con = sqlite3.connect(DB)
     con.executescript("""
@@ -83,6 +99,24 @@ def universe():
     out = [(m[t], t) for t in sorted(ticks) if t in m]
     log(f"대상 종목 {len(ticks)} 중 corp_code 매핑 {len(out)}")
     return out
+
+
+def universe_tenyr():
+    """[2026-12-07] 10년 시세판(ohlcv_10y.db meta)의 정리 유니버스(보통주·코스피/코스닥·금융·스팩·리츠 제외 — research/lib/tenyr 규칙) + 상폐 종목 → corp_code."""
+    import pandas as pd
+    sys.path.insert(0, str(REPO / "research")); from lib import tenyr
+    cc = pd.read_csv(REPO / "dart_cache" / "corp_code.csv", dtype=str, encoding="utf-8-sig").dropna(subset=["stock_code"])
+    cc["stock_code"] = cc.stock_code.str.strip().str.zfill(6); m = dict(zip(cc.stock_code, cc.corp_code))
+    con = sqlite3.connect(f"file:{tenyr.DB}?mode=ro", uri=True)
+    ticks = sorted(t for t, mk, nm in con.execute("SELECT ticker, market, name FROM meta") if tenyr._is_universe(t, mk, nm or ""))
+    con.close()
+    out = [(m[t], t) for t in ticks if t in m]
+    log(f"대상 종목(10년 정리 유니버스) {len(ticks)} 중 corp_code 매핑 {len(out)}")
+    return out
+
+
+def _span(txt):
+    a, b = (int(x) for x in txt.split("-")); return tuple(range(a, b + 1))
 
 
 def keep_items(items):
@@ -158,24 +192,46 @@ def status(con):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--status", action="store_true"); ap.add_argument("--max-calls", type=int, default=None)
+    # [2026-12-07] 10년 확장용 — 안 주면 종전과 똑같이 돈다(research/DESIGN_dart_10y_20261207.md §2)
+    ap.add_argument("--db", default=None, help="저장할 sqlite 파일(기본 dart_hist.db). 주면 로그도 그 이름.log 로")
+    ap.add_argument("--annual", default=None, help="사업보고서 연도 범위, 예 2015-2021"); ap.add_argument("--quarterly", default=None, help="분기·반기 연도 범위, 예 2016-2022")
+    ap.add_argument("--universe", default="default", choices=("default", "tenyr"))
+    ap.add_argument("--safe-window", action="store_true", help="그날 배치가 끝난 뒤~자정 전(평일 22:45~23:50), 토·일 종일에만 호출 — 배치와 하루 한도를 나눠 쓰지 않는다")
+    ap.add_argument("--daily-cap", type=int, default=None, help="하루(달력일) 호출 상한 — 닿으면 다음 날 00:10 까지 쉬고 이어서(배치 몫을 남기려고)")
     a = ap.parse_args()
+    global DB, LOG, YEARS_ANNUAL, YEARS_Q
+    if a.db:
+        DB = Path(a.db).resolve(); LOG = DB.with_suffix(".log")
+        if DB == (HERE / "dart_hist.db").resolve() or DB.name in ("earnings.db", "ohlcv.db", "history.db"): print("--db 는 새 파일이어야 한다"); return 1
+    if a.annual: YEARS_ANNUAL = _span(a.annual)
+    if a.quarterly: YEARS_Q = _span(a.quarterly)
     con = ensure_db()
     if a.status: status(con); return 0
     load_dotenv(str(REPO / ".env")); api_key = os.environ.get("DART_API_KEY", "")
     if len(api_key) < 30: log("DART_API_KEY 없음(.env)"); return 1
-    uni = universe()
+    uni = universe_tenyr() if a.universe == "tenyr" else universe()
     for corp, stock in uni: con.execute("INSERT OR IGNORE INTO corps(corp_code, stock_code, done) VALUES (?,?,0)", (corp, stock))
     con.commit()
     todo = [(c, s) for c, s in uni if not con.execute("SELECT done FROM corps WHERE corp_code=?", (c,)).fetchone()[0]]
     if a.limit: todo = todo[:a.limit]
     log(f"시작: 남은 종목 {len(todo)} · 보고서 기간 {len(plan())}개/종목")
-    calls = 0; t0 = time.time(); done_n = 0
+    calls = 0; t0 = time.time(); done_n = 0; day = datetime.now().date(); day_calls = 0
     for corp, stock in todo:
+        if a.daily_cap:
+            if datetime.now().date() != day: day = datetime.now().date(); day_calls = 0
+            if day_calls >= a.daily_cap:
+                nxt = (datetime.now() + timedelta(days=1)).replace(hour=0, minute=10, second=0)
+                log(f"하루 상한 {a.daily_cap} 도달(오늘 {day_calls}) — {nxt:%m/%d %H:%M} 까지 쉼 · 진행 {done_n}/{len(todo)}"); time.sleep(max(60, (nxt - datetime.now()).total_seconds()))
+                day = datetime.now().date(); day_calls = 0
         while in_batch_window():
             log("배치 시간(평일 19:55~22:40) — 쉼"); time.sleep(600)
+        if a.safe_window and not in_safe_window():
+            log(f"안전한 시간 밖 — 쉼(평일은 배치 끝난 뒤 22:45~23:50, 토·일은 종일) · 진행 {done_n}/{len(todo)} · 호출 {calls}")
+            while not in_safe_window(): time.sleep(300)
+            log("안전한 시간 — 이어서")
         try:
             for year, reprt in plan():
-                calls += fetch_one(con, api_key, corp, stock, year, reprt)
+                k_ = fetch_one(con, api_key, corp, stock, year, reprt); calls += k_; day_calls += k_
                 if a.max_calls and calls >= a.max_calls: raise RuntimeError("MAX_CALLS")
         except RuntimeError as e:
             if str(e) == "DART_DAILY_LIMIT":

@@ -61,8 +61,20 @@ def fetch_page(api_key, kind, bgn, end, page):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--probe", action="store_true"); ap.add_argument("--status", action="store_true")
-    ap.add_argument("--kinds", default="A001,A002,A003,I002,I001"); a = ap.parse_args()
-    con = sqlite3.connect(DB); ensure(con)
+    ap.add_argument("--kinds", default="A001,A002,A003,I002,I001")
+    # [2026-12-07] 10년 확장용 — 안 주면 종전과 똑같이 돈다(research/DESIGN_dart_10y_20261207.md §2)
+    ap.add_argument("--db", default=None, help="저장할 sqlite 파일(기본 dart_hist.db)"); ap.add_argument("--from", dest="frm", default=None, help="시작 달 YYYYMM"); ap.add_argument("--to", default=None, help="끝 달 YYYYMM")
+    a = ap.parse_args()
+    global START
+    db = DB; corp2stock = {}
+    if a.db:
+        import collect_dart_history as _C, csv
+        db = Path(a.db).resolve(); _C.LOG = db.with_suffix(".log")
+        if db == Path(DB).resolve() or db.name in ("earnings.db", "ohlcv.db", "history.db"): print("--db 는 새 파일이어야 한다"); return 1
+        with open(REPO / "dart_cache" / "corp_code.csv", encoding="utf-8-sig", newline="") as f:      # 상폐 종목은 목록에 종목코드가 비어 올 수 있어 회사코드로 채운다(새 파일에 저장할 때만)
+            corp2stock = {r["corp_code"]: (r.get("stock_code") or "").strip().zfill(6) for r in csv.DictReader(f) if (r.get("stock_code") or "").strip()}
+    if a.frm: START = date(int(a.frm[:4]), int(a.frm[4:6]), 1)
+    con = sqlite3.connect(db); ensure(con)
     if a.status:
         for r in con.execute("SELECT kind, COUNT(*), MIN(rcept_dt), MAX(rcept_dt) FROM filings GROUP BY kind"): print(r)
         print("끝난 (종류, 달):", con.execute("SELECT COUNT(*) FROM filings_done").fetchone()[0]); return 0
@@ -74,9 +86,13 @@ def main():
             print(kind, "status", st, d.get("message"), "total_count", d.get("total_count"), "total_page", d.get("total_page"), "| 첫 행:", {k: (d.get("list") or [{}])[0].get(k) for k in ("corp_name", "stock_code", "report_nm", "rcept_dt")})
         return 0
     calls = 0; today = date.today()
+    if a.to:
+        ty, tm = int(a.to[:4]), int(a.to[4:6]); ny, nm = (ty + 1, 1) if tm == 12 else (ty, tm + 1)
+        today = min(today, date.fromordinal(date(ny, nm, 1).toordinal() - 1))
     for kind in a.kinds.split(","):
         for bgn, end, current in months(today):
             if con.execute("SELECT 1 FROM filings_done WHERE kind=? AND bgn=?", (kind, bgn)).fetchone(): continue
+            if a.to and today < date.today().replace(day=1): current = False      # 지난 달까지만 받는 실행은 끝 달도 '끝남'으로 적는다
             while in_batch_window(): log("배치 시간(평일 19:55~22:40) — 쉼"); time.sleep(600)
             page, total, kept, tp = 1, 0, 0, 1
             while page <= tp:
@@ -86,7 +102,7 @@ def main():
                 if st != "000": log(f"{kind} {bgn} p{page} 실패 {st} {d.get('message')}"); con.rollback(); return 3
                 tp = int(d.get("total_page") or 1); total = int(d.get("total_count") or 0)
                 for r in d.get("list") or []:
-                    sc = (r.get("stock_code") or "").strip()
+                    sc = (r.get("stock_code") or "").strip() or corp2stock.get(r.get("corp_code") or "", "")
                     if not sc: continue
                     if kind in KEEP and not any(w in (r.get("report_nm") or "") for w in KEEP[kind]): continue
                     con.execute("INSERT OR REPLACE INTO filings VALUES(?,?,?,?,?,?,?,?,?)", (r.get("rcept_no"), kind, r.get("corp_code"), sc, r.get("corp_cls"), (r.get("report_nm") or "").strip(), r.get("rcept_dt"), r.get("flr_nm"), r.get("rm")))

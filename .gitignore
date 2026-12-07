@@ -108,6 +108,7 @@ large_report.html
 /v2_*.csv
 research/fullscan_20260903/panel.npz
 research/dart_history/dart_hist.db
+research/dart_history/dart_hist_2016_2022.db
 research/dart_history/collect.log
 # [2026-10-04] big research caches (regenerable) - keep out of repo
 research/dart_history/*.parquet
