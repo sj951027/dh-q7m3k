@@ -85,5 +85,58 @@ import notify_telegram as nt
 check("_regime_block 은 리스트 또는 None(예외 없음)", isinstance(nt._regime_block(), (list, type(None))))
 check("종전 한 줄 함수 유지", nt._regime_ad_text({"kospi": {"r20_pct": -13.0, "label": "급락 뒤", "days": 7}}) == "🧭 시장국면: 코스피 -13.0% 급락 뒤 7일째")
 
+print("E. 🚦 오늘 자리 (2026-12-07 D60 — 텔레그램에서 🧭 두 덩어리를 대신)")
+import re
+CTX = {"kospi": {"A2": {"events_n": 10, "events_pos": 10, "mean": 8.3}, "A1": {"events_n": 28, "events_pos": 20, "mean": 3.7},
+                 "B": {"events_n": 55, "events_pos": 37, "mean": 1.2}, "C": {"events_n": 61, "events_pos": 38, "mean": 2.1},
+                 "D1": {"events_n": 34, "events_pos": 21, "mean": 2.2}, "D2": {"events_n": 14, "events_pos": 10, "mean": 3.1}}}
+sig = lambda kp, kq=None, ctx=CTX: bc.signal_block({"kospi": {"r20_pct": kp}, **({"kosdaq": {"r20_pct": kq}} if kq is not None else {})}, ctx)
+check("칸 → 상태(급락 뒤 win · 급등 뒤 lose · 사이 na · 모르는 칸 None)",
+      [bc.signal_state(k) for k in ("A2", "A1", "B", "C", "D1", "D2", "X", None)] == ["win", "win", "na", "na", "lose", "lose", None, None])
+check("사이 칸(사용자 확정 문구 12/07)", sig(4.0, 10.5) == [
+    "⚪ 오늘은 급락도 급등도 아님", "과거 기준으로 좋지도 나쁘지도 않음", "코스피 +4.0% · 코스닥 +10.5%", "(20거래일 전 대비)",
+    "· 과매도 종목이 시장과 비슷했음", "· 시장 자체는 61번 중 38번 플러스"])
+check("급락 뒤", sig(-5.9, 2.4) == [
+    "🟢 오늘은 급락 뒤", "과거 기준으로 사기 좋았던 자리", "코스피 -5.9% · 코스닥 +2.4%", "(20거래일 전 대비)",
+    "· 과매도 종목이 시장보다 +1.9%p", "· 시장 자체는 28번 중 20번 플러스", "· 그래도 손실인 때가 있었음"])
+check("급등 뒤", sig(5.5, 16.4) == [
+    "🔴 오늘은 급등 뒤", "과거 기준으로 사기 안 좋았던 자리", "코스피 +5.5% · 코스닥 +16.4%", "(20거래일 전 대비)",
+    "· 과매도 종목이 시장보다 -1.0%p", "· 시장 자체는 34번 중 21번 플러스"])
+deep = sig(-10.9, 0.3)
+check("깊은 급락 — 전부 플러스였으면 '손실인 때가 있었음' 대신 '보장은 없음'", deep[4] == "· 과매도 종목이 시장보다 +7.3%p"
+      and deep[5] == "· 시장 자체는 10번 다 플러스" and deep[6] == "· 다음에도 그렇다는 보장은 없음" and len(deep) == 7)
+check("경계: −5.0 은 급락 뒤 · +5.0 은 사이 · +5.1 은 급등 뒤", sig(-5.0)[0].startswith("🟢") and sig(5.0)[0].startswith("⚪") and sig(5.1)[0].startswith("🔴"))
+check("코스닥만 급락이면 주의 한 줄 · 둘 다 급락이면 없음", sig(-3.8, -8.5)[-1] == "· 코스닥만 급락 — 판단 어려움" and not any("코스닥만" in x for x in sig(-6.0, -8.5)))
+check("코스닥 값이 없으면 코스피만", sig(4.0)[2] == "코스피 +4.0%")
+check("성적표 통계가 없거나 사건 5개 미만이면 '시장 자체는' 줄만 빠짐",
+      sig(4.0, 1.0, None) == sig(4.0, 1.0, {}) == sig(4.0, 1.0, {"kospi": {"C": {"events_n": 4, "events_pos": 4}}})
+      and len(sig(4.0, 1.0, None)) == 5 and sig(-6.0, 1.0, None)[-1] == "· 그래도 손실인 때가 있었음")
+check("사건이 적은 칸은 부모 칸 통계로(종전 pick 규칙)", sig(-12.0, 0.0, {"kospi": {"A2": {"events_n": 3, "events_pos": 3}, "A": {"events_n": 30, "events_pos": 22}}})[5] == "· 시장 자체는 30번 중 22번 플러스")
+check("코스피가 없거나 깨지면 [] (부르는 쪽이 🧭 로 물러남)", bc.signal_block({"kosdaq": {"r20_pct": 3.0}}, CTX) == [] and bc.signal_block(None, None) == []
+      and bc.signal_block({"kospi": {"r20_pct": "x"}}, CTX) == [] and bc.signal_block({"kospi": {"r20_pct": float("nan")}}, CTX) == [] and bc.signal_block({"kospi": "oops"}, CTX) == [])
+_big_ctx = {"kospi": {k: {"events_n": 61, "events_pos": 38} for k in ("A2", "A1", "B", "C", "D1", "D2")}}
+check("줄마다 어림 폭 34 이하 — 두 자리 등락·두 자리 횟수", all(_w(x) <= 34 for kp in (-25.5, -12.3, -7.0, -3.0, 3.0, 7.0, 12.5) for kq in (-15.5, 10.5) for x in sig(kp, kq, _big_ctx)))
+check("'사라/사지 마라' 같은 지시 말이 없다", not any(w in x for kp in (-12, -7, -3, 3, 7, 12) for x in sig(kp, -9.0) for w in ("사라", "사세요", "사지 마", "매수하")))
+js = (REPO / "docs" / "signal_board.js").read_text(encoding="utf-8")
+e1 = {m.group(1): (float(m.group(2)), float(m.group(3)), float(m.group(4)))
+      for m in re.finditer(r"(A2|A1|B|C|D1|D2):\{n:\d+,mo:\d+,exc:(-?[\d.]+),lo:(-?[\d.]+),hi:(-?[\d.]+)", js)}
+check("칸별 숫자가 성적표 🚦 카드(docs/signal_board.js 의 E1)와 같다", e1 == bc.SIGNAL_E1 and len(e1) == 6)
+import notify_telegram as nt2, json as _json, tempfile
+_old = nt2.HERE
+with tempfile.TemporaryDirectory() as td:
+    (Path(td) / "docs").mkdir()
+    (Path(td) / "docs" / "data.json").write_text(_json.dumps({"regime_ad": {"kospi": {"r20_pct": 4.0, "pos10": 3.7}, "kosdaq": {"r20_pct": 10.5, "pos10": 0.6}}}), encoding="utf-8")
+    (Path(td) / "docs" / "scoreboard.json").write_text(_json.dumps({"buy_context": dict(CTX, years="12년")}), encoding="utf-8")
+    nt2.HERE = Path(td)
+    try:
+        rb = nt2._regime_block()
+        (Path(td) / "docs" / "data.json").write_text(_json.dumps({"regime_ad": {"kosdaq": {"r20_pct": 10.5, "pos10": 0.6}}}), encoding="utf-8")
+        (Path(td) / "docs" / "scoreboard.json").write_text(_json.dumps({"buy_context": {"years": "12년", "kosdaq": {"D2": {"events_n": 23, "events_pos": 18, "mean": 4.4}}}}), encoding="utf-8")
+        rb2 = nt2._regime_block()
+    finally:
+        nt2.HERE = _old
+check("텔레그램 블록이 🚦 로 나간다(0~10 점수·🧭 없음)", rb == sig(4.0, 10.5) and not any("🧭" in x or "/10" in x for x in rb))
+check("코스피 값이 없는 날은 종전 🧭 형식으로 물러난다", bool(rb2) and rb2[0] == "🧭 코스닥 0.6/10 · +10.5%")
+
 print("\n" + ("❌ 실패 %d" % fails if fails else "✅ test_buy_context 통과"))
 sys.exit(1 if fails else 0)

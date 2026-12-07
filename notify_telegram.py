@@ -907,8 +907,9 @@ def _regime_ad_text(info):
 
 
 def _regime_block():
-    """[2026-10-20 밤] 🧭 블록 — docs/scoreboard.json 의 buy_context(칸별 과거 성적)가 있으면 사용자 확정 형식(2026-11-26 D49 짧은 네 줄)
-    (buy_context.block), 없으면 종전 한 줄(_regime_ad_text). 실패하면 None. 과거형·숫자만 — 매수 신호 아님."""
+    """[2026-10-20 밤] 시장 자리 블록 — [2026-12-07 D60] 먼저 🚦 '오늘 자리'(buy_context.signal_block), 그것이 비면
+    docs/scoreboard.json 의 buy_context(칸별 과거 성적)로 종전 🧭 형식(2026-11-26 D49 짧은 네 줄 — buy_context.block),
+    그것도 없으면 종전 한 줄(_regime_ad_text). 실패하면 None. 과거형·숫자만 — 매수 신호 아님."""
     info = None
     try:
         info = (json.loads((HERE / "docs" / "data.json").read_text(encoding="utf-8")) or {}).get("regime_ad")
@@ -920,10 +921,23 @@ def _regime_block():
             info = regime_ad.now()
         except Exception:
             info = None
+    # [2026-12-07 사용자 승인 D60] 🚦 '오늘 자리' 한 덩어리가 🧭 두 덩어리를 대신한다(buy_context.signal_block — 코스피 20거래일
+    #   등락 칸의 11년 고정 기록 · 성적표 🚦 카드와 같은 숫자). 코스피 값이 없어 비면 아래 종전 🧭 형식 → 한 줄 순으로 물러난다.
+    ctx = {}
+    try:
+        ctx = (json.loads((HERE / "docs" / "scoreboard.json").read_text(encoding="utf-8")) or {}).get("buy_context") or {}
+    except Exception:
+        ctx = {}
     try:
         import buy_context as bc
-        sb = json.loads((HERE / "docs" / "scoreboard.json").read_text(encoding="utf-8"))
-        ctx = sb.get("buy_context") or {}
+        if info:
+            ls = bc.signal_block(info, ctx)
+            if ls:
+                return ls
+    except Exception:
+        pass
+    try:
+        import buy_context as bc
         if info and ctx:
             ls = bc.block(info, ctx, years=ctx.get("years", "3년"))
             if ls:
