@@ -85,38 +85,66 @@ import notify_telegram as nt
 check("_regime_block 은 리스트 또는 None(예외 없음)", isinstance(nt._regime_block(), (list, type(None))))
 check("종전 한 줄 함수 유지", nt._regime_ad_text({"kospi": {"r20_pct": -13.0, "label": "급락 뒤", "days": 7}}) == "🧭 시장국면: 코스피 -13.0% 급락 뒤 7일째")
 
-print("E. 🚦 오늘 자리 (2026-12-07 D60 — 텔레그램에서 🧭 두 덩어리를 대신)")
+print("E. 🚦 오늘 자리 (2026-12-07 D60 → 2026-12-09 D62 시장별 두 덩어리 — 텔레그램에서 🧭 를 대신)")
 import re
 CTX = {"kospi": {"A2": {"events_n": 10, "events_pos": 10, "mean": 8.3}, "A1": {"events_n": 28, "events_pos": 20, "mean": 3.7},
                  "B": {"events_n": 55, "events_pos": 37, "mean": 1.2}, "C": {"events_n": 61, "events_pos": 38, "mean": 2.1},
-                 "D1": {"events_n": 34, "events_pos": 21, "mean": 2.2}, "D2": {"events_n": 14, "events_pos": 10, "mean": 3.1}}}
+                 "D1": {"events_n": 34, "events_pos": 21, "mean": 2.2}, "D2": {"events_n": 14, "events_pos": 10, "mean": 3.1}},
+       "kosdaq": {"A2": {"events_n": 17, "events_pos": 13, "further_n": 12, "further_then_up": 10}, "A1": {"events_n": 38, "events_pos": 23, "further_n": 14, "further_then_up": 5},
+                  "B": {"events_n": 55, "events_pos": 37, "further_n": 19, "further_then_up": 6}, "C": {"events_n": 62, "events_pos": 39, "further_n": 19, "further_then_up": 6},
+                  "D1": {"events_n": 46, "events_pos": 28, "further_n": 15, "further_then_up": 9}, "D2": {"events_n": 23, "events_pos": 18, "further_n": 5, "further_then_up": 3}}}
 sig = lambda kp, kq=None, ctx=CTX: bc.signal_block({"kospi": {"r20_pct": kp}, **({"kosdaq": {"r20_pct": kq}} if kq is not None else {})}, ctx)
+TAIL = "(20거래일 전 대비)"
 check("칸 → 상태(급락 뒤 win · 급등 뒤 lose · 사이 na · 모르는 칸 None)",
       [bc.signal_state(k) for k in ("A2", "A1", "B", "C", "D1", "D2", "X", None)] == ["win", "win", "na", "na", "lose", "lose", None, None])
-check("사이 칸(사용자 확정 문구 12/07)", sig(4.0, 10.5) == [
-    "⚪ 오늘은 급락도 급등도 아님", "과거 기준으로 좋지도 나쁘지도 않음", "코스피 +4.0% · 코스닥 +10.5%", "(20거래일 전 대비)",
-    "· 과매도 종목이 시장과 비슷했음", "· 시장 자체는 61번 중 38번 플러스"])
-check("급락 뒤", sig(-5.9, 2.4) == [
-    "🟢 오늘은 급락 뒤", "과거 기준으로 사기 좋았던 자리", "코스피 -5.9% · 코스닥 +2.4%", "(20거래일 전 대비)",
-    "· 과매도 종목이 시장보다 +1.9%p", "· 시장 자체는 28번 중 20번 플러스", "· 그래도 손실인 때가 있었음"])
+check("사용자 승인 시안 그대로(12/09 — 12/8 자료)", sig(1.7, 9.3) == [
+    "⚪ 코스피 +1.7%", "급락도 급등도 아님", "과거 기준으로 좋지도 나쁘지도 않음", "· 과매도 종목이 시장과 비슷했음", "· 시장 자체는 61번 중 38번 플러스",
+    "", "🔴 코스닥 +9.3%", "급등 뒤 · 많이 오른 편", "· 시장 자체는 46번 중 28번 플러스", "· 더 떨어진 15번 중 9번만 플러스", TAIL])
+check("급락 뒤(코스피) + 사이 칸(코스닥은 칸 이름만)", sig(-5.9, 2.4) == [
+    "🟢 코스피 -5.9%", "급락 뒤", "과거 기준으로 사기 좋았던 자리", "· 과매도 종목이 시장보다 +1.9%p", "· 시장 자체는 28번 중 20번 플러스", "· 그래도 손실인 때가 있었음",
+    "", "⚪ 코스닥 +2.4%", "보통 수준의 강세", "· 시장 자체는 62번 중 39번 플러스", "· 더 떨어진 19번 중 6번만 플러스", TAIL])
 check("급등 뒤", sig(5.5, 16.4) == [
-    "🔴 오늘은 급등 뒤", "과거 기준으로 사기 안 좋았던 자리", "코스피 +5.5% · 코스닥 +16.4%", "(20거래일 전 대비)",
-    "· 과매도 종목이 시장보다 -1.0%p", "· 시장 자체는 34번 중 21번 플러스"])
-deep = sig(-10.9, 0.3)
-check("깊은 급락 — 전부 플러스였으면 '손실인 때가 있었음' 대신 '보장은 없음'", deep[4] == "· 과매도 종목이 시장보다 +7.3%p"
-      and deep[5] == "· 시장 자체는 10번 다 플러스" and deep[6] == "· 다음에도 그렇다는 보장은 없음" and len(deep) == 7)
+    "🔴 코스피 +5.5%", "급등 뒤", "과거 기준으로 사기 안 좋았던 자리", "· 과매도 종목이 시장보다 -1.0%p", "· 시장 자체는 34번 중 21번 플러스",
+    "", "🔴 코스닥 +16.4%", "급등 뒤 · 가장 많이 오른 축", "· 시장 자체는 23번 중 18번 플러스", "· 더 떨어진 5번 중 3번만 플러스", TAIL])
+check("둘 다 깊은 급락(시안의 둘째 예)", sig(-12.0, -15.0) == [
+    "🟢 코스피 -12.0%", "급락 뒤", "과거 기준으로 사기 좋았던 자리", "· 과매도 종목이 시장보다 +7.3%p", "· 시장 자체는 10번 다 플러스", "· 다음에도 그렇다는 보장은 없음",
+    "", "🟢 코스닥 -15.0%", "급락 뒤 · 가장 많이 빠진 축", "· 시장 자체는 17번 중 13번 플러스", "· 더 떨어진 12번 중 10번만 플러스", TAIL])
 check("경계: −5.0 은 급락 뒤 · +5.0 은 사이 · +5.1 은 급등 뒤", sig(-5.0)[0].startswith("🟢") and sig(5.0)[0].startswith("⚪") and sig(5.1)[0].startswith("🔴"))
-check("코스닥만 급락이면 주의 한 줄 · 둘 다 급락이면 없음", sig(-3.8, -8.5)[-1] == "· 코스닥만 급락 — 판단 어려움" and not any("코스닥만" in x for x in sig(-6.0, -8.5)))
-check("코스닥 값이 없으면 코스피만", sig(4.0)[2] == "코스피 +4.0%")
-check("성적표 통계가 없거나 사건 5개 미만이면 '시장 자체는' 줄만 빠짐",
-      sig(4.0, 1.0, None) == sig(4.0, 1.0, {}) == sig(4.0, 1.0, {"kospi": {"C": {"events_n": 4, "events_pos": 4}}})
-      and len(sig(4.0, 1.0, None)) == 5 and sig(-6.0, 1.0, None)[-1] == "· 그래도 손실인 때가 있었음")
-check("사건이 적은 칸은 부모 칸 통계로(종전 pick 규칙)", sig(-12.0, 0.0, {"kospi": {"A2": {"events_n": 3, "events_pos": 3}, "A": {"events_n": 30, "events_pos": 22}}})[5] == "· 시장 자체는 30번 중 22번 플러스")
+_q = sig(-3.8, -8.5); _qi = _q.index("")
+check("코스닥 덩어리는 코스닥 자체 등락으로 색·말을 정한다(코스피는 사이 · 코스닥은 급락 뒤)",
+      _q[0] == "⚪ 코스피 -3.8%" and _q[_qi + 1] == "🟢 코스닥 -8.5%" and _q[_qi + 2] == "급락 뒤 · 크게 빠진 편")
+check("코스닥 덩어리에는 판단 줄·과매도 줄이 없다(근거가 코스피 기록뿐 — K07) · '코스닥만 급락' 줄도 없다",
+      all(not any(w in x for w in ("과거 기준으로", "과매도", "코스닥만", "보장은", "손실인"))
+          for kp in (-12, -7, -3, 3, 7, 12) for kq in (-15, -7, -3, 3, 7, 15) for x in (lambda s: s[s.index("") + 1:])(sig(kp, kq))))
+check("0~10 점수·🧭 가 없다", not any("/10" in x or "🧭" in x for kp in (-12, 3, 12) for kq in (-15, 3, 15) for x in sig(kp, kq)))
+check("코스닥 값이 없으면 코스피 덩어리만", sig(4.0) == ["⚪ 코스피 +4.0%", "급락도 급등도 아님", "과거 기준으로 좋지도 나쁘지도 않음",
+                                              "· 과매도 종목이 시장과 비슷했음", "· 시장 자체는 61번 중 38번 플러스", TAIL]
+      and sig(4.0, float("nan")) == sig(4.0))
+check("성적표 통계가 없거나 사건 5개 미만이면 과거 기록 줄만 빠짐",
+      sig(4.0, 1.0, None) == sig(4.0, 1.0, {}) == sig(4.0, 1.0, {"kospi": {"C": {"events_n": 4, "events_pos": 4}}, "kosdaq": {"C": {"events_n": 4, "events_pos": 4}}})
+      == ["⚪ 코스피 +4.0%", "급락도 급등도 아님", "과거 기준으로 좋지도 나쁘지도 않음", "· 과매도 종목이 시장과 비슷했음", "", "⚪ 코스닥 +1.0%", "보통 수준의 강세", TAIL]
+      and "· 그래도 손실인 때가 있었음" in sig(-6.0, 1.0, None))
+check("사건이 적은 칸은 부모 칸 통계로(종전 pick 규칙)", sig(-12.0, 0.0, {"kospi": {"A2": {"events_n": 3, "events_pos": 3}, "A": {"events_n": 30, "events_pos": 22}}})[4] == "· 시장 자체는 30번 중 22번 플러스")
+_par = sig(1.0, -12.0, {"kosdaq": {"A2": {"events_n": 3, "events_pos": 3}, "A": {"events_n": 39, "events_pos": 23, "further_n": 16, "further_then_up": 6}}})
+check("코스닥도 부모 칸으로 물러나면 범위를 한 줄로 밝힌다", _par[-5:] == ["급락 뒤 · 가장 많이 빠진 축", "· 5% 넘게 빠졌던 때 기준", "· 시장 자체는 39번 중 23번 플러스", "· 더 떨어진 16번 중 6번만 플러스", TAIL])
+_allup = sig(1.0, -12.0, {"kosdaq": {"A2": {"events_n": 17, "events_pos": 17, "further_n": 3, "further_then_up": 3}}})
+check("코스닥 전부 플러스 · 더 떨어진 때도 전부 올랐으면 그 말로", _allup[-3:] == ["· 시장 자체는 17번 다 플러스", "· 단 3번은 더 떨어진 뒤 올랐음", TAIL])
 check("코스피가 없거나 깨지면 [] (부르는 쪽이 🧭 로 물러남)", bc.signal_block({"kosdaq": {"r20_pct": 3.0}}, CTX) == [] and bc.signal_block(None, None) == []
       and bc.signal_block({"kospi": {"r20_pct": "x"}}, CTX) == [] and bc.signal_block({"kospi": {"r20_pct": float("nan")}}, CTX) == [] and bc.signal_block({"kospi": "oops"}, CTX) == [])
-_big_ctx = {"kospi": {k: {"events_n": 61, "events_pos": 38} for k in ("A2", "A1", "B", "C", "D1", "D2")}}
-check("줄마다 어림 폭 34 이하 — 두 자리 등락·두 자리 횟수", all(_w(x) <= 34 for kp in (-25.5, -12.3, -7.0, -3.0, 3.0, 7.0, 12.5) for kq in (-15.5, 10.5) for x in sig(kp, kq, _big_ctx)))
-check("'사라/사지 마라' 같은 지시 말이 없다", not any(w in x for kp in (-12, -7, -3, 3, 7, 12) for x in sig(kp, -9.0) for w in ("사라", "사세요", "사지 마", "매수하")))
+check("코스닥 쪽이 깨져도 코스피 덩어리는 나간다(예외 없음)", sig(4.0, 1.0, {"kospi": CTX["kospi"], "kosdaq": "oops"})[:5] == sig(4.0)[:5]
+      and bc.signal_block({"kospi": {"r20_pct": 4.0}, "kosdaq": "oops"}, CTX) == sig(4.0)
+      and sig(4.0, 1.0, {"kospi": CTX["kospi"], "kosdaq": {"C": {"events_n": 62, "events_pos": 39, "further_n": "x"}}})[-2:] == ["· 시장 자체는 62번 중 39번 플러스", TAIL])
+check("코스닥 기록에 플러스 횟수가 빠져 있어도 예외 없이 머리 두 줄까지 나간다", sig(4.0, 1.0, {"kospi": CTX["kospi"], "kosdaq": {"C": {"events_n": 62}}})
+      == sig(4.0)[:5] + ["", "⚪ 코스닥 +1.0%", "보통 수준의 강세", TAIL])
+_cells = ("A2", "A1", "B", "C", "D1", "D2", "A", "D")
+_big_ctx = {"kospi": {k: {"events_n": 61, "events_pos": 38} for k in _cells},
+            "kosdaq": {k: {"events_n": 61, "events_pos": 38, "further_n": 25, "further_then_up": 12} for k in _cells}}
+_big_ctx2 = {"kospi": {k: {"events_n": 61, "events_pos": 61} for k in _cells},
+             "kosdaq": {k: {"events_n": 61, "events_pos": 61, "further_n": 25, "further_then_up": 25} for k in _cells}}
+_big_ctx3 = {"kospi": _big_ctx["kospi"], "kosdaq": {"A2": {"events_n": 3, "events_pos": 3}, "D2": {"events_n": 3, "events_pos": 3}, "A": _big_ctx["kosdaq"]["A"], "D": _big_ctx["kosdaq"]["D"]}}
+check("줄마다 어림 폭 34 이하 — 두 자리 등락·두 자리 횟수·부모 칸", all(_w(x) <= 34 for c in (_big_ctx, _big_ctx2, _big_ctx3)
+      for kp in (-25.5, -12.3, -7.0, -3.0, 3.0, 7.0, 12.5) for kq in (-25.5, -15.5, -7.0, -3.0, 3.0, 7.0, 10.5, 22.5) for x in sig(kp, kq, c)))
+check("'사라/사지 마라' 같은 지시 말이 없다", not any(w in x for kp in (-12, -7, -3, 3, 7, 12) for kq in (-9.0, 12.0) for x in sig(kp, kq) for w in ("사라", "사세요", "사지 마", "매수하")))
 js = (REPO / "docs" / "signal_board.js").read_text(encoding="utf-8")
 e1 = {m.group(1): (float(m.group(2)), float(m.group(3)), float(m.group(4)))
       for m in re.finditer(r"(A2|A1|B|C|D1|D2):\{n:\d+,mo:\d+,exc:(-?[\d.]+),lo:(-?[\d.]+),hi:(-?[\d.]+)", js)}
@@ -135,7 +163,7 @@ with tempfile.TemporaryDirectory() as td:
         rb2 = nt2._regime_block()
     finally:
         nt2.HERE = _old
-check("텔레그램 블록이 🚦 로 나간다(0~10 점수·🧭 없음)", rb == sig(4.0, 10.5) and not any("🧭" in x or "/10" in x for x in rb))
+check("텔레그램 블록이 🚦 두 덩어리로 나간다(0~10 점수·🧭 없음)", rb == sig(4.0, 10.5) and "" in rb and rb[rb.index("") + 1] == "🔴 코스닥 +10.5%" and not any("🧭" in x or "/10" in x for x in rb))
 check("코스피 값이 없는 날은 종전 🧭 형식으로 물러난다", bool(rb2) and rb2[0] == "🧭 코스닥 0.6/10 · +10.5%")
 
 print("\n" + ("❌ 실패 %d" % fails if fails else "✅ test_buy_context 통과"))

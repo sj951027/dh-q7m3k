@@ -147,13 +147,14 @@ def lines(mkt, r20_pct, st, years="3년", used=None, pos10=None):
     return out
 
 
-# ── 🚦 '오늘 자리' 한 덩어리 (2026-12-07 사용자 승인 D60 — 텔레그램에서 🧭 두 덩어리를 대신한다) ─────────────────────
+# ── 🚦 '오늘 자리' (2026-12-07 D60 한 덩어리 → 2026-12-09 D62 시장별 두 덩어리 — 텔레그램에서 🧭 를 대신한다) ─────────────────────
 # 칸별 '과매도 대리(20일 수익 하위 20%) − 같은 날 전 종목' 40일 초과(%p)와 월 블록 95% 구간. 11년 신호일 545.
 # research/SIGNAL_BOARD_20261108.md §1 E1 의 **고정값**(매일 다시 계산하지 않는다) — 성적표 🚦 카드(docs/signal_board.js 의 E1)와
 # 같은 숫자여야 한다(tests/test_buy_context.py E 가 두 곳을 대조). 표시 전용 — 점수·판정·게이트·모의 계좌에 들어가지 않는다.
 SIGNAL_E1 = {"A2": (7.26, 2.67, 10.72), "A1": (1.88, 1.18, 2.53), "B": (0.34, -0.14, 0.81),
              "C": (-0.25, -0.65, 0.13), "D1": (-0.99, -1.57, -0.38), "D2": (-1.32, -2.20, -0.40)}
-SIGNAL_HEAD = {"A": "🟢 오늘은 급락 뒤", "D": "🔴 오늘은 급등 뒤", "": "⚪ 오늘은 급락도 급등도 아님"}   # 상황(코스피 20거래일 ±5%)
+SIGNAL_ICON = {"A": "🟢", "D": "🔴", "": "⚪"}                                          # 그 시장의 20거래일 등락 ±5% (급락 뒤 / 급등 뒤 / 그 사이)
+SIGNAL_SIT = {"A": "급락 뒤", "D": "급등 뒤", "": "급락도 급등도 아님"}
 SIGNAL_SAY = {"win": "과거 기준으로 사기 좋았던 자리", "lose": "과거 기준으로 사기 안 좋았던 자리",
               "na": "과거 기준으로 좋지도 나쁘지도 않음"}                                           # 그럴 때 과거에 어땠나
 
@@ -168,17 +169,26 @@ def signal_state(cell):
 
 
 def signal_block(info_ad, stats_by_mkt=None):
-    """🚦 한 덩어리 → 줄 목록(텔레그램용). 기준은 **코스피**의 20거래일 등락 칸(코스닥은 숫자만 병기 — 코스닥 단독 급락은 근거 부족, K07).
-    info_ad = regime_ad.now() 꼴. stats_by_mkt = scoreboard.json 의 buy_context(없어도 된다 — '시장 자체는' 줄만 빠진다).
+    """🚦 시장별 두 덩어리 → 줄 목록(텔레그램용). [2026-12-09 사용자 승인 D62 · GitHub 이슈 1] 12/07 의 한 덩어리(D60)에서
+    코스닥이 숫자만 남고 자리·기록이 사라져, 코스피·코스닥을 다시 따로 보여 준다(0~10 점수는 되살리지 않는다).
+    코스피 덩어리: 색·상황(코스피 20거래일 ±5%) + 판단 한 줄 + '과매도 종목이 시장보다' + 코스피 칸의 과거 기록.
+    코스닥 덩어리: 색·상황(코스닥 자체 20거래일 ±5%) + 칸 이름 + **코스닥 칸의** 과거 기록. 판단 줄과 '과매도 종목' 줄은 붙이지 않는다
+      — 그 두 줄의 근거(SIGNAL_E1)는 코스피 등락 칸으로만 만든 값이다(K07).
+    info_ad = regime_ad.now() 꼴. stats_by_mkt = scoreboard.json 의 buy_context(없어도 된다 — 과거 기록 줄만 빠진다).
     코스피 값이 없거나 깨졌으면 [] (부르는 쪽이 종전 🧭 형식으로 물러난다). 낱말: 과거형 사실만 — '사라/사지 마라' 없음.
     한 줄이 꺾이지 않게 어림 폭 34 이하(한글 2·그 밖 1).
     예)
-    ⚪ 오늘은 급락도 급등도 아님
+    ⚪ 코스피 +1.7%
+    급락도 급등도 아님
     과거 기준으로 좋지도 나쁘지도 않음
-    코스피 +4.0% · 코스닥 +10.5%
-    (20거래일 전 대비)
     · 과매도 종목이 시장과 비슷했음
     · 시장 자체는 61번 중 38번 플러스
+
+    🔴 코스닥 +9.3%
+    급등 뒤 · 많이 오른 편
+    · 시장 자체는 46번 중 28번 플러스
+    · 더 떨어진 15번 중 9번만 플러스
+    (20거래일 전 대비)
     """
     def _r(mkt):
         try:
@@ -187,29 +197,54 @@ def signal_block(info_ad, stats_by_mkt=None):
             return None
         return x if math.isfinite(x) else None
 
+    def _hist(mkt, k):
+        """그 시장 칸의 과거 기록 → (통계 또는 None, 쓴 칸). 사건이 모자라면 None."""
+        try:
+            st, used = pick(((stats_by_mkt or {}).get(mkt) or {}), k)
+        except Exception:
+            return None, k
+        if st and st.get("events_n", 0) >= MIN_EVENTS:
+            return st, used
+        return None, k
+
+    def _plus(st):
+        n, pos = int(st["events_n"]), int(st["events_pos"])
+        return (pos == n), (f"· 시장 자체는 {n}번 다 플러스" if pos == n else f"· 시장 자체는 {n}번 중 {pos}번 플러스")
+
     kp, kq = _r("kospi"), _r("kosdaq")
     k = cell6(kp) if kp is not None else None
     state = signal_state(k)
     if state is None:
         return []
-    out = [SIGNAL_HEAD[k[0] if k[0] in ("A", "D") else ""], SIGNAL_SAY[state],
-           f"코스피 {kp:+.1f}%" + (f" · 코스닥 {kq:+.1f}%" if kq is not None else ""),
-           "(20거래일 전 대비)"]
+    g = k[0] if k[0] in ("A", "D") else ""
+    out = [f"{SIGNAL_ICON[g]} 코스피 {kp:+.1f}%", SIGNAL_SIT[g], SIGNAL_SAY[state]]
     exc = SIGNAL_E1[k][0]
     out.append("· 과매도 종목이 시장과 비슷했음" if state == "na" else f"· 과매도 종목이 시장보다 {exc:+.1f}%p")
-    try:
-        st, _ = pick(((stats_by_mkt or {}).get("kospi") or {}), k)
-    except Exception:
-        st = None
+    st, _ = _hist("kospi", k)
     all_plus = None
-    if st and st.get("events_n", 0) >= MIN_EVENTS:
-        n, pos = int(st["events_n"]), int(st["events_pos"])
-        all_plus = (pos == n)
-        out.append(f"· 시장 자체는 {n}번 다 플러스" if all_plus else f"· 시장 자체는 {n}번 중 {pos}번 플러스")
+    if st:
+        all_plus, line = _plus(st)
+        out.append(line)
     if state == "win":                                           # 좋았던 자리도 '안 잃음'으로 읽히지 않게(D35)
         out.append("· 다음에도 그렇다는 보장은 없음" if all_plus else "· 그래도 손실인 때가 있었음")
-    if kq is not None and kq <= -5 and not kp <= -5:             # 코스닥만 급락 — 코스피 기록만으로 판단하기 어렵다(성적표 카드와 같은 주의)
-        out.append("· 코스닥만 급락 — 판단 어려움")
+    kc = cell6(kq) if kq is not None else None
+    if kc:                                                       # 코스닥 덩어리 — 자기 등락·자기 기록만(판단 줄 없음)
+        gq = kc[0] if kc[0] in ("A", "D") else ""
+        out += ["", f"{SIGNAL_ICON[gq]} 코스닥 {kq:+.1f}%", (f"{SIGNAL_SIT[gq]} · {LABEL6[kc]}" if gq else LABEL6[kc])]
+        rec = []
+        try:                                                     # 코스닥 기록이 깨져 있어도 머리 두 줄과 코스피 덩어리는 나간다
+            stq, usedq = _hist("kosdaq", kc)
+            if stq:
+                if usedq in PARENT_WHEN and usedq != kc:         # 사건이 적어 부모 칸 기록을 썼을 때만 범위를 밝힌다
+                    rec.append(f"· {PARENT_WHEN[usedq]} 기준")
+                rec.append(_plus(stq)[1])
+                fn, fu = int(stq.get("further_n", 0) or 0), int(stq.get("further_then_up", 0) or 0)
+                if fn:
+                    rec.append(f"· 단 {fn}번은 더 떨어진 뒤 올랐음" if fu == fn else f"· 더 떨어진 {fn}번 중 {fu}번만 플러스")
+        except Exception:
+            rec = rec[:2] if rec and rec[-1].startswith("· 시장 자체는") else []
+        out += rec
+    out.append("(20거래일 전 대비)")
     return out
 
 

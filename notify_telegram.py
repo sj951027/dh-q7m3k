@@ -19,6 +19,7 @@ import html
 import json
 import os
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -980,22 +981,34 @@ def send(message=None):
         return False
 
     msg = message or build_message()
-    try:
-        import requests
-        r = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            data={"chat_id": chat_id, "text": msg,
-                  "parse_mode": "HTML",
-                  "disable_web_page_preview": "true"},
-            timeout=15)
-        if r.status_code == 200 and r.json().get("ok"):
-            print("   ✅ 텔레그램 알림 전송 완료")
-            return True
-        print(f"   ⚠️  텔레그램 전송 실패: {r.status_code} {r.text[:200]}")
-        return False
-    except Exception as e:
-        print(f"   ⚠️  텔레그램 전송 오류: {e}")
-        return False
+    # [2026-12-09] 잠깐 끊긴 것(접속 오류·429·5xx)은 두 번 더 해 본다(10초·30초 뒤). 400·401 같은 것은 다시 해도 같아 바로 끝낸다.
+    import time as _time
+    last = ""
+    for _wait in (0, 10, 30):
+        if _wait:
+            print(f"   ↻ 텔레그램 재시도({_wait}초 뒤) — 직전: {last}")
+            _time.sleep(_wait)
+        try:
+            import requests
+            r = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data={"chat_id": chat_id, "text": msg,
+                      "parse_mode": "HTML",
+                      "disable_web_page_preview": "true"},
+                timeout=15)
+            if r.status_code == 200 and r.json().get("ok"):
+                print("   ✅ 텔레그램 알림 전송 완료")
+                return True
+            last = f"{r.status_code} {r.text[:200]}"
+            if r.status_code not in (429, 500, 502, 503, 504):
+                break
+        except Exception as e:
+            last = f"오류: {e}"
+            if type(e).__name__ == "ReadTimeout":     # 요청은 갔는데 답이 늦은 것 — 이미 전송됐을 수 있어 같은 알림이 두 번 가지 않게 멈춘다
+                last += " (보냈을 수 있어 다시 보내지 않음)"
+                break
+    print(f"   ⚠️  텔레그램 전송 실패: {last}")
+    return False
 
 
 def _load_dotenv():
@@ -1032,8 +1045,11 @@ def main():
     preview = re.sub(r"<[^>]+>", "", build_message())   # 콘솔엔 태그 빼고
     print("   " + preview.replace("\n", "\n   "))
     print()
-    send()
+    ok = send()
+    # [2026-12-09] 토큰이 있는데 못 보냈으면 종료코드 1(.bat 로그에 실패 줄이 남는다). 토큰이 없어 건너뛴 것은 0.
+    has = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+    return 1 if (has and not ok) else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

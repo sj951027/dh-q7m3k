@@ -143,7 +143,9 @@ echo ========================================================================
 rem [2026-09-13] push only when the completeness gate passed (deploy_ok.flag written by run_and_diversify.py).
 rem   Before this, a gate hold was bypassed by this unconditional push (seen 2026-09-08).
 if exist deploy_ok.flag (
-  python -c "import run_and_diversify as r; r.git_push()"
+  rem [2026-12-09] a failed final push becomes a failed step - telegram warning line - instead of a silent print
+  python -c "import sys, run_and_diversify as r; sys.exit(1 if r.git_push() is False else 0)"
+  if errorlevel 1 set "FAILED=%FAILED% git_push"
 ) else (
   echo [Large] push skipped - deploy gate held ^(deploy_ok.flag absent^)
 )
@@ -162,6 +164,7 @@ rem telegram_pending.flag is written by run_and_diversify.py only when the run i
 rem   On a gate hold it is absent (the hold alert was already sent) - send nothing here.
 if exist telegram_pending.flag (
   python notify_telegram.py
+  if errorlevel 1 echo [Notify] FAILED - telegram message was not delivered ^(see the lines above^)
   del telegram_pending.flag
 ) else (
   echo [Notify] skipped - no pending flag ^(gate hold alert already sent, or not deferred^)

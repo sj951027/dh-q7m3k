@@ -164,7 +164,8 @@ def check_completeness(db_path, run_id=None, floor_frac=0.5, recent_n=10):
 
 
 def git_push():
-    """결과를 GitHub에 commit + push. 키 유출 방지 안전장치 포함."""
+    """결과를 GitHub에 commit + push. 키 유출 방지 안전장치 포함.
+    [2026-12-09] 반환: True=올림 · None=올릴 것 없음/건너뜀(정상) · False=올리지 못함(.bat 이 실패 단계 git_push 로 모아 텔레그램 ⚠️)."""
     print(f"\n{'━'*64}\n▶  3단계: GitHub 업로드 (push)\n{'━'*64}")
 
     # git 저장소인지 확인
@@ -183,13 +184,14 @@ def git_push():
             print("   🛑 중단: .env(키 파일)가 .gitignore로 보호되지 않습니다.")
             print("      키 유출을 막기 위해 업로드하지 않았습니다.")
             print("      → .gitignore 맨 위에 '.env' 한 줄이 있는지 확인 후 다시 실행.")
-            return
+            return False
 
     # 변경분 스테이징 — 배포 산출물(docs/)만 allowlist. **git add -A 금지**:
     #   작업 중인 코드·임시 파일이 자동 커밋되는 것을 막는다(감사 권고). docs/ = Pages 배포면.
     PUSH_ALLOWLIST = ["docs"]   # 배포 대상이 늘면 여기에 추가(현재는 전부 docs/ 아래)
     _git(["add", "--"] + PUSH_ALLOWLIST)
-    rc_diff, _ = _git(["diff", "--cached", "--quiet"])
+    # [2026-12-09] docs/ 안만 본다 — 사용자가 미리 올려 둔(staged) 다른 파일은 자동 커밋에 넣지 않는다.
+    rc_diff, _ = _git(["diff", "--cached", "--quiet", "--"] + PUSH_ALLOWLIST)
     if rc_diff == 0:
         print("   ℹ️  바뀐 내용이 없어 업로드할 게 없습니다 (정상)."); return
 
@@ -197,22 +199,28 @@ def git_push():
     _, staged = _git(["diff", "--cached", "--name-only"])
     if any(line.strip() == ".env" for line in staged.splitlines()):
         print("   🛑 중단: .env 가 업로드 목록에 포함됨. 안전을 위해 취소합니다.")
-        _git(["reset"]); return
+        _git(["reset"]); return False
+    _names = [l.strip().strip('"') for l in staged.splitlines() if l.strip()]      # git 은 한글 이름을 따옴표로 감싸 보여 준다
+    _other = [n for n in _names if not any(n == a or n.startswith(a + "/") for a in PUSH_ALLOWLIST)]
+    if _other:
+        print(f"   ℹ️  docs/ 밖에 미리 올려 둔 파일 {len(_other)}개는 자동 커밋에서 뺍니다(그대로 남김): {', '.join(_other[:5])}")
 
     from datetime import datetime
     msg = f"Auto update {datetime.now().strftime('%Y-%m-%d %H:%M')}"
-    rc_c, out_c = _git(["commit", "-m", msg])
+    rc_c, out_c = _git(["commit", "-m", msg, "--"] + PUSH_ALLOWLIST)   # 경로 한정(2026-12-09)
     if rc_c != 0:
-        print(f"   ⚠️  commit 실패:\n      {out_c[:300]}"); return
+        print(f"   ⚠️  commit 실패:\n      {out_c[:300]}"); return False
 
     rc_p, out_p = _git(["push"])
     if rc_p == 0:
         print("   ✅ 업로드 완료 — 약 10초 뒤 폰에서 최신으로 보입니다.")
         print("      https://sj951027.github.io/dh-q7m3k/")
+        return True
     else:
         print(f"   ⚠️  push 실패:\n      {out_p[:300]}")
         print("      대개 인증 문제입니다 → GitHub Desktop을 한 번 열어 로그인/푸시하면")
         print("      이후부터는 자동 push가 됩니다.")
+        return False
 
 
 def main():
@@ -241,6 +249,14 @@ def main():
         rc = run_script(["run_all_v2_6.py"], "1단계: 스크리너 (KOSPI + KOSDAQ)")
         if rc != 0:
             print("\n❌ 스크리너가 실패해 분산 단계를 건너뜁니다. 위 로그를 확인하세요.")
+            # [2026-12-09] 이 길은 .bat 이 바로 끝나 평소 알림·실패 표시가 안 나간다 → 여기서 한 줄 보낸다(침묵 금지). 알림이 죽어도 종료코드는 그대로.
+            try:
+                import notify_telegram
+                notify_telegram.send(message=("⚠️ 스크리너 실패 — 오늘 결과 없음\n\n"
+                                              f"1단계 스크리너가 종료코드 {rc} 로 끝나 뒤 단계를 돌리지 않았습니다.\n"
+                                              "대시보드는 직전 정상 회차 유지. 로그 확인 후 재실행 권장."))
+            except Exception as e:
+                print(f"   ⚠️  실패 알림 단계 오류: {e}")
             sys.exit(rc)
     else:
         print("\n⏭  스크리너 건너뜀 (--skip-screener) — 기존 결과로 분산만 진행")

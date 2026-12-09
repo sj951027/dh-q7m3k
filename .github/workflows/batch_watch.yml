@@ -58,9 +58,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${TOKEN:-}" ] || [ -z "${CHAT:-}" ]; then
-            echo "::warning::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 이 없어 알림을 못 보냄 (감지 결과: MISSED $TODAY)"; exit 0
+            echo "::error::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 이 없어 알림을 못 보냄 (감지 결과: MISSED $TODAY)"; exit 1
           fi
           MSG="⚠️ 스크리너 배치 미실행 감지(PC 밖 확인): ${LABEL} 배치의 자동 push 가 없어요(그날 20시 뒤 기준). 마지막 자동 push: ${LAST}. PC 가 꺼졌거나 재시작 뒤 로그인 안 된 상태일 수 있어요. 일부러 건너뛴 날이면 skip_dates.txt 에 ${TODAY} 를 적어 두세요."
-          curl -sS -o /dev/null -w "telegram http %{http_code}\n" \
+          curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
             "https://api.telegram.org/bot${TOKEN}/sendMessage"
