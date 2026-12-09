@@ -1,7 +1,15 @@
 {
-  "generated_at": "2026-12-08 20:32 KST",
+  "generated_at": "2026-12-09 20:40 KST",
   "runs": {
     "kospi": [
+      {
+        "run_id": "20261209",
+        "market_regime": "약세",
+        "regime_score": -11,
+        "usdkrw": 1321.0,
+        "foreign_5d": -31202.0,
+        "stage1_count": 730
+      },
       {
         "run_id": "20261208",
         "market_regime": "약세",
@@ -233,17 +241,17 @@
         "usdkrw": 1337.31,
         "foreign_5d": -7657.0,
         "stage1_count": 731
-      },
-      {
-        "run_id": "20261028",
-        "market_regime": "약세",
-        "regime_score": -13,
-        "usdkrw": 1340.37,
-        "foreign_5d": -11654.0,
-        "stage1_count": 734
       }
     ],
     "kosdaq": [
+      {
+        "run_id": "20261209",
+        "market_regime": "약세",
+        "regime_score": -6,
+        "usdkrw": 1320.9,
+        "foreign_5d": 228.0,
+        "stage1_count": 1624
+      },
       {
         "run_id": "20261208",
         "market_regime": "약세",
@@ -475,14 +483,6 @@
         "usdkrw": 1337.58,
         "foreign_5d": -641.0,
         "stage1_count": 1615
-      },
-      {
-        "run_id": "20261028",
-        "market_regime": "약세",
-        "regime_score": -8,
-        "usdkrw": 1340.37,
-        "foreign_5d": -1318.0,
-        "stage1_count": 1618
       }
     ]
   },
@@ -490,64 +490,10 @@
     "kospi": {
       "top": [
         {
-          "ticker": "017670",
-          "name": "SK텔레콤",
-          "sector": "통신",
-          "final_score_v3": 74.2,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "049800",
-          "name": "우진플라임",
-          "sector": "기계·장비",
-          "final_score_v3": 70.8,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "013520",
-          "name": "화승코퍼레이션",
-          "sector": "자동차·부품",
-          "final_score_v3": 69.1,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "016800",
-          "name": "퍼시스",
-          "sector": "가구",
-          "final_score_v3": 57.8,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "030200",
-          "name": "KT",
-          "sector": "통신",
-          "final_score_v3": 56.2,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "004440",
-          "name": "삼일씨엔에스",
-          "sector": "비금속광물(시멘트·유리)",
-          "final_score_v3": 55.4,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "008870",
-          "name": "금비",
-          "sector": "비금속광물(시멘트·유리)",
-          "final_score_v3": 54.3,
+          "ticker": "013360",
+          "name": "일성건설",
+          "sector": "건설",
+          "final_score_v3": 77.2,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -556,52 +502,34 @@
           "ticker": "034230",
           "name": "파라다이스",
           "sector": "예술·스포츠",
-          "final_score_v3": 51.9,
+          "final_score_v3": 75.9,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "079980",
-          "name": "휴비스",
-          "sector": "화학",
-          "final_score_v3": 42.4,
+          "ticker": "017670",
+          "name": "SK텔레콤",
+          "sector": "통신",
+          "final_score_v3": 66.4,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "002350",
-          "name": "넥센타이어",
-          "sector": "고무·플라스틱",
-          "final_score_v3": 38.1,
+          "ticker": "013520",
+          "name": "화승코퍼레이션",
+          "sector": "자동차·부품",
+          "final_score_v3": 50.6,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "004700",
-          "name": "조광피혁",
-          "sector": "가죽·신발",
-          "final_score_v3": 32.2,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "079430",
-          "name": "현대리바트",
-          "sector": "가구",
-          "final_score_v3": 28.8,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "114090",
-          "name": "GKL",
-          "sector": "예술·스포츠",
-          "final_score_v3": 28.0,
+          "ticker": "007810",
+          "name": "코리아써키트",
+          "sector": "반도체·전자부품",
+          "final_score_v3": 49.0,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -610,28 +538,73 @@
           "ticker": "009240",
           "name": "한샘",
           "sector": "도매",
-          "final_score_v3": 23.0,
+          "final_score_v3": 40.0,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "037270",
-          "name": "YG PLUS",
-          "sector": "IT서비스",
-          "final_score_v3": 19.2,
+          "ticker": "079900",
+          "name": "전진건설로봇",
+          "sector": "기계·장비",
+          "final_score_v3": 38.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "002350",
+          "name": "넥센타이어",
+          "sector": "고무·플라스틱",
+          "final_score_v3": 36.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "079980",
+          "name": "휴비스",
+          "sector": "화학",
+          "final_score_v3": 34.9,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "003010",
+          "name": "혜인",
+          "sector": "도매",
+          "final_score_v3": 30.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "114090",
+          "name": "GKL",
+          "sector": "예술·스포츠",
+          "final_score_v3": 28.6,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "378850",
+          "name": "화승알앤에이",
+          "sector": "자동차·부품",
+          "final_score_v3": 22.0,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         }
       ],
       "meta": {
-        "run_id": "20261208",
+        "run_id": "20261209",
         "market_regime": "약세",
         "regime_score": -11,
-        "usdkrw": 1320.6,
-        "foreign_5d": -14805.0,
-        "stage1_count": 731
+        "usdkrw": 1321.0,
+        "foreign_5d": -31202.0,
+        "stage1_count": 730
       },
       "ranked_by": "v3"
     },
@@ -641,16 +614,7 @@
           "ticker": "033130",
           "name": "디지틀조선",
           "sector": "IT서비스",
-          "final_score_v3": 75.6,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "361570",
-          "name": "알비더블유",
-          "sector": "미디어·엔터",
-          "final_score_v3": 65.8,
+          "final_score_v3": 71.0,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -659,25 +623,7 @@
           "ticker": "298540",
           "name": "더네이쳐홀딩스",
           "sector": "의복",
-          "final_score_v3": 65.0,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "417790",
-          "name": "트루엔",
-          "sector": "반도체·전자부품",
-          "final_score_v3": 58.9,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "056700",
-          "name": "신화인터텍",
-          "sector": "고무·플라스틱",
-          "final_score_v3": 58.3,
+          "final_score_v3": 68.2,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -686,16 +632,16 @@
           "ticker": "317850",
           "name": "대모",
           "sector": "기계·장비",
-          "final_score_v3": 55.0,
+          "final_score_v3": 62.7,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "471820",
-          "name": "셀로맥스사이언스",
-          "sector": "식료품",
-          "final_score_v3": 54.8,
+          "ticker": "016920",
+          "name": "카스",
+          "sector": "도매",
+          "final_score_v3": 59.3,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -704,7 +650,79 @@
           "ticker": "098120",
           "name": "마이크로컨텍솔",
           "sector": "반도체·전자부품",
-          "final_score_v3": 54.7,
+          "final_score_v3": 57.3,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "405100",
+          "name": "큐알티",
+          "sector": "전문서비스",
+          "final_score_v3": 53.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "348030",
+          "name": "모비릭스",
+          "sector": "출판·SW",
+          "final_score_v3": 52.9,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "417790",
+          "name": "트루엔",
+          "sector": "반도체·전자부품",
+          "final_score_v3": 52.6,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "361570",
+          "name": "알비더블유",
+          "sector": "미디어·엔터",
+          "final_score_v3": 52.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "039030",
+          "name": "이오테크닉스",
+          "sector": "기계·장비",
+          "final_score_v3": 51.5,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "019770",
+          "name": "서연탑메탈",
+          "sector": "기계·장비",
+          "final_score_v3": 50.6,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "252990",
+          "name": "샘씨엔에스",
+          "sector": "반도체·전자부품",
+          "final_score_v3": 50.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "056700",
+          "name": "신화인터텍",
+          "sector": "고무·플라스틱",
+          "final_score_v3": 49.5,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -713,16 +731,7 @@
           "ticker": "144960",
           "name": "뉴파워프라즈마",
           "sector": "기계·장비",
-          "final_score_v3": 53.3,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "106190",
-          "name": "하이텍팜",
-          "sector": "제약·바이오",
-          "final_score_v3": 50.0,
+          "final_score_v3": 47.0,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -731,7 +740,7 @@
           "ticker": "072470",
           "name": "우리산업홀딩스",
           "sector": "자동차·부품",
-          "final_score_v3": 39.2,
+          "final_score_v3": 43.4,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -740,43 +749,7 @@
           "ticker": "376290",
           "name": "씨유테크",
           "sector": "반도체·전자부품",
-          "final_score_v3": 39.0,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "050860",
-          "name": "아세아텍",
-          "sector": "기계·장비",
-          "final_score_v3": 37.9,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "119500",
-          "name": "포메탈",
-          "sector": "금속가공",
-          "final_score_v3": 37.2,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "047820",
-          "name": "초록뱀미디어",
-          "sector": "미디어·엔터",
-          "final_score_v3": 35.7,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
-          "ticker": "095340",
-          "name": "ISC",
-          "sector": "도매",
-          "final_score_v3": 33.1,
+          "final_score_v3": 37.4,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -785,7 +758,7 @@
           "ticker": "119850",
           "name": "지엔씨에너지",
           "sector": "전기장비",
-          "final_score_v3": 32.5,
+          "final_score_v3": 36.7,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -794,28 +767,46 @@
           "ticker": "462980",
           "name": "아이지넷",
           "sector": "IT서비스",
-          "final_score_v3": 31.6,
+          "final_score_v3": 36.2,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "376300",
-          "name": "디어유",
-          "sector": "출판·SW",
-          "final_score_v3": 30.0,
+          "ticker": "330860",
+          "name": "네패스아크",
+          "sector": "전문서비스",
+          "final_score_v3": 34.0,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "204020",
+          "name": "그리티",
+          "sector": "의복",
+          "final_score_v3": 32.6,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "065510",
+          "name": "휴비츠",
+          "sector": "의료·정밀·광학",
+          "final_score_v3": 23.4,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         }
       ],
       "meta": {
-        "run_id": "20261208",
+        "run_id": "20261209",
         "market_regime": "약세",
         "regime_score": -6,
-        "usdkrw": 1320.32,
-        "foreign_5d": 1233.0,
-        "stage1_count": 1625
+        "usdkrw": 1320.9,
+        "foreign_5d": 228.0,
+        "stage1_count": 1624
       },
       "ranked_by": "v3"
     }
@@ -853,6 +844,16 @@
         "bucket": null
       },
       {
+        "name": "화승엔터프라이즈",
+        "ticker": "241590",
+        "appearances": 100,
+        "avg_score": 89.4,
+        "max_score": 121.7,
+        "v3_score": 19.8,
+        "grade": "C",
+        "bucket": "OBSERVE"
+      },
+      {
         "name": "현대로템",
         "ticker": "064350",
         "appearances": 100,
@@ -871,16 +872,6 @@
         "v3_score": null,
         "grade": null,
         "bucket": null
-      },
-      {
-        "name": "화승엔터프라이즈",
-        "ticker": "241590",
-        "appearances": 99,
-        "avg_score": 89.8,
-        "max_score": 121.7,
-        "v3_score": 21.4,
-        "grade": "C",
-        "bucket": "OBSERVE"
       },
       {
         "name": "계양전기",
@@ -1003,21 +994,21 @@
         "bucket": null
       },
       {
+        "name": "롯데관광개발",
+        "ticker": "032350",
+        "appearances": 92,
+        "avg_score": 83.0,
+        "max_score": 116.9,
+        "v3_score": 4.7,
+        "grade": "WATCH",
+        "bucket": "WATCH"
+      },
+      {
         "name": "대원화성",
         "ticker": "024890",
         "appearances": 92,
         "avg_score": 80.7,
         "max_score": 131.2,
-        "v3_score": null,
-        "grade": null,
-        "bucket": null
-      },
-      {
-        "name": "풀무원",
-        "ticker": "017810",
-        "appearances": 92,
-        "avg_score": 69.9,
-        "max_score": 101.6,
         "v3_score": null,
         "grade": null,
         "bucket": null
@@ -1027,12 +1018,12 @@
       {
         "name": "하이텍팜",
         "ticker": "106190",
-        "appearances": 116,
-        "avg_score": 82.7,
+        "appearances": 117,
+        "avg_score": 82.6,
         "max_score": 126.4,
-        "v3_score": 50.0,
+        "v3_score": 54.4,
         "grade": "B",
-        "bucket": "WAIT"
+        "bucket": "OBSERVE"
       },
       {
         "name": "아셈스",
@@ -1115,6 +1106,16 @@
         "bucket": null
       },
       {
+        "name": "에스프리즘",
+        "ticker": "288620",
+        "appearances": 102,
+        "avg_score": 73.4,
+        "max_score": 107.0,
+        "v3_score": -999.0,
+        "grade": "EXCLUDE",
+        "bucket": "EXCLUDE"
+      },
+      {
         "name": "뉴엔AI",
         "ticker": "463020",
         "appearances": 101,
@@ -1163,16 +1164,6 @@
         "v3_score": null,
         "grade": null,
         "bucket": null
-      },
-      {
-        "name": "에스프리즘",
-        "ticker": "288620",
-        "appearances": 101,
-        "avg_score": 73.4,
-        "max_score": 107.0,
-        "v3_score": -999.0,
-        "grade": "EXCLUDE",
-        "bucket": "EXCLUDE"
       },
       {
         "name": "새빗켐",
@@ -1228,11 +1219,6 @@
   },
   "regime_history": {
     "kospi": [
-      {
-        "run_id": "20261028",
-        "regime_score": -13,
-        "market_regime": "약세"
-      },
       {
         "run_id": "20261029",
         "regime_score": -13,
@@ -1377,14 +1363,14 @@
         "run_id": "20261208",
         "regime_score": -11,
         "market_regime": "약세"
+      },
+      {
+        "run_id": "20261209",
+        "regime_score": -11,
+        "market_regime": "약세"
       }
     ],
     "kosdaq": [
-      {
-        "run_id": "20261028",
-        "regime_score": -8,
-        "market_regime": "약세"
-      },
       {
         "run_id": "20261029",
         "regime_score": -7,
@@ -1529,25 +1515,30 @@
         "run_id": "20261208",
         "regime_score": -6,
         "market_regime": "약세"
+      },
+      {
+        "run_id": "20261209",
+        "regime_score": -6,
+        "market_regime": "약세"
       }
     ]
   },
   "regime_ad": {
     "kospi": {
-      "date": "20261208",
-      "r20_pct": 1.7,
-      "cell": "C",
-      "label": "강세",
-      "days": 4,
-      "pos10": 5.2
+      "date": "20261209",
+      "r20_pct": -2.1,
+      "cell": "B",
+      "label": "약세",
+      "days": 1,
+      "pos10": 7.5
     },
     "kosdaq": {
-      "date": "20261208",
-      "r20_pct": 9.3,
-      "cell": "D",
-      "label": "급등 뒤",
-      "days": 4,
-      "pos10": 0.9
+      "date": "20261209",
+      "r20_pct": 2.8,
+      "cell": "C",
+      "label": "강세",
+      "days": 1,
+      "pos10": 3.8
     }
   }
 }
