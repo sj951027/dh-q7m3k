@@ -99,7 +99,12 @@ try:
     p = subprocess.run([sys.executable, "run_and_diversify.py", "--defer-telegram"], cwd=c, env=env, capture_output=True)
     check("알림이 죽어도 종료코드는 그대로", p.returncode == 3)
 finally:
-    shutil.rmtree(T, ignore_errors=True)
+    def _rm_ro(fn, path, _exc):                      # 윈도우: git 이 만든 읽기 전용 파일은 권한을 풀어야 지워진다
+        try:
+            os.chmod(path, 0o700); fn(path)
+        except Exception:
+            pass
+    shutil.rmtree(T, onerror=_rm_ro)
 
 print("B. notify_telegram.send — 가짜 전송")
 sys.path.insert(0, str(REPO))
