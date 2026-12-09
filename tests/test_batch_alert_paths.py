@@ -81,6 +81,13 @@ try:
     W("docs/a.json", "3")
     r, out = quiet(rad.git_push)
     check("push 실패 → False", r is False and "push 실패" in out)
+    r, out = quiet(rad.git_push)
+    check("원격이 계속 안 되면 새 변경이 없어도 False(올리지 못한 커밋이 남아 있음 — 조용히 넘어가지 않는다)", r is False and "올리지 못한 커밋" in out)
+    g(["remote", "set-url", "origin", bare], work)
+    r, out = quiet(rad.git_push)
+    check("원격이 돌아오면 새 변경이 없어도 남은 커밋을 올린다 → True", r is True and synced() and "올리지 못한 커밋 1개" in out)
+    r, out = quiet(rad.git_push)
+    check("다 올라간 뒤에는 다시 None", r is None)
     sys.path.remove(work)
 
     print("C. 스크리너 실패 → 실패 알림 한 번 + 종료코드 그대로")

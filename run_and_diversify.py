@@ -193,6 +193,17 @@ def git_push():
     # [2026-12-09] docs/ 안만 본다 — 사용자가 미리 올려 둔(staged) 다른 파일은 자동 커밋에 넣지 않는다.
     rc_diff, _ = _git(["diff", "--cached", "--quiet", "--"] + PUSH_ALLOWLIST)
     if rc_diff == 0:
+        # [2026-12-09] 앞선 올리기가 커밋만 하고 push 에 실패했으면 올리지 못한 커밋이 남는다 — 새로 바뀐 것이 없어도 그것은 다시 올린다
+        #   (안 그러면 '바뀐 내용 없음'으로 조용히 지나가 공개 페이지가 묵는다).
+        rc_a, out_a = _git(["rev-list", "--count", "@{u}..HEAD"])
+        if rc_a == 0 and out_a.strip().isdigit() and int(out_a.strip()) > 0:
+            print(f"   ↻ 올리지 못한 커밋 {out_a.strip()}개가 남아 있어 다시 올립니다.")
+            rc_p, out_p = _git(["push"])
+            if rc_p == 0:
+                print("   ✅ 업로드 완료 — 약 10초 뒤 폰에서 최신으로 보입니다.")
+                return True
+            print(f"   ⚠️  push 실패:\n      {out_p[:300]}")
+            return False
         print("   ℹ️  바뀐 내용이 없어 업로드할 게 없습니다 (정상)."); return
 
     # 한 번 더 방어: .env 가 실제로 스테이징됐으면 중단
@@ -476,6 +487,8 @@ def main():
     _ok_flag.unlink(missing_ok=True)
     if deploy_ok and not args.no_push:
         git_push()
+        # [2026-12-09] 여기 올리기가 실패해도 깃발은 쓴다(일부러) — 깃발이 있어야 배치 끝의 올리기가 한 번 더 시도하고,
+        #   그것마저 실패하면 .bat 이 실패 단계 git_push 로 모아 텔레그램 ⚠️ 가 뜬다. 깃발을 안 쓰면 끝 올리기가 건너뛰어 조용히 묵는다.
         _ok_flag.write_text("ok", encoding="utf-8")
     elif not deploy_ok:
         print("\n   ⏸  push 건너뜀(완전성 게이트).")
