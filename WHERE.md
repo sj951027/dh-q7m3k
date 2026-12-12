@@ -1,4 +1,4 @@
-# WHERE.md — 분야 안내: 무슨 일이면 무엇을 먼저 보나 (2026-11-15 시작 · Claude·Codex 공통 · 짧게 유지)
+# WHERE.md — 분야 안내: 무슨 일이면 무엇을 먼저 보나 (2026-11-15 시작 · Claude·다른 에이전트 공통 · 짧게 유지)
 
 **지위**: 결론을 담지 않는다 — **가리키기만** 한다. 번호(K·D·P)의 내용은 `KNOWLEDGE.md`·`DECISIONS.md`·`PROMISES.md`(`KNOWLEDGE.md` 의 줄이 `knowledge/K##.md` 를 가리키면 그 카드 — K42~ 와 11/21 에 옮긴 옛 행 25개)가 정본이다.
 **찾는 법**: ① 아래 표에서 일의 종류를 찾아 '먼저 볼 것'과 '꼭 같이 볼 한계'를 연다. ② 표에 없거나 모자라면 낱말로 저장소를 검색한다(세 장 → `KNOWLEDGE_ARCHIVE.md` → 지도 §10·§12 → `research/` 파일 이름·본문 → `worklog/`). ③ **검색 0건은 '결론 없음'이 아니라 '미확인'**이다 — 다른 낱말·옛 이름으로 한 번 더 찾고, 그래도 없으면 "찾지 못했다"고 적는다. ④ 놓쳤던 낱말은 이 표의 '낱말' 칸에 보탠다.
@@ -22,7 +22,7 @@
 
 동결 점수·재적재·뒤늦게 채워진 칸(11/23)을 다룰 땐 먼저 `knowledge/K45.md` · `VERDICT_CHECKLIST.md` 3-1·3-2 · D48·D50·D51·D55·D58·D67(`--full` 은 멈춘다) · P23·P27·P28·P32 — 손으로 돌리면 안 되는 명령 목록이 카드에 있다(낱말: 동결 점수, 재적재, --full, 보호 run, 사본, 11/23).
 
-## 이웃 폴더 — 경로 (2026-11-21 · Claude·Codex 공통 · 이 저장소 = `C:\Users\SAMSUNG\Documents\GitHub\dh-q7m3k`)
+## 이웃 폴더 — 경로 (2026-11-21 · Claude·다른 에이전트 공통 · 이 저장소 = `C:\Users\SAMSUNG\Documents\GitHub\dh-q7m3k`)
 저장소 밖 두 폴더를 쓴다. 코드·문서에는 상대 경로(`../…`)로 적는다. 아래 목록은 11/21 에 폴더를 열어 본 것(실측)이고, 표 안 내용 설명은 `KNOWLEDGE.md` K39·지도 §11 이 정본.
 
 | 폴더 | 절대 경로 | 무엇이 있나 | 지킬 것 |
@@ -31,7 +31,7 @@
 | 자료 `../dh-q7m3k-data/` | `C:\Users\SAMSUNG\Documents\GitHub\dh-q7m3k-data` | `ohlcv.db`(운영 시세·수급 — 배치가 매일 씀) · `ohlcv_10y.db`(10년 시세, 연구용) · `market_flows_10y.db`(시장 수급 11년) · `macro_10y.db`(환율·미국 지수·금리) · `earnings.db`(실적 접수) · `paper_account.db`(모의 계좌) · `listing_cache.json`(상장 목록 예비) · `sector_snapshots/`(업종 날짜별, 11/8~) | **읽기 전용**(`sqlite3.connect("file:…?mode=ro", uri=True)`) · 쓰는 것은 배치·수집기뿐(사용자가 시킬 때만 실행) · 평일 배치 시간 규칙은 이 폴더에도 같다 · git 저장소가 아니다(되돌릴 수 없음) |
 | PTW `../Position-Tracker-Web/` | `C:\Users\SAMSUNG\Documents\GitHub\Position-Tracker-Web` | 실거래 포지션 트래커(별도 git 저장소). 입구 = 그쪽 `CLAUDE.md` → `PTW_PROJECT_HANDBOOK.md` → 최신 `PATCH_NOTES_v5.xx.md`(11/21 기준 v5.47) · 회귀 `python run_all_tests.py` | 스크리너와 **독립**(D09 — 서로 부르지 않는다) · `.env` 는 읽지 않는다 · `trades.csv`·`data/` 의 개인 매매·자산 수치는 기록·공유 문서에 옮기지 않는다 · 로그인 뒤 화면은 사용자가 본다(하드 경계) · 줄바꿈 LF · 작업 기록은 이 저장소 `worklog/` 에 같이 |
 
-## GitHub — 무엇이 되고 무엇이 안 되나 (2026-11-26 실측 · Claude·Codex 공통)
+## GitHub — 무엇이 되고 무엇이 안 되나 (2026-11-26 실측 · Claude·다른 에이전트 공통)
 | 무엇 | 내용 |
 |---|---|
 | 저장소 | 스크리너 `https://github.com/sj951027/dh-q7m3k`(공개 · 가지 `main`) · PTW `https://github.com/sj951027/Position-Tracker-Web`(가지 `main`) · 자료 폴더 `../dh-q7m3k-data/` 는 git 저장소가 아니다 |

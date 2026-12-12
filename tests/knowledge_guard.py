@@ -221,7 +221,7 @@ def todo_lines():
             if not answered:
                 miss.append(p.name)
         if miss:
-            out.append("답 없는 Codex 요청(30일 안): " + ", ".join(miss[:5]) + (" …" if len(miss) > 5 else "") + " — 안 보냈거나 답 파일 이름이 다를 수 있음")
+            out.append("답 없는 요청(research/handoff · 30일 안): " + ", ".join(miss[:5]) + (" …" if len(miss) > 5 else "") + " — 안 보냈거나 답 파일 이름이 다를 수 있음")
     except Exception:
         pass
     try:
