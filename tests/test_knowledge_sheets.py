@@ -7,7 +7,11 @@
 [5] 행 ID 중복 없음(K##). 결정 번호(D##)는 장부 행·묶음 안 번호·결정 이력(DECISIONS_LOG.md)을 합쳐 중복·빠짐·요약 없는 원문·원문 없는 요약을 본다(2026-11-15, D40).
 [2-1] 남은 자리가 300B 아래면 경고(실패 아님) — 새 줄을 적기 전에 자리부터.
 [3-1] 결정 대기 목록 DECISIONS_PENDING.md(2026-11-27 D53 — DECISIONS.md §B 에서 옮김)의 정본 링크도 [3] 처럼 본다. 크기 상한은 없다(매 세션 읽지 않음).
-[6] 함정 주제 파일(pitfalls/*.md, 2026-11-27 D52): 정본 링크를 [3] 처럼 보고, README 를 뺀 주제 파일은 PITFALLS.md 가 이름으로 가리켜야 한다(가리키지 않는 파일은 아무도 안 읽는다)."""
+[6] 함정 주제 파일(pitfalls/*.md, 2026-11-27 D52): 정본 링크를 [3] 처럼 보고, README 를 뺀 주제 파일은 PITFALLS.md 가 이름으로 가리켜야 한다(가리키지 않는 파일은 아무도 안 읽는다).
+[7] 결정 주제 파일(decisions/*.md, 2026-12-12 D71): 한 분야에만 걸리는 결정 행이 여기 있다. 번호 검사 [5] 는 결정 장 + 주제 파일을 합쳐서 보고,
+    주제 파일은 DECISIONS.md 가 이름으로 가리켜야 하며 그 안의 번호는 전부 DECISIONS.md(A-2 목록)에 적혀 있어야 한다. 정본 링크도 [3] 처럼.
+[8] 지식 장의 색인 줄과 닫은 축(2026-12-12 D71): 카드를 가리키는 색인 줄은 근거 칸이 비어 있고(숫자는 카드에만) K53 부터는 한 줄 180B 안쪽.
+    `knowledge/closed.md` 의 번호는 전부 KNOWLEDGE.md '닫은 축' 절에 있고, 그 절의 번호는 전부 closed.md 에 줄이 있으며, 한 번호가 표와 closed.md 양쪽에 있지 않다."""
 import datetime as dt, re, sys
 from pathlib import Path
 
@@ -18,6 +22,52 @@ SEARCH_DIRS = ["", "research", "research/handoff", "docs", "tests", "patch_note"
 LOG_FILE = "DECISIONS_LOG.md"  # 결정의 승인 원문(덧붙이기만 · 매 세션 읽지 않음)
 LOG_FROM = 40  # 이 번호부터 원문은 LOG_FILE 에 있어야 한다(2026-11-15)
 ROOM_WARN = 300  # 남은 자리(B)가 이보다 적으면 경고
+TOPIC_DIR = "decisions"  # [2026-12-12 D71] 한 분야에만 걸리는 결정 행(매 세션 읽지 않음 · 상한 없음)
+CLOSED_FILE = "knowledge/closed.md"  # [2026-12-12 D71] 닫은 축의 색인 줄(글자 그대로 · 매 세션 읽지 않음)
+LINE_FROM, LINE_CAP = 53, 180  # 이 번호부터 지식 장 색인 한 줄의 상한(B)
+
+
+def decision_topics():
+    d = REPO / TOPIC_DIR
+    return sorted(p for p in d.glob("*.md") if p.name != "README.md") if d.exists() else []
+
+
+def decision_text():
+    """[2026-12-12 D71] 결정 행이 정의되는 글 전부 = 결정 장 + 주제 파일. 번호 검사·다음 번호 계산은 이것으로 한다."""
+    p = REPO / "DECISIONS.md"
+    return (p.read_text(encoding="utf-8") if p.exists() else "") + "".join("\n" + t.read_text(encoding="utf-8") for t in decision_topics())
+
+
+def closed_problems(k, ctxt):
+    """[2026-12-12 D71] 지식 장 본문 k 와 closed.md 본문 ctxt 를 받아 [8] 의 문제 목록을 돌려준다(합성 글로 시험할 수 있게 글만 받는다)."""
+    bad = []
+    table = re.findall(r"^\| (K\d{2,3}) ", k, re.M)
+    closed = re.findall(r"^\| (K\d{2,3}) ", ctxt, re.M)
+    dup = sorted({x for x in closed if closed.count(x) > 1})
+    if dup:
+        bad.append(f"{CLOSED_FILE} 번호 중복 {dup}")
+    both = sorted(set(table) & set(closed))
+    if both:
+        bad.append(f"표와 {CLOSED_FILE} 양쪽에 같은 번호 {both} — 닫힌 줄은 표에서 내리고, 다시 열면 closed.md 에서 지운다")
+    sec = k.split("\n## 닫은 축", 1)[1].split("\n## ", 1)[0] if "\n## 닫은 축" in k else ""
+    named = re.findall(r"(?:: |/ )(K\d{2,3}) ", sec)
+    for x in sorted(set(closed) - set(named)):
+        bad.append(f"{x} 는 {CLOSED_FILE} 에만 있고 KNOWLEDGE.md '닫은 축' 절에 이름이 없다 — 아무도 못 찾는다")
+    for x in sorted(set(named) - set(closed)):
+        bad.append(f"{x} 는 '닫은 축' 절에 이름만 있고 {CLOSED_FILE} 에 줄이 없다")
+    for ln in k.splitlines():
+        m = re.match(r"^\| (K\d{2,3}) ", ln)
+        if not m:
+            continue
+        cells = ln[2:-2].split(" | ")
+        if cells[-1].strip() != f"knowledge/{m.group(1)}.md":
+            continue  # 카드로 안 옮긴 옛 행(판정에 걸린 16행)은 옛 모양 그대로
+        if len(cells) == 6 and cells[3].strip():
+            bad.append(f"{m.group(1)} 색인 줄의 근거 칸에 글이 있다 — 숫자는 카드에만(칸은 비운다)")
+        n = len(ln.encode("utf-8")) + 1
+        if int(m.group(1)[1:]) >= LINE_FROM and n > LINE_CAP:
+            bad.append(f"{m.group(1)} 색인 줄 {n}B > {LINE_CAP}B — 결론 한 구절만, 나머지는 카드에")
+    return bad
 
 
 def decision_ids(root, log=""):
@@ -115,6 +165,19 @@ def main():
         linked[pend.name] = pend.read_text(encoding="utf-8")
     elif "DECISIONS_PENDING.md" in texts.get("DECISIONS.md", ""):
         bad.append("[3] DECISIONS.md 가 가리키는 DECISIONS_PENDING.md 없음")
+    droot = texts.get("DECISIONS.md", "")
+    for p in decision_topics():  # [2026-12-12 D71] 결정 주제 파일 — 결정 장이 이름과 번호로 가리켜야 한다
+        t = p.read_text(encoding="utf-8"); linked[f"{TOPIC_DIR}/{p.name}"] = t
+        if f"{TOPIC_DIR}/{p.name}" not in droot:
+            bad.append(f"[7] {TOPIC_DIR}/{p.name} 을 DECISIONS.md 가 가리키지 않는다 — A-2 에 한 줄")
+        for x in re.findall(r"^\| D(\d{2,3}) ", t, re.M):
+            if not re.search(rf"(?<![A-Za-z0-9])D{int(x):02d}(?!\d)", droot):
+                bad.append(f"[7] D{int(x):02d} 는 {TOPIC_DIR}/{p.name} 에만 있고 DECISIONS.md A-2 에 번호가 없다")
+    cp = REPO / CLOSED_FILE
+    ctxt = cp.read_text(encoding="utf-8") if cp.exists() else ""
+    if ctxt:
+        linked[CLOSED_FILE] = ctxt
+    bad += [f"[8] {x}" for x in closed_problems(texts.get("KNOWLEDGE.md", ""), ctxt)]
     for f, s in linked.items():
         for m in set(re.findall(r"[A-Za-z0-9_./\-]+\.(?:md|py)", s)):
             base = m.split("/")[-1]
@@ -139,12 +202,12 @@ def main():
         if dup:
             bad.append(f"[5] {f} ID 중복 {sorted(dup)}")
     logp = REPO / LOG_FILE
-    bad += [f"[5] 결정 번호: {x}" for x in decision_ids(texts.get("DECISIONS.md", ""), logp.read_text(encoding="utf-8") if logp.exists() else "")[1]]
+    bad += [f"[5] 결정 번호: {x}" for x in decision_ids(decision_text(), logp.read_text(encoding="utf-8") if logp.exists() else "")[1]]
     for w in warn:
         print("WARN " + w)
     if bad:
         print("\n".join(bad)); return 1
-    print("OK 지식 세 장: 크기 " + " · ".join(f"{f} {len(texts[f].encode()):,}B" for f in CAPS) + f" · 링크·축약 정본 확인(카드 {n_cards}장 · 함정 주제 파일 {len(topics)}개 포함) · 원장 모델 {len(ids)}개 모두 KNOWLEDGE 에 있음")
+    print("OK 지식 세 장: 크기 " + " · ".join(f"{f} {len(texts[f].encode()):,}B" for f in CAPS) + f" · 링크·축약 정본 확인(카드 {n_cards}장 · 함정 주제 파일 {len(topics)}개 · 결정 주제 파일 {len(decision_topics())}개 포함) · 원장 모델 {len(ids)}개 모두 KNOWLEDGE 에 있음")
     return 0
 
 

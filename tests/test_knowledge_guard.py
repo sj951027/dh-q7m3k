@@ -131,14 +131,17 @@ cards = sorted((REPO / "knowledge").glob("K*.md")) if (REPO / "knowledge").exist
 badname = [c.name for c in cards if not re.fullmatch(r"K\d{2,3}\.md", c.name)]
 check("카드 파일 이름은 K##.md" + (f" — {badname}" if badname else ""), not badname)
 orphan = []; nohead = []
+_cp = REPO / "knowledge" / "closed.md"  # [2026-12-12 D71] 닫은 축의 줄은 여기 — 카드의 색인 줄은 표 또는 이 파일 중 한 곳에 하나
+ctxt = _cp.read_text(encoding="utf-8") if _cp.exists() else ""
+cards = [c for c in cards if re.fullmatch(r"K\d{2,3}\.md", c.name)]
 for c in cards:
     cid = c.stem
-    rows = re.findall(rf"^\| {cid} .*$", ktxt, re.M)
+    rows = re.findall(rf"^\| {cid} .*$", ktxt, re.M) + re.findall(rf"^\| {cid} .*$", ctxt, re.M)
     if len(rows) != 1 or f"knowledge/{cid}.md" not in rows[0]:
         orphan.append(cid)
     if not c.read_text(encoding="utf-8").lstrip().startswith(f"# {cid} "):
         nohead.append(cid)
-check("카드마다 KNOWLEDGE 색인 줄이 정확히 하나이고 카드 경로를 가리킨다" + (f" — {orphan}" if orphan else ""), not orphan)
+check("카드마다 색인 줄이 표 또는 closed.md 에 정확히 하나이고 카드 경로를 가리킨다" + (f" — {orphan}" if orphan else ""), not orphan)
 check("카드 첫 줄 제목의 번호가 파일 이름과 같다" + (f" — {nohead}" if nohead else ""), not nohead)
 dangling = [m for m in re.findall(r"knowledge/(K\d{2,3})\.md", ktxt) if not (REPO / "knowledge" / f"{m}.md").exists()]
 check("색인이 가리키는 카드가 실제로 있다" + (f" — {dangling}" if dangling else ""), not dangling)
@@ -168,11 +171,31 @@ check("이력 절 번호 중복을 알린다", any("이력 절" in x and "중복
 big = _rows(range(1, 40)) + "\n| 요약 | " + " ".join(f"D{n}" for n in range(40, 300)) + " |"
 nx, pb = ts.decision_ids(big, "".join(f"## D{n:02d} · x\n" for n in range(40, 300)))
 check("세 자리 번호(D99→D100 · D299→D300)", nx == 300 and not pb)
-droot = (REPO / "DECISIONS.md").read_text(encoding="utf-8"); dlp = REPO / ts.LOG_FILE
+nx, pb = ts.decision_ids(_rows([1, 3]) + "\n# decisions/x.md\n" + _rows([2]))
+check("주제 파일의 행도 번호 정의로 센다(장 + 주제 파일을 합친 글)", nx == 4 and not pb)
+nx, pb = ts.decision_ids(_rows([1, 2]) + "\n# decisions/x.md\n" + _rows([2]))
+check("장과 주제 파일에 같은 번호가 있으면 알린다", any("중복" in x for x in pb))
+droot = ts.decision_text(); dlp = REPO / ts.LOG_FILE  # [2026-12-12 D71] 결정 장 + 주제 파일
 nx, pb = ts.decision_ids(droot, dlp.read_text(encoding="utf-8") if dlp.exists() else "")
 check("실제 장부·이력: 번호 문제 없음" + (f" — {pb}" if pb else ""), not pb)
 check(f"시작 알림의 다음 번호가 이력까지 본 값(D{nx:02d})과 같다", any(f"D{nx:02d} " in x for x in g.todo_lines()))
 check("이력 훼손 확인은 목록을 돌려준다(예외 없음)", isinstance(g.log_tamper_lines(), list))
+
+# ── H. 닫은 축·색인 줄 규칙(2026-12-12, D71) — 합성 글 ──
+print("H. 닫은 축과 색인 줄")
+_K = ("| K01 ① | 축 | 결론 |  | 재검 | knowledge/K01.md |\n| K02 ① | 축 | 결론 | 숫자 +1.0 | 재검 | VERDICT_x.md |\n"
+      "\n## 닫은 축 — 이름만\n- ① 시장: K05 모양 / K09 며칠째 규칙\n\n## 어긋남\n")
+_C = "| K05 ① | 모양 | 닫음 | n=58 | 닫음 | knowledge/K05.md |\n| K09 ① | 며칠째 | 못 세움 | n=6 | 닫음 | knowledge/K09.md |\n"
+check("바른 꼴 → 문제 없음(옛 모양 행의 근거 칸은 그대로 둔다)", not ts.closed_problems(_K, _C))
+check("closed.md 에만 있고 '닫은 축'에 이름이 없으면 알린다", any("K11" in x for x in ts.closed_problems(_K, _C + "| K11 ① | 환율 | 닫음 |  | 닫음 | knowledge/K11.md |\n")))
+check("'닫은 축'에 이름만 있고 closed.md 에 줄이 없으면 알린다", any("K09" in x for x in ts.closed_problems(_K, _C.split("\n")[0] + "\n")))
+check("표와 closed.md 양쪽에 있으면 알린다", any("양쪽" in x for x in ts.closed_problems(_K, _C + "| K01 ① | 축 | 결론 |  | 재검 | knowledge/K01.md |\n")))
+check("카드를 가리키는 색인 줄의 근거 칸에 글이 있으면 알린다", any("근거 칸" in x for x in ts.closed_problems(_K.replace("| 결론 |  | 재검 | knowledge/K01.md", "| 결론 | +1.2 [0.1, 2.3] | 재검 | knowledge/K01.md"), _C)))
+_long = "| K53 ① | 축 | " + "가" * 60 + " |  | 열림 | knowledge/K53.md |\n"
+check("K53 부터 한 줄 180B 를 넘으면 알린다", any("K53" in x and "180B" in x for x in ts.closed_problems(_long + _K, _C)))
+check("K52 까지의 긴 줄은 알리지 않는다(2단계까지 예외)", not ts.closed_problems(_long.replace("K53", "K52") + _K, _C))
+check("결정 주제 파일·closed.md 가 바뀌면 지식 층 갱신으로 본다", all(g.EXTRA_SHEET_RE.match(p) for p in ("decisions/display.md", "knowledge/closed.md")))
+check("README·카드 안내·다른 폴더는 지식 층 갱신으로 안 본다", not any(g.EXTRA_SHEET_RE.match(p) for p in ("decisions/README.md", "knowledge/README.md", "research/decisions/x.md")))
 
 print("\n" + ("✅ test_knowledge_guard 통과" if not fails else f"❌ 실패 {fails}건"))
 sys.exit(1 if fails else 0)

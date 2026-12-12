@@ -28,6 +28,7 @@ LOG_DIR = REPO / "logs"
 BATCH_FROM, BATCH_TO = 20 * 60 + 10, 22 * 60 + 30  # 배치 창: 평일 20:10~22:30
 PROMISES = REPO / "PROMISES.md"
 CARD_DIR = REPO / "knowledge"  # [2026-11-15] 결론 카드(K42~ 부터) — 카드가 바뀌면 지식 층이 바뀐 것으로 본다
+EXTRA_SHEET_RE = re.compile(r"^(knowledge/closed\.md|decisions/(?!README\.md$)[A-Za-z0-9_]+\.md)$")  # [2026-12-12 D71] 닫은 축의 줄 · 한 분야 결정 행
 DUE_SOON_DAYS = 14
 
 
@@ -153,6 +154,9 @@ def last_tidy():
 def tidy_backlog(since):
     """정리 후보(누락 확정 아님): 파일명 날짜 > 마지막 정리 날짜이고 세 장 본문에 그 파일 stem 이 없는 연구·판정 파일 + 그 뒤 worklog 파일 수."""
     k = "".join((REPO / s).read_text(encoding="utf-8") for s in SHEETS)
+    for p in sorted((REPO / "decisions").glob("*.md")) + [REPO / "knowledge" / "closed.md"]:  # [2026-12-12 D71] 주제 파일·닫은 축 파일로 내린 줄이 가리키는 기록도 '참조 있음'으로 센다
+        if p.exists():
+            k += p.read_text(encoding="utf-8")
     items = []
     for p in sorted(REPO.glob("research/*_20[0-9][0-9][0-9][0-9][0-9][0-9]*.md")) + sorted(REPO.glob("VERDICT_20*.md")):
         m = re.search(r"(20\d{6})", p.name)
@@ -179,7 +183,7 @@ def todo_lines():
                 sys.path.insert(0, str(REPO / "tests"))
             import test_knowledge_sheets as _t
             _lp = REPO / _t.LOG_FILE
-            nd = max(nd, _t.decision_ids(d, _lp.read_text(encoding="utf-8") if _lp.exists() else "")[0])
+            nd = max(nd, _t.decision_ids(_t.decision_text(), _lp.read_text(encoding="utf-8") if _lp.exists() else "")[0])  # [2026-12-12 D71] 결정 주제 파일의 행도 센다
         except Exception:
             pass
         pend = REPO / "DECISIONS_PENDING.md"  # [2026-11-27] 대기 목록은 별도 파일로 옮김(D53) — 없으면 옛 자리(DECISIONS.md §B)에서 센다
@@ -319,7 +323,7 @@ def start(payload, readonly=False):
         lines.extend(log_tamper_lines())
     if any(("FAIL" in x or "WARN" in x or "⚠" in x or "기한 지남" in x) for x in lines[1:]):  # [2026-11-15, D40] 문제는 조용히 넘기지 않는다
         lines.append("→ 위의 FAIL·WARN·⚠·'기한 지남' 줄은 **첫 답에서 사용자에게 쉬운 말로 알린다**(무엇이 문제이고 무엇을 하면 되는지 한두 줄). 결정 번호 어긋남·이력 훼손은 다른 작업보다 먼저 고친다.")
-    lines.append("규칙: 결론·사용자 결정·당한 함정이 생기면 같은 세션에 세 장에 한 줄(마무리 7), worklog 엔 '지식 반영: K##/D##' 로 잇는다. 정말 없었으면 worklog 에 독립된 한 줄 '지식 층: 변경 없음(이유)' — 없으면 세션 끝에서 한 번 막힌다.")
+    lines.append("규칙: 결론·사용자 결정·당한 함정이 생기면 같은 세션에 세 장에 한 줄(마무리 7 — 한 분야 결정은 `decisions/` 주제 파일 · 닫힌 결론은 `knowledge/closed.md` 와 '닫은 축'), worklog 엔 '지식 반영: K##/D##' 로 잇는다. 정말 없었으면 worklog 에 독립된 한 줄 '지식 층: 변경 없음(이유)' — 없으면 세션 끝에서 한 번 막힌다.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "\n".join(lines)}}, ensure_ascii=False))
 
 
@@ -340,6 +344,8 @@ def stop(payload):
         return
     if any(re.match(r"pitfalls/(?!README\.md$)[A-Za-z0-9_]+\.md$", p) for p in ch):  # [2026-11-27] 함정 주제 파일이 바뀌었으면 지식 층 갱신으로 본다(D52) — README 는 아님
         return
+    if any(EXTRA_SHEET_RE.match(p) for p in ch):  # [2026-12-12 D71] 결정 주제 파일·닫은 축 파일이 바뀌었으면 지식 층 갱신으로 본다 — README 는 아님
+        return
     for p in records:
         if p.startswith("worklog/"):
             try:
@@ -355,7 +361,7 @@ def stop(payload):
     save_state(payload, st)
     reason = ("[지식 세 층 감시] 기록 층이 바뀌었는데 이 세션에서 세 장(KNOWLEDGE.md·DECISIONS.md·PITFALLS.md)은 안 바뀌었습니다: "
               + ", ".join(records[:6]) + (" …" if len(records) > 6 else "")
-              + ". 끝내기 전에 (a) 이번 세션의 결론·사용자 결정·당한 함정을 세 장에 한 줄씩 적고 worklog 에 '지식 반영: K##/D##' 로 잇거나, (b) 정말 없으면 worklog 에 독립된 한 줄 '지식 층: 변경 없음(이유)' 를 적으세요. 그 뒤 다시 끝내면 통과합니다(같은 내용에서는 한 번만 알림). 이전 세션이 남긴 기록이라 내가 판단할 것이 없으면 (b) 에 그렇게 적으세요.")
+              + ". 끝내기 전에 (a) 이번 세션의 결론·사용자 결정·당한 함정을 세 장(또는 `decisions/`·`pitfalls/` 주제 파일 · `knowledge/` 카드·closed.md)에 한 줄씩 적고 worklog 에 '지식 반영: K##/D##' 로 잇거나, (b) 정말 없으면 worklog 에 독립된 한 줄 '지식 층: 변경 없음(이유)' 를 적으세요. 그 뒤 다시 끝내면 통과합니다(같은 내용에서는 한 번만 알림). 이전 세션이 남긴 기록이라 내가 판단할 것이 없으면 (b) 에 그렇게 적으세요.")
     print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
 
 
