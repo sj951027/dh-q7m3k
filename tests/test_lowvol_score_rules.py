@@ -86,12 +86,41 @@ def _state():
     c.close()
     return dict(r), s
 try:
-    for label, kw in (("--run 20261123", {"only_run": "20261123"}), ("--run 20260824", {"only_run": "20260824"}), ("증분", {}), ("--full", {"mode_full": True})):
+    for label, kw in (("--run 20261123", {"only_run": "20261123"}), ("--run 20260824", {"only_run": "20260824"}), ("증분", {}), ("--full", {"mode_full": True}),
+                      ("--full + 확인 인자", {"mode_full": True, "force_full": True})):
         with contextlib.redirect_stdout(io.StringIO()):
             lv.run(**kw)
         cnt, s = _state()
         check(f"{label}: 8/24·11/23 행 그대로(각 1행·점수·동결시각)", s == [(8.88, "FROZEN0824"), (9.99, "FROZEN")], f"{cnt}")
     check("다른 날(20261124)은 평소대로 적재됨", _state()[0].get("20261124", 0) > 0)
+
+    print("\n[6] --full 은 이미 점수가 있으면 멈춘다 — 확인 인자를 줘야 돈다 · 빈 표(최초 백필)는 그대로 (2026-12-12 D67)")
+    def _live():
+        c = sqlite3.connect(_db)
+        r = c.execute("SELECT run_id, market, ticker, model_id, lowvol_score, frozen_at FROM lowvol_scores ORDER BY 1,2,3,4").fetchall()
+        c.close()
+        return r
+    _before = _live()
+    with contextlib.redirect_stdout(io.StringIO()) as _buf:
+        _ret = lv.run(mode_full=True)
+    check("확인 인자 없이 --full: False 를 돌려주고 한 행도 안 바뀜(동결 시각까지)", _ret is False and _live() == _before, f"{_ret}")
+    check("멈춘 까닭을 알린다(K45 · D67 · 확인 인자 이름)", all(w in _buf.getvalue() for w in ("--full 멈춤", "K45", "D67", "--i-know-frozen-scores-change")))
+    with contextlib.redirect_stdout(io.StringIO()):
+        _ret2 = lv.run()
+    check("증분(평소 배치)은 멈춤과 무관 — False 아님 · 행 그대로", _ret2 is not False and _live() == _before)
+    import time as _t; _t.sleep(0.01)
+    with contextlib.redirect_stdout(io.StringIO()):
+        _ret3 = lv.run(mode_full=True, force_full=True)
+    _after = _live()
+    check("확인 인자를 주면 다시 만든다(20261124 행 수 같고 동결 시각은 새로) · 보호 run 은 그대로",
+          _ret3 is not False and len(_after) == len(_before)
+          and [r[:5] for r in _after] == [r[:5] for r in _before]
+          and any(a[5] != b[5] for a, b in zip(_after, _before) if a[0] == "20261124")
+          and all(a == b for a, b in zip(_after, _before) if a[0] in ("20260824", "20261123")))
+    _c = sqlite3.connect(_db); _c.execute("DELETE FROM lowvol_scores WHERE run_id NOT IN ('20260824','20261123')"); _c.commit(); _c.close()
+    with contextlib.redirect_stdout(io.StringIO()):
+        _ret4 = lv.run(mode_full=True)
+    check("지워질 점수가 없으면(최초 백필) 확인 인자 없이도 --full 이 돈다", _ret4 is not False and _state()[0].get("20261124", 0) > 0)
 finally:
     lv.DB, lv.OHLCV_DB = _old
 

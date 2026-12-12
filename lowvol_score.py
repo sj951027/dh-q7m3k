@@ -216,7 +216,7 @@ def score_run(df_run, model_factors):
     total = total.where(core_mask)
     return total
 
-def run(mode_full=False, only_run=None):
+def run(mode_full=False, only_run=None, force_full=False):
     import pandas as pd
     con = sqlite3.connect(DB)
     ensure_table(con)
@@ -337,6 +337,17 @@ def run(mode_full=False, only_run=None):
     else:
         done_set = set()
         if only_run is None:
+            # [2026-12-12 D67] --full 은 이미 점수가 있으면 멈춘다 — 동결 점수가 바뀌기 때문(사본 실측: 97개 run · 8,376행이 달라짐,
+            #   회전율 재료(거래량·주식 수)가 채점 뒤에 고쳐진다 — knowledge/K45.md). 표가 비어 있을 때(최초 백필)는 그대로 돈다.
+            #   정말 다시 만들어야 하면 --i-know-frozen-scores-change 를 같이 준다(사용자 결정 필요). 평소 배치(증분)·--run 은 이 줄을 지나지 않는다.
+            n_live = con.execute("SELECT COUNT(*) FROM lowvol_scores WHERE model_id NOT IN (%s) AND run_id NOT IN (%s)"
+                                 % (",".join("?" * len(RETIRED)), ",".join("?" * len(PROTECTED_RUNS))),
+                                 (*sorted(RETIRED), *sorted(PROTECTED_RUNS))).fetchone()[0]
+            if n_live and not force_full:
+                print(f"[--full 멈춤] lowvol_scores 에 지워질 점수 {n_live:,}행이 있다 — 전체 재적재는 동결 점수를 바꾼다(K45 · D67). "
+                      "아무것도 하지 않음. 정말 필요하면 --full --i-know-frozen-scores-change (사용자 결정 뒤에만).")
+                con.close()
+                return False
             con.execute("DELETE FROM lowvol_scores WHERE model_id NOT IN (%s) AND run_id NOT IN (%s)"
                         % (",".join("?" * len(RETIRED)), ",".join("?" * len(PROTECTED_RUNS))),
                         (*sorted(RETIRED), *sorted(PROTECTED_RUNS)))
@@ -386,5 +397,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="전체 재적재(기본은 증분)")
     ap.add_argument("--run", type=str, default=None, help="특정 run_id만")
+    ap.add_argument("--i-know-frozen-scores-change", dest="force_full", action="store_true",
+                    help="--full 과 같이: 이미 있는 동결 점수를 지우고 다시 만드는 것을 알고 한다(D67 — 사용자 결정 뒤에만)")
     a = ap.parse_args()
-    run(mode_full=a.full, only_run=a.run)
+    if run(mode_full=a.full, only_run=a.run, force_full=a.force_full) is False:
+        sys.exit(2)          # --full 이 멈췄다 — 조용히 0 으로 끝나 '다시 만들었다'로 읽히지 않게
