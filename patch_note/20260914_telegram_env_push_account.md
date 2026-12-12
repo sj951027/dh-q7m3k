@@ -7,7 +7,7 @@
 ## 왜 (09-14 첫 실전 배치, 실측)
 - 배치 자체는 정상(20:10~21:43, 파이썬 12단계 모두 0, KIS 수급 당일치 9/14 확보 91%).
 - 텔레그램: 로그 3200행 "텔레그램 토큰이 없어 알림을 건너뜁니다". 09-12 에 알림을 배치 끝으로 옮기며 `.bat` 이 `python notify_telegram.py` 를 **직접** 부르게 됐는데, 이 스크립트엔 `.env` 로더가 없었다(전에는 `run_and_diversify.py` 가 환경을 실어 준 뒤 안에서 호출). 09-12·09-11 재실행은 옛 경로(4단계 즉시 발송)로 성공해 드러나지 않았다.
-- push: 로그 2987행 "Permission to sj951027/dh-q7m3k.git denied to seokjin-kim-cls (403)". Windows 자격 증명 `git:https://github.com` 이 회사 계정으로 저장돼 있었다.
+- push: 로그 2987행 "Permission to sj951027/dh-q7m3k.git denied to (회사 계정 — 이름은 2026-12-12 에 가림) (403)". Windows 자격 증명 `git:https://github.com` 이 회사 계정으로 저장돼 있었다.
 
 ## 어떻게
 | 항목 | 변경 |
