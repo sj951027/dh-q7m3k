@@ -25,6 +25,9 @@
                                                            #   (v31c 는 점수가 v30 과 같아 D 가 전부 0 — 리허설 모델로 맞지 않는다. 2026-12-12 고침)
   python research/verdict_v32a_20261116.py --drop 20261123 # [2026-12-12 P23] 감도 — 그 run 을 뺀 값을 한 묶음 더 낸다(쉼표로 여러 날 · 절차서 3-1).
                                                            #   앵커를 고른 **뒤에** 뺀다. 주지표·라벨은 포함 값 그대로 — 이 인자를 주지 않으면 계산·출력이 달라지지 않는다.
+  python research/verdict_v32a_20261116.py --before-fix     # [2026-12-12 P32] 참고 — 사후 적재일(20261204 · D58)을 '고치기 전 사본 점수'로 바꿔 낸 값(절차서 3-2 · P28).
+                                                           #   v30·v32a 를 같은 사본으로 바꾼다. 원 DB 는 건드리지 않는다. 12/04 를 뺀 값은 `--drop 20261204` 로 **따로** 돌린다
+                                                           #   (11/23 과 같이 빼면 둘을 각각 뺀 값을 대신하지 못한다). 이 인자를 주지 않으면 계산·출력이 달라지지 않는다.
   --perm N (기본: 판정 가능하면 2,000, 아니면 0)
 
 계산 핵심은 순수 함수(ret_matrix·build_baskets·d_table·week_block_ci·interpret·strata_perm) — `tests/test_v32a_verdict_rules.py`.
@@ -44,6 +47,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 from lib.verdict_util import strata_perm, cap_quintiles, first_cap   # noqa: E402  (자리바꿈의 층 나누기 — lv_e 2차 창 도구와 공용)
 from lib.verdict_util import missing_note, parse_drop                # noqa: E402  ([2026-12-12 P23] 결손일 알림 · '하루 뺀 값' 인자)
+from lib.verdict_util import late_note, late_in, swap_scores, BEFORE_FIX   # noqa: E402  ([2026-12-12 P32] 사후 적재일 알림 · 고치기 전 사본 점수)
 
 MODEL, REF = "v32a", "v30"
 BOOT, SEED = 4000, 7
@@ -248,6 +252,10 @@ def main():
     ap.add_argument("--model", default=MODEL, help="리허설용: 다른 v3 모델로 같은 길을 돌린다(v32a 값이 아님)")
     ap.add_argument("--perm", type=int, default=None, help="자리바꿈 횟수(기본: 판정 가능하면 2,000 · 아니면 0)")
     ap.add_argument("--drop", default=None, help="감도: 이 run(YYYYMMDD, 쉼표로 여러 날)을 뺀 값을 한 묶음 더 낸다 — 절차서 3-1. 주지표·라벨은 그대로")
+    ap.add_argument("--before-fix", dest="before_fix", action="store_true",
+                    help="참고: 사후 적재일(20261204)을 고치기 전 사본 점수로 바꿔 낸 값을 한 묶음 더 낸다 — 절차서 3-2. 주지표·라벨은 그대로")
+    ap.add_argument("--alt-scores", dest="alt_scores", default=None,
+                    help="(도구 점검용) RUN=CSV — 그 run 의 두 모델 점수를 CSV(run_id,market,ticker,model_id,final_score_v3)로 바꿔 --before-fix 와 같은 묶음을 낸다")
     a = ap.parse_args()
     try:
         drops = parse_drop(a.drop)
@@ -296,6 +304,9 @@ def main():
     note = missing_note("v3", rids)                        # [2026-12-12 P23] 창 안 결손일을 스스로 알린다(없으면 줄이 늘지 않는다)
     if note:
         print(f"  {note}")
+    lnote = late_note("v3", rids)                          # [2026-12-12 P32] 창 안 사후 적재일(없으면 줄이 늘지 않는다)
+    if lnote:
+        print(f"  {lnote}: `--drop 날짜` 로 뺀 값 · `--before-fix` 로 고치기 전 사본 값(각각 따로 돌린다)")
 
     if not ready and not a.interim and not rehearsal:
         print("\n  값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --model v31d(리허설).")
@@ -373,11 +384,47 @@ def main():
             print(f"  D{h}: n={sd['n']}(포함 {s_all['n']})  {sd['mean']:+.2f}(포함 {s_all['mean']:+.2f})  iid 95% {fmt_ci(sd['iid'])}" +
                   "".join(f" · 보정(분모 {dn}) {fmt_ci(sd['bonf'][dn])}" for dn in denoms) +
                   f" · 주블록 95% {fmt_ci(wb[:2]) if wb else '산출 불가(주 < 2)'}" + (f" ({wb[2]}주)" if wb else "") +
-                  f" · 주별 양 {100 * sd['wpos']:.0f}% ({sd['nweeks']}주)")
+                  "".join(f" · 주블록 보정(분모 {dn}) {fmt_ci(sd['wb_bonf'][dn][:2]) if sd['wb_bonf'][dn] else '—'}" for dn in denoms) +
+                  f" · 주별 양 {100 * sd['wpos']:.0f}% ({sd['nweeks']}주)" +
+                  (" · ※ 표본 1개 — 구간은 재표집이 한 값만 뽑은 것이라 참고할 수 없다" if sd["n"] == 1 else ""))
         if any(s_drop[h] is not (s20 if h == 20 else s10) for h in (20, 10)):
             lab_d = interpret(n_valid, int(done20.sum()), s_drop[20], s_drop[10], dn_use)
-            print(f"  뺀 값으로 해석표를 읽으면(참고 · 분모 {dn_use}): {lab_d[0]} — {lab_d[1]}" +
+            print(f"  뺀 값으로 해석표를 읽으면(참고 · 분모 {dn_use} · 유효 앵커 40 조건은 포함 기준 {n_valid} 그대로 — 빼서 줄이지 않는다): {lab_d[0]} — {lab_d[1]}" +
                   ("" if lab_d[0] == labs[dn_use][0] else f"  ← 포함 값의 라벨({labs[dn_use][0]})과 다르다 — 판정문에 그 사실을 적는다"))
+
+    # [2026-12-12 P32] 참고 — 사후 적재일을 '고치기 전 사본 점수'로 바꿔 낸 값(절차서 3-2 · P28). 두 모델을 같은 사본으로 바꾼다.
+    #   위의 주지표·라벨·감도는 건드리지 않는다 · 원 DB 는 읽기만 · 인자가 없으면 이 절은 없다.
+    alts = {}
+    if a.before_fix:
+        alts.update({d: str(REPO / pth) for d, pth in BEFORE_FIX.get("v3", {}).items()})
+    if a.alt_scores:
+        r_, _, p_ = a.alt_scores.partition("="); alts[r_.strip()] = p_.strip()
+    if alts:
+        print(f"\n=== 참고 — 사후 적재일을 고치기 전 사본 점수로 낸 값 (절차서 3-2 · 라벨에 쓰지 않음 — 라벨은 위의 포함 값으로 정한다) ===")
+        for d, pth in sorted(alts.items()):
+            if d not in set(rids):
+                print(f"  {d}: 유효 앵커가 아니다(창 밖이거나 게이트 제외) — 계산 대상 없음"); continue
+            if not Path(pth).exists():
+                print(f"  {d}: 사본 파일이 없다({pth}) — 계산 대상 없음"); continue
+            alt = pd.read_csv(pth, dtype={"run_id": str, "ticker": str})
+            alt = alt.rename(columns={"final_score_v3": "score"}); alt["market"] = alt.market.str.lower()
+            S2 = swap_scores(S, alt[["run_id", "market", "ticker", "model_id", "score"]], d, (model, REF))
+            bk2 = build_baskets(S2, rids, (model, REF), pg.top)
+            same = {mid: [len(set(bk.get((d, m, mid), [])) & set(bk2.get((d, m, mid), []))) for m in MARKETS] for mid in (model, REF)}
+            i = rids.index(d)
+            print(f"  {d}: 사본 {Path(pth).name} · 그날 바구니에서 지금 점수와 같은 종목 수(코스피·코스닥) {model} {same[model]} · {REF} {same[REF]} (10개 중)")
+            for h, R_, done_, T, s_all in ((20, R20, done20, T20, s20), (10, R10, done10, T10, s10)):
+                if not bool(done_[i]):
+                    print(f"  D{h}: 계산 대상 없음 — {d} 의 h{h} 가 아직 안 닫혔다(포함 값과 같다)"); continue
+                T2 = d_table(R_, done_, rids, bk2, col, models=(model, REF)); o2 = T2.ok.to_numpy()
+                sa = summarize(T2.D.values[o2], weeks[o2], denoms)
+                if not sa["n"]:
+                    print(f"  D{h}: 사본 점수로는 산출 가능 앵커 없음"); continue
+                wb = sa["wb"]
+                print(f"  D{h}: n={sa['n']}(지금 점수 {s_all['n']})  {sa['mean']:+.2f}(지금 점수 {s_all['mean']:+.2f} · 그날 앵커 {T2.D.iloc[i]:+.2f} ← {T.D.iloc[i]:+.2f})  iid 95% {fmt_ci(sa['iid'])}" +
+                      "".join(f" · 보정(분모 {dn}) {fmt_ci(sa['bonf'][dn])}" for dn in denoms) +
+                      f" · 주블록 95% {fmt_ci(wb[:2]) if wb else '산출 불가(주 < 2)'}" + (f" ({wb[2]}주)" if wb else "") +
+                      f" · 주별 양 {100 * sa['wpos']:.0f}% ({sa['nweeks']}주)")
 
     print(f"\n=== §4 참고값 (라벨에 쓰지 않음) ===")
     am = D["amt"].dropna(subset=["amt"])
@@ -489,6 +536,9 @@ def main():
           " 11 → 사전등록에 보류 조건 없음(§3 '판정불가'만) | 12 → 돈 관측표(참고 병기) | 13 → 해당 없음(1차 창) | 14 → 리더보드 자동 라벨은 쓰지 않음·독립 계산 대조 | 15 → PROMISES P04")
     print("  3-1 → §0 '창 안 결손일' 줄(없으면 해당 없음) · 각주 \"가치 점수 없이 채점(KRX 로그인 실패)\" · 뺀 값 = `--drop 날짜` 로 다시 돌린 '감도' 절(완결 전이면 '계산 대상 없음')"
           + ("" if drops else " — 이번 실행은 --drop 없이 돌렸다"))
+    print("  3-2 → §0 '창 안 사후 적재일' 줄(없으면 해당 없음 — 위 3번의 '해당 없음'은 wu 트랙 규정을 말한다) · 12/04 를 넣은 값 = 본문 · 뺀 값 = `--drop 20261204`(11/23 과 따로) ·"
+          " 고치기 전 사본 값 = `--before-fix` 의 '참고' 절 · 유효 앵커 40 조건은 빼기 전 수로 본다 (P28)"
+          + ("" if alts else " — 이번 실행은 --before-fix 없이 돌렸다"))
     return 0
 
 

@@ -507,3 +507,4 @@ Claude·Codex 가 제안했고 사용자가 아직 정하지 않은 것. **이 �
 - 변경 제약: 🔁
 - 구현 상태: ①·②·④ 적용함(12/12) — `.codex/` → `_trash/.codex_20261212` · `AGENTS.md` 세 곳 · `CLAUDE.md` 한 구절 · 감시 장치 알림 문구 · `WHERE.md` 표기 · `research/handoff/README.md` 머리. ③ 의 판정 문서 문구(`VERDICT_CHECKLIST.md` · `VERDICT_RULES.md` §5 판정문 틀 · `research/VERDICT_PREP_20261129.md` §4)는 고칠 글을 사용자에게 보인 뒤 적용.
 - 출처: worklog 2026-12-12 (마감 기록의 덧붙임) · D14 · D36 · `research/handoff/REPLY_20261212_p23_verdict_drop_review.md`(마지막 Codex 답).
+- 덧붙임(2026-12-12 낮): ③ 의 판정 문서 문구를 **적용함** — 고칠 글을 보인 뒤 사용자 "커밋 푸시하고 새로운 세션에서 용량 해결하면 되는거 아니야?". `VERDICT_CHECKLIST.md` 14행 · `VERDICT_RULES.md` 판정문 틀 · `research/VERDICT_PREP_20261129.md` §4 · lv_e 도구 끝 안내(`patch_note/20261212_verdict_tools_late_days.md`).

@@ -32,6 +32,11 @@ large_verdict.py — 대형 트랙 ls_t1 의 §9 판정(h=60·120거래일) 준�
     그 앵커를 뺀 값을 "감도 — 결손일을 뺀 값" 절에 같이 적는다(대신 쓰지 않는다). **주간 앵커를 고른 뒤에 뺀다** — 먼저 빼면 다음 날이 대신 뽑힌다.
     그 앵커의 h 창이 안 닫혔으면 '계산 대상 없음'. 위의 판정 줄·D44 감도 줄은 건드리지 않는다. 이 절이 실패해도 상태 파일은 그대로 나온다.
 
+사후 적재일의 일간 값 (2026-12-12 · 약속 P32 · 절차서 3-2 · P27):
+  - 사후 적재일 표(`research/lib/verdict_util.py` LATE_DAYS 의 'large' — 지금은 12/05 에 적재된 20261204 하나)의 run 이 일간 앵커이면
+    그 run 을 뺀 **일간(참고) 값**을 "참고 — 사후 적재일을 뺀 일간 값" 절에 같이 적는다. 주간 판정 값은 그 주의 첫 run 을 쓰므로 그 run 이 주간 앵커가
+    아니면 판정 값에 영향이 없다는 것도 그 절에 적는다. 그 run 의 h 창이 안 닫혔으면 '계산 대상 없음'. 실패해도 상태 파일은 나온다.
+
 사용:
   python large_verdict.py            # 상태 출력 + research/large_verdict_status.md
   python large_verdict.py --check    # h20 일간 값이 리더보드(임시 생성)와 같은지 자체 검증
@@ -288,7 +293,7 @@ def run(check=False):
         _rp = str(HERE / "research")
         sys.path.insert(0, _rp)                      # 결손일 표를 읽는 동안만 — 끝나면 뺀다(뒤의 --check 가 부르는 리더보드 import 에 영향 없게)
         try:
-            from lib.verdict_util import missing_in
+            from lib.verdict_util import missing_in, late_in
         finally:
             if _rp in sys.path:
                 sys.path.remove(_rp)
@@ -316,9 +321,29 @@ def run(check=False):
                     lab_p, _ = label_one(p_st, nclosed, p_no, daily["oos_days"])
                     pi, pc, _ = _fmt(p_st); wi, wc, _ = _fmt(w_st)
                     lines.append(f"- h{h} · {d}({why}) 을 뺀 값: 남은 주간 앵커 중 창 닫힘 {nclosed}/{len(rest)} → 전 유니버스 {pi} {pc} ({lab_p}) · "
-                                 f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}** (포함 값의 라벨 {verdicts[h][0]})")
+                                 f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}** (포함 값의 라벨 {verdicts[h][0]})"
+                                 f" · 계산분 전 유니버스 {p_st['n']}·시장별 {w_st['n']} · 비겹침 {len(ss)}개 중 계산 전 유니버스 {p_no['n']}(CI {p_no['ci']})·시장별 {w_no['n']}(CI {w_no['ci']})")
+
+        # [2026-12-12 P32 · 절차서 3-2 · P27] 사후 적재일을 뺀 **일간(참고)** 값 — 포함/제외를 나란히. 판정(주간 앵커)에는 쓰지 않는다.
+        late = late_in("large", keep_daily)
+        if late:
+            lines += ["", "## 참고 — 사후 적재일을 뺀 일간 값 (절차서 3-2 · 판정 조건 아님)"]
+            for d, why in late:
+                lines.append(f"- {d}({why}): " + ("**주간 앵커다** — 주간 판정 값에 들어 있다(판정문에 그 사실을 적는다)." if d in keep_weekly
+                                                  else "주간 앵커가 아니다 → 주간 판정 값(h60·h120)에는 영향 없음."))
+                rest_d = set(keep_daily) - {d}
+                t_d = L.anchor(d, didx)
+                w_ex = L.model_ic(sub(rest_d), close, N, didx, excl, reg=reg)
+                p_ex = pooled_ic(sub(rest_d), close, N, didx, excl, reg=reg)["pooled"]
+                for h in HS:
+                    if t_d + L.ENTRY_LAG + h >= N:
+                        lines.append(f"- h{h} 일간 · {d}: 그 run 의 창이 아직 안 닫혔다(앞으로 {t_d + L.ENTRY_LAG + h - N + 1}거래일 뒤) → 계산 대상 없음(포함 값과 같다).")
+                        continue
+                    pi, pc, _ = _fmt(p_ex[h]); wi, wc, _ = _fmt(w_ex[h]); qi, qc, _ = _fmt(p_daily["pooled"][h]); vi, vc, _ = _fmt(daily[h])
+                    lines.append(f"- h{h} 일간 · {d} 을 뺀 값: 전 유니버스 {pi} {pc} n={p_ex[h]['n']}(포함 {qi} {qc} n={p_daily['pooled'][h]['n']}) · "
+                                 f"시장별 평균 {wi} {wc} n={w_ex[h]['n']}(포함 {vi} {vc} n={daily[h]['n']})")
     except Exception as e:
-        lines += ["", f"- (결손일 감도 절 생략 — 계산 실패, 비치명: {e!r})"]
+        lines += ["", f"- (결손일 감도·사후 적재일 절 생략 — 계산 실패, 비치명: {e!r})"]
 
     lines += ["", "## 참고 — 시장별 값(판정 조건 아님)"]
     for h in (60, 120):

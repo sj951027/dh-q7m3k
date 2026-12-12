@@ -62,7 +62,7 @@ def parse_drop(arg):
     if not arg:
         return []
     out = sorted({x.strip() for x in str(arg).split(",") if x.strip()})
-    bad = [x for x in out if not (len(x) == 8 and x.isdigit())]
+    bad = [x for x in out if not (len(x) == 8 and x.isdigit() and _is_date(x))]   # [2026-12-12 P32] 달력에 없는 날짜(20261399)도 막는다
     if bad:
         raise ValueError(f"--drop 은 YYYYMMDD 를 쉼표로 잇는다: {bad}")
     return out
@@ -76,3 +76,51 @@ def missing_note(track, run_ids, tool_hint="--drop"):
     days = ",".join(d for d, _ in m)
     return ("창 안 결손일: " + " · ".join(f"{d}({why})" for d, why in m) +
             f" → 절차서 3-1: 그대로 포함 + 각주 + 뺀 값 병기({tool_hint} {days})")
+
+
+# ── [2026-12-12 · 약속 P32 · Codex 12/12 검토에서 나온 보완] 사후 적재일과 '고치기 전 점수' ─────────────
+def _is_date(x):
+    import datetime as _dt
+    try:
+        _dt.date(int(x[:4]), int(x[4:6]), int(x[6:8])); return True
+    except Exception:
+        return False
+
+
+# 점수가 그날이 아니라 **나중에 다시 적재된** run. 결손일(MISSING_DAYS)과 다르다 — 재료는 있었고 뒤에 고쳐 다시 얼렸다(절차서 3-2).
+#   v3 20261204: 그날 빠진 수급을 넣어 12/05 12:17 에 다시 얼림(D58 · P28) → 넣은 값/뺀 값 + '고치기 전 사본 점수'로 낸 참고값.
+#   large 20261204: 12/05 에 적재(P27) → 일간 값에 포함/제외 병기(주간 앵커는 그 주의 첫 run 이라 영향 없음).
+#   lowvol 20261202: 본 표가 섞인 날의 점수를 다시 적재(D56) → 판정문에 **사실만** 적는다(뺀 값·사본 값을 요구하지 않는다).
+LATE_DAYS = {
+    "20261202": {"lowvol": "다시 적재한 값(D56) — 판정문에 사실만 적는다"},
+    "20261204": {"v3": "12/05 에 수급을 넣어 다시 얼림(D58 · P28) — 넣은 값/뺀 값 + 고치기 전 사본 값",
+                 "large": "12/05 적재(P27) — 일간 값에 포함/제외 병기"},
+}
+# 고치기 전 점수 사본(저장소 기준 경로). 판정 도구가 `--before-fix` 로 읽는다 — 원 DB 는 건드리지 않는다.
+BEFORE_FIX = {"v3": {"20261204": "research/frozen_snapshots/v3_scores_20261204_before_fix.csv"}}
+
+
+def late_in(track, run_ids):
+    """그 트랙의 사후 적재일 중 run_ids 안에 있는 것 → [(날짜, 사유)] 날짜순."""
+    have = {str(r) for r in run_ids}
+    return [(d, why[track]) for d, why in sorted(LATE_DAYS.items()) if track in why and d in have]
+
+
+def late_note(track, run_ids):
+    """창 안 사후 적재일 알림 한 줄(없으면 None) — 절차서 3-2."""
+    m = late_in(track, run_ids)
+    if not m:
+        return None
+    return "창 안 사후 적재일: " + " · ".join(f"{d}({why})" for d, why in m) + " → 절차서 3-2"
+
+
+def swap_scores(S, alt, run_id, models):
+    """S(run_id, market, ticker, model_id, score) 에서 run_id 의 models 행을 alt(같은 열) 의 행으로 바꾼 사본. 다른 run·다른 모델은 그대로.
+    alt 에 그 run 의 어느 모델 행이 하나도 없으면 ValueError(두 모델을 같은 사본으로 바꿔야 한다 — 절차서 3-2)."""
+    run_id = str(run_id); models = tuple(models)
+    a = alt[(alt.run_id.astype(str) == run_id) & alt.model_id.isin(models)]
+    lack = [m for m in models if not (a.model_id == m).any()]
+    if lack:
+        raise ValueError(f"고치기 전 사본에 {run_id} 의 {lack} 행이 없다")
+    keep = S[~((S.run_id.astype(str) == run_id) & S.model_id.isin(models))]
+    return pd.concat([keep, a[list(S.columns)]], ignore_index=True)
