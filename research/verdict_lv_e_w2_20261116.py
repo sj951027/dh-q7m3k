@@ -11,6 +11,8 @@
   · `--perm` 기본값: 판정 가능하면 정본 2,000회(sv_b 때 기본 0 이라 빠졌던 것 — 절차서 §1-4), 아니면 0.
   · 각주 ④ 감도 추가: 같은 시장 × 시총 5분위 안에서만 섞기(`research/lib/verdict_util.py`).
   · 끝에 후속 창 표기(앞 창 라벨 병기 · 승격 규칙)와 대조표 자리.
+  · [2026-12-12 P23] `--drop YYYYMMDD[,…]` = 감도: 그 run 을 뺀 값을 한 묶음 더 낸다(lv_e·짝 lv_b 같은 날 · 절차서 3-1 · D50). 유효 앵커를 고른 **뒤에** 뺀다.
+    주지표·해석표는 포함 값 그대로 — 이 인자를 주지 않으면 계산·출력이 달라지지 않는다(창 안에 결손일이 있을 때의 알림 한 줄과 끝 안내 한 줄만 늘어난다).
 
 규약(1차와 같다): ① h20 주지표 IC · iid 95% CI(4,000·seed 7) · 주별 일관(≥60%) · Bonferroni(분모 = lowvol_scores distinct 실측, 사전등록 11 병기)
   ② h10 재현(사후 출신) · h5 보조  ③ 짝비교 lv_e − lv_b 같은 앵커 h20·h10(각자 유니버스 = 참고 · 같은 종목 교집합 = 감도)
@@ -33,7 +35,14 @@ ap.add_argument("--perm", type=int, default=None, help="자리바꿈 횟수(기�
 ap.add_argument("--start", default="20261104", help="창 시작 run_id(기본 = 2차 창 20261104 · 1차 창 재현은 20260901)")
 ap.add_argument("--asof", default=None, help="YYYYMMDD — 그날까지의 가격·run 만 쓴다(추기·재현용)")
 ap.add_argument("--interim", action="store_true", help="유효 앵커 40 미만이어도 값을 출력(중간 관측 — 판정 아님)")
+ap.add_argument("--drop", default=None, help="감도: 이 run(YYYYMMDD, 쉼표로 여러 날)을 뺀 값을 한 묶음 더 낸다 — 절차서 3-1. 주지표·해석표는 그대로")
 args = ap.parse_args()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lib.verdict_util import missing_note, parse_drop   # noqa: E402  ([2026-12-12 P23] 결손일 알림 · '하루 뺀 값' 인자)
+try:
+    DROPS = parse_drop(args.drop)
+except ValueError as _e:
+    ap.error(str(_e))
 BOOT = 4000; MID = "lv_e"; PAIR = "lv_b"; DEN_PRE = 11
 close, mktmap = lb.load_ohlcv()
 if args.asof: close = close.loc[:args.asof]
@@ -113,6 +122,8 @@ print(f"[짝] lv_b 유효 앵커 {len(keep_b)}개 · 공통 {len(set(keep_e) & s
 READY = len(keep_e) >= 40
 _done = lambda h: sum(1 for r in keep_e if lb.anchor(r, didx) + lb.ENTRY_LAG + h < N)
 print(f"[완결] h20 완결 앵커 {_done(20)} · h10 완결 {_done(10)} · h40 완결 {_done(40)} (개수만 — 값 아님)")
+_note = missing_note("lowvol", keep_e)                 # [2026-12-12 P23] 창 안 결손일을 스스로 알린다(없으면 줄이 늘지 않는다)
+if _note: print(f"[결손일] {_note}")
 if not READY and not args.interim:
     print("\n값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --start 20260901 --asof 20261103(1차 창 재현).")
     sys.exit(0)
@@ -337,6 +348,34 @@ rows = [("유효 앵커 ≥40 (판정 조건)", len(keep_e) >= 40, f"{len(keep_e
 for lab, ok, val in rows: print(f"  {'✔' if ok else '✘'} {lab}: {val}")
 print("  라벨 규칙(VERDICT_RULES §2): 유의 = 날짜 CI>0 ∧ 주별≥60% ∧ Bonf>0 ∧ h10 재현 ∧ 짝 diff>0(주블록 걸치면 기움) / 기움 = 날짜 CI>0 이나 하나라도 미달, 또는 IC>+0.03∧하단>−0.02 / 노이즈 = 그 외(IC 부호 무관) / 역작동 = 상단<0(보정·주블록까지 전부면 유의)")
 
+# ── [2026-12-12 P23] 감도 — 지정한 run 을 뺀 값 (절차서 3-1 · D50). 유효 앵커를 고른 뒤에 뺀다 · 위의 값·해석표는 건드리지 않는다 · 인자가 없으면 이 절은 없다 ──
+if DROPS:
+    print(f"\n=== 감도 — {', '.join(DROPS)} 을 뺀 값 (절차서 3-1 · lv_e·짝 lv_b 같은 날 · 라벨에 쓰지 않음 — 라벨은 위의 포함 값으로 정한다) ===")
+    for d_ in DROPS:
+        if d_ not in keep_e:
+            print(f"  {d_}: 유효 앵커가 아니다(창 밖이거나 게이트 제외)")
+        else:
+            print(f"  {d_}: 유효 앵커 · " + " · ".join(f"h{hh} {'완결' if d_ in s_.index else '완결 전(또는 계산 안 됨)'}" for hh, s_ in ((20, base["lv_e"]), (10, aux[("lv_e", 10)]))))
+    for hh in (20, 10):
+        full = base["lv_e"] if hh == 20 else aux[("lv_e", 10)]
+        if not len(full) or not set(DROPS) & set(full.index):
+            print(f"  h{hh}: 계산 대상 없음 — 뺄 run 이 h{hh} 완결 앵커에 없다(포함 값과 같다)"); continue
+        sd = full.drop(labels=[x for x in DROPS if x in full.index])
+        if len(sd) < 2:
+            print(f"  h{hh}: 빼고 나면 표본 {len(sd)}개 — 구간 산출 불가"); continue
+        c = boot_ci(sd.values); w_ = weekly(sd); lo_, hi_, nb_ = week_block_ci(sd)
+        line = f"  h{hh} lv_e: n={len(sd)}(포함 {len(full)})  IC {sd.mean():+.4f}(포함 {full.mean():+.4f})  CI95[{c[0]:+.4f},{c[1]:+.4f}]  주별양 {100*(w_ > 0).mean():.0f}%({len(w_)}주)  주블록({nb_})[{lo_:+.4f},{hi_:+.4f}]"
+        for lab, dn in DENOM:
+            a_b = 0.05 / dn; cb = boot_ci(sd.values, 100 * a_b / 2, 100 * (1 - a_b / 2)); line += f"  Bonf({lab}/{dn})[{cb[0]:+.4f},{cb[1]:+.4f}]"
+        print(line)
+        pb = base[LVB] if hh == 20 else aux[(LVB, 10)]; cm_ = sd.index.intersection(pb.index)
+        if len(cm_) >= 3:
+            dd = pd.Series((sd[cm_] - pb[cm_]).values, index=cm_); cdd = boot_ci(dd.values)
+            fcm = full.index.intersection(pb.index); fd = (full[fcm] - pb[fcm]).mean()
+            print(f"  h{hh} 짝 lv_e − lv_b(각자 유니버스): n={len(cm_)}  diff {dd.mean():+.4f}(포함 {fd:+.4f})  CI95[{cdd[0]:+.4f},{cdd[1]:+.4f}]")
+        else:
+            print(f"  h{hh} 짝: 공통 앵커 부족({len(cm_)})")
+
 if R0 == "20261104":
     print("\n=== 후속 창 표기 (VERDICT_RULES §8 — 대조표 13번) ===")
     print("  앞 창 라벨: 1차 '유의'(2026-11-04 정본, VERDICT_20261104_lv_e.md) — 지우지 않고 창별로 병기한다. 라벨은 1차와 같은 규약·이 시점 실측 분모.")
@@ -347,3 +386,5 @@ print("\n=== 판정문에 옮길 대조표 자리(VERDICT_CHECKLIST §3) ===")
 print("  1·2 → 머리(창·유효 앵커·가격 날짜 차·run 없는 날·게이트 제외 — 완결 범위 안/밖은 [완결] 개수와 날짜로 나눠 적는다) | 3 → 해당 없음(lowvol — 사후 적재 앵커 규정은 wu) |"
       " 4 → ① | 5 → ① Bonf | 6 → ④ | 7 → ② h10 | 8 → ③ | 9 → ⑨(비겹침·지속성·자리바꿈 + 시총 5분위 감도) | 10 → ROE 성분 각주(VERDICT_RULES §1 마지막 행) |"
       " 11 → ⑥ to20 커버리지 | 12 → ⑩(참고 병기) | 13 → 후속 창 표기 | 14 → 리더보드 자동값·Codex 독립 계산 대조 | 15 → PROMISES P07")
+print("  3-1 → 머리 '[결손일]' 줄(없으면 해당 없음) · 각주 \"ROE 없이(중립값) 채점(KRX 로그인 실패)\" · 뺀 값 = `--drop 날짜` 로 다시 돌린 '감도' 절(완결 전이면 '계산 대상 없음')"
+      + ("" if DROPS else " — 이번 실행은 --drop 없이 돌렸다"))

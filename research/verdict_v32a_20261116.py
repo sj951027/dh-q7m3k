@@ -21,7 +21,10 @@
   python research/verdict_v32a_20261116.py                 # 유효 앵커 40 미만이면 **개수만** 보여 주고 끝난다(값은 숨김)
   python research/verdict_v32a_20261116.py --interim       # 40 미만이어도 값을 본다(중간 관측 — 판정 아님)
   python research/verdict_v32a_20261116.py --asof 20261221 # 그날까지의 가격·run 으로 자른다(추기·재현용)
-  python research/verdict_v32a_20261116.py --model v31c    # 리허설: 다른 모델(창이 다 닫힌 것)로 같은 길을 끝까지 돌려 본다 — v32a 값이 아니다
+  python research/verdict_v32a_20261116.py --model v31d    # 리허설: 다른 모델(창이 다 닫힌 것)로 같은 길을 끝까지 돌려 본다 — v32a 값이 아니다
+                                                           #   (v31c 는 점수가 v30 과 같아 D 가 전부 0 — 리허설 모델로 맞지 않는다. 2026-12-12 고침)
+  python research/verdict_v32a_20261116.py --drop 20261123 # [2026-12-12 P23] 감도 — 그 run 을 뺀 값을 한 묶음 더 낸다(쉼표로 여러 날 · 절차서 3-1).
+                                                           #   앵커를 고른 **뒤에** 뺀다. 주지표·라벨은 포함 값 그대로 — 이 인자를 주지 않으면 계산·출력이 달라지지 않는다.
   --perm N (기본: 판정 가능하면 2,000, 아니면 0)
 
 계산 핵심은 순수 함수(ret_matrix·build_baskets·d_table·week_block_ci·interpret·strata_perm) — `tests/test_v32a_verdict_rules.py`.
@@ -40,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 from lib.verdict_util import strata_perm, cap_quintiles, first_cap   # noqa: E402  (자리바꿈의 층 나누기 — lv_e 2차 창 도구와 공용)
+from lib.verdict_util import missing_note, parse_drop                # noqa: E402  ([2026-12-12 P23] 결손일 알림 · '하루 뺀 값' 인자)
 
 MODEL, REF = "v32a", "v30"
 BOOT, SEED = 4000, 7
@@ -243,7 +247,12 @@ def main():
     ap.add_argument("--asof", default=None, help="YYYYMMDD — 그날까지의 가격·run 만 쓴다")
     ap.add_argument("--model", default=MODEL, help="리허설용: 다른 v3 모델로 같은 길을 돌린다(v32a 값이 아님)")
     ap.add_argument("--perm", type=int, default=None, help="자리바꿈 횟수(기본: 판정 가능하면 2,000 · 아니면 0)")
+    ap.add_argument("--drop", default=None, help="감도: 이 run(YYYYMMDD, 쉼표로 여러 날)을 뺀 값을 한 묶음 더 낸다 — 절차서 3-1. 주지표·라벨은 그대로")
     a = ap.parse_args()
+    try:
+        drops = parse_drop(a.drop)
+    except ValueError as e:
+        ap.error(str(e))
     import build_v32a_page as pg                          # 바구니 규칙의 단일 원천(top)
     model, rehearsal = a.model, a.model != MODEL
     D = load(model, REF, a.asof)
@@ -284,9 +293,12 @@ def main():
     print(f"  분모: 사전등록 {DEN_PRE} · v3_scores 실측 distinct {D['den']}" + ("" if len(denoms) == 1 else f" → 둘 다 적고 갈리면 큰 쪽({dn_use})"))
     small = [(k, len(v)) for k, v in bk.items() if len(v) < 10]
     print(f"  바구니 10개 미만: {small or '없음'}")
+    note = missing_note("v3", rids)                        # [2026-12-12 P23] 창 안 결손일을 스스로 알린다(없으면 줄이 늘지 않는다)
+    if note:
+        print(f"  {note}")
 
     if not ready and not a.interim and not rehearsal:
-        print("\n  값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --model v31c(리허설).")
+        print("\n  값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --model v31d(리허설).")
         return 0
 
     ok20 = T20[T20.ok]; w20 = weeks[T20.ok.to_numpy()]
@@ -334,6 +346,38 @@ def main():
                 ("(역작동 쪽) iid 상단 < 0", hi < 0, fmt_ci(s20["iid"])), ("(역작동 쪽) 보정·주블록 상단 모두 < 0", bool(b[1] < 0 and wb and wb[1] < 0), "")]
         for lab, ok, val in rows:
             print(f"  {'✔' if ok else '✘'} {lab}: {val}")
+
+    # [2026-12-12 P23] 감도 — 지정한 run 을 뺀 값(절차서 3-1). 앵커를 고른 뒤에 뺀다 · 위의 주지표·라벨은 건드리지 않는다 · 인자가 없으면 이 절은 없다.
+    if drops:
+        print(f"\n=== 감도 — {', '.join(drops)} 을 뺀 값 (절차서 3-1 · 라벨에 쓰지 않음 — 라벨은 위의 포함 값으로 정한다) ===")
+        dset = set(drops)
+        for d in drops:
+            if d not in set(rids):
+                where = "유효 앵커가 아니다(창 밖이거나 게이트 제외)"
+            else:
+                i = rids.index(d)
+                where = "유효 앵커 · " + " · ".join(f"h{h} {'D 산출' if bool(T.ok.iloc[i]) else ('완결 전' if not bool(T.done.iloc[i]) else 'D 산출 불가')}" for h, T in ((20, T20), (10, T10)))
+            print(f"  {d}: {where}")
+        s_drop = {}
+        for h, T, s_all in ((20, T20, s20), (10, T10, s10)):
+            hit = T.ok & T.run_id.isin(dset)
+            if not hit.any():
+                print(f"  D{h}: 계산 대상 없음 — 뺄 run 이 D{h} 산출 앵커에 없다(포함 값과 같다)")
+                s_drop[h] = s_all
+                continue
+            m = (T.ok & ~T.run_id.isin(dset)).to_numpy()
+            sd = summarize(T.D.values[m], weeks[m], denoms); s_drop[h] = sd
+            if not sd["n"]:
+                print(f"  D{h}: 빼고 나면 표본 없음"); continue
+            wb = sd["wb"]
+            print(f"  D{h}: n={sd['n']}(포함 {s_all['n']})  {sd['mean']:+.2f}(포함 {s_all['mean']:+.2f})  iid 95% {fmt_ci(sd['iid'])}" +
+                  "".join(f" · 보정(분모 {dn}) {fmt_ci(sd['bonf'][dn])}" for dn in denoms) +
+                  f" · 주블록 95% {fmt_ci(wb[:2]) if wb else '산출 불가(주 < 2)'}" + (f" ({wb[2]}주)" if wb else "") +
+                  f" · 주별 양 {100 * sd['wpos']:.0f}% ({sd['nweeks']}주)")
+        if any(s_drop[h] is not (s20 if h == 20 else s10) for h in (20, 10)):
+            lab_d = interpret(n_valid, int(done20.sum()), s_drop[20], s_drop[10], dn_use)
+            print(f"  뺀 값으로 해석표를 읽으면(참고 · 분모 {dn_use}): {lab_d[0]} — {lab_d[1]}" +
+                  ("" if lab_d[0] == labs[dn_use][0] else f"  ← 포함 값의 라벨({labs[dn_use][0]})과 다르다 — 판정문에 그 사실을 적는다"))
 
     print(f"\n=== §4 참고값 (라벨에 쓰지 않음) ===")
     am = D["amt"].dropna(subset=["amt"])
@@ -443,6 +487,8 @@ def main():
     print("  1 → §0 유효 앵커·가격 날짜 차 | 2 → §0 run 없는 날·게이트 제외(완결 범위 안/밖) | 3 → 해당 없음(v3 트랙 — 사후 적재 앵커 규정은 wu) | 4·8 → §1 D20 |"
           " 5 → §0 분모·§1 보정 | 6 → §1 주블록 | 7 → §2 D10 | 9 → 각주 ④(비겹침·지속성·자리바꿈·시총 5분위) | 10 → 재무 성분 각주(v3 점수 — VERDICT_RULES §1 마지막 행 문구) |"
           " 11 → 사전등록에 보류 조건 없음(§3 '판정불가'만) | 12 → 돈 관측표(참고 병기) | 13 → 해당 없음(1차 창) | 14 → 리더보드 자동 라벨은 쓰지 않음·독립 계산 대조 | 15 → PROMISES P04")
+    print("  3-1 → §0 '창 안 결손일' 줄(없으면 해당 없음) · 각주 \"가치 점수 없이 채점(KRX 로그인 실패)\" · 뺀 값 = `--drop 날짜` 로 다시 돌린 '감도' 절(완결 전이면 '계산 대상 없음')"
+          + ("" if drops else " — 이번 실행은 --drop 없이 돌렸다"))
     return 0
 
 

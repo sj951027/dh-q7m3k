@@ -27,6 +27,11 @@ large_verdict.py — 대형 트랙 ls_t1 의 §9 판정(h=60·120거래일) 준�
   - 정의를 정한 날(DECISION_DATE) 종가까지 창이 닫힌 주간 앵커를 뺀 감도를 같이 적는다(대신 쓰지 않는다).
   - '코스피만'·'코스닥만'·일간 앵커·h20 은 참고 줄(판정 조건 아님).
 
+결손일 감도 (2026-12-12 · 약속 P23 · 절차서 3-1 · D48):
+  - 결손일 표(`research/lib/verdict_util.py` MISSING_DAYS 의 'large' — 지금은 뒤늦게 적재된 20261123 하나)의 run 이 주간 앵커이면
+    그 앵커를 뺀 값을 "감도 — 결손일을 뺀 값" 절에 같이 적는다(대신 쓰지 않는다). **주간 앵커를 고른 뒤에 뺀다** — 먼저 빼면 다음 날이 대신 뽑힌다.
+    그 앵커의 h 창이 안 닫혔으면 '계산 대상 없음'. 위의 판정 줄·D44 감도 줄은 건드리지 않는다. 이 절이 실패해도 상태 파일은 그대로 나온다.
+
 사용:
   python large_verdict.py            # 상태 출력 + research/large_verdict_status.md
   python large_verdict.py --check    # h20 일간 값이 리더보드(임시 생성)와 같은지 자체 검증
@@ -276,6 +281,44 @@ def run(check=False):
         lines.append(f"- h{h}: 뺀 앵커 {len(pre)}개 · 남은 주간 앵커 중 창 닫힘 {nclosed}/{len(rest)} → 전 유니버스 {pi} {pc} ({lab_p}) · "
                      f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}**")
     lines.append("- 시장별 평균의 h60 주간 값은 정의를 정하기 전에 2개가 이 파일에 보였다(11/13 기준). 전 유니버스의 h60·h120 값은 정한 뒤에 처음 계산했다.")
+
+    # [2026-12-12 P23 · 절차서 3-1 · D48] 결손일(뒤늦게 적재된 run)을 뺀 감도 — 주간 앵커를 고른 **뒤에** 뺀다. 같이 적기만 한다(대신 쓰지 않는다).
+    #   위의 판정·D44 감도 계산에는 손대지 않는다. 이 절이 실패해도 상태 파일은 나온다(비치명).
+    try:
+        _rp = str(HERE / "research")
+        sys.path.insert(0, _rp)                      # 결손일 표를 읽는 동안만 — 끝나면 뺀다(뒤의 --check 가 부르는 리더보드 import 에 영향 없게)
+        try:
+            from lib.verdict_util import missing_in
+        finally:
+            if _rp in sys.path:
+                sys.path.remove(_rp)
+        miss = missing_in("large", keep_daily)
+        if miss:
+            lines += ["", "## 감도 — 결손일을 뺀 값 (절차서 3-1 · 주간 앵커를 고른 뒤에 뺀다)"]
+            for d, why in miss:
+                if d not in keep_weekly:
+                    lines.append(f"- {d}({why}): 주간 앵커가 아니다 → 계산 대상 없음(주간 판정 값에 들어 있지 않다).")
+                    continue
+                rest = keep_weekly - {d}
+                t_d = L.anchor(d, didx)
+                for h in (60, 120):
+                    end = t_d + L.ENTRY_LAG + h
+                    if end >= N:
+                        lines.append(f"- h{h} · {d}({why}): 주간 앵커이지만 그 창이 아직 안 닫혔다(앞으로 {end - N + 1}거래일 뒤) → 계산 대상 없음.")
+                        continue
+                    nclosed = closed_count(rest, didx, N, h)
+                    w_st = L.model_ic(sub(rest), close, N, didx, excl, reg=reg)[h]
+                    p_st = pooled_ic(sub(rest), close, N, didx, excl, reg=reg)["pooled"][h]
+                    ss = nonoverlap_subset(rest, didx, h)
+                    w_no = L.model_ic(sub(ss), close, N, didx, excl, reg=reg)[h]
+                    p_no = pooled_ic(sub(ss), close, N, didx, excl, reg=reg)["pooled"][h]
+                    lab_m, _ = label_one(w_st, nclosed, w_no, daily["oos_days"])
+                    lab_p, _ = label_one(p_st, nclosed, p_no, daily["oos_days"])
+                    pi, pc, _ = _fmt(p_st); wi, wc, _ = _fmt(w_st)
+                    lines.append(f"- h{h} · {d}({why}) 을 뺀 값: 남은 주간 앵커 중 창 닫힘 {nclosed}/{len(rest)} → 전 유니버스 {pi} {pc} ({lab_p}) · "
+                                 f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}** (포함 값의 라벨 {verdicts[h][0]})")
+    except Exception as e:
+        lines += ["", f"- (결손일 감도 절 생략 — 계산 실패, 비치명: {e!r})"]
 
     lines += ["", "## 참고 — 시장별 값(판정 조건 아님)"]
     for h in (60, 120):

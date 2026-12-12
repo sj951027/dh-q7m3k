@@ -1,0 +1,376 @@
+diff --git a/large_verdict.py b/large_verdict.py
+index df323b4..2e25018 100644
+--- a/large_verdict.py
++++ b/large_verdict.py
+@@ -27,6 +27,11 @@ large_verdict.py — 대형 트랙 ls_t1 의 §9 판정(h=60·120거래일) 준
+   - 정의를 정한 날(DECISION_DATE) 종가까지 창이 닫힌 주간 앵커를 뺀 감도를 같이 적는다(대신 쓰지 않는다).
+   - '코스피만'·'코스닥만'·일간 앵커·h20 은 참고 줄(판정 조건 아님).
+ 
++결손일 감도 (2026-12-12 · 약속 P23 · 절차서 3-1 · D48):
++  - 결손일 표(`research/lib/verdict_util.py` MISSING_DAYS 의 'large' — 지금은 뒤늦게 적재된 20261123 하나)의 run 이 주간 앵커이면
++    그 앵커를 뺀 값을 "감도 — 결손일을 뺀 값" 절에 같이 적는다(대신 쓰지 않는다). **주간 앵커를 고른 뒤에 뺀다** — 먼저 빼면 다음 날이 대신 뽑힌다.
++    그 앵커의 h 창이 안 닫혔으면 '계산 대상 없음'. 위의 판정 줄·D44 감도 줄은 건드리지 않는다. 이 절이 실패해도 상태 파일은 그대로 나온다.
++
+ 사용:
+   python large_verdict.py            # 상태 출력 + research/large_verdict_status.md
+   python large_verdict.py --check    # h20 일간 값이 리더보드(임시 생성)와 같은지 자체 검증
+@@ -277,6 +282,44 @@ def run(check=False):
+                      f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}**")
+     lines.append("- 시장별 평균의 h60 주간 값은 정의를 정하기 전에 2개가 이 파일에 보였다(11/13 기준). 전 유니버스의 h60·h120 값은 정한 뒤에 처음 계산했다.")
+ 
++    # [2026-12-12 P23 · 절차서 3-1 · D48] 결손일(뒤늦게 적재된 run)을 뺀 감도 — 주간 앵커를 고른 **뒤에** 뺀다. 같이 적기만 한다(대신 쓰지 않는다).
++    #   위의 판정·D44 감도 계산에는 손대지 않는다. 이 절이 실패해도 상태 파일은 나온다(비치명).
++    try:
++        _rp = str(HERE / "research")
++        sys.path.insert(0, _rp)                      # 결손일 표를 읽는 동안만 — 끝나면 뺀다(뒤의 --check 가 부르는 리더보드 import 에 영향 없게)
++        try:
++            from lib.verdict_util import missing_in
++        finally:
++            if _rp in sys.path:
++                sys.path.remove(_rp)
++        miss = missing_in("large", keep_daily)
++        if miss:
++            lines += ["", "## 감도 — 결손일을 뺀 값 (절차서 3-1 · 주간 앵커를 고른 뒤에 뺀다)"]
++            for d, why in miss:
++                if d not in keep_weekly:
++                    lines.append(f"- {d}({why}): 주간 앵커가 아니다 → 계산 대상 없음(주간 판정 값에 들어 있지 않다).")
++                    continue
++                rest = keep_weekly - {d}
++                t_d = L.anchor(d, didx)
++                for h in (60, 120):
++                    end = t_d + L.ENTRY_LAG + h
++                    if end >= N:
++                        lines.append(f"- h{h} · {d}({why}): 주간 앵커이지만 그 창이 아직 안 닫혔다(앞으로 {end - N + 1}거래일 뒤) → 계산 대상 없음.")
++                        continue
++                    nclosed = closed_count(rest, didx, N, h)
++                    w_st = L.model_ic(sub(rest), close, N, didx, excl, reg=reg)[h]
++                    p_st = pooled_ic(sub(rest), close, N, didx, excl, reg=reg)["pooled"][h]
++                    ss = nonoverlap_subset(rest, didx, h)
++                    w_no = L.model_ic(sub(ss), close, N, didx, excl, reg=reg)[h]
++                    p_no = pooled_ic(sub(ss), close, N, didx, excl, reg=reg)["pooled"][h]
++                    lab_m, _ = label_one(w_st, nclosed, w_no, daily["oos_days"])
++                    lab_p, _ = label_one(p_st, nclosed, p_no, daily["oos_days"])
++                    pi, pc, _ = _fmt(p_st); wi, wc, _ = _fmt(w_st)
++                    lines.append(f"- h{h} · {d}({why}) 을 뺀 값: 남은 주간 앵커 중 창 닫힘 {nclosed}/{len(rest)} → 전 유니버스 {pi} {pc} ({lab_p}) · "
++                                 f"시장별 평균 {wi} {wc} ({lab_m}) → **{combine(lab_p, lab_m)}** (포함 값의 라벨 {verdicts[h][0]})")
++    except Exception as e:
++        lines += ["", f"- (결손일 감도 절 생략 — 계산 실패, 비치명: {e!r})"]
++
+     lines += ["", "## 참고 — 시장별 값(판정 조건 아님)"]
+     for h in (60, 120):
+         bits = []
+diff --git a/research/lib/verdict_util.py b/research/lib/verdict_util.py
+index 27ef42e..583f517 100644
+--- a/research/lib/verdict_util.py
++++ b/research/lib/verdict_util.py
+@@ -35,3 +35,44 @@ def first_cap(sh, start_date):
+     z = sh[sh.date.astype(str) >= str(start_date)].copy()
+     z["cap"] = z.close * z.shares
+     return z[z.cap > 0].sort_values("date").groupby("ticker").cap.first().to_dict()
++
++
++# ── [2026-12-12 · 약속 P23] 결손일 표와 '하루 뺀 값' 인자 ─────────────────────────────────
++# 채점 재료가 빠진 채 점수가 동결된 run(다시 계산하지 않는다 — D48·D50·D55). 판정문에는 그대로 넣고 각주 + 뺀 값을 나란히 적는다(절차서 3-1).
++# 날짜를 손으로 적는 까닭: 11/26 배치가 11/23 의 ROE 칸을 뒤늦게 채워 '빈 칸'으로는 못 찾는다. v3 쪽은 시험이 보관 파일과 맞춰 본다
++# (`tests/test_verdict_util.py` — v3_archive 의 value_source 가 전부 UNAVAILABLE_OFFLINE 인 날이 이 표에 다 있는지).
++# 트랙마다 사정이 다르다 — large(ls_t1)의 8/24 행은 그날 밤 정상 적재라 결손일이 아니다(`research/VERDICT_PREP_20261129.md` §2-1).
++MISSING_DAYS = {
++    "20260824": {"v3": "가치 점수 0 으로 채점(KRX 로그인 실패) — D55",
++                 "lowvol": "ROE 중립값으로 채점(KRX 로그인 실패) — D55"},
++    "20261123": {"v3": "가치 점수 없이 채점(KRX 로그인 실패) — D48",
++                 "lowvol": "ROE 없이(중립값) 채점(KRX 로그인 실패) — D50",
++                 "large": "뒤늦게 적재(11/25 23:00) — D48"},
++}
++
++
++def missing_in(track, run_ids):
++    """그 트랙의 결손일 중 run_ids 안에 있는 것 → [(날짜, 사유)] 날짜순."""
++    have = {str(r) for r in run_ids}
++    return [(d, why[track]) for d, why in sorted(MISSING_DAYS.items()) if track in why and d in have]
++
++
++def parse_drop(arg):
++    """'--drop 20261123,20260824' → ['20260824', '20261123'](중복 제거·날짜순). 비었으면 []. 8자리 숫자가 아니면 ValueError."""
++    if not arg:
++        return []
++    out = sorted({x.strip() for x in str(arg).split(",") if x.strip()})
++    bad = [x for x in out if not (len(x) == 8 and x.isdigit())]
++    if bad:
++        raise ValueError(f"--drop 은 YYYYMMDD 를 쉼표로 잇는다: {bad}")
++    return out
++
++
++def missing_note(track, run_ids, tool_hint="--drop"):
++    """창 안 결손일 알림 한 줄(없으면 None). 도구가 스스로 알린다 — 절차서 3-1."""
++    m = missing_in(track, run_ids)
++    if not m:
++        return None
++    days = ",".join(d for d, _ in m)
++    return ("창 안 결손일: " + " · ".join(f"{d}({why})" for d, why in m) +
++            f" → 절차서 3-1: 그대로 포함 + 각주 + 뺀 값 병기({tool_hint} {days})")
+diff --git a/research/verdict_lv_e_w2_20261116.py b/research/verdict_lv_e_w2_20261116.py
+index dce3f90..f34c13a 100644
+--- a/research/verdict_lv_e_w2_20261116.py
++++ b/research/verdict_lv_e_w2_20261116.py
+@@ -11,6 +11,8 @@
+   · `--perm` 기본값: 판정 가능하면 정본 2,000회(sv_b 때 기본 0 이라 빠졌던 것 — 절차서 §1-4), 아니면 0.
+   · 각주 ④ 감도 추가: 같은 시장 × 시총 5분위 안에서만 섞기(`research/lib/verdict_util.py`).
+   · 끝에 후속 창 표기(앞 창 라벨 병기 · 승격 규칙)와 대조표 자리.
++  · [2026-12-12 P23] `--drop YYYYMMDD[,…]` = 감도: 그 run 을 뺀 값을 한 묶음 더 낸다(lv_e·짝 lv_b 같은 날 · 절차서 3-1 · D50). 유효 앵커를 고른 **뒤에** 뺀다.
++    주지표·해석표는 포함 값 그대로 — 이 인자를 주지 않으면 계산·출력이 달라지지 않는다(창 안에 결손일이 있을 때의 알림 한 줄과 끝 안내 한 줄만 늘어난다).
+ 
+ 규약(1차와 같다): ① h20 주지표 IC · iid 95% CI(4,000·seed 7) · 주별 일관(≥60%) · Bonferroni(분모 = lowvol_scores distinct 실측, 사전등록 11 병기)
+   ② h10 재현(사후 출신) · h5 보조  ③ 짝비교 lv_e − lv_b 같은 앵커 h20·h10(각자 유니버스 = 참고 · 같은 종목 교집합 = 감도)
+@@ -33,7 +35,14 @@ ap.add_argument("--perm", type=int, default=None, help="자리바꿈 횟수(기
+ ap.add_argument("--start", default="20261104", help="창 시작 run_id(기본 = 2차 창 20261104 · 1차 창 재현은 20260901)")
+ ap.add_argument("--asof", default=None, help="YYYYMMDD — 그날까지의 가격·run 만 쓴다(추기·재현용)")
+ ap.add_argument("--interim", action="store_true", help="유효 앵커 40 미만이어도 값을 출력(중간 관측 — 판정 아님)")
++ap.add_argument("--drop", default=None, help="감도: 이 run(YYYYMMDD, 쉼표로 여러 날)을 뺀 값을 한 묶음 더 낸다 — 절차서 3-1. 주지표·해석표는 그대로")
+ args = ap.parse_args()
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from lib.verdict_util import missing_note, parse_drop   # noqa: E402  ([2026-12-12 P23] 결손일 알림 · '하루 뺀 값' 인자)
++try:
++    DROPS = parse_drop(args.drop)
++except ValueError as _e:
++    ap.error(str(_e))
+ BOOT = 4000; MID = "lv_e"; PAIR = "lv_b"; DEN_PRE = 11
+ close, mktmap = lb.load_ohlcv()
+ if args.asof: close = close.loc[:args.asof]
+@@ -113,6 +122,8 @@ print(f"[짝] lv_b 유효 앵커 {len(keep_b)}개 · 공통 {len(set(keep_e) & s
+ READY = len(keep_e) >= 40
+ _done = lambda h: sum(1 for r in keep_e if lb.anchor(r, didx) + lb.ENTRY_LAG + h < N)
+ print(f"[완결] h20 완결 앵커 {_done(20)} · h10 완결 {_done(10)} · h40 완결 {_done(40)} (개수만 — 값 아님)")
++_note = missing_note("lowvol", keep_e)                 # [2026-12-12 P23] 창 안 결손일을 스스로 알린다(없으면 줄이 늘지 않는다)
++if _note: print(f"[결손일] {_note}")
+ if not READY and not args.interim:
+     print("\n값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --start 20260901 --asof 20261103(1차 창 재현).")
+     sys.exit(0)
+@@ -337,6 +348,34 @@ rows = [("유효 앵커 ≥40 (판정 조건)", len(keep_e) >= 40, f"{len(keep_e
+ for lab, ok, val in rows: print(f"  {'✔' if ok else '✘'} {lab}: {val}")
+ print("  라벨 규칙(VERDICT_RULES §2): 유의 = 날짜 CI>0 ∧ 주별≥60% ∧ Bonf>0 ∧ h10 재현 ∧ 짝 diff>0(주블록 걸치면 기움) / 기움 = 날짜 CI>0 이나 하나라도 미달, 또는 IC>+0.03∧하단>−0.02 / 노이즈 = 그 외(IC 부호 무관) / 역작동 = 상단<0(보정·주블록까지 전부면 유의)")
+ 
++# ── [2026-12-12 P23] 감도 — 지정한 run 을 뺀 값 (절차서 3-1 · D50). 유효 앵커를 고른 뒤에 뺀다 · 위의 값·해석표는 건드리지 않는다 · 인자가 없으면 이 절은 없다 ──
++if DROPS:
++    print(f"\n=== 감도 — {', '.join(DROPS)} 을 뺀 값 (절차서 3-1 · lv_e·짝 lv_b 같은 날 · 라벨에 쓰지 않음 — 라벨은 위의 포함 값으로 정한다) ===")
++    for d_ in DROPS:
++        if d_ not in keep_e:
++            print(f"  {d_}: 유효 앵커가 아니다(창 밖이거나 게이트 제외)")
++        else:
++            print(f"  {d_}: 유효 앵커 · " + " · ".join(f"h{hh} {'완결' if d_ in s_.index else '완결 전(또는 계산 안 됨)'}" for hh, s_ in ((20, base["lv_e"]), (10, aux[("lv_e", 10)]))))
++    for hh in (20, 10):
++        full = base["lv_e"] if hh == 20 else aux[("lv_e", 10)]
++        if not len(full) or not set(DROPS) & set(full.index):
++            print(f"  h{hh}: 계산 대상 없음 — 뺄 run 이 h{hh} 완결 앵커에 없다(포함 값과 같다)"); continue
++        sd = full.drop(labels=[x for x in DROPS if x in full.index])
++        if len(sd) < 2:
++            print(f"  h{hh}: 빼고 나면 표본 {len(sd)}개 — 구간 산출 불가"); continue
++        c = boot_ci(sd.values); w_ = weekly(sd); lo_, hi_, nb_ = week_block_ci(sd)
++        line = f"  h{hh} lv_e: n={len(sd)}(포함 {len(full)})  IC {sd.mean():+.4f}(포함 {full.mean():+.4f})  CI95[{c[0]:+.4f},{c[1]:+.4f}]  주별양 {100*(w_ > 0).mean():.0f}%({len(w_)}주)  주블록({nb_})[{lo_:+.4f},{hi_:+.4f}]"
++        for lab, dn in DENOM:
++            a_b = 0.05 / dn; cb = boot_ci(sd.values, 100 * a_b / 2, 100 * (1 - a_b / 2)); line += f"  Bonf({lab}/{dn})[{cb[0]:+.4f},{cb[1]:+.4f}]"
++        print(line)
++        pb = base[LVB] if hh == 20 else aux[(LVB, 10)]; cm_ = sd.index.intersection(pb.index)
++        if len(cm_) >= 3:
++            dd = pd.Series((sd[cm_] - pb[cm_]).values, index=cm_); cdd = boot_ci(dd.values)
++            fcm = full.index.intersection(pb.index); fd = (full[fcm] - pb[fcm]).mean()
++            print(f"  h{hh} 짝 lv_e − lv_b(각자 유니버스): n={len(cm_)}  diff {dd.mean():+.4f}(포함 {fd:+.4f})  CI95[{cdd[0]:+.4f},{cdd[1]:+.4f}]")
++        else:
++            print(f"  h{hh} 짝: 공통 앵커 부족({len(cm_)})")
++
+ if R0 == "20261104":
+     print("\n=== 후속 창 표기 (VERDICT_RULES §8 — 대조표 13번) ===")
+     print("  앞 창 라벨: 1차 '유의'(2026-11-04 정본, VERDICT_20261104_lv_e.md) — 지우지 않고 창별로 병기한다. 라벨은 1차와 같은 규약·이 시점 실측 분모.")
+@@ -347,3 +386,5 @@ print("\n=== 판정문에 옮길 대조표 자리(VERDICT_CHECKLIST §3) ===")
+ print("  1·2 → 머리(창·유효 앵커·가격 날짜 차·run 없는 날·게이트 제외 — 완결 범위 안/밖은 [완결] 개수와 날짜로 나눠 적는다) | 3 → 해당 없음(lowvol — 사후 적재 앵커 규정은 wu) |"
+       " 4 → ① | 5 → ① Bonf | 6 → ④ | 7 → ② h10 | 8 → ③ | 9 → ⑨(비겹침·지속성·자리바꿈 + 시총 5분위 감도) | 10 → ROE 성분 각주(VERDICT_RULES §1 마지막 행) |"
+       " 11 → ⑥ to20 커버리지 | 12 → ⑩(참고 병기) | 13 → 후속 창 표기 | 14 → 리더보드 자동값·Codex 독립 계산 대조 | 15 → PROMISES P07")
++print("  3-1 → 머리 '[결손일]' 줄(없으면 해당 없음) · 각주 \"ROE 없이(중립값) 채점(KRX 로그인 실패)\" · 뺀 값 = `--drop 날짜` 로 다시 돌린 '감도' 절(완결 전이면 '계산 대상 없음')"
++      + ("" if DROPS else " — 이번 실행은 --drop 없이 돌렸다"))
+diff --git a/research/verdict_v32a_20261116.py b/research/verdict_v32a_20261116.py
+index 507a92e..8c8b849 100644
+--- a/research/verdict_v32a_20261116.py
++++ b/research/verdict_v32a_20261116.py
+@@ -21,7 +21,10 @@
+   python research/verdict_v32a_20261116.py                 # 유효 앵커 40 미만이면 **개수만** 보여 주고 끝난다(값은 숨김)
+   python research/verdict_v32a_20261116.py --interim       # 40 미만이어도 값을 본다(중간 관측 — 판정 아님)
+   python research/verdict_v32a_20261116.py --asof 20261221 # 그날까지의 가격·run 으로 자른다(추기·재현용)
+-  python research/verdict_v32a_20261116.py --model v31c    # 리허설: 다른 모델(창이 다 닫힌 것)로 같은 길을 끝까지 돌려 본다 — v32a 값이 아니다
++  python research/verdict_v32a_20261116.py --model v31d    # 리허설: 다른 모델(창이 다 닫힌 것)로 같은 길을 끝까지 돌려 본다 — v32a 값이 아니다
++                                                           #   (v31c 는 점수가 v30 과 같아 D 가 전부 0 — 리허설 모델로 맞지 않는다. 2026-12-12 고침)
++  python research/verdict_v32a_20261116.py --drop 20261123 # [2026-12-12 P23] 감도 — 그 run 을 뺀 값을 한 묶음 더 낸다(쉼표로 여러 날 · 절차서 3-1).
++                                                           #   앵커를 고른 **뒤에** 뺀다. 주지표·라벨은 포함 값 그대로 — 이 인자를 주지 않으면 계산·출력이 달라지지 않는다.
+   --perm N (기본: 판정 가능하면 2,000, 아니면 0)
+ 
+ 계산 핵심은 순수 함수(ret_matrix·build_baskets·d_table·week_block_ci·interpret·strata_perm) — `tests/test_v32a_verdict_rules.py`.
+@@ -40,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ if hasattr(sys.stdout, "reconfigure"):
+     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+ from lib.verdict_util import strata_perm, cap_quintiles, first_cap   # noqa: E402  (자리바꿈의 층 나누기 — lv_e 2차 창 도구와 공용)
++from lib.verdict_util import missing_note, parse_drop                # noqa: E402  ([2026-12-12 P23] 결손일 알림 · '하루 뺀 값' 인자)
+ 
+ MODEL, REF = "v32a", "v30"
+ BOOT, SEED = 4000, 7
+@@ -243,7 +247,12 @@ def main():
+     ap.add_argument("--asof", default=None, help="YYYYMMDD — 그날까지의 가격·run 만 쓴다")
+     ap.add_argument("--model", default=MODEL, help="리허설용: 다른 v3 모델로 같은 길을 돌린다(v32a 값이 아님)")
+     ap.add_argument("--perm", type=int, default=None, help="자리바꿈 횟수(기본: 판정 가능하면 2,000 · 아니면 0)")
++    ap.add_argument("--drop", default=None, help="감도: 이 run(YYYYMMDD, 쉼표로 여러 날)을 뺀 값을 한 묶음 더 낸다 — 절차서 3-1. 주지표·라벨은 그대로")
+     a = ap.parse_args()
++    try:
++        drops = parse_drop(a.drop)
++    except ValueError as e:
++        ap.error(str(e))
+     import build_v32a_page as pg                          # 바구니 규칙의 단일 원천(top)
+     model, rehearsal = a.model, a.model != MODEL
+     D = load(model, REF, a.asof)
+@@ -284,9 +293,12 @@ def main():
+     print(f"  분모: 사전등록 {DEN_PRE} · v3_scores 실측 distinct {D['den']}" + ("" if len(denoms) == 1 else f" → 둘 다 적고 갈리면 큰 쪽({dn_use})"))
+     small = [(k, len(v)) for k, v in bk.items() if len(v) < 10]
+     print(f"  바구니 10개 미만: {small or '없음'}")
++    note = missing_note("v3", rids)                        # [2026-12-12 P23] 창 안 결손일을 스스로 알린다(없으면 줄이 늘지 않는다)
++    if note:
++        print(f"  {note}")
+ 
+     if not ready and not a.interim and not rehearsal:
+-        print("\n  값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --model v31c(리허설).")
++        print("\n  값은 출력하지 않았다(유효 앵커 40 미만). 중간 관측을 보려면 --interim. 도구 점검은 --model v31d(리허설).")
+         return 0
+ 
+     ok20 = T20[T20.ok]; w20 = weeks[T20.ok.to_numpy()]
+@@ -335,6 +347,38 @@ def main():
+         for lab, ok, val in rows:
+             print(f"  {'✔' if ok else '✘'} {lab}: {val}")
+ 
++    # [2026-12-12 P23] 감도 — 지정한 run 을 뺀 값(절차서 3-1). 앵커를 고른 뒤에 뺀다 · 위의 주지표·라벨은 건드리지 않는다 · 인자가 없으면 이 절은 없다.
++    if drops:
++        print(f"\n=== 감도 — {', '.join(drops)} 을 뺀 값 (절차서 3-1 · 라벨에 쓰지 않음 — 라벨은 위의 포함 값으로 정한다) ===")
++        dset = set(drops)
++        for d in drops:
++            if d not in set(rids):
++                where = "유효 앵커가 아니다(창 밖이거나 게이트 제외)"
++            else:
++                i = rids.index(d)
++                where = "유효 앵커 · " + " · ".join(f"h{h} {'D 산출' if bool(T.ok.iloc[i]) else ('완결 전' if not bool(T.done.iloc[i]) else 'D 산출 불가')}" for h, T in ((20, T20), (10, T10)))
++            print(f"  {d}: {where}")
++        s_drop = {}
++        for h, T, s_all in ((20, T20, s20), (10, T10, s10)):
++            hit = T.ok & T.run_id.isin(dset)
++            if not hit.any():
++                print(f"  D{h}: 계산 대상 없음 — 뺄 run 이 D{h} 산출 앵커에 없다(포함 값과 같다)")
++                s_drop[h] = s_all
++                continue
++            m = (T.ok & ~T.run_id.isin(dset)).to_numpy()
++            sd = summarize(T.D.values[m], weeks[m], denoms); s_drop[h] = sd
++            if not sd["n"]:
++                print(f"  D{h}: 빼고 나면 표본 없음"); continue
++            wb = sd["wb"]
++            print(f"  D{h}: n={sd['n']}(포함 {s_all['n']})  {sd['mean']:+.2f}(포함 {s_all['mean']:+.2f})  iid 95% {fmt_ci(sd['iid'])}" +
++                  "".join(f" · 보정(분모 {dn}) {fmt_ci(sd['bonf'][dn])}" for dn in denoms) +
++                  f" · 주블록 95% {fmt_ci(wb[:2]) if wb else '산출 불가(주 < 2)'}" + (f" ({wb[2]}주)" if wb else "") +
++                  f" · 주별 양 {100 * sd['wpos']:.0f}% ({sd['nweeks']}주)")
++        if any(s_drop[h] is not (s20 if h == 20 else s10) for h in (20, 10)):
++            lab_d = interpret(n_valid, int(done20.sum()), s_drop[20], s_drop[10], dn_use)
++            print(f"  뺀 값으로 해석표를 읽으면(참고 · 분모 {dn_use}): {lab_d[0]} — {lab_d[1]}" +
++                  ("" if lab_d[0] == labs[dn_use][0] else f"  ← 포함 값의 라벨({labs[dn_use][0]})과 다르다 — 판정문에 그 사실을 적는다"))
++
+     print(f"\n=== §4 참고값 (라벨에 쓰지 않음) ===")
+     am = D["amt"].dropna(subset=["amt"])
+     amt_of = {(r.run_id, r.market, r.ticker): r.amt for r in am.itertuples()}
+@@ -443,6 +487,8 @@ def main():
+     print("  1 → §0 유효 앵커·가격 날짜 차 | 2 → §0 run 없는 날·게이트 제외(완결 범위 안/밖) | 3 → 해당 없음(v3 트랙 — 사후 적재 앵커 규정은 wu) | 4·8 → §1 D20 |"
+           " 5 → §0 분모·§1 보정 | 6 → §1 주블록 | 7 → §2 D10 | 9 → 각주 ④(비겹침·지속성·자리바꿈·시총 5분위) | 10 → 재무 성분 각주(v3 점수 — VERDICT_RULES §1 마지막 행 문구) |"
+           " 11 → 사전등록에 보류 조건 없음(§3 '판정불가'만) | 12 → 돈 관측표(참고 병기) | 13 → 해당 없음(1차 창) | 14 → 리더보드 자동 라벨은 쓰지 않음·독립 계산 대조 | 15 → PROMISES P04")
++    print("  3-1 → §0 '창 안 결손일' 줄(없으면 해당 없음) · 각주 \"가치 점수 없이 채점(KRX 로그인 실패)\" · 뺀 값 = `--drop 날짜` 로 다시 돌린 '감도' 절(완결 전이면 '계산 대상 없음')"
++          + ("" if drops else " — 이번 실행은 --drop 없이 돌렸다"))
+     return 0
+ 
+ 
+diff --git a/tests/run_tests.py b/tests/run_tests.py
+index 4221171..e996833 100644
+--- a/tests/run_tests.py
++++ b/tests/run_tests.py
+@@ -8,7 +8,7 @@ except Exception:
+     pass
+ from pathlib import Path
+ HERE = Path(__file__).resolve().parent
+-FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
++FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py", "test_verdict_util.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
+ fail = 0
+ for f in FILES:
+     print(f"━━ {f}")
+diff --git a/tests/test_verdict_util.py b/tests/test_verdict_util.py
+new file mode 100644
+index 0000000..a03086d
+--- /dev/null
++++ b/tests/test_verdict_util.py
+@@ -0,0 +1,70 @@
++# -*- coding: utf-8 -*-
++"""research/lib/verdict_util.py 의 결손일 표·'하루 뺀 값' 인자 (2026-12-12 · 약속 P23 · 절차서 3-1).
++  A. parse_drop — 쉼표 목록 · 중복 제거 · 날짜순 · 8자리 숫자가 아니면 오류
++  B. missing_in / missing_note — 트랙마다 다른 결손일(large 의 8/24 는 결손일이 아니다) · 창 안에 없으면 알림 없음
++  C. v3 보관 파일과 맞춰 보기 — v3_archive 에서 value_source 가 (있는 시장 모두) 전부 UNAVAILABLE_OFFLINE 인 날이
++     MISSING_DAYS 의 'v3' 에 다 있어야 한다. 새 결손일이 생겼는데 표에 안 적으면 여기서 걸린다. 보관 폴더가 없으면 건너뛴다.
++`python tests/test_verdict_util.py`"""
++import csv, sys
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(REPO / "research"))
++from lib.verdict_util import MISSING_DAYS, missing_in, missing_note, parse_drop
++
++n = 0
++
++
++def ok(cond, msg):
++    global n
++    assert cond, msg
++    n += 1
++
++
++# A
++ok(parse_drop(None) == [] and parse_drop("") == [], "빈 인자")
++ok(parse_drop("20261123") == ["20261123"], "한 날")
++ok(parse_drop(" 20261123 ,20260824,20261123 ") == ["20260824", "20261123"], "중복 제거·날짜순·공백")
++for bad in ("2026-11-23", "1123", "20261123;20260824", "abcdefgh"):
++    try:
++        parse_drop(bad); raise AssertionError(f"오류가 나야 한다: {bad}")
++    except ValueError:
++        n += 1
++
++# B
++runs = ["20260821", "20260824", "20261120", "20261123", "20261124"]
++ok([d for d, _ in missing_in("v3", runs)] == ["20260824", "20261123"], "v3 두 날")
++ok([d for d, _ in missing_in("lowvol", runs)] == ["20260824", "20261123"], "lowvol 두 날")
++ok([d for d, _ in missing_in("large", runs)] == ["20261123"], "large 는 11/23 만(8/24 는 그날 밤 정상 적재)")
++ok(missing_in("v3", ["20261120", "20261124"]) == [], "창 안에 없으면 빈 목록")
++ok(missing_in("v3", [20261123]) != [], "숫자 run_id 도 받는다")
++ok(missing_note("v3", ["20261124"]) is None, "없으면 알림 없음")
++note = missing_note("lowvol", runs)
++ok(note is not None and "20261123" in note and "--drop 20260824,20261123" in note and "3-1" in note and "ROE" in note, "알림 문구")
++ok("가치 점수" in missing_note("v3", ["20261123"]) and "ROE" not in missing_note("v3", ["20261123"]), "v3 각주는 가치 점수 — ROE 로 옮겨 적지 않는다")
++ok(all(len(d) == 8 and d.isdigit() for d in MISSING_DAYS), "표의 날짜 형식")
++
++# C
++arch = REPO / "v3_archive"
++if not arch.exists():
++    print("SKIP C: v3_archive 없음")
++else:
++    by_run = {}
++    for p in sorted(arch.glob("v3_*_*.csv")):
++        parts = p.stem.split("_")
++        if len(parts) != 3 or not (len(parts[2]) == 8 and parts[2].isdigit()):
++            continue
++        with open(p, encoding="utf-8-sig", newline="") as f:
++            rd = csv.DictReader(f)
++            if "value_source" not in (rd.fieldnames or []):
++                continue
++            vals = [r.get("value_source") for r in rd]
++        if vals:
++            by_run.setdefault(parts[2], []).append(all(v == "UNAVAILABLE_OFFLINE" for v in vals))
++    found = sorted(r for r, flags in by_run.items() if flags and all(flags))
++    table = sorted(d for d, why in MISSING_DAYS.items() if "v3" in why)
++    ok(set(found) <= set(table), f"보관 파일에서 찾은 결손일이 표에 없다: {sorted(set(found) - set(table))} — MISSING_DAYS 에 적고 절차서 3-1 을 본다")
++    ok(set(table) <= set(found) or not by_run, f"표에 있는데 보관 파일로는 결손이 아닌 날: {sorted(set(table) - set(found))}")
++    print(f"  C: 보관 파일 {len(by_run)} run · 결손일 {found}")
++
++print(f"OK test_verdict_util: {n}항목")
