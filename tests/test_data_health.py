@@ -112,6 +112,43 @@ if os.path.exists(dh.OHLCV_DB) and os.path.exists(dh.MARKET_FLOWS_DB):
     rb, _, _ = dh.collect(asof="20261030_2359")
     check("F5 되감기(실 DB): 10/30 시점 시장 수급 마지막 날짜 ≤ 20261030(종전엔 11/2 적재분이 섞였음)", (rb.get("mkt_flows") or {}).get("last", "99999999") <= "20261030")
 
+print("[F] [2026-12-14] 실적 증분 수집 — 조회는 했는데 새 보고서가 없던 날(사건: 12/14 '2거래일 뒤처짐' 가짜 경고)")
+import sqlite3  # noqa: E402
+import tempfile  # noqa: E402
+
+cal_f = ["20261208", "20261209", "20261210", "20261211", "20261214"]
+h0 = {"last": "20261210", "n_last": 1, "n_hist": [1, 3, 2]}
+b1 = dh.earn_branch(dict(h0), "20261214")
+check("행은 12/10 이 마지막 · 조회 성공은 12/14 → 마지막 날 12/14 · 그날 건수 0 · 앞 건수는 이력으로", b1 == {"last": "20261214", "n_last": 0, "n_hist": [1, 1, 3, 2][:dh.HIST_DAYS]})
+check("그 결과로 판정하면 ok(종전엔 lag)", {r["key"]: r for r in dh.assess({"earn_fetch": b1}, "20261214", cal_f)}["earn_fetch"]["status"] == "ok"
+      and {r["key"]: r for r in dh.assess({"earn_fetch": dict(h0)}, "20261214", cal_f)}["earn_fetch"]["status"] == "lag")
+check("조회 성공일이 행 날짜보다 앞이면 그대로", dh.earn_branch(dict(h0), "20261209") == h0)
+check("조회 성공일이 없거나 형식이 틀리면 그대로", dh.earn_branch(dict(h0), None) == h0 and dh.earn_branch(dict(h0), "") == h0 and dh.earn_branch(dict(h0), "어제") == h0)
+check("행이 하나도 없어도 조회 성공일이 있으면 그 날", dh.earn_branch({"last": None, "n_last": None, "n_hist": []}, "20261214") == {"last": "20261214", "n_last": 0, "n_hist": []})
+b2 = dh.earn_branch(dict(h0), "20261210")
+check("수집이 멈춰 조회 성공일이 12/10 에 머물면 12/14 에 뒤처짐으로 잡힌다(진짜 멈춤은 그대로 경고)",
+      {r["key"]: r for r in dh.assess({"earn_fetch": b2}, "20261214", cal_f)}["earn_fetch"]["status"] == "lag")
+with tempfile.TemporaryDirectory() as td:
+    ep = os.path.join(td, "earnings.db")
+    c0 = sqlite3.connect(ep)
+    c0.executescript("CREATE TABLE earnings_raw(ticker TEXT, fetched_at TEXT); CREATE TABLE earnings_meta(key TEXT PRIMARY KEY, value TEXT);")
+    from datetime import datetime as _dt, timedelta as _td  # noqa: E402
+    d_old = (_dt.now() - _td(days=6)).strftime("%Y%m%d"); d_new = _dt.now().strftime("%Y%m%d")
+    c0.execute("INSERT INTO earnings_raw VALUES('000000', ?)", (d_old + "_2015",))
+    c0.execute("INSERT INTO earnings_meta VALUES('last_end', ?)", (d_new,)); c0.commit(); c0.close()
+    nope = os.path.join(td, "없는.db")
+    out_f, _, _ = dh.collect(ohlcv_db=nope, history_db=nope, earnings_db=ep)
+    check("collect: 임시 DB 에서 마지막 날 = earnings_meta.last_end", (out_f.get("earn_fetch") or {}).get("last") == d_new and out_f["earn_fetch"]["n_last"] == 0)
+    out_g, _, _ = dh.collect(ohlcv_db=nope, history_db=nope, earnings_db=ep, asof=d_new + "_2359")
+    check("collect: 되감기(asof)에는 조회 성공일을 쓰지 않는다(행 날짜 그대로)", (out_g.get("earn_fetch") or {}).get("last") == d_old)
+    c1 = sqlite3.connect(ep); c1.execute("DROP TABLE earnings_meta"); c1.commit(); c1.close()
+    out_h, _, _ = dh.collect(ohlcv_db=nope, history_db=nope, earnings_db=ep)
+    check("collect: earnings_meta 표가 없어도 종전대로(행 날짜)", (out_h.get("earn_fetch") or {}).get("last") == d_old)
+if os.path.exists(dh.OHLCV_DB) and os.path.exists(dh.EARNINGS_DB):
+    rows_n, ref_n, w_n = dh.run()
+    en = {r["key"]: r for r in rows_n}.get("earn_fetch", {})
+    print(f"   현재(실 DB): 실적 증분 수집 마지막 {en.get('last')} · 지연 {en.get('lag')} · {en.get('status')}")
+
 print("[D] telegram_lines 예외 없음")
 check("목록 반환", isinstance(dh.telegram_lines(), list))
 

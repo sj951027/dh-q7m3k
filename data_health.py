@@ -176,6 +176,23 @@ def _hist(con, sql, params=()):
     return {"last": str(rows[0][0]), "n_last": int(rows[0][1]), "n_hist": [int(r[1]) for r in rows[1:1 + HIST_DAYS]]}
 
 
+def earn_branch(hist, last_end):
+    """[2026-12-14] 실적 증분 수집의 '마지막 날' = 행이 저장된 마지막 날과 수집기가 **조회에 성공한** 마지막 날 중 늦은 쪽.
+    사건: 12/14 배치에서 수집은 정상으로 돌았는데(DART 호출 2 · 마지막 조회일 20261214) 새 정기보고서가 없어 저장된 행이 없었고,
+    이 갈래가 '행이 저장된 날'(12/10)만 봐서 "2거래일 뒤처짐"으로 텔레그램 제목이 '확인 필요'가 됐다 — 보고서가 드문 12~2월엔 매일 뜬다.
+    last_end = `earnings_meta.last_end`(earnings_incr 가 목록 조회에 성공했을 때만 올린다 — 한도 020·오류·키 없음이면 그대로) 라서,
+    수집이 정말 멈추면 종전처럼 뒤처짐으로 잡힌다. 순수 함수(예외 없음). 조회만 한 날의 건수는 0 으로 적는다(이 갈래는 건수 검사 없음)."""
+    try:
+        le = str(last_end)[:8] if last_end else ""
+        cur = (hist or {}).get("last")
+        if len(le) == 8 and le.isdigit() and (cur is None or le > str(cur)):
+            prev = ([hist["n_last"]] if hist and hist.get("n_last") is not None else []) + list((hist or {}).get("n_hist") or [])
+            return {"last": le, "n_last": 0, "n_hist": prev[:HIST_DAYS]}
+    except Exception:
+        pass
+    return hist
+
+
 def collect(ohlcv_db=OHLCV_DB, history_db=HISTORY_DB, earnings_db=EARNINGS_DB, asof=None):
     """갈래별 {last, n_last, n_hist} 와 기준일·거래일 달력. asof='YYYYMMDD_HHMM' 이면 fetched_at 이 있는 표는 그 시점으로 되감고,
     시세 본표·지수·run 은 날짜 ≤ asof 날짜로 자른다(본표 fetched_at 은 재수집 때 덮어써져 되감기에 못 쓴다). 실패한 갈래는 비워 둔다."""
@@ -251,6 +268,12 @@ def collect(ohlcv_db=OHLCV_DB, history_db=HISTORY_DB, earnings_db=EARNINGS_DB, a
         try:
             sql = "SELECT substr(fetched_at,1,8) AS d, COUNT(*) FROM earnings_raw WHERE fetched_at >= ?" + (" AND fetched_at <= ?" if asof else "") + " GROUP BY d ORDER BY d DESC"
             out["earn_fetch"] = _hist(con, sql, (lower, asof) if asof else (lower,))
+            if not asof:   # [2026-12-14] 조회에 성공한 날도 본다(earn_branch). 되감기에는 안 쓴다 — last_end 는 지금 값 하나뿐이라 과거 시점으로 못 되돌린다
+                try:
+                    r = con.execute("SELECT value FROM earnings_meta WHERE key='last_end'").fetchone()
+                    out["earn_fetch"] = earn_branch(out["earn_fetch"], r[0] if r else None)
+                except Exception:
+                    pass
         finally:
             con.close()
     except Exception:
