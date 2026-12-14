@@ -149,6 +149,44 @@ if os.path.exists(dh.OHLCV_DB) and os.path.exists(dh.EARNINGS_DB):
     en = {r["key"]: r for r in rows_n}.get("earn_fetch", {})
     print(f"   현재(실 DB): 실적 증분 수집 마지막 {en.get('last')} · 지연 {en.get('lag')} · {en.get('status')}")
 
+print("[G] [2026-12-14] 상장 변화 — 변화가 없던 날은 행이 없는 것이 정상(같은 종류의 구멍을 미리 막음)")
+with tempfile.TemporaryDirectory() as td:
+    op = os.path.join(td, "ohlcv.db")
+    c0 = sqlite3.connect(op)
+    c0.executescript("CREATE TABLE daily_ohlcv(ticker TEXT, date TEXT, market TEXT, is_suspended INTEGER);"
+                     "CREATE TABLE universe_events(date TEXT, ticker TEXT, event TEXT, market TEXT, PRIMARY KEY(date, ticker, event));")
+    cal_g = ["20261208", "20261209", "20261210", "20261211", "20261214"]
+
+    def _day(d, susp=(), drop=()):
+        for t in ("000001", "000002", "000003"):
+            if t not in drop:
+                c0.execute("INSERT INTO daily_ohlcv VALUES(?,?,?,?)", (t, d, "KOSPI", 1 if t in susp else 0))
+
+    _day("20261208"); _day("20261209", susp=("000002",)); _day("20261210", susp=("000002",)); _day("20261211", susp=("000002",)); _day("20261214", susp=("000002",))
+    c0.execute("INSERT INTO universe_events VALUES('20261209','000002','SUSPENDED','KOSPI')"); c0.commit()
+    hg = {"last": "20261209", "n_last": 1, "n_hist": [2, 3]}
+    g1 = dh.uni_branch(c0, dict(hg), cal_g)
+    check("12/09 에 변화가 적힌 뒤 12/10~12/14 는 변화 없음 → 마지막 날 12/14 · 건수 0", g1 == {"last": "20261214", "n_last": 0, "n_hist": [1, 2, 3][:dh.HIST_DAYS]})
+    check("그 결과로 판정하면 ok(종전엔 3거래일 뒤처짐 → lag)", {r["key"]: r for r in dh.assess({"uni_events": g1}, "20261214", cal_g)}["uni_events"]["status"] == "ok"
+          and {r["key"]: r for r in dh.assess({"uni_events": dict(hg)}, "20261214", cal_g)}["uni_events"]["status"] == "lag")
+    c0.execute("UPDATE daily_ohlcv SET is_suspended=0 WHERE ticker='000002' AND date>='20261211'"); c0.commit()   # 12/11 에 거래재개 — 그런데 표에 안 적힘
+    g2 = dh.uni_branch(c0, dict(hg), cal_g)
+    check("12/11 에 적을 변화가 있었는데 행이 없으면 12/10 에서 멈춘다(수집이 멈춘 것)", g2["last"] == "20261210")
+    check("그 결과는 12/14 기준 2거래일 뒤처짐 → lag(진짜 멈춤은 그대로 경고)", {r["key"]: r for r in dh.assess({"uni_events": g2}, "20261214", cal_g)}["uni_events"]["status"] == "lag")
+    c0.execute("INSERT INTO universe_events VALUES('20261211','000002','RESUMED','KOSPI')"); c0.commit()
+    g3 = dh.uni_branch(c0, {"last": "20261211", "n_last": 1, "n_hist": [1]}, cal_g)
+    check("그 변화가 적혀 있으면 그 뒤 변화 없는 12/14 까지 간다", g3["last"] == "20261214")
+    c0.execute("DELETE FROM daily_ohlcv WHERE ticker='000003' AND date='20261214'"); c0.commit()                  # 12/14 에 한 종목이 사라짐(안 적힘)
+    g4 = dh.uni_branch(c0, {"last": "20261211", "n_last": 1, "n_hist": [1]}, cal_g)
+    check("종목이 사라진 날도 '적을 변화가 있는 날' → 그 앞에서 멈춘다", g4["last"] == "20261211")
+    check("행이 하나도 없으면(자료 없음) 손대지 않는다", dh.uni_branch(c0, {"last": None, "n_last": None, "n_hist": []}, cal_g) == {"last": None, "n_last": None, "n_hist": []})
+    check("달력이 비었거나 연결이 이상해도 종전 값(예외 없음)", dh.uni_branch(c0, dict(hg), []) == hg and dh.uni_branch(None, dict(hg), cal_g) == hg)
+    c0.close()
+if os.path.exists(dh.OHLCV_DB):
+    rows_u, ref_u, _ = dh.run()
+    un = {r["key"]: r for r in rows_u}.get("uni_events", {})
+    print(f"   현재(실 DB): 상장 변화 마지막 {un.get('last')} · 지연 {un.get('lag')} · {un.get('status')}")
+
 print("[D] telegram_lines 예외 없음")
 check("목록 반환", isinstance(dh.telegram_lines(), list))
 

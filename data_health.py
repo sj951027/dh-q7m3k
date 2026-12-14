@@ -193,6 +193,33 @@ def earn_branch(hist, last_end):
     return hist
 
 
+def uni_branch(con, hist, cal):
+    """[2026-12-14] 상장 변화의 '마지막 날' — 변화가 없던 날은 행이 없는 것이 정상이다(실적 증분과 같은 종류의 구멍을 미리 막음).
+    `universe_events` 는 본 시세 표의 '전 거래일 대비 차이'(사라짐·재등장·거래정지·재개·신규)를 적는 표다(`universe_events.diff_one`).
+    그래서 행이 있는 마지막 날 뒤의 거래일마다 **같은 계산을 읽기 전용으로 해 보고, 적을 변화가 하나도 없던 날은 '거기까지 끝난 날'로 친다**.
+    적을 변화가 있었는데 행이 없는 날을 만나면 거기서 멈춘다(수집이 멈춘 것 — 종전대로 뒤처짐으로 잡힌다).
+    cal = 거래일 오름차순. 행이 하나도 없으면(자료 없음) 손대지 않는다. 실패하면 종전 값(예외 없음). 건너뛴 날의 건수는 0."""
+    try:
+        from universe_events import diff_one
+        last = (hist or {}).get("last")
+        days = sorted(str(d) for d in (cal or []))
+        if not last or len(days) < 2:
+            return hist
+        adv = str(last)
+        for p, d in zip(days[:-1], days[1:]):
+            if d <= adv:
+                continue
+            if diff_one(con, p, d):
+                break
+            adv = d
+        if adv != str(last):
+            prev = ([hist["n_last"]] if hist.get("n_last") is not None else []) + list(hist.get("n_hist") or [])
+            return {"last": adv, "n_last": 0, "n_hist": prev[:HIST_DAYS]}
+    except Exception:
+        pass
+    return hist
+
+
 def collect(ohlcv_db=OHLCV_DB, history_db=HISTORY_DB, earnings_db=EARNINGS_DB, asof=None):
     """갈래별 {last, n_last, n_hist} 와 기준일·거래일 달력. asof='YYYYMMDD_HHMM' 이면 fetched_at 이 있는 표는 그 시점으로 되감고,
     시세 본표·지수·run 은 날짜 ≤ asof 날짜로 자른다(본표 fetched_at 은 재수집 때 덮어써져 되감기에 못 쓴다). 실패한 갈래는 비워 둔다."""
@@ -238,6 +265,7 @@ def collect(ohlcv_db=OHLCV_DB, history_db=HISTORY_DB, earnings_db=EARNINGS_DB, a
                                      vp)
             out["dart"] = _hist(con, f"SELECT rcept_dt, COUNT(*) FROM dart_events WHERE rcept_dt >= ?{' AND rcept_dt <= ?' if asof_d else ''} GROUP BY rcept_dt ORDER BY rcept_dt DESC", vp)
             out["uni_events"] = _hist(con, f"SELECT date, COUNT(*) FROM universe_events WHERE date >= ?{vd} GROUP BY date ORDER BY date DESC", vp)
+            out["uni_events"] = uni_branch(con, out["uni_events"], cal)   # [2026-12-14] 변화가 없던 날은 정상(같은 계산으로 확인)
         finally:
             con.close()
     except Exception:
