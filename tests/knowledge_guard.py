@@ -154,7 +154,9 @@ def last_tidy():
 def tidy_backlog(since):
     """정리 후보(누락 확정 아님): 파일명 날짜 > 마지막 정리 날짜이고 세 장 본문에 그 파일 stem 이 없는 연구·판정 파일 + 그 뒤 worklog 파일 수."""
     k = "".join((REPO / s).read_text(encoding="utf-8") for s in SHEETS)
-    for p in sorted((REPO / "decisions").glob("*.md")) + [REPO / "knowledge" / "closed.md"]:  # [2026-12-12 D71] 주제 파일·닫은 축 파일로 내린 줄이 가리키는 기록도 '참조 있음'으로 센다
+    # [2026-12-14] 결론의 정본 칸은 11/21 부터 카드에 있다 — 카드·함정 주제 파일·약속·결정 대기·결정 이력이 가리키는 기록도 '참조 있음'(12/14 후보 16건이 전부 이 경우였다)
+    extra = sorted((REPO / "knowledge").glob("K*.md")) + sorted((REPO / "pitfalls").glob("*.md")) + [REPO / n for n in ("PROMISES.md", "DECISIONS_PENDING.md", "DECISIONS_LOG.md")]
+    for p in sorted((REPO / "decisions").glob("*.md")) + [REPO / "knowledge" / "closed.md"] + extra:  # [2026-12-12 D71] 주제 파일·닫은 축 파일로 내린 줄이 가리키는 기록도 '참조 있음'으로 센다
         if p.exists():
             k += p.read_text(encoding="utf-8")
     items = []
@@ -315,7 +317,7 @@ def start(payload, readonly=False):
     if since:
         age = (dt.date.today() - since).days
         items, wl = tidy_backlog(since)
-        lines.append(f"마지막 정리 {since} ({age}일 전) · 그 뒤 worklog 파일 {len(wl)}건 · 정리 날짜 뒤 파일명 기준·세 장에 명시 참조 없는 후보 {len(items)}건(누락 확정 아님)" + (": " + ", ".join(items[:8]) + (" …" if len(items) > 8 else "") if items else ""))
+        lines.append(f"마지막 정리 {since} ({age}일 전) · 그 뒤 worklog 파일 {len(wl)}건 · 정리 날짜 뒤 파일명 기준·지식 층(세 장·카드·주제 파일·약속·대기·결정 이력)에 명시 참조 없는 후보 {len(items)}건(누락 확정 아님)" + (": " + ", ".join(items[:8]) + (" …" if len(items) > 8 else "") if items else ""))
         if age >= TIDY_DAYS or len(wl) >= TIDY_LOGS:
             lines.append("→ 정리 주기가 됐습니다(CLAUDE.md 마무리 8). 이번 요청이 문서 수정을 허용하고 배치 시간 밖이면, 현재 요청을 방해하지 않는 시점에 바뀐 기록과 연결된 지식 행을 대조·압축하세요. 읽기 전용 요청·긴급 작업엔 미룹니다. 완료한 범위와 남긴 범위를 worklog 에 적고, 전체를 마쳤을 때만 '마지막 정리' 날짜를 갱신합니다. 새 결정·판정·등록은 하지 않습니다.")
     lines.extend(todo_lines())
