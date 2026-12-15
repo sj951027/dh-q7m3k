@@ -7,7 +7,8 @@
 계약:
   A. fill_marcap: 멀쩡한 시총은 그대로 · 빈 것만 목록 종가×주식수 → ohlcv.db 최신 종가(본 표 우선, 보충표 포함) → 못 채우면 None.
      빈 것이 있었으면 그날 표식 파일에 단계별로 적는다.
-  B. 스크리너 proxy: 시총이 멀쩡하면 종전과 같은 목록(0-diff) · 비어도 같은 목록 · 다 못 채우면 내장 목록.
+  B. 스크리너 proxy: 시총이 멀쩡하면 종전과 같은 목록(0-diff) · 비어도 같은 목록 · 다 못 채우거나 목록이 404 면
+     저장해 둔 대형 목록(최근 run)의 주식수×최신 종가(2026-12-15) → 그것도 없으면 내장 목록.
   C. 대형: 목록의 시총이 비어도 채워진다 · 유효 종목이 적재 개수 미만이면 적재하지 않고 종료코드 1.
   D. KIS 토큰: 접속 실패는 기다렸다 다시(정해진 횟수) · 다 실패하면 예외 · 서버가 답한 경우(1분 제한 포함)는 종전 그대로.
   E. 텔레그램: 다 채운 날은 ⚠️ 없는 안내 한 줄 · 못 채운 것이 있으면 ⚠️.
@@ -94,6 +95,7 @@ def old_pick(df):                      # 고치기 전 논리(시총 큰 순서)
 
 
 LC.OHLCV_DB = db
+LC.HISTORY_DB = os.path.join(tmp, "none.db")      # 운영 history.db 를 읽지 않게
 good, log = pick(base)
 check("B1 시총이 멀쩡하면 종전과 같은 목록(0-diff) · 경고 없음", good == old_pick(base) and "비어 있음" not in log, (good[:3], log))
 blank = base.assign(Marcap=NAN)
@@ -103,7 +105,39 @@ check("B3 로그에 비어 있음 줄", "시총 칸 30/30개 비어 있음" in l
 zero = base.assign(Marcap=0)
 check("B4 시총이 전부 0 이어도 같은 목록", pick(zero)[0] == good)
 none, log = pick(base.assign(Marcap=NAN, Close=NAN, Stocks=NAN))
-check("B5 다 못 채우면 내장 목록", none == cfg["proxy_fallback"][:N], none[:3])
+check("B5 다 못 채우고 저장해 둔 대형 목록도 없으면 내장 목록", none == cfg["proxy_fallback"][:N] and "내장 리스트 사용" in log, (none[:3], log))
+
+# [2026-12-15] 상장목록이 404 인 날: 저장해 둔 대형 목록(최근 run) 주식수 × 최신 종가로 상위를 뽑는다
+hdb = os.path.join(tmp, "history.db")
+con = sqlite3.connect(hdb)
+con.execute("CREATE TABLE large_universe (run_id TEXT, ticker TEXT, name TEXT, marcap REAL, stocks REAL, market TEXT)")
+U = [(f"{300000 + i * 10:06d}", f"회사{i:02d}", 1000.0 + i, 10.0, "kospi") for i in range(15)]
+U += [("000010", "가나", 1.0, 50.0, "kospi"),        # 종가 100 × 50주 = 5,000 → 저장된 시총(1)이 아니라 다시 계산한 값으로 1위
+      ("000030", "다라", 1.0, 60.0, "kospi"),        # 보충표 종가 70 × 60주 = 4,200 → 2위
+      ("300005", "우선주", 9e9, 10.0, "kospi"), ("300990", "무슨금융", 9e9, 10.0, "kospi"), ("400000", "코스닥사", 9e9, 10.0, "kosdaq")]
+con.executemany("INSERT INTO large_universe VALUES ('20261204',?,?,?,?,?)", U)
+con.execute("INSERT INTO large_universe VALUES ('20261203','500000','옛날것',9e9,10,'kospi')")
+con.commit(); con.close()
+
+
+def down():
+    def boom(_m):
+        raise RuntimeError("HTTP Error 404: Not Found")
+    S.fdr = types.SimpleNamespace(StockListing=boom)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        r = S._get_foreign_flow_proxy_tickers(cfg, limit=N)
+    return r, buf.getvalue()
+
+
+check("B6 404 이고 대형 목록도 없으면 내장 목록", down()[0] == cfg["proxy_fallback"][:N])
+LC.HISTORY_DB = hdb
+got, log = down()
+check("B7 404 면 저장해 둔 대형 목록으로 — 최신 종가×주식수 순(본 표·보충표)", [t for t, _ in got[:2]] == ["000010", "000030"] and len(got) == N, got)
+check("B8 최근 run 만 · 우선주·금융·다른 시장은 빠진다", not {"500000", "300005", "300990", "400000"} & {t for t, _ in got}, got)
+check("B9 종가가 없는 종목은 저장된 시총 순", [t for t, _ in got[2:4]] == ["300140", "300130"], got)
+check("B10 로그에 어느 목록인지", "저장해 둔 대형 목록(20261204)" in log and "내장 리스트" not in log, log)
+check("B11 목록이 정상인 날은 이 길을 안 탄다(0-diff)", pick(base) == (good, pick(base)[1]) and "예비 구성" not in pick(base)[1])
 
 print("── C. 대형 유니버스")
 import large_universe as LU  # noqa: E402

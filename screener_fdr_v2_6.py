@@ -250,8 +250,44 @@ def is_financial_or_reit(ticker, name, exclude_spac=False):
     return False
 
 
+def _saved_top_tickers(cfg, limit=10):
+    """상장목록을 못 받은 날의 시총 상위 — history.db 의 가장 최근 대형 목록(large_universe · 상위 500) 주식수 × ohlcv.db 최신 종가.
+    [2026-12-15] 내장 목록은 낡아(실제 상위 10 과 5개만 겹침 · 합병으로 사라진 종목 포함) 그날 코스닥 외인 점수가 0 이어야 할 것이 +1 이 됐다.
+      예비 캐시(listing_cache)가 아니라 이 표를 쓰는 까닭: 캐시는 마지막으로 저장한 단계에 따라 코스닥 글로벌 종목이 빠질 수 있다.
+    걸러내는 조건은 평소 길과 같다. 읽기 전용. 실패하거나 모자라면 빈 목록(→ 내장 목록)."""
+    try:
+        import sqlite3
+        import listing_cache
+        p = os.path.abspath(listing_cache.HISTORY_DB).replace("\\", "/")
+        con = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+        try:
+            rid = con.execute("SELECT MAX(run_id) FROM large_universe").fetchone()[0]
+            saved = con.execute("SELECT ticker, name, marcap, stocks FROM large_universe WHERE run_id=? AND market=?",
+                                (rid, cfg['listing'].lower())).fetchall()
+        finally:
+            con.close()
+        px = listing_cache.latest_close_shares()
+        rows = []
+        for code, name, marcap, stocks in saved:
+            code = str(code).zfill(6)
+            if not code.endswith('0') or is_financial_or_reit(code, name, cfg['exclude_spac']):
+                continue
+            close, st = listing_cache._pos(px.get(code, (None, None))[0]), listing_cache._pos(stocks)
+            m = close * st if close and st else listing_cache._pos(marcap)
+            if m:
+                rows.append((m, code, str(name)))
+        rows.sort(reverse=True)
+        picked = [(code, name) for _, code, name in rows[:limit]]
+        if len(picked) >= max(5, limit // 2):
+            print(f"   • 외인 proxy 예비 구성: 저장해 둔 대형 목록({rid}) 시총 상위 {len(picked)}개")
+            return picked
+    except Exception as e:
+        print(f"   ⚠️  외인 proxy 예비 구성 실패: {str(e)[:80]}")
+    return []
+
+
 def _get_foreign_flow_proxy_tickers(cfg, limit=10):
-    """시총 상위 proxy를 동적으로 구성하고, 실패하면 내장 리스트를 사용."""
+    """시총 상위 proxy를 동적으로 구성하고, 실패하면 저장해 둔 대형 목록 → 내장 리스트 순으로 대신한다."""
     try:
         listing = fdr.StockListing(cfg['listing'])
         if listing is None or len(listing) == 0:
@@ -301,8 +337,12 @@ def _get_foreign_flow_proxy_tickers(cfg, limit=10):
             print(f"   • 외인 proxy 동적 구성: 시총 상위 {len(picked)}개")
             return picked
     except Exception as e:
-        print(f"   ⚠️  외인 proxy 동적 구성 실패: {str(e)[:80]} → 내장 리스트 사용")
+        print(f"   ⚠️  외인 proxy 동적 구성 실패: {str(e)[:80]}")
 
+    saved = _saved_top_tickers(cfg, limit)
+    if saved:
+        return saved
+    print("   ⚠️  외인 proxy: 내장 리스트 사용")
     return cfg['proxy_fallback'][:limit]
 
 
