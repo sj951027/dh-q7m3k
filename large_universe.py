@@ -64,6 +64,25 @@ HOLDING_KEYWORDS = ['지주', '홀딩스']   # 설계 §5: 지주/물적분할 �
 # ============================================================
 # 수집 (네트워크 — 사용자 PC에서만 동작)
 # ============================================================
+def _fallback_closes(db_path):
+    """예비 경로용 종가 — ({ticker: 종가}, 기준일). 기준일 = 본 표 최신일. 읽기 전용.
+    [2026-12-15] 본 표에 없는 종목(코스닥 글로벌·신규코드 등)은 보충표의 '같은 날' 종가로 채운다.
+      12/15 실측: 본 표만 읽어 상위 500 중 52종목의 종가가 비고 시총이 전날 값으로 남아 300위 안 1종목이 바뀌었다.
+      겹치면 본 표가 이긴다. 보충표가 없거나 그날 행이 없으면 종전과 같다(캐시 시총 유지)."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        last = con.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]
+        px = dict(con.execute("SELECT ticker, close FROM daily_ohlcv WHERE date=?", (last,)))
+        try:
+            for t, c in con.execute("SELECT ticker, close FROM daily_ohlcv_extra WHERE date=?", (last,)):
+                px.setdefault(t, c)
+        except sqlite3.Error as e:
+            print(f"   ⚠️ 보충표 종가 생략: {str(e)[:60]}")
+        return px, last
+    finally:
+        con.close()
+
+
 def fetch_listing():
     """KOSPI + KOSDAQ StockListing을 합쳐 반환. Marcap 없으면 즉시 실패(거래대금 폴백 금지)."""
     import FinanceDataReader as fdr   # 지연 import — 오프라인 검증에서 이 함수만 안 쓰면 됨
@@ -86,10 +105,7 @@ def fetch_listing():
             #   → ohlcv.db 최신 종가 × 캐시 주식수로 '그날' 시총을 다시 계산(PIT 원칙). 종가 없으면 캐시값 유지.
             px = {}
             try:
-                _oc = sqlite3.connect(f"file:{Path(__file__).resolve().parent / '..' / 'dh-q7m3k-data' / 'ohlcv.db'}?mode=ro", uri=True)
-                _last = _oc.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]
-                px = {t: c for t, c in _oc.execute("SELECT ticker, close FROM daily_ohlcv WHERE date=?", (_last,))}
-                _oc.close()
+                px, _last = _fallback_closes(Path(__file__).resolve().parent / '..' / 'dh-q7m3k-data' / 'ohlcv.db')
                 print(f"   ⚠️ StockListing 실패({str(e)[:60]}) → [예비] listing_cache({at}) {len(rows)}개 · 시총은 {_last} 종가×주식수로 재계산")
             except Exception as _e2:
                 print(f"   ⚠️ StockListing 실패({str(e)[:60]}) → [예비] listing_cache({at}) {len(rows)}개 · 종가 조회 실패({_e2}) — 캐시 시총 사용")
