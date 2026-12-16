@@ -1,7 +1,15 @@
 {
-  "generated_at": "2026-12-15 20:34 KST",
+  "generated_at": "2026-12-16 20:33 KST",
   "runs": {
     "kospi": [
+      {
+        "run_id": "20261216",
+        "market_regime": "약세",
+        "regime_score": -16,
+        "usdkrw": 1354.77,
+        "foreign_5d": -56417.0,
+        "stage1_count": 728
+      },
       {
         "run_id": "20261215",
         "market_regime": "약세",
@@ -233,17 +241,17 @@
         "usdkrw": 1342.98,
         "foreign_5d": -77795.0,
         "stage1_count": 726
-      },
-      {
-        "run_id": "20261104",
-        "market_regime": "약세",
-        "regime_score": -13,
-        "usdkrw": 1338.68,
-        "foreign_5d": -44861.0,
-        "stage1_count": 728
       }
     ],
     "kosdaq": [
+      {
+        "run_id": "20261216",
+        "market_regime": "반등",
+        "regime_score": -4,
+        "usdkrw": 1354.85,
+        "foreign_5d": 662.0,
+        "stage1_count": 1624
+      },
       {
         "run_id": "20261215",
         "market_regime": "반등",
@@ -475,14 +483,6 @@
         "usdkrw": 1343.38,
         "foreign_5d": -1078.0,
         "stage1_count": 1603
-      },
-      {
-        "run_id": "20261104",
-        "market_regime": "약세",
-        "regime_score": -7,
-        "usdkrw": 1339.02,
-        "foreign_5d": -857.0,
-        "stage1_count": 1609
       }
     ]
   },
@@ -490,49 +490,40 @@
     "kospi": {
       "top": [
         {
-          "ticker": "049800",
-          "name": "우진플라임",
-          "sector": "기계·장비",
-          "final_score_v3": 83.1,
-          "grade": "B",
-          "bucket": "WAIT",
-          "q_basis": "3개월"
-        },
-        {
           "ticker": "016800",
           "name": "퍼시스",
           "sector": "가구",
-          "final_score_v3": 74.7,
+          "final_score_v3": 60.2,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "123690",
-          "name": "한국화장품",
-          "sector": "도매",
-          "final_score_v3": 48.8,
+          "ticker": "039130",
+          "name": "하나투어",
+          "sector": "사업지원",
+          "final_score_v3": 41.2,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "002350",
-          "name": "넥센타이어",
-          "sector": "고무·플라스틱",
-          "final_score_v3": 35.2,
+          "ticker": "034120",
+          "name": "SBS",
+          "sector": "방송",
+          "final_score_v3": 36.9,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         }
       ],
       "meta": {
-        "run_id": "20261215",
+        "run_id": "20261216",
         "market_regime": "약세",
-        "regime_score": -14,
-        "usdkrw": 1339.64,
-        "foreign_5d": -58290.0,
-        "stage1_count": 730
+        "regime_score": -16,
+        "usdkrw": 1354.77,
+        "foreign_5d": -56417.0,
+        "stage1_count": 728
       },
       "ranked_by": "v3"
     },
@@ -542,7 +533,25 @@
           "ticker": "071200",
           "name": "인피니트헬스케어",
           "sector": "출판·SW",
-          "final_score_v3": 63.9,
+          "final_score_v3": 70.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "471820",
+          "name": "셀로맥스사이언스",
+          "sector": "식료품",
+          "final_score_v3": 67.5,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "419120",
+          "name": "산돌",
+          "sector": "출판·SW",
+          "final_score_v3": 61.6,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
@@ -551,37 +560,46 @@
           "ticker": "146320",
           "name": "비씨엔씨",
           "sector": "반도체·전자부품",
-          "final_score_v3": 41.2,
+          "final_score_v3": 47.1,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "007530",
-          "name": "와이엠",
-          "sector": "금속가공",
-          "final_score_v3": 28.7,
+          "ticker": "050860",
+          "name": "아세아텍",
+          "sector": "기계·장비",
+          "final_score_v3": 41.6,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         },
         {
-          "ticker": "241770",
-          "name": "메카로",
-          "sector": "반도체·전자부품",
-          "final_score_v3": 26.8,
+          "ticker": "241710",
+          "name": "코스메카코리아",
+          "sector": "화학",
+          "final_score_v3": 37.2,
+          "grade": "B",
+          "bucket": "WAIT",
+          "q_basis": "3개월"
+        },
+        {
+          "ticker": "041510",
+          "name": "에스엠",
+          "sector": "미디어·엔터",
+          "final_score_v3": 24.6,
           "grade": "B",
           "bucket": "WAIT",
           "q_basis": "3개월"
         }
       ],
       "meta": {
-        "run_id": "20261215",
+        "run_id": "20261216",
         "market_regime": "반등",
-        "regime_score": -2,
-        "usdkrw": 1339.57,
-        "foreign_5d": 1733.0,
-        "stage1_count": 1628
+        "regime_score": -4,
+        "usdkrw": 1354.85,
+        "foreign_5d": 662.0,
+        "stage1_count": 1624
       },
       "ranked_by": "v3"
     }
@@ -669,6 +687,26 @@
         "bucket": null
       },
       {
+        "name": "롯데관광개발",
+        "ticker": "032350",
+        "appearances": 97,
+        "avg_score": 81.3,
+        "max_score": 116.9,
+        "v3_score": -0.7,
+        "grade": "WATCH",
+        "bucket": "WATCH"
+      },
+      {
+        "name": "에이프로젠",
+        "ticker": "007460",
+        "appearances": 97,
+        "avg_score": 68.2,
+        "max_score": 113.4,
+        "v3_score": -999.0,
+        "grade": "EXCLUDE",
+        "bucket": "EXCLUDE"
+      },
+      {
         "name": "SG세계물산",
         "ticker": "004060",
         "appearances": 97,
@@ -679,24 +717,14 @@
         "bucket": null
       },
       {
-        "name": "롯데관광개발",
-        "ticker": "032350",
+        "name": "대동",
+        "ticker": "000490",
         "appearances": 96,
-        "avg_score": 81.6,
-        "max_score": 116.9,
-        "v3_score": -0.9,
+        "avg_score": 61.5,
+        "max_score": 109.3,
+        "v3_score": 5.5,
         "grade": "WATCH",
         "bucket": "WATCH"
-      },
-      {
-        "name": "에이프로젠",
-        "ticker": "007460",
-        "appearances": 96,
-        "avg_score": 68.1,
-        "max_score": 113.4,
-        "v3_score": -999.0,
-        "grade": "EXCLUDE",
-        "bucket": "EXCLUDE"
       },
       {
         "name": "삼영",
@@ -737,16 +765,6 @@
         "v3_score": null,
         "grade": null,
         "bucket": null
-      },
-      {
-        "name": "대동",
-        "ticker": "000490",
-        "appearances": 95,
-        "avg_score": 61.6,
-        "max_score": 109.3,
-        "v3_score": 5.5,
-        "grade": "WATCH",
-        "bucket": "WATCH"
       },
       {
         "name": "아이에스동서",
@@ -793,10 +811,10 @@
       {
         "name": "하이텍팜",
         "ticker": "106190",
-        "appearances": 121,
-        "avg_score": 81.9,
+        "appearances": 122,
+        "avg_score": 81.6,
         "max_score": 126.4,
-        "v3_score": 38.5,
+        "v3_score": 25.5,
         "grade": "B",
         "bucket": "OBSERVE"
       },
@@ -813,7 +831,7 @@
       {
         "name": "에스프리즘",
         "ticker": "288620",
-        "appearances": 106,
+        "appearances": 107,
         "avg_score": 73.5,
         "max_score": 107.0,
         "v3_score": -999.0,
@@ -891,6 +909,16 @@
         "bucket": null
       },
       {
+        "name": "아이엠비디엑스",
+        "ticker": "461030",
+        "appearances": 102,
+        "avg_score": 73.5,
+        "max_score": 94.2,
+        "v3_score": -999.0,
+        "grade": "EXCLUDE",
+        "bucket": "EXCLUDE"
+      },
+      {
         "name": "뉴엔AI",
         "ticker": "463020",
         "appearances": 101,
@@ -931,16 +959,6 @@
         "bucket": null
       },
       {
-        "name": "아이엠비디엑스",
-        "ticker": "461030",
-        "appearances": 101,
-        "avg_score": 73.7,
-        "max_score": 94.2,
-        "v3_score": -999.0,
-        "grade": "EXCLUDE",
-        "bucket": "EXCLUDE"
-      },
-      {
         "name": "파트론",
         "ticker": "091700",
         "appearances": 101,
@@ -951,6 +969,16 @@
         "bucket": null
       },
       {
+        "name": "중앙에너비스",
+        "ticker": "000440",
+        "appearances": 101,
+        "avg_score": 73.0,
+        "max_score": 93.7,
+        "v3_score": 38.0,
+        "grade": "B",
+        "bucket": "OBSERVE"
+      },
+      {
         "name": "엔바이오니아",
         "ticker": "317870",
         "appearances": 100,
@@ -959,16 +987,6 @@
         "v3_score": null,
         "grade": null,
         "bucket": null
-      },
-      {
-        "name": "중앙에너비스",
-        "ticker": "000440",
-        "appearances": 100,
-        "avg_score": 72.9,
-        "max_score": 93.7,
-        "v3_score": 32.0,
-        "grade": "B",
-        "bucket": "OBSERVE"
       },
       {
         "name": "새빗켐",
@@ -994,11 +1012,6 @@
   },
   "regime_history": {
     "kospi": [
-      {
-        "run_id": "20261104",
-        "regime_score": -13,
-        "market_regime": "약세"
-      },
       {
         "run_id": "20261105",
         "regime_score": -14,
@@ -1143,14 +1156,14 @@
         "run_id": "20261215",
         "regime_score": -14,
         "market_regime": "약세"
+      },
+      {
+        "run_id": "20261216",
+        "regime_score": -16,
+        "market_regime": "약세"
       }
     ],
     "kosdaq": [
-      {
-        "run_id": "20261104",
-        "regime_score": -7,
-        "market_regime": "약세"
-      },
       {
         "run_id": "20261105",
         "regime_score": -8,
@@ -1295,25 +1308,30 @@
         "run_id": "20261215",
         "regime_score": -2,
         "market_regime": "반등"
+      },
+      {
+        "run_id": "20261216",
+        "regime_score": -4,
+        "market_regime": "반등"
       }
     ]
   },
   "regime_ad": {
     "kospi": {
-      "date": "20261215",
-      "r20_pct": 0.8,
-      "cell": "C",
-      "label": "강세",
-      "days": 2,
-      "pos10": 5.7
+      "date": "20261216",
+      "r20_pct": -0.5,
+      "cell": "B",
+      "label": "약세",
+      "days": 1,
+      "pos10": 6.6
     },
     "kosdaq": {
-      "date": "20261215",
-      "r20_pct": 13.9,
+      "date": "20261216",
+      "r20_pct": 10.5,
       "cell": "D",
       "label": "급등 뒤",
-      "days": 2,
-      "pos10": 0.4
+      "days": 3,
+      "pos10": 0.6
     }
   }
 }
