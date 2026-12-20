@@ -720,8 +720,36 @@ FIN_GAP_WARN = 0.05
 FIN_GAP_MIN_N = 30
 
 
-def _fin_gap_lines(now, prev=None):
-    """{시장: (종목 수, 재무 결손 수)} → 경고 줄 리스트. 순수 함수(테스트: tests/test_fin_gap_warning.py). 표시 전용."""
+def _fin_gap_why(g, c):
+    """[2026-12-20 D76] 결손 g 건 가운데 DART 연결 실패 c 건(None = 못 가름) → 경고 줄의 뒷부분. 표시 전용.
+    왜: 12/15 KOSPI 3/55 가 "DART 연결 실패 추정"으로 나갔는데 실제로는 세 종목 모두 DART 에 자료가 없는 것이었다(연결 실패 0).
+    '백필이 다음날 채움'은 연결 실패가 있을 때만 — 자료가 없는 종목은 백필이 못 채운다."""
+    froze = "재무 빈 채 점수 동결(품질점수 −2)"
+    if c is None:
+        return f"원인 미확인(DART 연결 실패 또는 자료 없음) · {froze}"
+    c = max(0, min(int(c), int(g)))
+    if c == 0:
+        return f"DART 에 자료 없음 {g}(연결 실패 0) · {froze}"
+    if c == g:
+        return f"DART 연결 실패 {g} · {froze} · 백필이 다음날 채움"
+    return f"DART 연결 실패 {c} · 자료 없음 {g - c} · {froze} · 연결 실패분은 백필이 다음날 채움"
+
+
+def _fin_gap_conn(con, run_id):
+    """[2026-12-20 D76] {시장: 재무 결손 행 가운데 DART 연결 실패 수} — stage3 의 2차 시도와 같은 기준(메시지 칸에 REQUEST_ERROR).
+    칸이 없거나 조회가 실패하면 None(못 가름 — 경고 줄은 '원인 미확인'으로 나간다). 읽기 전용."""
+    try:
+        q = ("SELECT LOWER(market), SUM(CASE WHEN (COALESCE(dart_annual_message,'') || COALESCE(dart_q_message,'') || "
+             "COALESCE(dart_ocf_message,'')) LIKE '%REQUEST_ERROR%' THEN 1 ELSE 0 END) "
+             "FROM stage3_final WHERE run_id=? AND ocf_pattern='데이터없음' GROUP BY LOWER(market)")
+        return {m: int(c or 0) for m, c in con.execute(q, (str(run_id),)).fetchall()}
+    except Exception:
+        return None
+
+
+def _fin_gap_lines(now, prev=None, conn=None):
+    """{시장: (종목 수, 재무 결손 수)} → 경고 줄 리스트. 순수 함수(테스트: tests/test_fin_gap_warning.py). 표시 전용.
+    conn = {시장: 그 가운데 DART 연결 실패 수}(_fin_gap_conn) — None 이면 원인을 가르지 않는다. 경고가 뜨는 기준에는 쓰지 않는다."""
     out = []
     for mkt in sorted(now or {}):
         try:
@@ -731,8 +759,8 @@ def _fin_gap_lines(now, prev=None):
                 continue
             p = (prev or {}).get(mkt)
             was = f", 전일 {int(p[1] or 0) / int(p[0]):.0%}" if p and p[0] else ""
-            out.append(f"⚠️ 재무 결손 {str(mkt).upper()} {g}/{n} ({g / n:.0%}{was}) — DART 연결 실패 추정 · "
-                       f"그 종목은 재무 빈 채 점수 동결(품질점수 −2) · 백필이 다음날 채움")
+            c = None if conn is None else conn.get(mkt, 0)      # 그 시장에 연결 실패 행이 없으면 0
+            out.append(f"⚠️ 재무 결손 {str(mkt).upper()} {g}/{n} ({g / n:.0%}{was}) — {_fin_gap_why(g, c)}")
         except Exception:
             continue
     return out
@@ -759,6 +787,7 @@ def _input_coverage_warnings():
                  f"FROM stage3_final WHERE run_id IN ({','.join('?' * len(ids))}) GROUP BY run_id, LOWER(market)")
             for rid, mkt, n, g in con.execute(q, ids).fetchall():
                 by_mkt.setdefault(str(rid), {})[mkt] = (n, g)
+        conn = _fin_gap_conn(con, rows[0][0]) if rows else None      # [2026-12-20 D76] 연결 실패 / 자료 없음 가르기(문구만)
         con.close()
         if len(rows) == 2 and rows[0][1] and rows[1][1]:
             (r1, n1, s1, g1), (r0, n0, s0, g0) = rows
@@ -766,7 +795,7 @@ def _input_coverage_warnings():
             if sup0 > 0 and sup1 < 0.5 * sup0:
                 out.append(f"⚠️ 수급 확보 급감 {sup1:.0%} (전일 {sup0:.0%}) — v30 수급 성분 영향, lv_b 무관 · 로그의 'KIS daily_flows' 줄 확인")
         if rows:
-            out += _fin_gap_lines(by_mkt.get(str(rows[0][0])), by_mkt.get(str(rows[1][0])) if len(rows) > 1 else None)
+            out += _fin_gap_lines(by_mkt.get(str(rows[0][0])), by_mkt.get(str(rows[1][0])) if len(rows) > 1 else None, conn)
     except Exception:
         pass
     return out

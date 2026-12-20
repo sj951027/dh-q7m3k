@@ -7,6 +7,7 @@
   C. 전일도 나빴던 '연속 결손일'에도 울린다(종전 '전일의 2배' 조건 없음).
   D. 시장별 종목 수가 FIN_GAP_MIN_N 미만이면 판단하지 않는다. 입력이 비거나 깨져도 예외 없음.
   E. 경고 줄은 ⚠️ 로 시작한다 → build_message 첫 줄이 '확인 필요'가 된다.
+  F. [2026-12-20 D76] 문구는 '연결 실패'와 '자료 없음'을 가른다 — 경고가 뜨는 기준은 그대로(가르는 재료가 있든 없든 같은 날 같은 줄 수).
 실행: python tests/test_fin_gap_warning.py
 """
 import sys
@@ -55,6 +56,33 @@ check("전일 정보 없음 → '전일' 표기 생략", "전일" not in F({"kos
 check("빈 입력·None", F({}) == [] and F(None) == [] and F({"kosdaq": (300, 60)}, None) != [])
 check("깨진 값은 건너뛴다(예외 없음)", F({"kosdaq": (None, None), "kospi": ("x", 1)}) == [])
 check("결손 수 None 은 0 으로", F({"kosdaq": (300, None)}) == [])
+
+print("F. 연결 실패 / 자료 없음 가르기(D76)")
+now = {"kospi": (55, 3), "kosdaq": (300, 60)}
+r0 = F(now)
+check("가르는 재료가 없으면 '원인 미확인'", len(r0) == 2 and all("원인 미확인" in x for x in r0))
+r = F(now, None, {"kosdaq": 60})                       # kospi 는 연결 실패 행이 없어 사전에 없다 → 0
+check("12/15 사례(KOSPI 3/55 · 연결 실패 0) → '자료 없음 3(연결 실패 0)'", "KOSPI 3/55" in r[1] and "DART 에 자료 없음 3(연결 실패 0)" in r[1])
+check("  자료 없음뿐이면 '백필이 채움'을 적지 않는다", "백필" not in r[1] and "연결 실패 추정" not in r[1])
+check("전부 연결 실패(60/60) → '연결 실패 60' + 백필", "DART 연결 실패 60 ·" in r[0] and "백필이 다음날 채움" in r[0] and "자료 없음" not in r[0])
+r = F({"kosdaq": (300, 60)}, None, {"kosdaq": 45})
+check("섞인 날 → 둘 다 적는다", "DART 연결 실패 45 · 자료 없음 15" in r[0] and "연결 실패분은 백필이" in r[0])
+check("기준은 그대로: 재료가 있어도 줄 수가 같다", len(F(now, None, {"kosdaq": 60})) == len(r0) and F({"kosdaq": (300, 14)}, None, {"kosdaq": 14}) == [])
+check("연결 실패 수가 결손 수보다 커도 넘치지 않는다", "연결 실패 60 ·" in F({"kosdaq": (300, 60)}, None, {"kosdaq": 99})[0])
+check("모든 줄이 ⚠️ 재무 결손 으로 시작", all(x.startswith("⚠️ 재무 결손") for x in r0 + r))
+import sqlite3
+mem = sqlite3.connect(":memory:")
+mem.execute("CREATE TABLE stage3_final (run_id, market, ocf_pattern, dart_annual_message, dart_q_message, dart_ocf_message)")
+mem.executemany("INSERT INTO stage3_final VALUES (?,?,?,?,?,?)", [
+    ("R", "KOSDAQ", "데이터없음", "2024 OFS: REQUEST_ERROR after 3 retries", None, None),
+    ("R", "KOSDAQ", "데이터없음", "2024 OFS: 013 조회된 데이타가 없습니다.", "REQUEST_ERROR x", None),
+    ("R", "KOSDAQ", "데이터없음", "2024 OFS: 013 조회된 데이타가 없습니다.", None, None),
+    ("R", "KOSPI", "데이터없음", "2024 OFS: 013 조회된 데이타가 없습니다.", None, None),
+    ("R", "KOSPI", "정상", "REQUEST_ERROR 이지만 결손 행이 아님", None, None),
+    ("Q", "KOSDAQ", "데이터없음", "REQUEST_ERROR 다른 run", None, None)])
+check("연결 실패 세기: 그 run 의 결손 행만 · 세 메시지 칸 어디든", nt._fin_gap_conn(mem, "R") == {"kosdaq": 2, "kospi": 0})
+bad = sqlite3.connect(":memory:"); bad.execute("CREATE TABLE stage3_final (run_id, market, ocf_pattern)")
+check("메시지 칸이 없으면 None(못 가름) — 예외 없음", nt._fin_gap_conn(bad, "R") is None)
 
 print(("\n❌ 실패 %d건" % fails) if fails else "\n✅ test_fin_gap_warning 통과")
 sys.exit(1 if fails else 0)
