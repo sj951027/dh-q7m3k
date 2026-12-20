@@ -96,24 +96,69 @@ def latest_date(con, ticker):
     return r[0] if r else None
 
 
-def upsert(con, code, market, shares, df, fetched_at):
+def _ymd(idx):
+    return idx.strftime("%Y%m%d") if hasattr(idx, "strftime") else str(idx).replace("-", "")[:8]
+
+
+def adjustment_detected(con, code, df, tol=None):
+    """[2026-12-21 이슈 #7] 본 표의 U.adjustment_detected 와 같은 검사를 보충표에 — 재확인 창의 겹치는 날짜에서
+    보충표 종가와 새 종가가 tol(본 표와 같은 U.ADJ_TOL) 넘게 어긋나면 True(수정주가 재조정: 감자·분할·병합)."""
+    tol = U.ADJ_TOL if tol is None else tol
+    try:
+        dates = [_ymd(idx) for idx in df.index]
+        if not dates:
+            return False
+        old = dict(con.execute(f"SELECT date, close FROM {TABLE} WHERE ticker=? AND date BETWEEN ? AND ?",
+                               (code, min(dates), max(dates))).fetchall())
+        for idx, r in df.iterrows():
+            c_old = old.get(_ymd(idx)); c_new = U._safe_int(r.get("Close"))
+            if c_old and c_new and abs(c_new / c_old - 1.0) > tol:
+                return True
+    except Exception:
+        return False
+    return False
+
+
+def shares_map(con, code):
+    """보충표에 이미 있는 날짜별 주식수 — 전 기간을 다시 받을 때 그 날짜의 값을 그대로 둔다(본 표 shares_map 대응)."""
+    return dict(con.execute(f"SELECT date, shares FROM {TABLE} WHERE ticker=?", (code,)).fetchall())
+
+
+def full_start_for(con, code, global_start):
+    """전 기간 재적재 시작일: 보충표의 가장 오래된 날짜와 백필 기준일 중 더 이른 쪽(옛 배수 행이 남지 않게)."""
+    r = con.execute(f"SELECT MIN(date) FROM {TABLE} WHERE ticker=?", (code,)).fetchone()
+    first = r[0] if r and r[0] else None
+    return min(f"{first[:4]}-{first[4:6]}-{first[6:]}", global_start) if first else global_start
+
+
+def upsert(con, code, market, shares, df, fetched_at, shares_by_date=None):
+    """shares_by_date: {YYYYMMDD: shares} — 전 기간 재적재 때 기존 날짜의 주식수를 보존(없으면 종전과 같다)."""
     rows = []
     for idx, r in df.iterrows():
-        d = idx.strftime("%Y%m%d") if hasattr(idx, "strftime") else str(idx).replace("-", "")[:8]
+        d = _ymd(idx)
         vol = U._safe_int(r.get("Volume"))
         rows.append((code, d, U._safe_int(r.get("Open")), U._safe_int(r.get("High")), U._safe_int(r.get("Low")),
                      U._safe_int(r.get("Close")), vol,
                      float(r["Change"]) if "Change" in r and r["Change"] == r["Change"] else None,
-                     shares, 1 if (vol is None or vol == 0) else 0, market, fetched_at))
+                     (shares_by_date.get(d, shares) if shares_by_date else shares),
+                     1 if (vol is None or vol == 0) else 0, market, fetched_at))
     if rows:
         con.executemany(f"INSERT OR REPLACE INTO {TABLE} (ticker,date,open,high,low,close,volume,change_pct,"
                         f"shares,is_suspended,market,fetched_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     return len(rows)
 
 
-def collect(backfill=False, years=3, window=INCREMENTAL_WINDOW, db=None):
+def collect(backfill=False, years=3, window=INCREMENTAL_WINDOW, db=None, tickers=None):
+    """tickers: [2026-12-21 이슈 #7] 지정한 종목만 전 기간을 다시 받는다(보충표에 있는 종목만 · 날짜별 주식수 보존).
+    자동 감지가 못 잡는 것(이미 재확인 창 밖으로 지나간 재조정)을 손으로 고칠 때 — 사용자가 시킬 때만 돌린다."""
     con = _connect(db)
     targets, at = target_tickers(con)
+    if tickers:
+        want = {str(t).strip() for t in tickers if str(t).strip()}
+        missing = sorted(want - {t["code"] for t in targets})
+        if missing:
+            print(f"  ⚠ 보충표 대상이 아닌 종목은 건너뜀: {', '.join(missing)}")
+        targets = [t for t in targets if t["code"] in want]
     today = datetime.now()
     end = today.strftime("%Y-%m-%d")
     fetched_at = today.strftime("%Y%m%d_%H%M")
@@ -123,7 +168,10 @@ def collect(backfill=False, years=3, window=INCREMENTAL_WINDOW, db=None):
     n_ok = n_skip = n_rows = 0
     for i, t in enumerate(targets, 1):
         code, mkt = t["code"], t["market"]
-        if backfill:
+        smap = None
+        if tickers:
+            start = full_start_for(con, code, global_start)   # 지정 재적재: 전 기간
+        elif backfill:
             start = global_start
         else:
             last = latest_date(con, code)
@@ -137,7 +185,25 @@ def collect(backfill=False, years=3, window=INCREMENTAL_WINDOW, db=None):
             con.execute("INSERT INTO ohlcv_skips(ticker,reason,at_date,fetched_at) VALUES (?,?,?,?)",
                         (code, "extra:" + (df[1] if isinstance(df, tuple) else "empty"), end.replace("-", ""), fetched_at))
             continue
-        n_rows += upsert(con, code, mkt, t.get("shares"), df, fetched_at)
+        if tickers:
+            smap = shares_map(con, code)                       # 지정 재적재: 기존 날짜의 주식수 보존
+            print(f"  ♻️  {code} 지정 재적재 → 전 기간 {len(df)}행")
+        elif not backfill and adjustment_detected(con, code, df):
+            # [2026-12-21 이슈 #7] 수정주가 재조정 감지 → 전 기간을 다시 받아 옛 배수 행을 전부 교체(주식수는 날짜별 보존).
+            #   본 표(universe_ohlcv.py · 2026-09-04)와 같은 보호. 7일 창만 덮어쓰면 그 앞은 옛 배수로 남아 가짜 급등이 생긴다.
+            full = U.fetch_ohlcv(code, full_start_for(con, code, global_start), end)
+            if full is None or isinstance(full, tuple):
+                # 창만 적재하면 창 안이 새 배수로 바뀌어 다음 실행에서는 어긋남이 안 보인다(다시 감지되지 않는다)
+                #   → 이번엔 이 종목을 적재하지 않고 그대로 둔다. 다음 실행이 같은 어긋남을 다시 보고 전 기간을 받는다.
+                print(f"  ⚠️  {code} 수정주가 재조정 감지했으나 전 기간 재수집 실패 — 이번엔 적재하지 않음(다음 실행에서 다시 감지)")
+                n_skip += 1
+                con.execute("INSERT INTO ohlcv_skips(ticker,reason,at_date,fetched_at) VALUES (?,?,?,?)",
+                            (code, "extra:readjust_full_fetch_failed", end.replace("-", ""), fetched_at))
+                continue
+            else:
+                df = full; smap = shares_map(con, code)
+                print(f"  ♻️  {code} 수정주가 재조정 감지(재확인 창 종가 불일치 >{U.ADJ_TOL:.0%}) → 전 기간 {len(df)}행 재적재")
+        n_rows += upsert(con, code, mkt, t.get("shares"), df, fetched_at, shares_by_date=smap)
         n_ok += 1
         if i % 50 == 0 or i == len(targets):
             con.commit()
@@ -189,10 +255,12 @@ def main():
     ap.add_argument("--years", type=int, default=3)
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--tickers", default=None, help="쉼표로 구분한 종목만 전 기간 재적재(보충표에 있는 종목만 · 날짜별 주식수 보존)")
     a = ap.parse_args()
     if a.status:
         status(db=a.db); return 0
-    n_skip, n_targets = collect(backfill=a.backfill, years=a.years, db=a.db)
+    n_skip, n_targets = collect(backfill=a.backfill, years=a.years, db=a.db,
+                                tickers=[t for t in a.tickers.split(",") if t.strip()] if a.tickers else None)
     if n_targets and n_skip >= n_targets:   # [2026-10-03] 전부 실패 → 배치 FAILED 에 잡히게. 일부 실패는 로그만(한 종목 때문에 전체를 세우지 않음)
         print(f"❌ 보충 수집 전부 실패({n_skip}/{n_targets})"); return 2
     if n_skip: print(f"⚠ 보충 수집 일부 실패 {n_skip}/{n_targets} — 다음 증분에서 재시도")
