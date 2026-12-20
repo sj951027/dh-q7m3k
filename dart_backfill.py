@@ -105,11 +105,15 @@ def main():
         try:
             annual = S3.get_annual_metrics(cc, key)
             time.sleep(args.sleep)
-            S3.get_quarterly_yoy(cc, key)
-            st = str((annual or {}).get("dart_annual_status", "") or "")
+            quarterly = S3.get_quarterly_yoy(cc, key)
+            # [2026-12-21 이슈 #5] 연결 실패는 상태 칸이 아니라 **메시지 칸**에 REQUEST_ERROR 로 온다(상태 칸은 실패해도 늘 not_found).
+            #   종전에는 dart_annual_status 에서 찾아 한 번도 안 걸렸다 → 전부 '자료없음(정상)'으로 세고 연속 실패 중단이 죽어 있었다.
+            #   stage3 의 2차 시도(_is_conn_err)와 같은 세 칸을, 분기 응답까지 같이 본다.
+            msg = " ".join(str((d or {}).get(k) or "") for d in (annual, quarterly)
+                           for k in ("dart_annual_message", "dart_q_message", "dart_ocf_message"))
             if (annual or {}).get("ocf_latest_억") is not None:
                 ok += 1; streak = 0            # 재무 확보 — 다음 실행이 캐시로 읽는다
-            elif "REQUEST_ERROR" in st:
+            elif "REQUEST_ERROR" in msg:
                 fail += 1; streak += 1         # 아직 DART 가 막혀 있음
             else:
                 miss += 1; streak = 0          # 응답은 정상이나 해당 보고서 없음(신규상장·결산월 등) — 정상 케이스
