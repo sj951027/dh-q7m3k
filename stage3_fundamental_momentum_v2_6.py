@@ -54,6 +54,9 @@ FIN_CACHE_TTL = float(os.environ.get("DART_FIN_TTL_DAYS", "14")) * 86400      # 
 NODATA_CACHE_TTL = float(os.environ.get("DART_NODATA_TTL_HOURS", "12")) * 3600  # 데이터없음 등
 _CACHE_STATS = {"hit": 0, "miss": 0}
 _CACHE_STATS_LOCK = threading.Lock()
+# [2026-12-21 이슈 #6] DART 요청 제한(020)이 재시도 뒤에도 안 풀리면 on=True — 그 실행(프로세스) 동안만. 평소엔 늘 False.
+_LIMIT_HIT = {"on": False}
+LIMIT_HIT_MESSAGE = "DART status 020: 요청 제한 초과가 이 실행에서 이미 확인됨 — 호출 생략"
 
 # [V2.6 자동화] DART 서버 안정성을 위해 2스레드로 축소
 # (4스레드 시 코스피 후 코스닥 첫 호출부터 RemoteDisconnected 발생)
@@ -86,6 +89,11 @@ def _request_json(url, params, timeout=15, max_retries=3):
     with _CACHE_STATS_LOCK:
         _CACHE_STATS["miss"] += 1
 
+    if _LIMIT_HIT["on"]:
+        # [2026-12-21 이슈 #6] 이 실행에서 요청 제한(020)이 이미 확인됐다 — 캐시에 없는 호출은 네트워크 없이 같은 답으로.
+        #   (한도는 자정에 풀린다. 호출마다 1초·3초를 기다리며 다시 두드리면 남은 종목 수만큼 배치가 길어진다.)
+        return None, 'REQUEST_ERROR', LIMIT_HIT_MESSAGE
+
     last_exc = None
     for attempt in range(max_retries):
         try:
@@ -98,14 +106,22 @@ def _request_json(url, params, timeout=15, max_retries=3):
                 lst = data.get('list', []) or []
                 _dcache.put("fin", key_parts, [lst, status, message])   # 정상: 길게 캐시
                 return lst, status, message
-            # DART rate limit (1020)이나 일시 오류면 재시도
-            if status in ('1020', '900', '901', '902') and attempt < max_retries - 1:
+            # DART 요청 제한(020)이나 일시 오류면 재시도
+            # [2026-12-21 이슈 #6] 종전 목록의 '1020' 은 오타였다(DART 에 없는 코드 — 요청 제한은 '020').
+            if status in ('020', '900', '901', '902') and attempt < max_retries - 1:
                 time.sleep(3 ** attempt)
                 continue
-            # 정의된 비-000 상태(예: '013' 데이터없음): 짧게 캐시 후 반환
-            result = (None, status or 'NO_STATUS', message or 'DART 응답 오류')
-            _dcache.put("fin", key_parts, [result[0], result[1], result[2]])
-            return result
+            if status == '013':
+                # '013' 조회된 데이터 없음: 짧게 캐시 후 반환(종전 그대로)
+                result = (None, status, message or 'DART 응답 오류')
+                _dcache.put("fin", key_parts, [result[0], result[1], result[2]])
+                return result
+            # [2026-12-21 이슈 #6] 그 밖의 비-000(020 요청 제한·800 점검·900 등)은 '자료 없음'이 아니다 → 캐시하지 않고
+            #   연결 실패와 같은 REQUEST_ERROR 로 돌려준다(2차 시도·dart_backfill·알림이 그대로 다룬다).
+            #   종전에는 이것도 캐시에 들어가 12~72시간 동안 네트워크 없이 같은 오류를 돌려줬다.
+            if status == '020':
+                _LIMIT_HIT["on"] = True   # 재시도해도 안 풀린 요청 제한 — 이 실행의 남은 호출은 두드리지 않는다(아래 머리 검사)
+            return None, 'REQUEST_ERROR', f"DART status {status or 'NO_STATUS'}: {message or 'DART 응답 오류'}"[:120]   # 캐시 안 함
         except (requests.exceptions.ConnectionError,
                 requests.exceptions.Timeout,
                 requests.exceptions.ChunkedEncodingError) as e:

@@ -151,7 +151,7 @@ def fetch_json(url, params, api_key):
             r = requests.get(url, params=dict(params, crtfc_key=api_key), timeout=20)
             d = r.json()
             st = str(d.get("status", ""))
-            if st in ("1020", "900", "901", "902") and attempt < 2:
+            if st in ("020", "900", "901", "902") and attempt < 2:   # [2026-12-21 이슈 #6] '1020' 은 오타 — DART 요청 제한은 '020'
                 time.sleep(3 ** attempt); continue
             return d
         except Exception as e:          # 연결·타임아웃·JSON 오류
