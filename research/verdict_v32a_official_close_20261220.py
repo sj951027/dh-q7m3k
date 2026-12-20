@@ -10,6 +10,9 @@
   칸(앵커 × 종목)의 공식 수익 = 파는 날 공식 종가 ÷ 사는 날 공식 종가 − 1. 아래 두 경우는 **그 칸만** DB 수익으로 대신하고 건수를 센다:
     · 빈 칸 — 사는 날 공식 종가가 없거나, 파는 날 쪽에 DB 가 쓴 날짜와 같은 날짜의 공식 종가가 없다
     · 비율 — (DB 종가 ÷ 공식 종가)가 사는 날과 파는 날 사이에 12% 넘게 달라졌다(액면·병합·권리락 — 공식 종가는 수정주가가 아니다)
+    · 다시 안 받아진 행 — [2026-12-20 저녁 D77] 수급표의 그 행을 받은 날(`fetched_at`)이 그 날짜보다 뒤가 아니다. 그런 행은 아직 공식 종가가 아니라
+      빈 칸으로 본다(10/26~12/17 에 25행 · 97.5% 가 DB 종가와 같았다). 받은 날을 못 읽는 행도 같다.
+  '비율'로 걸린 칸에는 '조정으로 보임 / 튐으로 보임 / 못 가름'을 붙여 보여 준다 — **표시일 뿐이고 규칙·값에는 쓰지 않는다**(12% 기준은 애프터마켓에서 크게 튄 날도 잡는다).
   살 수 있었나(체결)는 DB 종가 기준 그대로다. 라벨이 갈리면 낮은 쪽(역작동(유의) < 역작동(유의 아님) < 노이즈 < 기움 < 유의).
 
 쓰는 법 (읽기 전용 · 화면 출력만 · 파일을 만들지 않는다):
@@ -19,7 +22,7 @@
   --drop 20261123   감도: 그 run 을 뺀 값을 한 묶음 더(절차서 3-1·3-2 — 판정 도구와 같은 뜻)
   --asof 는 꼭 준다. 수급표의 마지막 날짜와 같거나 늦으면(그 날의 공식 종가가 아직 없다) 값을 내지 않는다.
 
-순수 함수(official_matrix · ret_matrix_official · basket_fallbacks · lower_label · asof_ok) — `tests/test_v32a_official_close.py`.
+순수 함수(official_matrix · ret_matrix_official · jump_kind · basket_fallbacks · lower_label · asof_ok · show_gate) — `tests/test_v32a_official_close.py`.
 """
 import argparse
 import sqlite3
@@ -39,20 +42,35 @@ import verdict_v32a_20261116 as V                      # noqa: E402  판정 도�
 from lib.verdict_util import parse_drop                # noqa: E402
 
 RATIO_JUMP = 0.12                # D74 ② — 12/17 종가 대조가 액면·병합 조정을 가른 값
-WHY_OFFICIAL, WHY_BLANK, WHY_JUMP, WHY_NONE = 0, 1, 2, -1
-WHY_NAME = {WHY_BLANK: "빈 칸", WHY_JUMP: "비율 12% 초과"}
+WHY_OFFICIAL, WHY_BLANK, WHY_JUMP, WHY_STALE, WHY_NONE = 0, 1, 2, 3, -1
+WHY_NAME = {WHY_BLANK: "빈 칸", WHY_JUMP: "비율 12% 초과", WHY_STALE: "다시 안 받아진 행"}
+KIND_TOL, KIND_SPAN = 0.06, 5    # 표시 전용('조정/튐') — 애프터마켓 차이의 99% 가 5.8% 안(12/20 검토) · 앞뒤 5거래일
 LABEL_ORDER = ["역작동(유의)", "역작동(유의 아님)", "노이즈", "기움", "유의"]   # 낮음 → 높음
 
 
 # ── 순수 함수 ────────────────────────────────────────────────────────────
-def official_matrix(flows, index, columns):
-    """수급표 행(date, ticker, close) → DB 종가 행렬과 같은 모양(날짜 × 종목)의 공식 종가 행렬. 0 이하·없음 = NaN(빈 칸)."""
+def official_matrix(flows, index, columns, with_stale=False):
+    """수급표 행(date, ticker, close[, fetched_at]) → DB 종가 행렬과 같은 모양(날짜 × 종목)의 공식 종가 행렬. 0 이하·없음 = NaN(빈 칸).
+    [2026-12-20 저녁 D77] `fetched_at` 칸이 있으면 **받은 날이 그 날짜보다 뒤인 행만** 공식 종가로 쓴다 — 그날 받은 그대로인 행(또는 받은 날을
+    못 읽는 행)은 아직 공식 종가가 아니므로 빈 칸이 된다. with_stale=True 면 (행렬, 그런 행이 있던 자리의 참/거짓 행렬)을 돌려준다."""
+    idx, cols = [str(d) for d in index], [str(c) for c in columns]
     f = flows.copy()
     f["date"] = f["date"].astype(str); f["ticker"] = f["ticker"].astype(str)
     f["close"] = pd.to_numeric(f["close"], errors="coerce")
     f = f[f["close"] > 0].drop_duplicates(["date", "ticker"], keep="last")
-    m = f.pivot(index="date", columns="ticker", values="close")
-    return m.reindex(index=[str(d) for d in index], columns=[str(c) for c in columns]).astype(float)
+    old = f.iloc[0:0]
+    if "fetched_at" in f.columns:
+        fday = f["fetched_at"].astype(str).str.replace(r"\D", "", regex=True).str[:8]
+        fresh = (fday.str.len() == 8) & (fday > f["date"])
+        old, f = f[~fresh], f[fresh]
+    m = f.pivot(index="date", columns="ticker", values="close").reindex(index=idx, columns=cols).astype(float)
+    if not with_stale:
+        return m
+    st = pd.DataFrame(False, index=idx, columns=cols)
+    if len(old):
+        o = old.assign(v=1.0).pivot(index="date", columns="ticker", values="v").reindex(index=idx, columns=cols)
+        st = o.notna()
+    return m, st
 
 
 def _last_pos(a):
@@ -62,16 +80,37 @@ def _last_pos(a):
     return np.maximum.accumulate(pos, axis=0)
 
 
-def ret_matrix_official(db_close, off_close, ts, h, jump=RATIO_JUMP):
+def jump_kind(c, o, e, xp, j, span=KIND_SPAN, tol=KIND_TOL):
+    """'비율 12% 초과'로 걸린 칸이 조정(액면·병합·권리락)으로 보이나, 애프터마켓에서 튄 날로 보이나 — **표시 전용**(규칙·값에 안 쓴다).
+    q = DB ÷ 공식. 사는 날(e)과 파는 날 가격의 날짜(xp) 각각에서, 앞뒤 span 거래일 가운데 q 가 그날과 tol 안으로 같은 날이 2일 이상이면
+    그 수준이 이어진 것(조정 전·후의 한쪽). 두 쪽 다 그러면 '조정으로 보임', 이웃이 3일 넘게 있는데 한쪽이 혼자 튀어 있으면 '튐으로 보임'."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        q = c[:, j] / o[:, j]
+
+    def side(p):
+        nb = [k for k in range(max(0, p - span), min(len(q) - 1, p + span) + 1) if k != p and np.isfinite(q[k])]
+        return len(nb), sum(abs(q[k] / q[p] - 1) <= tol for k in nb)
+    (ne, ke), (nx, kx) = side(e), side(xp)
+    if ke >= 2 and kx >= 2:
+        return "조정으로 보임"
+    if (ne >= 3 and ke < 2) or (nx >= 3 and kx < 2):
+        return "튐으로 보임"
+    return "못 가름"
+
+
+def ret_matrix_official(db_close, off_close, ts, h, jump=RATIO_JUMP, stale=None, notes=None):
     """앵커 위치 ts → (R_db, R_off, done, why).
     R_db 는 판정 도구 `ret_matrix` 와 같은 값. R_off 는 공식 종가 수익(%)이되 빈 칸·비율 칸은 R_db 로 대신한다.
-    why(앵커 × 종목): 0 공식 수익을 씀 · 1 빈 칸이라 대신 · 2 비율 12% 초과라 대신 · −1 값 없음(못 샀거나 창이 안 닫힘)."""
+    why(앵커 × 종목): 0 공식 수익을 씀 · 1 빈 칸이라 대신 · 2 비율 12% 초과라 대신 · 3 다시 안 받아진 행이라 대신 · −1 값 없음(못 샀거나 창이 안 닫힘).
+    stale = official_matrix(with_stale=True) 의 둘째 행렬(없으면 3 은 안 나온다). notes = 빈 dict 를 주면 비율 칸에 {(앵커 번호, 종목 번호): '조정/튐'}을 채운다."""
     R_db, done = V.ret_matrix(db_close, ts, h)
     c = db_close.to_numpy(float); f = db_close.ffill().to_numpy(float)
     o = off_close.to_numpy(float)
     lp_db, lp_off = _last_pos(c), _last_pos(o)
     R_off = R_db.copy()
     why = np.full(R_db.shape, WHY_NONE, dtype=int)
+    sm = None if stale is None else np.asarray(stale, bool)
+    jj = np.arange(o.shape[1])
     for i, t in enumerate(ts):
         if not done[i]:
             continue
@@ -79,7 +118,8 @@ def ret_matrix_official(db_close, off_close, ts, h, jump=RATIO_JUMP):
         got = np.isfinite(R_db[i])                                   # DB 기준으로 산 종목
         oe = o[e]
         same_day = (lp_off[x] == lp_db[x]) & (lp_db[x] >= 0)         # 파는 날: DB 가 쓴 날짜와 같은 날짜의 공식 종가가 있다
-        ox = np.where(same_day, o[np.clip(lp_db[x], 0, None), np.arange(o.shape[1])], np.nan)
+        xp = np.clip(lp_db[x], 0, None)                               # DB 가 판 가격의 날짜
+        ox = np.where(same_day, o[xp, jj], np.nan)
         have = np.isfinite(oe) & (oe > 0) & np.isfinite(ox) & (ox > 0)
         with np.errstate(divide="ignore", invalid="ignore"):
             q_e, q_x = c[e] / oe, f[x] / ox
@@ -90,12 +130,18 @@ def ret_matrix_official(db_close, off_close, ts, h, jump=RATIO_JUMP):
         use = got & have & ~moved
         R_off[i, use] = r[use]
         why[i, use] = WHY_OFFICIAL; why[i, blank] = WHY_BLANK; why[i, jumped] = WHY_JUMP
+        if sm is not None:
+            why[i, blank & (sm[e] | sm[xp, jj])] = WHY_STALE          # 행은 있었지만 다시 안 받아져 공식 종가가 아니다
+        if notes is not None:
+            for j in np.where(jumped)[0]:
+                notes[(i, int(j))] = jump_kind(c, o, e, int(xp[j]), int(j))
     return R_db, R_off, done, why
 
 
-def basket_fallbacks(why, done, rids, baskets, col, models, markets=V.MARKETS):
-    """바구니에 든 칸 가운데 DB 수익으로 대신한 것 → (센 것 dict, 목록 [(run, 시장, 모델, 종목, 까닭)])."""
-    n = dict(cells=0, official=0, blank=0, jump=0)
+def basket_fallbacks(why, done, rids, baskets, col, models, markets=V.MARKETS, notes=None):
+    """바구니에 든 칸 가운데 DB 수익으로 대신한 것 → (센 것 dict, 목록 [(run, 시장, 모델, 종목, 까닭)]). notes 가 있으면 비율 칸의 까닭 뒤에 '조정/튐'을 붙인다."""
+    n = dict(cells=0, official=0, blank=0, jump=0, stale=0)
+    key = {WHY_BLANK: "blank", WHY_JUMP: "jump", WHY_STALE: "stale"}
     rows = []
     for i, rid in enumerate(rids):
         if not done[i]:
@@ -111,8 +157,9 @@ def basket_fallbacks(why, done, rids, baskets, col, models, markets=V.MARKETS):
                     if w == WHY_OFFICIAL:
                         n["official"] += 1
                     else:
-                        n["blank" if w == WHY_BLANK else "jump"] += 1
-                        rows.append((rid, mkt, mid, tk, WHY_NAME[w]))
+                        n[key[w]] += 1
+                        kind = (notes or {}).get((i, j))
+                        rows.append((rid, mkt, mid, tk, WHY_NAME[w] + (f"({kind})" if kind else "")))
     return n, rows
 
 
@@ -130,13 +177,25 @@ def asof_ok(asof, flows_last):
     return bool(asof) and bool(flows_last) and str(asof) < str(flows_last)
 
 
+def show_gate(show, filled, ready, rehearsal):
+    """값을 내도 되나 → (낼지, 종료 코드, 안 내는 까닭). 순서: --show 가 없으면 안 낸다 → --asof 날의 공식 종가가 없으면 안 낸다 → 유효 앵커 40 미만이면(리허설 제외) 안 낸다."""
+    if not show:
+        return False, 0, "값은 출력하지 않았다(--show 없음). 판정 날, 독립 계산을 받은 뒤에 --show 로 본다."
+    if not filled:
+        return False, 2, "값은 출력하지 않았다 — --asof 날의 공식 종가가 아직 없다. 다음 배치 뒤에 다시 돌리거나 --asof 를 하루 앞으로."
+    if not ready and not rehearsal:
+        return False, 0, "값은 출력하지 않았다(유효 앵커 40 미만)."
+    return True, 0, ""
+
+
 # ── 자료 읽기(읽기 전용) ─────────────────────────────────────────────────
 def load_official(lb, index, columns):
     con = sqlite3.connect(f"file:{Path(lb.OHLCV_DB)}?mode=ro", uri=True)
     last = con.execute("SELECT MAX(date) FROM daily_flows").fetchone()[0]
-    fl = pd.read_sql("SELECT date, ticker, close FROM daily_flows WHERE date >= ? AND date <= ?", con, params=[str(index[0]), str(index[-1])])
+    fl = pd.read_sql("SELECT date, ticker, close, fetched_at FROM daily_flows WHERE date >= ? AND date <= ?", con, params=[str(index[0]), str(index[-1])])
     con.close()
-    return official_matrix(fl, index, columns), (str(last) if last else None)
+    off, stale = official_matrix(fl, index, columns, with_stale=True)
+    return off, stale, (str(last) if last else None)
 
 
 def _block(s20, s10, s40, T20, denoms, dn_use, lab):
@@ -173,7 +232,8 @@ def main():
     lb, close, S, didx, excl, reg = D["lb"], D["close"], D["S"], D["didx"], D["excl"], D["reg"]
     dates = list(close.index)
     col = {t: j for j, t in enumerate(close.columns.astype(str))}
-    off, flows_last = load_official(lb, close.index, close.columns)
+    off, stale, flows_last = load_official(lb, close.index, close.columns)
+    stale_np = stale.to_numpy()
 
     keep = lb.dedupe_by_anchor(S[S.model_id == model], didx, excl, reg=reg)
     rids = sorted(keep, key=lambda r: lb.anchor(r, didx)); ts = [lb.anchor(r, didx) for r in rids]
@@ -193,24 +253,22 @@ def main():
     bk = V.build_baskets(S, rids, (model, V.REF), pg.top)
     res = {}
     print(f"\n=== §0 대신한 칸 (바구니에 든 칸만 · 규칙 문서 §3) ===")
+    print(f"  (가격 범위 안에서 다시 안 받아진 수급표 행 {int(stale_np.sum())}개 — 빈 칸으로 본다 · D77)")
     for h in (20, 10, 40):
-        R_db, R_off, done, why = ret_matrix_official(close, off, ts, h)
-        n, rows = basket_fallbacks(why, done, rids, bk, col, (model, V.REF))
+        notes = {}
+        R_db, R_off, done, why = ret_matrix_official(close, off, ts, h, stale=stale_np, notes=notes)
+        n, rows = basket_fallbacks(why, done, rids, bk, col, (model, V.REF), notes=notes)
         res[h] = dict(R_db=R_db, R_off=R_off, done=done)
-        print(f"  h{h}: 완결 앵커 {int(done.sum())} · 바구니 칸 {n['cells']} = 공식 수익 {n['official']} + 빈 칸 {n['blank']} + 비율 12% 초과 {n['jump']}")
-        if h == 20:
+        print(f"  h{h}: 완결 앵커 {int(done.sum())} · 바구니 칸 {n['cells']} = 공식 수익 {n['official']} + 빈 칸 {n['blank']} + 다시 안 받아진 행 {n['stale']} + 비율 12% 초과 {n['jump']}")
+        if h in (20, 10):
             for r in rows:
-                print(f"       {r[0]} {r[1]} {r[2]} {r[3]} — {r[4]} → DB 수익으로 대신")
+                print(f"       h{h} {r[0]} {r[1]} {r[2]} {r[3]} — {r[4]} → DB 수익으로 대신")
+    print("  ('조정으로 보임/튐으로 보임'은 표시일 뿐이다 — 규칙은 어느 쪽이든 DB 수익으로 대신한다. '튐'이 있으면 판정문 한계 각주에 그 건수를 적는다.)")
 
-    if not a.show:
-        print("\n  값은 출력하지 않았다(--show 없음). 판정 날, 독립 계산을 받은 뒤에 --show 로 본다.")
-        return 0
-    if not filled:
-        print("\n  값은 출력하지 않았다 — --asof 날의 공식 종가가 아직 없다. 다음 배치 뒤에 다시 돌리거나 --asof 를 하루 앞으로.")
-        return 2
-    if not ready and not rehearsal:
-        print("\n  값은 출력하지 않았다(유효 앵커 40 미만).")
-        return 0
+    go, code, why_not = show_gate(a.show, filled, ready, rehearsal)
+    if not go:
+        print(f"\n  {why_not}")
+        return code
 
     out = {}
     for name, key in (("정본 — DB 종가", "R_db"), ("병기 — 공식 종가", "R_off")):

@@ -11,6 +11,10 @@
   7. 바구니 칸 세기 · 라벨의 낮은 쪽 · --asof 날의 공식 종가가 채워졌는지.
   8. 공식 종가 행렬 만들기: 0 이하·없음은 빈 칸, 모양은 DB 행렬과 같다.
   9. 판정 도구의 D 표에 넣으면: 공식 = DB 일 때 D 가 같다.
+ 10. [2026-12-20 저녁 D77] 수급표 행을 받은 날이 그 날짜보다 뒤가 아니면(또는 못 읽으면) 공식 종가가 아니다 → 빈 칸 → 그 칸만 DB 수익, '다시 안 받아진 행'으로 센다.
+ 11. '비율'로 걸린 칸의 표시(조정으로 보임 / 튐으로 보임 / 못 가름) — 표시일 뿐 값은 같다.
+ 12. 값 막힘: --show 가 없으면 · --asof 날의 공식 종가가 없으면 · 유효 앵커 40 미만이면 값을 안 낸다(순수 함수).
+ 13. (DB 가 있을 때만) 실제 스크립트를 돌려 v32a 값 묶음이 출력에 없는지 본다 — 출력은 화면에 찍지 않는다.
 실행: python tests/test_v32a_official_close.py
 """
 import importlib.util, sys
@@ -106,7 +110,7 @@ _, _, done, why = oc.ret_matrix_official(db, off, TS, H)
 rids = ["r0", "r1", "r2", "r3"]; col = {t: j for j, t in enumerate(TK)}
 bk = {("r0", "kospi", "v32a"): ["A", "B", "D"], ("r0", "kospi", "v30"): ["A", "C"], ("r3", "kospi", "v32a"): ["A"]}
 n, rows = oc.basket_fallbacks(why, done, rids, bk, col, ("v32a", "v30"))
-check("칸 5 = 공식 3 + 빈 칸 1 + 비율 1 (창이 안 닫힌 r3 는 세지 않는다)", n == dict(cells=5, official=3, blank=1, jump=1), str(n))
+check("칸 5 = 공식 3 + 빈 칸 1 + 비율 1 (창이 안 닫힌 r3 는 세지 않는다)", n == dict(cells=5, official=3, blank=1, jump=1, stale=0), str(n))
 check("목록에 종목과 까닭", sorted(r[3:] for r in rows) == [("B", "비율 12% 초과"), ("D", "빈 칸")])
 L = oc.lower_label
 check("같으면 그대로", L("노이즈", "노이즈") == "노이즈" and L("판정불가", "판정불가") == "판정불가")
@@ -142,5 +146,82 @@ off.iloc[1, 0] = db.iloc[1, 0] * 0.97
 _, R_off, _, _ = oc.ret_matrix_official(db, off, TS, H)
 Tb = V.d_table(R_off, done, rids, bk, col)
 check("공식 종가가 다르면 그 앵커의 D 만 다르다", abs(Tb.D.values[0] - Ta.D.values[0]) > 0.1 and np.allclose(Tb.D.values[1:3], Ta.D.values[1:3]))
+
+print("10. 다시 안 받아진 행은 빈 칸(D77)")
+fl = pd.DataFrame(dict(
+    date=["20261026", "20261026", "20261026", "20261026", "20261027"],
+    ticker=["A", "B", "C", "D", "A"],
+    close=[10, 20, 30, 40, 11],
+    fetched_at=["20261027_2015", "20261026_2030", None, "2026-10-28 20:15:00", "20261027_2015"]))
+m, st = oc.official_matrix(fl, ["20261026", "20261027"], ["A", "B", "C", "D"], with_stale=True)
+check("다음 날 받은 행은 공식 종가", m.loc["20261026", "A"] == 10 and not st.loc["20261026", "A"])
+check("그날 받은 그대로인 행은 빈 칸 + 표시", np.isnan(m.loc["20261026", "B"]) and bool(st.loc["20261026", "B"]))
+check("받은 날을 못 읽는 행도 빈 칸 + 표시", np.isnan(m.loc["20261026", "C"]) and bool(st.loc["20261026", "C"]))
+check("받은 날 표기가 달라도(하이픈) 날짜만 읽는다", m.loc["20261026", "D"] == 40)
+check("마지막 날 행(그날 받음)은 빈 칸", np.isnan(m.loc["20261027", "A"]) and bool(st.loc["20261027", "A"]))
+check("행이 아예 없던 자리는 표시 없음", not st.loc["20261027", "B"])
+check("fetched_at 칸이 없으면 종전대로(전부 공식 종가로 본다)", oc.official_matrix(fl.drop(columns="fetched_at"), ["20261026"], ["A", "B"]).notna().all().all())
+db = make_db(); off = db.copy(); stale = pd.DataFrame(False, index=db.index, columns=db.columns)
+off.iloc[1, 0] = np.nan; stale.iloc[1, 0] = True                 # A: 앵커 0 의 사는 날 행이 다시 안 받아짐
+off.iloc[7, 1] = np.nan; stale.iloc[7, 1] = True                 # B: 앵커 1 의 파는 날 행이 다시 안 받아짐
+off.iloc[1, 2] = np.nan                                          # C: 행이 아예 없음(그냥 빈 칸)
+R_db, R_off, done, why = oc.ret_matrix_official(db, off, TS, H, stale=stale.to_numpy())
+check("사는 날이 다시 안 받아진 행 → DB 수익 · 까닭 3", why[0, 0] == oc.WHY_STALE and R_off[0, 0] == R_db[0, 0])
+check("파는 날이 다시 안 받아진 행 → DB 수익 · 까닭 3", why[1, 1] == oc.WHY_STALE and R_off[1, 1] == R_db[1, 1])
+check("행이 없던 칸은 그냥 빈 칸(까닭 1)", why[0, 2] == oc.WHY_BLANK)
+check("다른 칸은 공식 수익", why[2, 0] == oc.WHY_OFFICIAL and why[0, 3] == oc.WHY_OFFICIAL)
+rids = ["r0", "r1", "r2", "r3"]; col = {t: j for j, t in enumerate(TK)}
+n, rows = oc.basket_fallbacks(why, done, rids, {("r0", "kospi", "v32a"): ["A", "C", "D"], ("r1", "kospi", "v30"): ["B"]}, col, ("v32a", "v30"))
+check("세기: 공식 1 + 빈 칸 1 + 다시 안 받아진 행 2", n == dict(cells=4, official=1, blank=1, jump=0, stale=2), str(n))
+check("목록의 까닭 이름", sorted(r[4] for r in rows) == ["다시 안 받아진 행", "다시 안 받아진 행", "빈 칸"])
+
+print("11. '비율' 칸의 표시(조정 / 튐) — 표시 전용")
+db = make_db(); off = db.copy()
+off.iloc[:4, 1] = db.iloc[:4, 1] * 5                             # B: 줄 0~3 분할 전 → 앵커 0·2 가 걸린다(조정)
+off.iloc[1, 0] = db.iloc[1, 0] / 1.20                            # A: 사는 날(줄 1) 하루만 q = 1.2 (튐)
+notes = {}
+R_db, R_off, done, why = oc.ret_matrix_official(db, off, TS, H, notes=notes)
+check("액면분할 칸 → '조정으로 보임'", why[0, 1] == oc.WHY_JUMP and notes[(0, 1)] == "조정으로 보임" and notes[(2, 1)] == "조정으로 보임", str(notes))
+check("하루만 튄 칸 → '튐으로 보임'", why[0, 0] == oc.WHY_JUMP and notes[(0, 0)] == "튐으로 보임")
+check("표시는 값에 안 쓴다 — notes 를 안 줘도 행렬이 같다", eq(R_off, oc.ret_matrix_official(db, off, TS, H)[1]))
+check("걸리지 않은 칸에는 표시가 없다", set(notes) == {(0, 0), (0, 1), (1, 1), (2, 1)}, str(sorted(notes)))
+n, rows = oc.basket_fallbacks(why, done, rids, {("r0", "kospi", "v32a"): ["A", "B"]}, col, ("v32a", "v30"), notes=notes)
+check("목록에 표시가 붙는다", sorted(r[4] for r in rows) == ["비율 12% 초과(조정으로 보임)", "비율 12% 초과(튐으로 보임)"])
+short = pd.DataFrame({"A": [100.0] * 8}, index=DATES[:8]); so = short.copy(); so.iloc[1, 0] = np.nan; so.iloc[2:, 0] = np.nan; so.iloc[0, 0] = 50; so.iloc[7, 0] = 100
+check("이웃이 모자라면 '못 가름'", oc.jump_kind(short.to_numpy(float), so.to_numpy(float), 0, 7, 0) == "못 가름")
+check("표시 상수(6% · 앞뒤 5거래일)", oc.KIND_TOL == 0.06 and oc.KIND_SPAN == 5)
+
+print("12. 값 막힘(순수 함수)")
+G = oc.show_gate
+check("--show 없음 → 안 낸다(다른 조건이 다 맞아도)", G(False, True, True, False)[0] is False and G(False, True, True, True)[0] is False)
+check("--show 없음의 까닭 문구", "--show 없음" in G(False, True, True, False)[2] and G(False, True, True, False)[1] == 0)
+check("공식 종가가 안 채워짐 → --show 를 줘도 안 낸다 · 종료 코드 2", G(True, False, True, False)[:2] == (False, 2) and G(True, False, True, True)[:2] == (False, 2))
+check("유효 앵커 40 미만 → 안 낸다", G(True, True, False, False)[0] is False and "40 미만" in G(True, True, False, False)[2])
+check("리허설은 40 미만이어도 낸다(공식 종가가 채워졌을 때만)", G(True, True, False, True) == (True, 0, ""))
+check("다 맞으면 낸다", G(True, True, True, False) == (True, 0, ""))
+
+print("13. 실제 스크립트 — v32a 값 묶음이 출력에 없는가 (DB 가 있을 때만 · 출력은 찍지 않는다)")
+import os, sqlite3, subprocess
+sys.path.insert(0, str(ROOT))
+OH = Path(os.environ.get("OHLCV_DB", str(ROOT / ".." / "dh-q7m3k-data" / "ohlcv.db")))
+if not (ROOT / "history.db").exists() or not OH.exists():
+    print("  건너뜀 — history.db 또는 ohlcv.db 가 없다")
+else:
+    con = sqlite3.connect(f"file:{OH}?mode=ro", uri=True)
+    last = con.execute("SELECT MAX(date) FROM daily_flows").fetchone()[0]
+    prev = con.execute("SELECT MAX(date) FROM daily_ohlcv WHERE date < ?", (last,)).fetchone()[0]
+    con.close()
+    SCRIPT = str(ROOT / "research" / "verdict_v32a_official_close_20261220.py")
+    MARKS = ("=== 정본 — DB 종가 ===", "=== 병기 — 공식 종가 ===", "=== 두 종가 견주기 ===", "iid 95%", "D20 n=")
+
+    def run(*args):
+        r = subprocess.run([sys.executable, "-X", "utf8", SCRIPT, *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        return r.returncode, r.stdout
+    code, out = run("--asof", str(prev))
+    check(f"--show 없이(--asof {prev}) → 종료 0 · 값 묶음 없음 · '--show 없음' 안내", code == 0 and not any(k in out for k in MARKS) and "--show 없음" in out)
+    check("  개수 줄은 나온다", "바구니 칸" in out and "다시 안 받아진 행" in out)
+    code, out = run("--asof", str(last), "--show")
+    check(f"수급표 마지막 날(--asof {last}) + --show → 종료 2 · 값 묶음 없음", code == 2 and not any(k in out for k in MARKS) and "공식 종가가 아직 없다" in out)
 
 print(f"\n✅ test_v32a_official_close 통과 ({P}개)")

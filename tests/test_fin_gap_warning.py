@@ -8,6 +8,7 @@
   D. 시장별 종목 수가 FIN_GAP_MIN_N 미만이면 판단하지 않는다. 입력이 비거나 깨져도 예외 없음.
   E. 경고 줄은 ⚠️ 로 시작한다 → build_message 첫 줄이 '확인 필요'가 된다.
   F. [2026-12-20 D76] 문구는 '연결 실패'와 '자료 없음'을 가른다 — 경고가 뜨는 기준은 그대로(가르는 재료가 있든 없든 같은 날 같은 줄 수).
+  G. [2026-12-20 저녁 D78] '자료 없음'은 DART 가 013 으로 답한 행만. 다른 오류 코드는 코드별로 따로 적는다. 코드가 없던 날의 문구는 F 그대로.
 실행: python tests/test_fin_gap_warning.py
 """
 import sys
@@ -83,6 +84,29 @@ mem.executemany("INSERT INTO stage3_final VALUES (?,?,?,?,?,?)", [
 check("연결 실패 세기: 그 run 의 결손 행만 · 세 메시지 칸 어디든", nt._fin_gap_conn(mem, "R") == {"kosdaq": 2, "kospi": 0})
 bad = sqlite3.connect(":memory:"); bad.execute("CREATE TABLE stage3_final (run_id, market, ocf_pattern)")
 check("메시지 칸이 없으면 None(못 가름) — 예외 없음", nt._fin_gap_conn(bad, "R") is None)
+
+print("G. 오류 코드별로 따로(D78)")
+W = nt._fin_gap_why
+check("코드가 없으면 F 의 세 문구 그대로", W(3, 0, {}) == W(3, 0) and W(60, 60, None) == W(60, 60) and W(60, 45, {}) == W(60, 45))
+r = W(43, 0, {"020": 40})
+check("한도 초과(020) 40 + 자료 없음 3 → 섞지 않는다", r.startswith("DART 오류 코드 020 40 · 자료 없음 3 ·") and "백필" not in r)
+check("  '자료 없음 43' 으로 뭉치지 않는다", "자료 없음 43" not in r and "연결 실패 0" not in r)
+r = W(50, 5, {"020": 40, "800": 2})
+check("연결 실패 + 코드 둘 + 자료 없음 → 넷 다 · 코드는 번호순", r.startswith("DART 연결 실패 5 · 오류 코드 020 40 · 오류 코드 800 2 · 자료 없음 3 ·") and r.endswith("연결 실패분은 백필이 다음날 채움"))
+check("코드를 못 읽은 행은 '코드 없는 오류'", "코드 없는 오류 2" in W(5, 0, {"?": 2}) and "자료 없음 3" in W(5, 0, {"?": 2}))
+check("전부 다른 코드면 '자료 없음'을 적지 않는다", "자료 없음" not in W(40, 0, {"020": 40}))
+check("건수가 결손 수를 넘어도 넘치지 않는다", "오류 코드 020 5 ·" in W(5, 0, {"020": 99}) and "자료 없음" not in W(5, 0, {"020": 99}))
+r = F({"kosdaq": (300, 60), "kospi": (55, 3)}, None, {"kosdaq": 0, "kospi": 0}, {"kosdaq": {"020": 60}})
+check("줄 만들기: 시장별로 코드가 붙는다 · 기준은 그대로(두 줄)", len(r) == 2 and "오류 코드 020 60" in r[0] and "DART 에 자료 없음 3(연결 실패 0)" in r[1])
+mem.executemany("INSERT INTO stage3_final VALUES (?,?,?,?,?,?)", [
+    ("R", "KOSDAQ", "데이터없음", "2024 OFS: 020 요청 제한을 초과하였습니다.", None, None),
+    ("R", "KOSDAQ", "데이터없음", "2024 OFS: 020 요청 제한을 초과하였습니다.", None, None),
+    ("R", "KOSPI", "데이터없음", "연간 영업이익을 찾지 못함", None, None),
+    ("R", "KOSPI", "데이터없음", "2024 CFS: 0130 아님", None, None)])
+c2, o2 = nt._fin_gap_kinds(mem, "R")
+check("세기: 연결 실패는 그대로 · 013 은 따로 안 센다 · 020 은 코드별 · 코드 못 읽으면 '?'", c2 == {"kosdaq": 2, "kospi": 0} and o2 == {"kosdaq": {"020": 2}, "kospi": {"?": 2}})
+check("_fin_gap_conn 은 첫째 값과 같다", nt._fin_gap_conn(mem, "R") == c2)
+check("칸이 없으면 (None, None)", nt._fin_gap_kinds(bad, "R") == (None, None))
 
 print(("\n❌ 실패 %d건" % fails) if fails else "\n✅ test_fin_gap_warning 통과")
 sys.exit(1 if fails else 0)

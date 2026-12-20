@@ -2,7 +2,8 @@
 """batch_check.py — 배치 뒤 점검(읽기 전용 · 약 3분 · 화면 출력만)
 
 2026-12-16 배치 점검 때 임시 폴더에서 쓰던 `chk1216.py` 를 옮긴 것(2026-12-20 · 사용자 요청). 바꾼 것은 머리뿐이다:
-날짜를 손으로 고치던 줄을 인자로 받고(없으면 시세 표의 마지막 날), 경로를 이 파일 위치 기준으로 잡는다.
+날짜를 손으로 고치던 줄을 인자로 받고(없으면 시세 표의 마지막 날), 경로를 이 파일 위치 기준으로 잡는다
+(저장소 = 이 파일의 두 단계 위 폴더 — 폴더 이름이 무엇이든 · 시세 DB = 환경변수 OHLCV_DB, 없으면 이웃 폴더 `../dh-q7m3k-data/ohlcv.db` — `leaderboard.py` 와 같은 규칙).
 
   python -X utf8 research/batch_check.py            # 시세 표의 마지막 거래일 + 그 앞 4거래일
   python -X utf8 research/batch_check.py 20261218   # 그날까지의 5거래일
@@ -17,10 +18,11 @@ import sqlite3, os, re, sys, collections
 from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-R = str(Path(__file__).resolve().parent.parent.parent).replace(os.sep, '/') + '/'
+REPO = Path(__file__).resolve().parent.parent
+OHLCV = Path(os.environ.get('OHLCV_DB', str(REPO.parent / 'dh-q7m3k-data' / 'ohlcv.db')))
 def ro(p):
-    return sqlite3.connect('file:' + p + '?mode=ro', uri=True)
-o = ro(R + 'dh-q7m3k-data/ohlcv.db'); h = ro(R + 'dh-q7m3k/history.db')
+    return sqlite3.connect('file:' + Path(p).resolve().as_posix() + '?mode=ro', uri=True)
+o = ro(OHLCV); h = ro(REPO / 'history.db')
 S = lambda q, *a: o.execute(q, a).fetchall()
 H = lambda q, *a: h.execute(q, a).fetchall()
 END = sys.argv[1] if len(sys.argv) > 1 else '99999999'
@@ -95,7 +97,7 @@ for N in (300, 500):
     print('  상위', N, '어제→오늘 들어옴', s[T] - s[P], '나감', s[P] - s[T], '| ' + D[2] + '→오늘 들어옴', s[T] - s[D[2]], '나감', s[D[2]] - s[T])
 print('== H. 로그 비교(끝 줄·예비 줄)')
 for d in D:
-    p = f'{R}dh-q7m3k/logs/auto_run_{d}_2010.log'
+    p = str(REPO / 'logs' / f'auto_run_{d}_2010.log')
     if not os.path.exists(p):
         print(' ', d, '로그 없음'); continue
     x = open(p, encoding='utf-8', errors='replace').read()
