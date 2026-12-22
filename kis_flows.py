@@ -513,7 +513,9 @@ def collect_short(ticker, token, ak, sk, d1, d2, with_credit, with_loan):
 
 
 def upsert_short(con, ticker, by_date, fetched_at):
-    """short_flows 적재. 반환 (신규, 재기록)."""
+    """short_flows 적재. 반환 (신규, 재기록).
+    [이슈 #9] 신용 칸(credit_bal_*)은 새 값이 비어 있으면 있던 값을 지킨다 — 신용 API 는 최근 30건만 줘서,
+    행 전체를 다시 쓰면 30거래일보다 오래된 날짜의 신용 값이 매일 지워졌다. 공매도·대차 칸은 종전대로 새 값."""
     if not by_date:
         return 0, 0
     have = {d for (d,) in con.execute(
@@ -524,8 +526,13 @@ def upsert_short(con, ticker, by_date, fetched_at):
     col_sql = ",".join(['ticker'] + [f'"{c}"' for c in cols])
     payload = [tuple([ticker, dt] + [vals.get(c) for c in SHORT_COLS] + [fetched_at])
                for dt, vals in by_date.items()]
+    set_sql = ",".join(
+        (f'"{c}"=COALESCE(excluded."{c}", short_flows."{c}")' if c.startswith("credit_bal_")
+         else f'"{c}"=excluded."{c}"')
+        for c in SHORT_COLS + ["fetched_at"])
     con.executemany(
-        f"INSERT OR REPLACE INTO short_flows ({col_sql}) VALUES ({placeholders})", payload)
+        f"INSERT INTO short_flows ({col_sql}) VALUES ({placeholders}) "
+        f"ON CONFLICT(ticker, date) DO UPDATE SET {set_sql}", payload)
     con.commit()
     return new, len(by_date) - new
 
