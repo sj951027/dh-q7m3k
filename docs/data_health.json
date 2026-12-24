@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-23 21:05",
- "ref_date": "20261223",
+ "generated": "2026-12-24 21:03",
+ "ref_date": "20261224",
  "rows": [
   {
    "key": "ohlcv",
    "name": "시세 본표",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 2622,
@@ -16,7 +16,7 @@
   {
    "key": "extra",
    "name": "보충표(대형 136)",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 136,
@@ -27,18 +27,18 @@
   {
    "key": "flows",
    "name": "수급(KIS)",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
-   "n_last": 2640,
-   "n_med": 2773,
+   "n_last": 2655,
+   "n_med": 2775,
    "status": "ok",
    "note": ""
   },
   {
    "key": "flows_extra",
    "name": "수급(보충표 종목)",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 135,
@@ -49,33 +49,33 @@
   {
    "key": "short",
    "name": "공매도",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
-   "n_last": 2503,
-   "n_med": 2509,
+   "n_last": 2502,
+   "n_med": 2507,
    "status": "ok",
    "note": ""
   },
   {
    "key": "loan",
    "name": "대차잔고",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 2486,
-   "n_med": 2492,
+   "n_med": 2490,
    "status": "ok",
    "note": ""
   },
   {
    "key": "credit",
    "name": "신용잔고",
-   "last": "20261218",
+   "last": "20261221",
    "lag": 3,
    "allowed": 4,
-   "n_last": 2418,
-   "n_med": 2422,
+   "n_last": 2417,
+   "n_med": 2421,
    "status": "ok",
    "note": ""
   },
@@ -83,17 +83,17 @@
    "key": "valuation",
    "name": "PER/PBR",
    "last": "20261223",
-   "lag": 0,
+   "lag": 1,
    "allowed": 0,
    "n_last": 2727,
    "n_med": 2724,
-   "status": "ok",
-   "note": ""
+   "status": "lag",
+   "note": "1거래일 뒤처짐(허용 0)"
   },
   {
    "key": "idx_kospi",
    "name": "지수 코스피",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 1,
@@ -104,7 +104,7 @@
   {
    "key": "idx_kosdaq",
    "name": "지수 코스닥",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 1,
@@ -116,7 +116,7 @@
    "key": "consensus",
    "name": "컨센서스",
    "last": "20261221",
-   "lag": 2,
+   "lag": 3,
    "allowed": 10,
    "n_last": 2505,
    "n_med": 2511,
@@ -126,10 +126,10 @@
   {
    "key": "dart",
    "name": "DART 공시",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 1,
-   "n_last": 38,
+   "n_last": 21,
    "n_med": 27,
    "status": "ok",
    "note": ""
@@ -137,10 +137,10 @@
   {
    "key": "uni_events",
    "name": "상장 변화",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 1,
-   "n_last": 2,
+   "n_last": 5,
    "n_med": 4,
    "status": "ok",
    "note": ""
@@ -148,7 +148,7 @@
   {
    "key": "earn_fetch",
    "name": "실적 증분 수집",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 1,
    "n_last": 0,
@@ -159,10 +159,10 @@
   {
    "key": "runs",
    "name": "점수 run",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
-   "n_last": 2355,
+   "n_last": 2349,
    "n_med": 2352,
    "status": "ok",
    "note": ""
@@ -170,7 +170,7 @@
   {
    "key": "sector",
    "name": "업종 분류",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 30,
    "n_last": 2360,
@@ -182,28 +182,28 @@
    "key": "mkt_flows",
    "name": "시장 수급(KRX)",
    "last": "20261223",
-   "lag": 0,
+   "lag": 1,
    "allowed": 0,
    "n_last": 24,
    "n_med": 24,
-   "status": "ok",
-   "note": ""
+   "status": "lag",
+   "note": "1거래일 뒤처짐(허용 0)"
   },
   {
    "key": "flows_json",
    "name": "수급 산출(JSON)",
    "last": "20261223",
-   "lag": 0,
+   "lag": 1,
    "allowed": 0,
    "n_last": null,
    "n_med": null,
-   "status": "ok",
-   "note": ""
+   "status": "lag",
+   "note": "1거래일 뒤처짐(허용 0)"
   },
   {
    "key": "paper_json",
    "name": "모의 계좌 산출(JSON)",
-   "last": "20261223",
+   "last": "20261224",
    "lag": 0,
    "allowed": 0,
    "n_last": 14,
@@ -212,5 +212,9 @@
    "note": ""
   }
  ],
- "warnings": []
+ "warnings": [
+  "⚠️ 자료 뒤처짐: PER/PBR 마지막 12/23 (시세 12/24 · 1거래일 뒤처짐(허용 0))",
+  "⚠️ 자료 뒤처짐: 시장 수급(KRX) 마지막 12/23 (시세 12/24 · 1거래일 뒤처짐(허용 0))",
+  "⚠️ 자료 뒤처짐: 수급 산출(JSON) 마지막 12/23 (시세 12/24 · 1거래일 뒤처짐(허용 0))"
+ ]
 }
