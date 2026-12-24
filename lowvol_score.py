@@ -161,7 +161,8 @@ RETIRED = {"lv_c", "lv_d", "lv_a3", "lv_short", "hv_a", "mom_b"}
 #   [2026-11-29 D55] 20260824 추가 — 그날도 KRX 로그인 실패로 ROE 없이 채점·동결됐고 ROE 는 다음 날(8/25) 배치가 채웠다.
 #   ROE 를 비우고 다시 매기면 동결 점수와 192행(lv_a·lv_b) 전부 일치, 지금 칸 그대로면 190행이 다르다
 #   (research/RESEARCH_frozen_repro_cause_20261129.md §4). 사본 research/frozen_snapshots/lowvol_scores_20260824.csv.
-PROTECTED_RUNS = {"20260824", "20261123"}
+#   [2026-12-24 D95] 20261224 추가 — KRX 정보데이터 점검(503)으로 ROE 가 전부 빈 채 채점·동결됐다(lv_e·lv_b 147행 모두 · 그날 stage3 346행 전부 빈 칸). 사본 research/frozen_snapshots/lowvol_scores_20261224.csv.
+PROTECTED_RUNS = {"20260824", "20261123", "20261224"}
 
 def spec_hash(model_id):
     """모델별 spec_hash. 원본 모델은 변형 추가와 무관하게 항상 동일 해시.

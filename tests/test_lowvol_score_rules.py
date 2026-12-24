@@ -61,6 +61,7 @@ for m, h in GOLDEN.items():
 print("\n[5] 보호 run(20260824·20261123) — --run/--full/증분 어느 길로도 지우지도 새로 쓰지도 않는다 (2026-11-26 D50 · 2026-11-29 D55)")
 import os, sqlite3, tempfile, io, contextlib
 check("20260824·20261123 이 PROTECTED_RUNS 에 있음", {"20260824", "20261123"} <= lv.PROTECTED_RUNS)
+check("20261224(KRX 점검일 · D95)도 PROTECTED_RUNS 에 있음", "20261224" in lv.PROTECTED_RUNS)
 _td = tempfile.mkdtemp()
 _db = os.path.join(_td, "t.db")
 _c = sqlite3.connect(_db)
