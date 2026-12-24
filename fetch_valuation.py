@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-fetch_valuation.py  (댁의 PC에서 실행 — 네트워크 + KRX 로그인 필요)
+fetch_valuation.py  (댁의 PC에서 실행 — 네트워크 필요 · KRX 로그인 없음)
 ==================================================================
 pykrx로 KOSPI/KOSDAQ 전종목의 PBR/PER/배당수익률을 받아
 v3_rescore.py 가 자동으로 읽는 파일을 만든다:
@@ -13,13 +13,10 @@ v3_rescore.py 가 자동으로 읽는 파일을 만든다:
 설치(한 번만):
     pip install pykrx
 
-KRX 로그인 (.env 에 두 줄):
-    KRX_ID=본인아이디
-    KRX_PW=본인비밀번호
-  이 스크립트는 import 직후 pykrx 의 login_krx(id, pw) 를 '명시적으로' 호출해
-  로그인한다. (환경변수 자동 로그인이 실패해도 강제로 재로그인)
-  로그인이 안 되면 최근 날짜는 0으로 채워진 빈 표가 오는데, 그런 0짜리 데이터는
-  '무효'로 보고 저장하지 않는다(점수 오염 방지).
+KRX 로그인: 쓰지 않는다 (2026-12-24 · P50)
+  KRX 가 2026-12-25 부터 통계 조회를 로그인 없이 열고 구매 이력 없는 회원 정보를 파기했다.
+  pykrx 는 krx_public.load_stock() 으로만 불러온다(import·조회 때의 자동 로그인을 막는다).
+  0으로 채워진 빈 표가 오면 '무효'로 보고 저장하지 않는다(점수 오염 방지).
 
 실행:
     python fetch_valuation.py
@@ -27,60 +24,15 @@ KRX 로그인 (.env 에 두 줄):
 """
 import argparse
 import datetime as dt
-import os
-from pathlib import Path
 
 import pandas as pd
 
 
-# ----------------------------------------------------------------- .env 로딩
-def load_env(env_path=None):
-    """.env 를 읽어 환경변수로 올린다. (키는 덮어쓰기)"""
-    p = Path(env_path) if env_path else (Path(__file__).resolve().parent / ".env")
-    if not p.exists():
-        print(f"[env] .env 파일을 찾지 못함: {p}")
-        return
-    n = 0
-    for raw in p.read_text(encoding="utf-8-sig").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, val = line.split("=", 1)
-        key = key.strip()
-        val = val.strip().strip('"').strip("'")
-        if key:
-            os.environ[key] = val
-            n += 1
-    print(f"[env] .env 에서 {n}개 키 로드")
-
-
-load_env()
-
-_KID = os.environ.get("KRX_ID", "").strip()
-_KPW = os.environ.get("KRX_PW", "").strip()
-
 try:
-    from pykrx import stock
-    import pykrx.website.comm as _comm
+    from krx_public import load_stock
+    stock = load_stock()      # 로그인 없이(2026-12-24 · P50)
 except ImportError:
     raise SystemExit("pykrx가 필요합니다.  pip install pykrx")
-
-
-def krx_login():
-    """pykrx login_krx(id, pw) 명시적 호출. 성공 시 True."""
-    if not _KID or not _KPW:
-        print("[로그인] ⚠️  .env 의 KRX_ID/KRX_PW 가 비어 있음 → 로그인 불가")
-        return False
-    try:
-        ok = _comm.login_krx(_KID, _KPW)
-        if ok:
-            print(f"[로그인] ✅ KRX 로그인 성공 (ID: {_KID[:3]}***)")
-        else:
-            print(f"[로그인] ❌ KRX 로그인 실패 (ID/PW 확인: {_KID[:3]}***)")
-        return bool(ok)
-    except Exception as e:
-        print(f"[로그인] ❌ 로그인 중 오류: {type(e).__name__}: {e}")
-        return False
 
 
 def _valid(df):
@@ -120,14 +72,12 @@ def main():
     args = ap.parse_args()
     req_date = args.date or dt.date.today().strftime("%Y%m%d")
 
-    krx_login()   # 명시적 로그인 (실패해도 아래 _valid 가 0짜리를 거름)
-
     any_ok = False
     for mkt_key, mkt_api in [("kospi", "KOSPI"), ("kosdaq", "KOSDAQ")]:
         df, used = fetch_one(req_date, mkt_api)
         if df is None:
             print(f"[건너뜀] {mkt_api}: {req_date} 부근에서 유효 데이터를 못 받음 "
-                  f"(휴장/미게시 또는 로그인 실패). value 없이 진행.")
+                  f"(휴장/미게시 또는 KRX 응답 없음·점검). value 없이 진행.")
             continue
         out = f"valuation_{mkt_key}_{req_date}.csv"
         df.to_csv(out, index=False, encoding="utf-8-sig")
@@ -137,7 +87,7 @@ def main():
         any_ok = True
 
     if not any_ok:
-        print("두 시장 모두 유효 데이터를 못 받았습니다. 위 [로그인] 줄을 확인하세요.")
+        print("두 시장 모두 유효 데이터를 못 받았습니다. data.krx.co.kr 이 열리는지(점검·이용 제한) 확인하세요.")
 
 
 if __name__ == "__main__":

@@ -3,15 +3,17 @@
 
 목적(Codex 명세서 REPLY_20261031_flow_data_spec.md 의 미확인 4가지): ① 2015 가 오나 ② 열 이름 11개 그대로인가 ③ 단위(매수 '전체' ≈ 그날 코스피 거래대금인가)
 ④ 로그인 필요 여부·응답 시간. 로그인 없는 셸에서는 JSON 이 아닌 응답(= 로그인 요구)이 온다(10/31 00:40 실측).
-로그인: 배치와 같은 경로 — `market_series._load_dotenv()` 가 .env 를 os.environ 에 올리고(값 출력 없음) pykrx 가 import 때 로그인한다.
+로그인(10/31 실행 당시): .env 계정으로 pykrx 가 import 때 로그인했다. **2026-12-24 부터는 로그인 없이** — krx_public.load_stock (P50 · 위 ④ 는 당시 관측).
 산출: research/out_market_flows_probe/*.csv (하루치 표만) · DB 안 만듦 · 수집기 아님. 호출 8회, 1초 간격.
 실행: python research/krx_probe_market_flows_20261031.py"""
 import sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
-import market_series; market_series._load_dotenv()          # .env → os.environ (값은 읽어 쓰기만, 출력 없음)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # 전에는 market_series 를 import 하며 따라왔다(cp949 출력에서 '−' 로 죽지 않게)
 import pandas as pd
-from pykrx import stock                                     # import 때 KRX 로그인 시도(ID 앞 3자만 찍힘)
+from krx_public import load_stock
+stock = load_stock()
 
 OUT = HERE / "out_market_flows_probe"; OUT.mkdir(exist_ok=True)
 APPROX_KOSPI_TURNOVER_20261029 = 267996e8                   # 운영 DB Σ(volume×close), 원 — 단위 확인용 근사(실측 10/31)

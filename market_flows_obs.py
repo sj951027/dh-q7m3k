@@ -4,10 +4,10 @@
 무엇: ① `../dh-q7m3k-data/market_flows_10y.db`(연구 수집기 research/fetch_market_flows_10y.py 가 만든 11년 표)에 최근 N 일을 덧붙인다.
       ② 코스피·코스닥 11구분의 20일·60일 누적 순매수(원·거래대금 대비 %)를 `docs/market_flows_obs.json` 에 쓴다(관측·가중 0).
 왜: 10/31 연구(RESEARCH_flow_regime_a_10y_20261031·_explore_) — 축 채택은 없지만 재검토(A 사건 30개)를 위해 자료는 계속 쌓는다.
-안전 장치(Codex 검토 2026-10-31 반영): 수집은 **자식 프로세스**(시간 제한 TIMEOUT_S, pykrx 가 찍는 로그인 ID 등 출력은 부모가 버림) · 저장 전 **스냅샷 검사**(열·날짜·정수·보존식 — 실패한 시장은 저장 안 함) ·
+안전 장치(Codex 검토 2026-10-31 반영): 수집은 **자식 프로세스**(시간 제한 TIMEOUT_S, pykrx 가 찍는 출력은 부모가 버림) · 저장 전 **스냅샷 검사**(열·날짜·정수·보존식 — 실패한 시장은 저장 안 함) ·
   UPSERT 는 수량이 NULL 이면 기존 수량을 보존(COALESCE) · 값이 바뀐 행은 revision 표에 보존(BEGIN IMMEDIATE) · 20/60일 누적은 창이 **완전할 때만**(결측·거래대금 0 이면 None) ·
   JSON 은 임시 파일 → replace(잘림 방지), 시장별 data_as_of·refresh_status·last_success_at 기록 · 어떤 경로든 종료코드 0.
-배치: run_all_and_diversify.bat 의 market_series.py 뒤. 로그인은 .env(KRX_ID/KRX_PW) — market_series._load_dotenv 와 같은 경로(자식 안에서만, 값 출력 없음).
+배치: run_all_and_diversify.bat 의 market_series.py 뒤. KRX 로그인은 쓰지 않는다(2026-12-24 · P50 — krx_public.load_stock).
 순수 함수(테스트 tests/test_market_flows_obs.py): summarize · to_rows · valid_snapshot.
 실행: python market_flows_obs.py [--days 30] [--no-fetch] [--out 경로] [--timeout 300]   (--worker 는 내부용)"""
 import sys
@@ -138,13 +138,13 @@ def store_rows(con, rows, fetched_at):
 
 
 def worker(days, db_path):
-    """자식 프로세스: .env → 로그인 → 수집 → 검사 → 저장. 마지막 줄 'STATUS {json}' 만 부모가 읽는다. 다른 출력(로그인 ID 등)은 버려진다."""
+    """자식 프로세스: 수집(로그인 없음) → 검사 → 저장. 마지막 줄 'STATUS {json}' 만 부모가 읽는다. 다른 출력은 버려진다."""
     import io, json, sqlite3, time, contextlib
     from datetime import datetime
     import pandas as pd
-    import market_series; market_series._load_dotenv()
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        from pykrx import stock                                               # import 때 로그인 — 출력 차단
+    from krx_public import load_stock
+    with contextlib.redirect_stderr(io.StringIO()):
+        stock = load_stock()                                                  # 로그인 없이(2026-12-24 · P50)
     end = datetime.now().strftime("%Y%m%d"); start = (datetime.now() - pd.Timedelta(days=int(days * 1.6) + 7)).strftime("%Y%m%d")
     fetched_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S"); status = {"markets": {}, "fetched_at": fetched_at}
     con = sqlite3.connect(db_path)

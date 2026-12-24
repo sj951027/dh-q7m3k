@@ -860,7 +860,7 @@ def _value_missing_warning(run_id=None):
                 seen += 1
                 miss += all(v == "UNAVAILABLE_OFFLINE" for v in vals)
         if seen and miss == seen:
-            return ["⚠️ 가치 자료 없음(KRX 로그인)"]
+            return ["⚠️ 가치 자료 없음(KRX 응답)"]   # [2026-12-24 P50] 로그인을 안 쓰므로 문구를 바꿈
     except Exception:
         pass
     return []

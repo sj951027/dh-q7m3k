@@ -12,11 +12,13 @@
 실행: python research/fetch_market_flows_10y.py            (수집 + 검사)
       python research/fetch_market_flows_10y.py --check    (검사만)
       옵션 --start 20150101 --end YYYYMMDD --markets KOSPI,KOSDAQ --dry(네트워크 없이 계획만)
-주의: 로그인은 .env(KRX_ID/KRX_PW) 를 market_series._load_dotenv 가 올리고 pykrx 가 import 때 수행한다(값 출력 없음). 평일 20:10~22:30 실행 금지. 재실행은 같은 키를 덮어쓴다(REPLACE) — 이전 값은 revision 표에 남긴다."""
+주의: KRX 로그인은 쓰지 않는다(2026-12-24 · P50 — krx_public.load_stock · 그 전에는 .env 계정으로 로그인했다). 평일 20:10~22:30 실행 금지. 재실행은 같은 키를 덮어쓴다(REPLACE) — 이전 값은 revision 표에 남긴다."""
 import argparse, sqlite3, sys, time
 from datetime import datetime
 from pathlib import Path
 import pandas as pd
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # 전에는 market_series 를 import 하며 따라왔다(cp949 출력에서 '−' 로 죽지 않게)
 
 HERE = Path(__file__).resolve().parent; REPO = HERE.parent; sys.path.insert(0, str(REPO))
 DB = REPO / ".." / "dh-q7m3k-data" / "market_flows_10y.db"
@@ -44,7 +46,8 @@ def ensure_db(con):
 
 
 def fetch(market, start, end, log):
-    from pykrx import stock
+    from krx_public import load_stock
+    stock = load_stock()
     got = {}
     for kind, fn in [("val", stock.get_market_trading_value_by_date), ("qty", stock.get_market_trading_volume_by_date)]:
         for on in ["매수", "매도", "순매수"]:
@@ -169,7 +172,6 @@ def main():
     if not a.check:
         if a.dry:
             say(f"[dry] {a.markets} {a.start}~{a.end} → {DB} (호출 14회)", log); return
-        import market_series; market_series._load_dotenv()          # .env → os.environ (값 출력 없음)
         fetched_at = now.strftime("%Y-%m-%d %H:%M:%S")
         for mk in a.markets.split(","):
             say(f"\n[{mk}] {a.start}~{a.end}", log)

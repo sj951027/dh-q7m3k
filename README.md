@@ -62,13 +62,12 @@ wu=전체 상장 저변동63+고점근접+12-1모멘텀+시총(관측 배포, wu
 
 ```
 DART_API_KEY=...          # DART 오픈API 인증키 (스크리너 + 섹터 분류)
-KRX_ID=...                # KRX 데이터 계정 (밸류에이션 PBR/PER/BPS/EPS 조회)
-KRX_PW=...                # KRX 비밀번호
 TELEGRAM_BOT_TOKEN=...    # 완료 알림 (선택)
 TELEGRAM_CHAT_ID=...      # 완료 알림 (선택)
 ```
 
 - DART 키: https://opendart.fss.or.kr → 인증키 신청/관리
+- KRX 계정(`KRX_ID`/`KRX_PW`)은 2026-12-24 부터 쓰지 않는다 — KRX 통계 조회가 로그인 없이 열렸다(`krx_public.py`). `.env` 에 남아 있어도 무시된다.
 - 텔레그램이 없으면 알림 단계는 **조용히 건너뛴다**.
 
 ---

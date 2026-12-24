@@ -45,33 +45,13 @@ DDL = """CREATE TABLE IF NOT EXISTS market_daily (
 KRX_INDEX = {"KOSPI": "1001", "KOSDAQ": "2001"}   # pykrx 지수 코드
 
 
-def _load_dotenv():
-    """[2026-09-20] .env 를 os.environ 에 로드(이미 있으면 안 덮음 · 값은 출력하지 않음).
-    9/18 실측: FDR 지수가 9/17에서 멈춰 pykrx 예비가 처음 발동했는데, 이 스크립트만 .env 를 안 읽어
-    KRX_ID/KRX_PW 가 비어 'KRX 로그인 실패(환경 변수 미설정)'로 떨어졌다. notify_telegram._load_dotenv 와 같은 동작."""
-    p = HERE / ".env"
-    if not p.exists():
-        return
-    try:
-        for line in p.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            k, _, v = line.partition("=")
-            k, v = k.strip(), v.strip().strip('"').strip("'")
-            if k and k not in os.environ:
-                os.environ[k] = v
-    except Exception:
-        pass
-
-
 def repair(start):
     """[2026-09-20] 지수 정정: start(YYYYMMDD)부터 시세 마지막 날까지 KOSPI/KOSDAQ 를 pykrx(KRX) 값으로 덮어쓴다(REPLACE).
     용도: FDR 지수 소스가 장중에 멈춰 확정 전 값이 저장된 날 정정. 사용: python market_series.py --repair-from 20260917"""
-    _load_dotenv()
     con = sqlite3.connect(OHLCV_DB)
     px_last = con.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]
-    from pykrx import stock as _krx
+    from krx_public import load_stock
+    _krx = load_stock()      # 로그인 없이(2026-12-24 · P50)
     fixed = 0
     for name, kcode in KRX_INDEX.items():
         kdf = _krx.get_index_ohlcv_by_date(start, px_last, kcode)
@@ -89,7 +69,6 @@ def repair(start):
 
 
 def main():
-    _load_dotenv()
     if not os.path.exists(OHLCV_DB):
         print(f"⚠️ ohlcv.db 없음({OHLCV_DB}) — 생략(비치명).")
         return
@@ -145,7 +124,8 @@ def main():
         if not px_last or not last or last >= px_last:
             continue
         try:
-            from pykrx import stock as _krx
+            from krx_public import load_stock
+            _krx = load_stock()      # 로그인 없이(2026-12-24 · P50)
             from datetime import datetime as _dt, timedelta as _td
             s = (_dt.strptime(last, "%Y%m%d") + _td(days=1)).strftime("%Y%m%d")
             kdf = _krx.get_index_ohlcv_by_date(s, px_last, kcode)
@@ -173,7 +153,7 @@ if __name__ == "__main__":
             except Exception as e:
                 print(f"❌ 정정 실패: {e}"); sys.exit(1)
             if not n:
-                print("❌ 정정된 행 0 — KRX 응답 없음/로그인 실패 가능"); sys.exit(1)
+                print("❌ 정정된 행 0 — KRX 응답 없음(점검·이용 제한 가능)"); sys.exit(1)
             print(f"정정 완료: {n}행"); sys.exit(0)
         else:
             main()
