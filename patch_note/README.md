@@ -1,6 +1,6 @@
 # patch_note/ — 변경 이력 (2026-08-16 도입)
 
-**현재 버전: 2026.12.21** (버전 = 최신 패치노트의 버전)
+**현재 버전: 2026.12.22** (버전 = 최신 패치노트의 버전)
 
 > **역할 분담**: 지식 문서(PROJECT_KNOWLEDGE 등)는 "현재 상태·설계 결정"의 정본,
 > `patch_note/`는 "무엇이 언제 왜 어떻게 바뀌었나"의 이력. 연구 산출물은 research/ (별개).
@@ -24,6 +24,7 @@
 - 소급 작성은 하지 않는다(2026-08-11 이전 이력은 코드 주석·VERDICT·git이 담당).
   단 도입 주간(08-11~15)은 시작 사료로 백필돼 있음.
 
+- [20261224_lve_window2_date.md](20261224_lve_window2_date.md) — **2026.12.22** 공개 화면·문서의 lv_e 2차 창 날짜를 ≈12/30 → ≈1/4 로(장부 P07) · 이 목록에 없던 8~10월 노트 64건 채움 · 표시·문서 전용 · 판정·점수 0-diff
 - [20261224_krx_maintenance_missing_day.md](20261224_krx_maintenance_missing_day.md) — **2026.12.21** 12/24(KRX 점검일)를 결손일로 등록 · 그날 저변동 점수를 다시 쓰지 않게 막고 사본(D95 — 판정 동결 중 예외) · 판정·점수 0-diff
 - [20261222_issue9_short_flows_credit_keep.md](20261222_issue9_short_flows_credit_keep.md) — **2026.12.20** 신용잔고가 30거래일 뒤 매일 지워지던 것을 막는다(이슈 #9 · D88 — 판정 동결 중 예외) · `kis_flows.upsert_short` 한 함수: 신용 세 칸만 새 값이 비면 있던 값을 지킨다 · DB 사본 전후 대조 공매도·대차 0-diff · 신용 유실 3,137행 → 0 · 판정·점수 0-diff · 12/23 배치 뒤 확인(P44)
 - [20261221_dart_status_backfill_extra_readjust.md](20261221_dart_status_backfill_extra_readjust.md) — **2026.12.19** DART 요청 제한(020)을 재시도하고 캐시에 넣지 않는다(재시도 목록의 '1020' 은 오타였다 · 이슈 #6) · `dart_backfill.py` 가 연결 실패를 메시지 칸에서 가른다 — 연속 실패 중단이 이제 걸린다(이슈 #5) · 보충표 수집기가 수정주가 재조정을 감지해 전 기간을 다시 받는다 + `--tickers`(이슈 #7). 평소 날 0-diff · **판정·점수 0-diff**
@@ -94,5 +95,69 @@
 - [20261018_index_backup_sector.md](20261018_index_backup_sector.md) — **2026.10.27** history.db 인덱스 3개(이득 작음, 무해) · history.db 매일 백업(ohlcv 주 1회) · 점검표 업종 갈래(커버 90% 기준). 0-diff.
 - [20261018_data_health.md](20261018_data_health.md) — **2026.10.26** 자료 건강 점검표 `data_health.py`(14갈래 뒤처짐·건수 급감 → 텔레그램 ⚠️ + `docs/data_health.md`, 과거 사고 되감기 시험 통과). 배치 1줄. 점수·판정 0-diff.
 - [20261018_batch_watch_ops_note.md](20261018_batch_watch_ops_note.md) — **2026.10.25** 배치 밖 미실행 감지(GitHub Actions `batch_watch.yml`, 평일 23:10 KST · docs/ push 날짜로 판단 · Secrets 는 사용자 등록) · 운용 채택 사전등록 비용 표기 해석 각주(판정 = 0.5% 차감본) · v30 2차 창 판정문 초안(노이즈 · 확정 전). 점수·판정 0-diff.
+- [20261015_missed_run_alert.md](20261015_missed_run_alert.md) — **2026.10.24** 배치가 안 돈 거래일을 텔레그램으로 알림 · 표시 전용 · 점수·판정 0-diff
+- [20261011_kis_flows_extra_targets.md](20261011_kis_flows_extra_targets.md) — **2026.10.23** 보충표 136종목의 수급(daily_flows)이 9/11 에서 조용히 멈추던 것 수정 · 수집 전용 · 점수·판정 코드 0-diff
+- [20261009_earnings_incr_hardening.md](20261009_earnings_incr_hardening.md) — **2026.10.22** 실적 증분 수집 보강: 실패한 보고서 재시도 큐 · 호출·시간 상한 · 수집 전용 · 점수·순위·판정 0-diff
+- [20261009_earnings_mcap_refix.md](20261009_earnings_mcap_refix.md) — **2026.10.19 → 같은 날 2차 2026.10.21** 실적 악화 배지: 병합·분할 종목의 시총을 접수 시점 값으로 바로잡음 · 표시 전용 자료 · 점수·순위·판정 0-diff
+- [20261009_px_a_verdict.md](20261009_px_a_verdict.md) — **2026.10.20** px_a §11 판정 정본: 역작동(유의 아님) · 미채택 · 판정 기록·표시 라벨 · 점수·적재 코드 0-diff
+- [20261007_earnings_incr.md](20261007_earnings_incr.md) — **2026.10.18** 실적 악화 배지: 정기보고서 증분 수집을 배치에 붙임 · 수집 전용 · 점수·순위·판정 0-diff
+- [20261007_extra_ohlcv_targets.md](20261007_extra_ohlcv_targets.md) — **2026.10.17** 대형 보충표(daily_ohlcv_extra)가 조용히 멈추던 것 수정 · 수집 전용 · 점수·순위·판정 0-diff
 - [20261004_earnings_badge_review_fixes.md](20261004_earnings_badge_review_fixes.md) — **2026.10.16** 실적 악화 배지 독립 검토 반영(접수일을 접수번호로·12월 결산만·같은 연결/별도 기준·극단값/오래된 시세 제외·낡은 자료 경고) + 용량 정리(은퇴 모델 보관 폴더 압축 이동).
 - [20261004_earnings_drop_badge.md](20261004_earnings_drop_badge.md) — **2026.10.15** 실적 악화 60거래일 배지 📉(표시 전용, 화면 8개 · `earnings_flag.py` · `earnings.db`). 배치 DART 호출 추가 없음. 11월 중순 전 증분 수집 필요(미구현).
+- [20261003_scoreboard_v2_minimal.md](20261003_scoreboard_v2_minimal.md) — **2026.10.14** 성적표 v2(C안, 최소 글자): 첫 표 재배치 · 꾸준함 · 국면별 40일 초과(돈) · 용어 · 판정·점수 0-diff
+- [20261003_codex_review_fixes.md](20261003_codex_review_fixes.md) — **2026.10.13** Codex 독립 검토(REPLY_20261003_three_projects_review) 반영: 스크리너 쪽 확인된 6건 수정 · 판정·점수 0-diff
+- [20261003_scoreboard_form_ensemble.md](20261003_scoreboard_form_ensemble.md) — **2026.10.12** 성적표: 묶음 줄 · 지금 형세 칸 · 국면별 기록 · 판정·점수 0-diff
+- [20261003_large_verdict_script.md](20261003_large_verdict_script.md) — **2026.10.11** ls_t1 §9 판정 스크립트 `large_verdict.py` · 판정·점수 0-diff
+- [20261003_large_extra_ohlcv.md](20261003_large_extra_ohlcv.md) — **2026.10.10** 대형 트랙 전용 시세 보충표 `daily_ohlcv_extra` · 점수식 0-diff · 다른 트랙 판정 0-diff
+- [20261003_large_pages_flows.md](20261003_large_pages_flows.md) — **2026.10.9** 대형 화면 2개: 수급 열 이름·순서 통일 + 관측 리포트의 빈 수급 칸 고침 · 판정·점수 0-diff
+- [20261003_table_common_columns.md](20261003_table_common_columns.md) — **2026.10.8** 종목 표의 공통 열 이름 맞추기 + 수급 4열 순서 · 판정·점수 0-diff
+- [20261003_display_terms_common.md](20261003_display_terms_common.md) — **2026.10.7** 말 대조표 적용: 공통 메뉴·상태 줄·용어 풀이 + '시험 기록' 표기 · 판정·점수 0-diff
+- [20261002_scoreboard_by_market_terms.md](20261002_scoreboard_by_market_terms.md) — **2026.10.5** 성적표 시장별 분해 · 상태 표시 정정 · 말 대조표 초안 · 판정·점수 0-diff · **2026.10.6(10/03 추가 절)** 사용자 결정 3건 반영 · 판정·점수 0-diff
+- [20261002_telegram_format_screens_skip.md](20261002_telegram_format_screens_skip.md) — **2026.10.3** 텔레그램 형식 · 화면 문구 정리 · 휴장일 건너뛰기 · 판정·점수 0-diff · **2026.10.4(추가 절)** 남겨 둔 화면 과제 처리 · 판정·점수 0-diff
+- [20261002_telegram_fin_gap.md](20261002_telegram_fin_gap.md) — **2026.10.2** 텔레그램 재무 결손 경고 기준 · 판정·점수 0-diff
+- [20261002_dart_rate_limit.md](20261002_dart_rate_limit.md) — **2026.10.1** DART 호출 속도 상한 · 판정·점수 0-diff
+- [20260930_audit_fixes.md](20260930_audit_fixes.md) — **2026.09.29** 오늘 변경분 전수 점검 후 수정 · 판정·점수 0-diff
+- [20260930_r3m_rank_telegram.md](20260930_r3m_rank_telegram.md) — **2026.09.28** 3개월↓순위 컬럼(v30·le_a) · 텔레그램 '운용 중' 표시 제거 · 판정·점수 0-diff
+- [20260930_v30_obs_audit.md](20260930_v30_obs_audit.md) — **2026.09.27** v30 관측 공식 F1~F4: 화면에서 제거 · 계산은 유지 · 점검 수정 · 판정·점수 0-diff
+- [20260930_v30_obs_formulas.md](20260930_v30_obs_formulas.md) — **2026.09.26** v30 페이지에 관측 공식 F1~F4 순위 컬럼·설명 추가 · 판정·점수 0-diff
+- [20260930_tabs_px.md](20260930_tabs_px.md) — **2026.09.25** 날짜 탭 확장: px_a(px.html) · 판정·점수 0-diff
+- [20260924_lead_track_ld_a.md](20260924_lead_track_ld_a.md) — **2026.09.24** lead 트랙 신설 · ld_a 월간 관측 적재 등록 · 판정·점수 0-diff · 표시 없음
+- [20260922_close_revision_detail.md](20260922_close_revision_detail.md) — **2026.09.23** 종가 정정 감시에 종목별 상세 기록 추가(측정만·실패 격리) · 판정·점수·적재 동작 0-diff
+- [20260922_leaderboard_full_numeric.md](20260922_leaderboard_full_numeric.md) — **2026.09.22** 전체 리더보드(leaderboard_full.html) 자동 판정 라벨 → 숫자만 · 판정·점수 0-diff · 표시 전용
+- [20260921_close_revision_monitor.md](20260921_close_revision_monitor.md) — **2026.09.21** 종가 정정 감시(측정만) + 미결 2건의 상태 정리 · 판정·점수·적재 동작 0-diff
+- [20260921_tabs_mom_lva.md](20260921_tabs_mom_lva.md) — **2026.09.20** 날짜 탭 확장: mom_a(mom.html) · lv_a(lva.html) · 판정·점수 0-diff
+- [20260921_regime_index_source.md](20260921_regime_index_source.md) — **2026.09.19** 시장 레짐이 멈춘 지수를 쓰던 문제 + 지수 테이블 자동 정정 · 평소 결과 0-diff
+- [20260921_audit_hardening.md](20260921_audit_hardening.md) — **2026.09.18** 전수 점검: 표시 전용 단계의 실패 신호 + PTW 연동 표기 · 판정·점수 0-diff
+- [20260920_index_fallback_env.md](20260920_index_fallback_env.md) — **2026.09.17** 지수 예비 경로(.env 미로드) 수정 + 9/17~18 지수 정정 · 판정·점수 0-diff
+- [20260918_scoreboard.md](20260918_scoreboard.md) — **2026.09.16** 모델 성적표 페이지(docs/scoreboard.html) 신설 · 판정·점수 0-diff
+- [20260917_daily_list_tabs_more.md](20260917_daily_list_tabs_more.md) — **2026.09.15** 날짜 탭 확장: sv_a · ls_t1 · mom_b(기록용 페이지) · 판정·점수 0-diff
+- [20260917_daily_list_tabs.md](20260917_daily_list_tabs.md) — **2026.09.14** 모델 페이지 '지난 날짜 리스트' 탭 (lv_b·v30) · 판정·점수 0-diff
+- [20260917_verdict_mom_b_qs_a.md](20260917_verdict_mom_b_qs_a.md) — **2026.09.13** §11 판정: mom_b 역작동(유의)·은퇴 · qs_a 노이즈 · 판정 정본 VERDICT_20260917_mom_b_qs_a.md · 다른 모델 점수 0-diff
+- [20260916_cross_sim_fix.md](20260916_cross_sim_fix.md) — **2026.09.12** 모의계좌(cross_sim) 정정: 보유 상태 기준 계산으로 교체 · 보류 해제 · 판정·점수 0-diff
+- [20260916_cross_sim_hold.md](20260916_cross_sim_hold.md) — **2026.09.11** 모의계좌(cross_sim) 계산 오류 확인 → 돈 표·텔레그램 💰 줄 보류 · 판정·점수 0-diff
+- [20260914_large_page_flows5d.md](20260914_large_page_flows5d.md) — **2026.09.10** 대형 트랙 테스트 페이지: 외인·기관 5일 수급 열 + 관측용 필터 바 · 판정·점수 0-diff
+- [20260914_telegram_env_push_account.md](20260914_telegram_env_push_account.md) — **2026.09.9** 배치 끝 텔레그램이 '토큰 없음'으로 건너뛴 버그 · push 계정 분리 · 판정·점수 0-diff
+- [20260913_filter_supply_archive_fix.md](20260913_filter_supply_archive_fix.md) — **2026.09.8** 재실행 시 latest CSV 미갱신 버그(수급 0 표시) · v30 페이지 운영 권고 상자·권고10 배지 · 판정·점수 0-diff
+- [20260913_batch_window_weekday.md](20260913_batch_window_weekday.md) — **2026.09.7** 배치 금지 시간대를 '평일'로 한정 · 판정·점수 0-diff
+- [20260913_gate_push_wording.md](20260913_gate_push_wording.md) — **2026.09.6** 게이트 보류 후 push 차단 · 배치 실패 수집 · 페이지/알림 문구 정정 · 백필 시간 상한 · 판정·점수 0-diff
+- [20260912_telegram_order_gitignore.md](20260912_telegram_order_gitignore.md) — **2026.09.5** 텔레그램(순서·문안) · DART 재무 백필 · 저장소/백업 정리 · 판정·점수 0-diff
+- [20260911_supply_kis.md](20260911_supply_kis.md) — **2026.09.4** 네이버 수급 크롤링 소멸 · 수급 소스 KIS daily_flows 교체 · 판정 규약 무변경, 점수는 소스 교체분만 변화
+- [20260908_listing_fallback.md](20260908_listing_fallback.md) — **2026.09.2** FDR 상장목록 404 사건 · 예비 캐시 폴백 · 판정·점수 0-diff · **2026.09.3(9/09 추가 절)** 점검
+- [20260906_ops_registry.md](20260906_ops_registry.md) — **2026.09.1** 운영 권고(OPS_GUIDE) · 유니버스 고갈 칩 · 판정 레지스트리 단일화 · v30 W2b 사전등록 · 표시·문서 전용 · 판정·점수 0-diff
+- [20260905_dilution_badge.md](20260905_dilution_badge.md) — 희석 공시 60거래일 배지 (표시 전용 · 점수·순위·유니버스 0-diff)
+- [20260904_telegram_v2.md](20260904_telegram_v2.md) — 텔레그램 완료 알림 v2 (리더보드 2안과 같은 순서)
+- [20260904_retire7.md](20260904_retire7.md) — 판정 완료 모델 7개 은퇴(적재 중지·행 보존) + 리더보드 은퇴 플래그
+- [20260904_leaderboard_v2.md](20260904_leaderboard_v2.md) — 리더보드 2안(쉬운 버전) 이식 + v30/lv_b 짝비교 연구
+- [20260904_ops_fixes.md](20260904_ops_fixes.md) — 운영 정비 4건: DART 캐시 TTL · .bat ASCII · compute_ic 게이트 통일 · ohlcv 수정주가 단절 교정
+- [20260901_verdicts_sma_wu_lve_reg.md](20260901_verdicts_sma_wu_lve_reg.md) — 3차 판정(sm_a·wu_a·wu_b) 확정 + lv_e 등록
+- [20260830_dart_events_collector.md](20260830_dart_events_collector.md) — DART 공시 이벤트 수집기 신설 (관측 축적)
+- [20260830_backup_env_fix.md](20260830_backup_env_fix.md) — 백업 오프사이트 경로(.env BACKUP_DIR) 실동작 수정
+- [20260829_verdict_confirm_crosssim_gate.md](20260829_verdict_confirm_crosssim_gate.md) — **2026.08.6** lowvol 판정 정본 확정 + 공통창 신모델 게이트 교정
+- [20260829_lowvol_verdict_lv_e_preregister.md](20260829_lowvol_verdict_lv_e_preregister.md) — **2026.08.5** lowvol §11 판정 + lv_e 사전등록 초안
+- [20260822_weekday_intraday_guard.md](20260822_weekday_intraday_guard.md) — 평일 장중 실행 가드 (run_all_and_diversify.bat)
+- [20260821_intraday_run_cleanup.md](20260821_intraday_run_cleanup.md) — 장중 캐치업 실행 오염 정리 (+ 8/17 skip_once 미작동 사후 기록)
+- [20260817_holiday_skip_once.md](20260817_holiday_skip_once.md) — 휴장일 1회성 스킵 장치 (skip_once.flag)
+- [20260816_crosssim_readability.md](20260816_crosssim_readability.md) — **2026.08.4** 모의계좌 직관화(누적 %p) · 표시 기준 명문화 · 버전 체계
+- [20260814_leaderboard_redesign_crosssim.md](20260814_leaderboard_redesign_crosssim.md) — **2026.08.3** 리더보드 재설계 · 공통 잣대 모의계좌 · lv_a 열람
+- [20260812_gate_incident_fix.md](20260812_gate_incident_fix.md) — **2026.08.2** [사건] lowvol 게이트 오탐·freeze 침묵 실패 수정 + 6일 유실 복구
+- [20260811_display_cleanup_px_wiring.md](20260811_display_cleanup_px_wiring.md) — **2026.08.1** 표시 정리 · px_a 관측 페이지 · lowvol 신고가 필터

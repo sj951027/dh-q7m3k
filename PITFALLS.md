@@ -6,7 +6,7 @@
 - 콘솔 cp949 · heredoc · `taskkill /IM python.exe` → `CLAUDE.md` 실행 주의(한글 출력은 `python -X utf8`, 스크립트는 Write 도구로 파일부터).
 - `leaderboard.py` 를 점검용으로 돌리지 않는다(`docs/leaderboard*.json` 을 덮어쓴다) → `lb.model_ic` 를 불러 계산, 돌렸으면 `git checkout -- docs/`.
 - `git diff --stat` 은 줄바꿈 차이로 부풀어 보인다 → `git diff -c core.autocrlf=false` 로 확인, 줄바꿈만 바뀐 파일은 커밋 안 함.
-- 커밋에서 뺀다: `panel.pkl` · `docs/`(배치가 push) · `research/large_verdict_status.md`(배치가 매일 다시 써서 늘 변경으로 뜬다 — 무해).
+- 커밋에서 뺀다: `panel.pkl` · `docs/`(배치가 push) · `research/large_verdict_status.md`(배치가 매일 다시 써서 늘 변경으로 뜬다 — 무해 · **판정 전엔 중간 값이 있으니 `git diff` 에서도 뺀다**).
 - 배치가 다시 만드는 `docs/` 페이지는 산출물이 아니라 생성 코드(`build_*.py`)를 고친다.
 - 텔레그램·DB 쓰기는 드라이런으로만 확인, 실제 발송은 배치에.
 - 텔레그램 "이상 없음"은 페이지 배포 성공을 뜻하지 않는다. 배포 "Found 0 artifact(s)"는 다시 눌러도 안 된다.
@@ -20,7 +20,7 @@
 ## 분야별 — 그 일을 시작할 때 그 파일을 읽는다
 | 무슨 일 | 파일 | 들어 있는 것(낱말) |
 |---|---|---|
-| 10년·업종·수급 연구 · 지수·성적표 숫자 읽기 | `pitfalls/data.md` | 업종 분류는 '현재'뿐 · 10년 DB 에 주식 수 없음 · 공매도·대차·신용은 2026년뿐 · FDR 지수 멈춤 · '국면' 단독 금지 · 성적표 `n_anchors` · DART 분당 600 · **9/14 부터 DB 종가 ≠ 공식 종가** |
+| 10년·업종·수급 연구 · 지수·성적표 숫자 읽기 | `pitfalls/data.md` | 업종 분류는 '현재'뿐 · 10년 DB 에 주식 수 없음 · 공매도·대차·신용은 2026년뿐 · FDR 지수 멈춤 · '국면' 단독 금지 · 성적표 `n_anchors` · DART 분당 600 · **9/14 부터 DB 종가 ≠ 공식 종가** · 환율 20일선 빈 칸(5~10월) · 대형 사후 적재 |
 | 실험 설계 · 예전 결론 다시 재기 · 판정문 | `pitfalls/method.md` | 호가 차 추정(음수 자르기) · 결손일은 전 기간을 센다 · 재투자 근사 · 월 블록 부트스트랩 rng 순서 · 같은 실험 두 번 · `dart_events`(신탁·접수일) · '뒤집혔다'고 쓰지 않기 · 판정 의무 항목 · 낱말로 기계 분류한 표 |
 | 배치 확인 · git · 페이지 배포 · 텔레그램 | `pitfalls/tools.md` | 위 '항상' 줄의 상세(증상·날짜) |
 | 세 장·카드·결정 이력 · hook · 검사 장치 | `pitfalls/records.md` | 위 '항상' 줄의 상세(증상·날짜) |
