@@ -7,7 +7,7 @@
   3. 근거 없는 분할 + --show → 종료 4 · 주식수가 맞는 분할 → DB 수익(공식 줄 = DB 줄).
   4. --drop: 유효 앵커 아님 / 창 안 닫힘 → 계산 대상 없음 · 닫힘 → 날짜마다 따로 · --drop-set 은 한 묶음.
   5. 두 종가 표본 동일 · 다르면 멈춤 · 도구와 개수·값이 다르면 종료 3(값 없음).
-  6. 라벨(VERDICT_RULES §2 — 보정은 분모 둘 다) · 낮은 쪽(뺀 묶음의 라벨까지) · 승격 조건은 두 종가 모두 충족해야 충족.
+  6. 라벨(VERDICT_RULES §2 — 보정은 분모 둘 다) · 낮은 쪽(한꺼번에 뺀 묶음 D89 까지 · 결손일을 하루씩 뺀 값은 참고만 — D99) · 승격 조건은 두 종가 모두 충족해야 충족.
   7. 갈래별로 쓰는 수익: 튐 → 공식 종가 그대로(D90) · 공시·수동 대조로 확인된 조정, 다시 안 받아진 행 → DB 수익(D91·D93·D77).
   8. 정해진 뺀 값(결손일 --drop · 회전율 90% 미만 run --drop-set)이 인자에 빠지면 --show 여도 값 없이 종료 2.
 실행: python -X utf8 tests/test_lv_e_official_close.py
@@ -217,7 +217,7 @@ check("두 종가가 갈리면 낮은 쪽 라벨 · 승격 조건은 한쪽만 �
 M.promo_ok = lambda b: True
 code, out = run(off=noisy, show=True)
 check("  둘 다 충족이면 충족", "넣은 값 · 두 종가: 낮은 쪽 노이즈 · 승격 조건 충족" in out)
-# 뺀 묶음의 라벨도 모음에 들어간다(D89 · D92): 넣은 값은 두 종가 모두 기움, '뺀 값 × 한 종가'만 노이즈
+# 한꺼번에 뺀 묶음의 라벨은 모음에 들어가고(D89) 하루씩 뺀 값은 안 들어간다(D99): 넣은 값은 두 종가 모두 기움, '뺀 값 × 한 종가'만 노이즈
 seen = []
 def only_low(ic_low):
     def f(b, d):
@@ -228,11 +228,17 @@ hs_, hd_ = f"2일을 한꺼번에 뺀 값({d_a},{d_b})", f"{d_a} 하루를 뺀 �
 _, ref = run(off=noisy, show=True, drops=[d_a], drop_set=[d_a, d_b])
 ics = {(hh_, c): ic_of(ref, hh_, c) for hh_ in (INC, hs_, hd_) for c in ("DB 종가", "공식 종가")}
 check("  (준비) 묶음 셋 × 종가 둘의 평균이 서로 다르다", len(set(ics.values())) == 6)
-for hh_, step in ((hs_, "+ 한꺼번에 뺀 묶음(D89)"), (hd_, "+ 하루씩 뺀 값까지 전부")):
-    for c in ("DB 종가", "공식 종가"):
-        M.label_of = only_low(ics[(hh_, c)])
-        code, out = run(off=noisy, show=True, drops=[d_a], drop_set=[d_a, d_b])
-        check(f"뺀 값만 낮으면({'묶음' if hh_ == hs_ else '하루'} · {c}) 낮은 쪽으로 간다", code == 0 and "넣은 값 · 두 종가: 낮은 쪽 기움" in out and f"{step}: 낮은 쪽 노이즈" in out and "가장 낮은 쪽: 노이즈 — 확정은 사용자" in out)
+for c in ("DB 종가", "공식 종가"):
+    M.label_of = only_low(ics[(hs_, c)])
+    code, out = run(off=noisy, show=True, drops=[d_a], drop_set=[d_a, d_b])
+    check(f"회전율 미달 묶음을 뺀 값만 낮으면({c}) 낮은 쪽으로 간다(D89)", code == 0 and "넣은 값 · 두 종가: 낮은 쪽 기움" in out and "+ 한꺼번에 뺀 묶음(D89): 낮은 쪽 노이즈" in out and "가장 낮은 쪽: 노이즈 — 확정은 사용자" in out and "다른 것이 있다" in out)
+    M.label_of = only_low(ics[(hd_, c)])
+    code, out = run(off=noisy, show=True, drops=[d_a], drop_set=[d_a, d_b])
+    check(f"결손일을 하루 뺀 값만 낮으면({c}) 라벨은 그대로고 다르다고만 적는다(D99)", code == 0 and "+ 한꺼번에 뺀 묶음(D89): 낮은 쪽 기움" in out and "가장 낮은 쪽: 기움 — 확정은 사용자" in out and "참고(D99" in out and "다른 것이 있다" in out)
+M.label_of = lambda b, d: ("기움", [])
+M.promo_ok = lambda b: f"{b['h20']['ic']:+.4f}" != ics[(hd_, "DB 종가")]
+code, out = run(off=noisy, show=True, drops=[d_a], drop_set=[d_a, d_b])
+check("승격 조건도 하루 뺀 값에 흔들리지 않는다(D99) · 라벨이 다 같으면 '모두 같다'", code == 0 and "+ 한꺼번에 뺀 묶음(D89): 낮은 쪽 기움 · 승격 조건 충족" in out and "모두 같다" in out)
 check("라벨에 넘기는 분모는 사전등록 11 과 실측 12 둘 다", set(seen) == {(11, 12)})
 M.label_of, M.promo_ok = keep_fn
 

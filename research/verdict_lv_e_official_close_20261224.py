@@ -430,12 +430,13 @@ def core(D, start, asof, drops=(), drop_set=(), want_list=False, show=False, P=p
     P("\n=== 라벨 모음 (VERDICT_RULES §2 · 확정은 사용자) ===")
     steps = [("넣은 값 · 두 종가", {"inc"})]
     if any(k == "set" for k, _, _ in res): steps.append(("+ 한꺼번에 뺀 묶음(D89)", {"inc", "set"}))
-    if any(k == "day" for k, _, _ in res): steps.append(("+ 하루씩 뺀 값까지 전부", {"inc", "set", "day"}))
     for nm, ks in steps:
         P(f"  {nm}: 낮은 쪽 {lowest([l for k, l, _ in res if k in ks])} · 승격 조건 {'충족' if all(p for k, _, p in res if k in ks) else '미충족'}(모두 충족해야 충족)")
-    P(f"  가장 낮은 쪽: {lowest([l for _, l, _ in res])} — 확정은 사용자.")
-    if any(k == "day" for k, _, _ in res):
-        P("  ※ 결손일을 하루씩 뺀 값을 라벨에 넣을지는 결정문끼리 글이 다르다(D50·D84 = 참고 병기 · D92 = 갈리면 가장 낮은 쪽) — 갈리면 사용자에게 묻는다(미정).")
+    fin = lowest([l for k, l, _ in res if k != "day"])         # D99 — 결손일을 하루씩 뺀 값은 라벨에 쓰지 않는다
+    P(f"  가장 낮은 쪽: {fin} — 확정은 사용자.")
+    day = [l for k, l, _ in res if k == "day"]
+    if day:
+        P(f"  참고(D99 — 라벨·승격 조건에 쓰지 않음): 결손일을 하루씩 뺀 값의 라벨은 위와 {'모두 같다' if all(l == fin for l in day) else '다른 것이 있다 → 판정문에 그대로 적는다'}")
     return 0
 
 
