@@ -15,7 +15,8 @@
 
 ## 사용자 결정
 - **지식 반영: D100**(KRX 는 로그인 없이 · 재가입하지 않음 · 테스트 호출은 가볍게).
-- 새로 물을 것: 결정 대기 25(KRX 이용수칙의 자동 수집·배포 금지) · P25 의 비밀번호 기한 알림을 끌지.
+- 새로 물을 것: 결정 대기 25(KRX 이용수칙의 자동 수집·배포 금지).
+- (커밋 `ad3580f` 뒤) 사용자: "KRX 비밀번호 기한 알림은 꺼 주세요. P50은 12/28(월) 배치 첫 실측 확인까지 열어 두세요." → `krx_password_due.txt`(이 PC 에만)의 날짜 줄을 주석으로 · P25 취소 · P50 은 열림 그대로. 알림 코드와 시험은 남겼다(날짜가 없으면 아무것도 안 띄운다).
 
 ## 바뀐 것
 - 코드: `krx_public.py`(새) · `fetch_valuation.py` · `market_series.py` · `market_flows_obs.py` · `notify_telegram.py`(문구 하나) · `research/fetch_market_flows_10y.py` · `research/krx_probe_market_flows_20261031.py` · `tests/test_krx_public.py`(새) · `tests/run_tests.py`.
@@ -27,7 +28,7 @@
 
 ## 남은 일
 1. **P50** — 12/28(월) 배치 뒤: 가치(PER/PBR)·시장 수급·저변동 ROE 가 평소처럼 들어왔는지.
-2. 사용자 답: 결정 대기 25 · P25(비밀번호 기한 알림).
+2. 사용자 답: 결정 대기 25.
 3. 사용자가 원하면 `.env` 의 `KRX_ID`·`KRX_PW` 두 줄을 지운다(남아 있어도 이 저장소에서는 쓰이지 않는다).
 4. **PTW(자매 저장소)는 그대로다** — `app/config.py` 가 `.env` 를 환경 변수에 올리고 `app/market_data.py`·`engine/flows.py` 가 pykrx 를 직접 import 한다(예비 경로). 계정 값이 거기 있으면 같은 로그인 시도가 난다(값이 있는지는 안 봤다). PTW 쪽에서 따로 고칠 일 — 이번에는 건드리지 않았다.
 
