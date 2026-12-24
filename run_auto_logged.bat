@@ -34,4 +34,8 @@ if exist skip_once.flag (
 rem [2026-09-12] full path: some shells set NoDefaultCurrentDirectoryInExePath=1 and cmd then
 rem   refuses a bare-name lookup in the current directory (hit in the manual wrapper).
 call "%~dp0run_all_and_diversify.bat" >> "logs\auto_run_%TS%.log" 2>&1
-exit /b %ERRORLEVEL%
+set "BATCH_RC=%ERRORLEVEL%"
+rem [2026-12-25] shadow KIS PER/PBR record (observation only). OFF unless shadow_kis_on.flag exists.
+rem   Runs after batch + telegram + backup. Own log, always exits 0, batch exit code is kept.
+if exist "%~dp0shadow_kis_on.flag" python -X utf8 "%~dp0shadow_kis_valuation.py" >> "logs\shadow_kis_%TS%.log" 2>&1
+exit /b %BATCH_RC%

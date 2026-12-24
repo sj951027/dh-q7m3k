@@ -135,3 +135,6 @@ research/**/*.pkl
 
 # KRX 비밀번호 기한 알림용 날짜 파일(이 PC 에만 — notify_telegram._krx_password_reminder)
 krx_password_due.txt
+
+# KIS 현재가 shadow 기록 스위치(이 PC 에만 — 파일이 있으면 run_auto_logged.bat 이 배치 뒤에 부른다)
+shadow_kis_on.flag
