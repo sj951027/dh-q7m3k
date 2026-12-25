@@ -8,6 +8,8 @@
   C. 되감기(실제 DB, fetched_at 기준): 보충표 10/06 시점 → 뒤처짐 경고 · 수급 9/11 시점 → 뒤처짐 경고 ·
      현재 시점 → 그 두 갈래는 ok(사고가 고쳐진 상태). DB 가 없으면 C 는 건너뛴다.
   D. telegram_lines 는 예외 없이 목록을 돌려준다.
+  H. [2026-12-25 D104] KIS 5갈래는 평소의 90% 밑이면 'count'(11/18 재현), 둘 이상이면 한 줄로 묶는다. 다른 갈래는 종전 50%.
+  I. [2026-12-25 D104] run 날짜가 시세 마지막 날보다 뒤면 첫 줄에 ⚠️. skip_dates 의 날짜는 뺀다. 문구에 < > & 없음.
 실행: python tests/test_data_health.py
 """
 import os
@@ -186,6 +188,65 @@ if os.path.exists(dh.OHLCV_DB):
     rows_u, ref_u, _ = dh.run()
     un = {r["key"]: r for r in rows_u}.get("uni_events", {})
     print(f"   현재(실 DB): 상장 변화 마지막 {un.get('last')} · 지연 {un.get('lag')} · {un.get('status')}")
+
+print("[H] [2026-12-25] KIS 건수 기준 90% · 한 줄로 묶기 (사건: 11/18 대량 실패가 '이상 없음')")
+cal_h = ["20261116", "20261117", "20261118"]
+
+
+def _kis(vals, d="20261118"):
+    """vals = {갈래: (마지막 날 건수, 평소 건수)} — 나머지 갈래는 정상."""
+    b = {k: {"last": d, "n_last": 2600, "n_hist": [2600] * 10} for k, *_ in dh.BRANCHES}
+    b.update({k: {"last": d, "n_last": n, "n_hist": [m] * 10} for k, (n, m) in vals.items()})
+    return b
+
+
+R1118 = {"flows": (2188, 2763), "flows_extra": (109, 136), "short": (1372, 2521), "loan": (1359, 2500), "credit": (1326, 2430)}
+rh = dh.assess(_kis(R1118), "20261118", cal_h)
+sh = {r["key"]: r for r in rh}
+check("11/18 값(79%·80%·54%·54%·55%) → 5갈래 모두 count", all(sh[k]["status"] == "count" for k in dh.KIS_KEYS))
+check("나머지 갈래는 그대로 ok", all(r["status"] == "ok" for r in rh if r["key"] not in dh.KIS_KEYS))
+wh = dh.warning_lines(rh, "20261118")
+check("다섯이 한 줄로 묶이고 이름·건수가 다 있음", len(wh) == 1 and wh[0].startswith("⚠️") and all(f"{sh[k]['name']} {sh[k]['n_last']}/{sh[k]['n_med']}" in wh[0] for k in dh.KIS_KEYS))
+bd = _kis(R1118); bd["credit"]["last"] = "20261116"
+wd = dh.warning_lines(dh.assess(bd, "20261118", cal_h), "20261118")
+check("날짜가 다른 갈래는 제 날짜를 붙인다(신용 11/16 · 나머지 11/18)", len(wd) == 1 and "1326/2430(11/16)" in wd[0] and wd[0].endswith("(11/18)") and wd[0].count("(11/18)") == 1)
+w1 = dh.warning_lines(dh.assess(_kis({"flows": (2188, 2763)}), "20261118", cal_h), "20261118")
+check("하나뿐이면 종전 꼴 한 줄(90% 미만이라고 적음)", len(w1) == 1 and "수급(KIS)" in w1[0] and "90% 미만" in w1[0])
+check("평소 날(95.2%·98.5%·98.9%) → 경고 없음",
+      dh.warning_lines(dh.assess(_kis({"flows": (2640, 2773), "flows_extra": (134, 136), "short": (2494, 2521), "loan": (2476, 2500), "credit": (2404, 2430)}), "20261118", cal_h), "20261118") == [])
+check("경계: 정확히 90% 는 ok, 한 건 아래면 count",
+      [{r["key"]: r for r in dh.assess(_kis({"short": (n, 2000)}), "20261118", cal_h)}["short"]["status"] for n in (1800, 1799)] == ["ok", "count"])
+check("KIS 밖(시세·PER/PBR)은 종전 50% — 79% 는 ok, 49% 는 '절반 미만'",
+      all({r["key"]: r for r in dh.assess(_kis({k: (2188, 2763)}), "20261118", cal_h)}[k]["status"] == "ok" for k in ("ohlcv", "valuation", "mkt_flows"))
+      and "절반 미만" in {r["key"]: r for r in dh.assess(_kis({"valuation": (1300, 2727)}), "20261118", cal_h)}["valuation"]["note"])
+check("평소 건수 100 미만이면 종전 50%(되감은 표)", {r["key"]: r for r in dh.assess(_kis({"flows": (4, 5)}), "20261118", cal_h)}["flows"]["status"] == "ok")
+bx = _kis(R1118); bx["valuation"] = {"last": "20261117", "n_last": 2727, "n_hist": [2727] * 10}; bx["mkt_flows"] = {"last": "20261117", "n_last": 24, "n_hist": [24] * 10}
+wx = dh.warning_lines(dh.assess(bx, "20261118", cal_h), "20261118")
+check("KRX 장애와 겹쳐도 PER/PBR·시장 수급 줄이 4줄 제한 안에 남음", len(wx) == 3 and any("PER/PBR" in x for x in wx[:4]) and any("시장 수급" in x for x in wx[:4]))
+
+print("[I] [2026-12-25] 시세가 run 날짜보다 앞에서 멈춤")
+cal_i = ["20261222", "20261223", "20261224"]
+bi = _kis({}, "20261224"); bi["runs"]["last"] = "20261228"
+ri = dh.assess(bi, "20261224", cal_i, {"20261225"})
+wi = dh.warning_lines(ri, "20261224")
+check("시세 12/24 · run 12/28 → 첫 줄 하나, 두 날짜가 다 있음", len(wi) == 1 and wi[0].startswith("⚠️") and ri[0]["key"] == "ohlcv" and "12/24" in wi[0] and "12/28" in wi[0])
+check("문구에 < > & 없음(텔레그램 HTML)", not any(c in wi[0] for c in "<>&"))
+bj = _kis({"ohlcv": (900, 2622)}, "20261224"); bj["runs"]["last"] = "20261228"
+wj = dh.warning_lines(dh.assess(bj, "20261224", cal_i), "20261224")
+check("멈춤과 건수 급감이 겹치면 한 줄에 둘 다", len(wj) == 1 and "멈춤" in wj[0] and "절반 미만" in wj[0])
+bi["runs"]["last"] = "20261225"
+check("run 날짜가 skip_dates 의 휴장일이면 경고 없음", dh.warning_lines(dh.assess(bi, "20261224", cal_i, {"20261225"}), "20261224") == [])
+check("그 휴장일이 목록에 없으면 경고", len(dh.warning_lines(dh.assess(bi, "20261224", cal_i), "20261224")) == 1)
+bi["runs"]["last"] = "20261224"
+check("run 날짜 = 시세 마지막 날 → 경고 없음", dh.warning_lines(dh.assess(bi, "20261224", cal_i), "20261224") == [])
+check("run 이 시세보다 앞이거나 비면 빈 문구(예외 없음)", dh.price_stop_note("20261223", "20261224") == "" and dh.price_stop_note(None, "20261224") == "" and dh.price_stop_note("20261228", None) == "")
+_sk = dh.SKIP_DATES
+with tempfile.TemporaryDirectory() as td:
+    dh.SKIP_DATES = Path(td) / "skip_dates.txt"
+    check("skip_dates 파일이 없으면 빈 집합(예외 없음)", dh._skip_dates() == set())
+    dh.SKIP_DATES.write_text("20261225\n\n20261231\n", encoding="utf-8")
+    check("skip_dates 파일을 날짜 집합으로 읽음", dh._skip_dates() == {"20261225", "20261231"})
+dh.SKIP_DATES = _sk
 
 print("[D] telegram_lines 예외 없음")
 check("목록 반환", isinstance(dh.telegram_lines(), list))

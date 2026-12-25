@@ -9,6 +9,7 @@
   D. 깨진 입력에도 예외 없이 None/폴백.
   G. [2026-11-29] KRX 비밀번호 기한 알림: 기한 파일(krx_password_due.txt)의 날짜까지 남은 날 3·2 는 열쇠 표시, 1·0·지남과 금요일은 ⚠️, 그보다 멀거나 파일이 없으면 없음.
   F. [2026-11-29] 그날 v3 가 가치 자료 없이 채점됐으면(보관 파일 value_source 가 전부 UNAVAILABLE_OFFLINE) 경고 한 줄 → 첫 줄이 ⚠️.
+  H. [2026-12-25 D104] 리더보드가 pending 이어도 경고 줄(배치 단계 실패 등)이 실리고 제목은 '확인 필요'. status 가 ok 면 이 갈래를 타지 않는다.
   E. [2026-11-27] 대형 트랙(ls_t1)의 '판정 가능'은 거래일 수가 아니라 상태 파일의 h60 라벨로(창 닫힌 주간 앵커 8개 전에는 줄 없음).
 실행: python tests/test_telegram_scoreboard.py
 """
@@ -127,6 +128,24 @@ with _tf.TemporaryDirectory() as _d:
     _w = lambda s: sum(2 if ord(c) > 0x2E7F else 1 for c in s)
     _f.write_text("20271231\n", encoding="utf-8")
     check("문구는 어림 폭 34 이하(가장 긴 날짜 12/31 로)", all(_w("🔔 " + K(D(2027, 12, 31) - _dt.timedelta(days=k), _f)[0]) <= 34 for k in (3, 2, 1, 0, -2)))
+
+print("H. 리더보드 갱신 대기인 날")
+_origH, _origF, _origC, _origVal, _origK = nt.HERE, nt._freshness_warnings, nt._input_coverage_warnings, nt._value_missing_warning, nt._krx_password_reminder
+with _tf.TemporaryDirectory() as _d:
+    nt.HERE = Path(_d); (Path(_d) / "docs").mkdir()
+    nt._freshness_warnings = lambda: []; nt._input_coverage_warnings = lambda: []; nt._value_missing_warning = lambda run_id=None: []; nt._krx_password_reminder = lambda *a, **k: []
+    _lbp = Path(_d) / "docs" / "leaderboard.json"
+    _lbp.write_text(_json.dumps({"status": "pending", "reason": "시험"}), encoding="utf-8")
+    _m0 = nt.build_message()
+    check("pending 만 → 제목 '확인 필요'", _m0.split("\n")[0].startswith("⚠️") and "확인 필요" in _m0.split("\n")[0] and "갱신 대기중" in _m0)
+    check("다른 경고가 없으면 🔔 줄 없음", "🔔" not in _m0)
+    (Path(_d) / "batch_failed.flag").write_text(" large_score\n", encoding="utf-8")
+    nt._freshness_warnings = lambda: ["⚠️ 자료 뒤처짐: 시험"]
+    _m1 = nt.build_message()
+    check("pending + 실패 단계 + 자료 경고 → 둘 다 본문에 실림", "배치 단계 실패: large_score" in _m1 and "자료 뒤처짐: 시험" in _m1)
+    _lbp.write_text(_json.dumps({"status": "ok", "models": []}), encoding="utf-8")
+    check("status 는 ok 인데 모델이 비어도 같은 처리", "배치 단계 실패: large_score" in nt.build_message())
+nt.HERE, nt._freshness_warnings, nt._input_coverage_warnings, nt._value_missing_warning, nt._krx_password_reminder = _origH, _origF, _origC, _origVal, _origK
 
 print(("\n❌ 실패 %d건" % fails) if fails else "\n✅ test_telegram_scoreboard 통과")
 sys.exit(1 if fails else 0)

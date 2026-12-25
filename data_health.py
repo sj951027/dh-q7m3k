@@ -31,6 +31,12 @@ EARNINGS_DB = os.environ.get("EARNINGS_DB", str(HERE / ".." / "dh-q7m3k-data" / 
 DOCS = HERE / "docs"
 
 COUNT_DROP = 0.5          # 마지막 날 건수 < 직전 날들 중앙값 × 0.5 → 건수 급감
+# [2026-12-25 D104 · 이슈 #11 표시 부분] KIS 5갈래는 평소의 90% 밑이면 알린다. 11/18 에 수급 17.5%·공매도 45.5% 종목이 실패했는데
+#   건수가 평소의 79%·54% 라 '절반 미만'에 안 걸려 '이상 없음'으로 나갔다. 점검표가 찍힌 배치 로그 49일(10/19~12/24)에서 11/18 을 뺀
+#   최저는 95.2%(수급)·98.5% 이상(나머지) — 90% 면 11/18 하루만 걸린다. 수급은 거래정지 종목 때문에 평소에도 96% 안팎이다.
+KIS_KEYS = ("flows", "flows_extra", "short", "loan", "credit")
+COUNT_DROP_KIS = 0.9
+KIS_MIN_MED = 100         # 평소 건수가 이보다 적으면(지난 날짜로 되감아 몇 행만 남은 표 등) 종전 0.5 를 쓴다
 HIST_DAYS = 10            # 중앙값을 낼 직전 날짜 수
 LOOKBACK_CAL_DAYS = 60    # 조회 범위(달력일) — 큰 표를 통째로 훑지 않게
 
@@ -69,6 +75,7 @@ BRANCHES = [
 DOCS_DIR = HERE / "docs"
 MARKET_FLOWS_DB = os.environ.get("MARKET_FLOWS_DB", str(HERE / ".." / "dh-q7m3k-data" / "market_flows_10y.db"))
 SECTOR_CACHE = HERE / "sector_cache.json"
+SKIP_DATES = HERE / "skip_dates.txt"
 COVER_MIN = 0.9
 ALLOWED = {k: a for k, _, a, _ in BRANCHES}
 NAMES = {k: n for k, n, _, _ in BRANCHES}
@@ -86,7 +93,31 @@ def trading_lag(last_date, ref_date, calendar):
     return sum(1 for d in calendar if last_date < d <= ref_date)
 
 
-def assess(branches, ref_date, calendar):
+def count_floor(key, n_med):
+    """건수 급감 기준 비율 — KIS 5갈래 0.9(평소 건수가 KIS_MIN_MED 이상일 때), 나머지 0.5. 순수 함수."""
+    return COUNT_DROP_KIS if key in KIS_KEYS and n_med and n_med >= KIS_MIN_MED else COUNT_DROP
+
+
+def price_stop_note(run_date, ref_date, skip=()):
+    """[2026-12-25 D104 · 이슈 #18-1] 이번 run 날짜가 시세 본표 마지막 날보다 뒤면 문구, 아니면 ''. 순수 함수(예외 없음).
+    왜: 기준일이 시세 본표의 마지막 날이라, 시세가 어제에서 멈추면 모든 갈래가 '지연 0'으로 보였다(어제 종가 점수에 오늘 run 번호가 붙는다).
+    skip = skip_dates.txt 의 휴장일 — 휴장일 뒤 주말·새벽에 손으로 돌리면 run 날짜가 그 휴장일이 되므로 뺀다.
+    문구에 부등호를 쓰지 않는다(텔레그램 HTML 전송이 거절될 수 있다 — 이슈 #17-2)."""
+    r, d = str(run_date or "")[:8], str(ref_date or "")[:8]
+    if len(r) != 8 or len(d) != 8 or r <= d or r in set(skip or ()):
+        return ""
+    return f"{_md(d)}에서 멈춤 — 이번 run {_md(r)} 점수는 {_md(d)} 종가로 계산됨"
+
+
+def _skip_dates():
+    """skip_dates.txt 의 날짜 집합(없거나 못 읽으면 빈 집합)."""
+    try:
+        return {ln.strip()[:8] for ln in SKIP_DATES.read_text(encoding="utf-8-sig").splitlines() if ln.strip()}
+    except Exception:
+        return set()
+
+
+def assess(branches, ref_date, calendar, skip=()):
     """branches = {key: {"last": 'YYYYMMDD'|None, "n_last": int|None, "n_hist": [int,...]}} → 행 목록.
     각 행: key·name·last·lag·allowed·n_last·n_med·status('ok'|'lag'|'count'|'missing')·note. 순수 함수(예외 없음)."""
     rows = []
@@ -110,12 +141,16 @@ def assess(branches, ref_date, calendar):
             status, note = "lag", "일부만 갱신 — " + " · ".join(f"{k} 마지막 {parts.get(k) or '없음'}" for k in stale_parts)
         elif b.get("state"):                                     # [F3] 산출물 상태 플래그(예: 수급 갱신 partial/failed)
             status, note = "state", str(b["state"])
-        elif check_count and n_last is not None and n_med and n_last < COUNT_DROP * n_med:
-            status, note = "count", f"마지막 날 건수 {n_last} — 평소 {n_med}의 절반 미만"
+        elif check_count and n_last is not None and n_med and n_last < count_floor(key, n_med) * n_med:
+            fl = count_floor(key, n_med)
+            status, note = "count", f"마지막 날 건수 {n_last} — 평소 {n_med}의 " + ("절반 미만" if fl == COUNT_DROP else f"{fl:.0%} 미만")
         elif b.get("cover") is not None and float(b["cover"]) < COVER_MIN:
             status, note = "count", f"최신 run 종목 중 {float(b['cover']):.0%}만 값 있음(기준 {COVER_MIN:.0%})"
         rows.append({"key": key, "name": name, "last": last, "lag": lag, "allowed": allowed,
                      "n_last": n_last, "n_med": n_med, "status": status, "note": note})
+    stop = price_stop_note(((branches or {}).get("runs") or {}).get("last"), ref_date, skip)
+    if stop:                                                     # 첫 갈래(시세 본표)에 적는다 — 텔레그램 4줄 제한에도 남는다
+        rows[0].update(status="state", note=stop + (f" · {rows[0]['note']}" if rows[0]["note"] else ""))   # 건수 급감 등 앞 문구도 남긴다
     return rows
 
 
@@ -124,9 +159,16 @@ def _md(d):
 
 
 def warning_lines(rows, ref_date):
-    """⚠️ 줄 목록(정상이면 빈 목록). 텔레그램·콘솔 공용."""
+    """⚠️ 줄 목록(정상이면 빈 목록). 텔레그램·콘솔 공용.
+    [2026-12-25 D104] KIS 갈래의 건수 급감이 둘 이상이면 한 줄로 묶는다 — 11/18 꼴이면 다섯 줄이 되어 텔레그램 4줄 제한에서
+    PER/PBR·시장 수급 경고를 밀어낸다. 하나뿐이면 종전 꼴 그대로."""
     out = []
+    kis = [r for r in rows if r["status"] == "count" and r["key"] in KIS_KEYS]
     for r in rows:
+        if len(kis) > 1 and r in kis:
+            if r is kis[0]:
+                out.append("⚠️ 자료 건수 급감: KIS " + " · ".join(f"{x['name']} {x['n_last']}/{x['n_med']}" + ("" if x["last"] == r["last"] else f"({_md(x['last'])})") for x in kis) + f" ({_md(r['last'])})")   # 날짜가 다른 갈래(신용은 정상 3거래일 지연)는 제 날짜를 붙인다
+            continue
         if r["status"] == "lag":
             out.append(f"⚠️ 자료 뒤처짐: {r['name']} 마지막 {_md(r['last'])} (시세 {_md(ref_date)} · {r['note']})")
         elif r["status"] == "count":
@@ -149,7 +191,7 @@ def _asof_ts(asof):
 
 def to_markdown(rows, ref_date, asof_text):
     lines = [f"# 자료 건강 점검표 — 기준 시세 {ref_date} (생성 {asof_text})", "",
-             "갈래마다 마지막 날짜가 시세 본표보다 몇 거래일 뒤처졌는지(허용값 초과 = ⚠️)와 마지막 날 건수가 평소(직전 10일 중앙값)의 절반 밑인지를 본다. 표시·알림 전용.",
+             "갈래마다 마지막 날짜가 시세 본표보다 몇 거래일 뒤처졌는지(허용값 초과 = ⚠️)와 마지막 날 건수가 평소(직전 10일 중앙값)의 절반 밑(KIS 5갈래는 90% 밑)인지를 본다. 표시·알림 전용.",
              "", "| 갈래 | 마지막 날짜 | 지연(허용) | 건수(마지막일 / 평소) | 상태 |", "|---|---|---|---|---|"]
     mark = {"ok": "✅", "lag": "⚠️ 뒤처짐", "count": "⚠️ 건수 급감", "missing": "⚠️ 없음", "state": "⚠️ 산출 상태"}
     for r in rows:
@@ -350,7 +392,7 @@ def run(asof=None):
         branches, ref, cal = collect(asof=asof)
         if not ref:
             return [], None, ["⚠️ 자료 없음: 시세 본표(기준일을 못 구함)"]
-        rows = assess(branches, ref, cal)
+        rows = assess(branches, ref, cal, _skip_dates())
         return rows, ref, warning_lines(rows, ref)
     except Exception as e:
         return [], None, [f"⚠️ 자료 점검표 실행 실패({e.__class__.__name__})"]

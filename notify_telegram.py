@@ -604,7 +604,10 @@ def _status_lines_v3():
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
         if d.get("status") != "ok" or not d.get("models"):
-            return ["📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"]
+            # [2026-12-25 D104 · 이슈 #17-1] 여기서 바로 끝나면 아래 ④의 경고(자료 뒤처짐·배치 단계 실패·가치 자료 없음)가 통째로 빠지고
+            #   제목이 '이상 없음'이 됐다 → ⚠️ 를 달고 경고 줄을 그대로 싣는다. 모델 목록이 없어도 나오는 줄만 나온다. 표시 전용.
+            ev = _change_events_v3([], 40, lambda m: 40)
+            return ["⚠️ 📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"] + (["", "🔔 " + " · ".join(ev)] if ev else [])
         min_oos = d.get("min_oos", 40)
         need = lambda m: 60 if m.get("track") == "large" else min_oos
         act = [m for m in d["models"]
