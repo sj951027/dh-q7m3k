@@ -1,0 +1,545 @@
+diff --git a/fetch_valuation.py b/fetch_valuation.py
+index 5f3bb27..f27af38 100644
+--- a/fetch_valuation.py
++++ b/fetch_valuation.py
+@@ -24,15 +24,25 @@ KRX 로그인: 쓰지 않는다 (2026-12-24 · P50)
+ """
+ import argparse
+ import datetime as dt
++import json
++import os
++import sys
+ 
+ import pandas as pd
+ 
+ 
++# 종료코드 [이슈 #18-2]: 0 = 두 시장 모두 받음 · 2 = 한 시장만 · 3 = 하나도 못 받음(불러오기 실패 포함). v3_daily 는 어느 쪽이든 계속 간다.
++LOAD_ERR = ""
+ try:
+-    from krx_public import load_stock
++    from krx_public import load_stock, reason, watch
+     stock = load_stock()      # 로그인 없이(2026-12-24 · P50)
+ except ImportError:
+     raise SystemExit("pykrx가 필요합니다.  pip install pykrx")
++except Exception as e:        # 불러오는 순간의 다른 오류 — 긴 오류 글 대신 main 에서 한 줄
++    LOAD_ERR = f"불러오기 오류 {type(e).__name__}"
++
++STATUS_PATH = os.path.join("logs", "valuation_status.json")   # 시장별 결과 — 텔레그램이 읽는다(표시 전용)
++WHY = {}                      # {시장: 요청한 날짜의 값을 못 받은 까닭}
+ 
+ 
+ def _valid(df):
+@@ -44,11 +54,15 @@ def _valid(df):
+ 
+ 
+ def _try_one(date_str, market):
+-    try:
+-        df = stock.get_market_fundamental(date_str, market=market)
+-    except Exception:
+-        return None
+-    return df if _valid(df) else None
++    with watch() as seen:
++        try:
++            df = stock.get_market_fundamental(date_str, market=market)
++        except Exception:
++            df = None
++    if _valid(df):
++        return df
++    WHY.setdefault(market, reason(seen))       # 첫 시도 = 요청한 날짜
++    return None
+ 
+ 
+ def fetch_one(req_date, market, lookback=10):
+@@ -66,29 +80,47 @@ def fetch_one(req_date, market, lookback=10):
+     return None, None
+ 
+ 
++def write_status(run_id, markets):
++    """시장별 결과를 logs/valuation_status.json 에 남긴다(못 써도 비치명)."""
++    try:
++        os.makedirs("logs", exist_ok=True)
++        with open(STATUS_PATH + ".tmp", "w", encoding="utf-8") as f:
++            json.dump({"run_id": run_id, "markets": markets}, f, ensure_ascii=False)
++        os.replace(STATUS_PATH + ".tmp", STATUS_PATH)
++    except Exception as e:
++        print(f"[참고] 결과 파일을 못 씀(비치명): {type(e).__name__}")
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--date", default=None, help="YYYYMMDD (기본: 오늘)")
+     args = ap.parse_args()
+     req_date = args.date or dt.date.today().strftime("%Y%m%d")
+ 
+-    any_ok = False
++    if LOAD_ERR:
++        print(f"[중단] pykrx 를 불러오지 못함({LOAD_ERR}). value 없이 진행.")
++        write_status(req_date, {m: {"used": None, "why": LOAD_ERR} for m in ("kospi", "kosdaq")})
++        return 3
++    markets = {}
+     for mkt_key, mkt_api in [("kospi", "KOSPI"), ("kosdaq", "KOSDAQ")]:
+         df, used = fetch_one(req_date, mkt_api)
++        markets[mkt_key] = {"used": used, "why": WHY.get(mkt_api, "")}
+         if df is None:
+             print(f"[건너뜀] {mkt_api}: {req_date} 부근에서 유효 데이터를 못 받음 "
+-                  f"(휴장/미게시 또는 KRX 응답 없음·점검). value 없이 진행.")
++                  f"({WHY.get(mkt_api)}). value 없이 진행.")
+             continue
+         out = f"valuation_{mkt_key}_{req_date}.csv"
+         df.to_csv(out, index=False, encoding="utf-8-sig")
+         med = pd.to_numeric(df["PBR"], errors="coerce").replace(0, pd.NA).median()
+-        note = "" if used == req_date else f"  (실데이터일: {used})"
++        note = "" if used == req_date else f"  (실데이터일: {used} · {req_date} 는 {WHY.get(mkt_api)})"
+         print(f"[OK] {out}  ({len(df)} 종목)  PBR 중앙값={med:.2f}{note}")
+-        any_ok = True
+ 
+-    if not any_ok:
++    write_status(req_date, markets)
++    n_ok = sum(1 for m in markets.values() if m["used"])
++    if not n_ok:
+         print("두 시장 모두 유효 데이터를 못 받았습니다. data.krx.co.kr 이 열리는지(점검·이용 제한) 확인하세요.")
++    return {2: 0, 1: 2, 0: 3}[n_ok]
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+diff --git a/krx_public.py b/krx_public.py
+index d7cdb26..96e82c0 100644
+--- a/krx_public.py
++++ b/krx_public.py
+@@ -21,6 +21,49 @@ import os
+ LOGIN_KEYS = ("KRX_ID", "KRX_PW")
+ 
+ 
++def _kind(r):
++    """응답 하나의 종류를 짧은 말로. 'ok' = 행이 있는 JSON. 예외를 내지 않는다."""
++    try:
++        if r.status_code != 200:
++            return f"HTTP {r.status_code}"
++        try:
++            d = r.json()
++        except ValueError:
++            return "점검 화면 추정"          # 200 인데 JSON 이 아님 — 2026-12-24 KRX 점검일의 꼴
++        return "ok" if isinstance(d, dict) and any(isinstance(v, list) and v for v in d.values()) else "빈 표"
++    except Exception:
++        return "응답을 못 읽음"
++
++
++@contextlib.contextmanager
++def watch():
++    """[이슈 #18-2 · #17-5] `with watch() as seen:` 안에서 오간 KRX 응답의 종류를 seen 에 차례로 적는다.
++    왜: pykrx 는 JSON 이 아닌 응답도 삼키고 빈 표를 돌려줘서, 점검인지 휴장일인지 부르는 쪽이 알 수 없다.
++    보기만 한다 — 요청을 늘리지 않고, 응답·예외는 그대로 넘긴다. 나가면 원래대로 되돌린다. 스레드에서 겹쳐 쓰지 않는다."""
++    import requests
++    seen, real = [], requests.Session.request
++
++    def spy(self, method, url, *a, **k):
++        try:
++            r = real(self, method, url, *a, **k)
++        except Exception as e:
++            seen.append(f"접속 실패 {type(e).__name__}")
++            raise
++        seen.append(_kind(r))
++        return r
++
++    requests.Session.request = spy
++    try:
++        yield seen
++    finally:
++        requests.Session.request = real
++
++
++def reason(seen):
++    """watch() 의 기록 → 못 받은 까닭 한 마디(첫 이상 응답). 응답은 멀쩡했는데 값이 0 뿐이면 '값이 비어 있음'."""
++    return next((s for s in seen if s != "ok"), "값이 비어 있음" if seen else "요청 없음")
++
++
+ def load_stock():
+     """로그인 없이 pykrx.stock 을 돌려준다. pykrx 가 없으면 ImportError 그대로."""
+     for k in LOGIN_KEYS:
+diff --git a/market_flows_obs.py b/market_flows_obs.py
+index 0c8f081..09eedbf 100644
+--- a/market_flows_obs.py
++++ b/market_flows_obs.py
+@@ -142,7 +142,7 @@ def worker(days, db_path):
+     import io, json, sqlite3, time, contextlib
+     from datetime import datetime
+     import pandas as pd
+-    from krx_public import load_stock
++    from krx_public import load_stock, reason, watch
+     with contextlib.redirect_stderr(io.StringIO()):
+         stock = load_stock()                                                  # 로그인 없이(2026-12-24 · P50)
+     end = datetime.now().strftime("%Y%m%d"); start = (datetime.now() - pd.Timedelta(days=int(days * 1.6) + 7)).strftime("%Y%m%d")
+@@ -152,18 +152,20 @@ def worker(days, db_path):
+                    buy_qty INTEGER, sell_qty INTEGER, net_qty INTEGER, fetched_at TEXT, replaced_at TEXT)""")
+     con.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT)")
+     for mk in MARKETS:
+-        got = {}
++        got = {}; bad = ""                                                    # bad = KRX 응답이 이상했던 첫 까닭(이슈 #17-5 ②)
+         for kind, fn in [("val", stock.get_market_trading_value_by_date), ("qty", stock.get_market_trading_volume_by_date)]:
+             for on in ["매수", "매도", "순매수"]:
+                 try:
+-                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
++                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), watch() as seen:
+                         got[(kind, on)] = fn(start, end, mk, etf=False, etn=False, elw=False, on=on, detail=True)
+                 except Exception as e:
+                     got[(kind, on)] = pd.DataFrame(); status["markets"][mk] = {"err": f"{kind} {on} {type(e).__name__}"}
++                if not len(got[(kind, on)]):
++                    bad = bad or reason(seen)
+                 time.sleep(0.5)
+         ok, why, qok = valid_snapshot(got)
+         if not ok:
+-            status["markets"][mk] = {"ok": False, "why": why}; continue
++            status["markets"][mk] = {"ok": False, "why": why + (f" · {bad}" if bad else "")}; continue
+         rows = to_rows(mk, got, fetched_at, qty_ok=qok)
+         n, nrev = store_rows(con, rows, fetched_at)
+         status["markets"][mk] = {"ok": True, "rows": n, "days": n // len(DETAIL), "revision": nrev, "qty": qok, "note": why, "last": str(pd.Timestamp(got[("val", "순매수")].index[-1]).strftime("%Y%m%d"))}
+@@ -238,6 +240,8 @@ def main():
+             line = next((ln for ln in reversed((r.stdout or "").splitlines()) if ln.startswith("STATUS ")), None)
+             if line:
+                 refresh = json.loads(line[7:]); refresh["status"] = refresh_status(refresh.get("markets", {}))     # [F1] ok/partial/failed
++                if refresh.get("why"):
++                    print(f"  ⚠ 수급 갱신 실패(비치명): {refresh['why']}")
+                 for mk, v in refresh.get("markets", {}).items():
+                     print(f"  {mk}: " + (f"{v.get('days')}일 덧붙임(~{v.get('last')}) · revision {v.get('revision')}" + (f" · {v.get('note')}" if v.get("note") else "") if v.get("ok") else f"저장 안 함 — {v.get('why') or v.get('err')}"))
+             else:
+@@ -260,6 +264,9 @@ if __name__ == "__main__":
+         main()
+     except BaseException as e:                               # 어떤 실패도 배치를 막지 않는다(SystemExit 포함)
+         try:
++            if "--worker" in sys.argv:                       # 부모는 STATUS 줄만 읽는다 — 까닭 없이 '종료코드 0'으로 남지 않게(이슈 #17-5 ②)
++                import json
++                print("STATUS " + json.dumps({"markets": {}, "why": f"수집 중 오류 {type(e).__name__}"}, ensure_ascii=False))
+             print(f"⚠ market_flows_obs 실패(비치명): {type(e).__name__}")
+         except Exception:
+             pass
+diff --git a/tests/run_tests.py b/tests/run_tests.py
+index b4d424b..4c5e653 100644
+--- a/tests/run_tests.py
++++ b/tests/run_tests.py
+@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
+ FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_extra_ohlcv_readjust.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_large_fallback_close.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_stage3_dart_status.py", "test_dart_backfill_streak.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_krx_public.py", "test_shadow_kis_valuation.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py", "test_v32a_official_close.py", "test_ls_t1_official_close.py", "test_lv_e_official_close.py", "test_verdict_util.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
+ FILES += ["test_alert_exit_codes.py"]
+ FILES += ["test_backup_verified.py"]
++FILES += ["test_price_krx_failures.py"]
+ fail = 0
+ for f in FILES:
+     print(f"━━ {f}")
+diff --git a/tests/test_price_krx_failures.py b/tests/test_price_krx_failures.py
+new file mode 100644
+index 0000000..8a54c79
+--- /dev/null
++++ b/tests/test_price_krx_failures.py
+@@ -0,0 +1,232 @@
++# -*- coding: utf-8 -*-
++"""시세 전량 실패 · KRX 이상 화면(이슈 #18-1 · #18-2 · #17-5 ②③) — 가짜 시세 서버·가짜 KRX 응답만. 네트워크·운영 DB 는 건드리지 않는다.
++
++계약:
++  A. universe_ohlcv: 시세를 받은 종목이 90% 밑이면 종료코드 3 · 받은 행은 적재 · 있던 행은 그대로 · 시험·지정 실행은 종전대로 0.
++  B. fetch_valuation: 두 시장 0 · 한 시장 2 · 하나도 못 받음 3 · 까닭 한 마디(점검 화면 · HTTP · 접속 실패 · 빈 표 · 값이 비어 있음) ·
++     결과 파일 · 요청 수는 그대로 · 불러오기 단계의 오류는 긴 오류 글 대신 한 줄.
++  C. market_flows_obs: 자식이 죽어도 까닭이 남는다('종료코드 0' 이 아님) · 종료코드는 늘 0.
++실행: python tests/test_price_krx_failures.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import json
++import os
++import shutil
++import sqlite3
++import subprocess
++import sys
++import tempfile
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++fails = 0
++
++
++def check(name, cond, info=""):
++    global fails
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"{type(e).__name__}: {e}"
++    print(("  ✓ " if ok else "  ✗ ") + name + ("" if ok else f"  ({str(info)[:160]})"))
++    fails += not ok
++
++
++ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "MPLBACKEND": "Agg"}
++run = lambda args, cwd, **e: subprocess.run([sys.executable] + args, cwd=cwd, env={**ENV, **e}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
++
++# ─────────────────────────────────────────── A
++FDR = '''import os
++import pandas as pd
++N, BAD, HOW = 120, int(os.environ["T_BAD"]), os.environ["T_HOW"]
++def StockListing(m):
++    return pd.DataFrame({"Code": [f"{i:06d}" for i in range(N)], "Name": "n", "Market": "KOSPI", "Stocks": 1000, "Marcap": 1e9, "Close": 100})
++def DataReader(code, start, end=None):
++    if int(code) < BAD:
++        if HOW == "raise": raise ConnectionError("fake server down")
++        if HOW == "none": return pd.DataFrame()
++    ix = pd.to_datetime(["2099-01-05", "2099-01-06"])[:1 if int(code) < BAD else 2]      # HOW == "old": 어제까지만 온다
++    return pd.DataFrame({"Open": 100, "High": 110, "Low": 90, "Close": 100 + int(code) % 7, "Volume": 10, "Change": 0.0}, index=ix)
++'''
++
++
++def price(a):
++    bad, how, extra = a
++    t = Path(tempfile.mkdtemp(prefix="px_"))
++    try:
++        w = t / "repo"; w.mkdir(); (t / "dh-q7m3k-data").mkdir()
++        for f in ("universe_ohlcv.py", "listing_cache.py"):
++            shutil.copy2(REPO / f, w)
++        (w / "FinanceDataReader.py").write_text(FDR, encoding="utf-8")
++        env = {"T_HOW": how, "DH_DATA_DIR": str(t / "dh-q7m3k-data")}
++        run(["universe_ohlcv.py"], w, T_BAD="0", **env)                      # 어제까지 정상으로 쌓인 DB
++        db = t / "dh-q7m3k-data" / "ohlcv.db"
++        c = sqlite3.connect(db); c.execute("DELETE FROM daily_ohlcv WHERE date='20990106'"); c.commit(); before = c.execute("SELECT COUNT(*) FROM daily_ohlcv").fetchone()[0]; c.close()
++        p = run(["universe_ohlcv.py"] + extra, w, T_BAD=str(bad), **env)
++        c = sqlite3.connect(db); n = dict(c.execute("SELECT date, COUNT(*) FROM daily_ohlcv GROUP BY date")); c.close()
++        return {"rc": p.returncode, "before": before, "n": n, "out": p.stdout + p.stderr}
++    finally:
++        shutil.rmtree(t, ignore_errors=True)
++
++
++KP = {"정상": (0, "raise", []), "전부 오류": (120, "raise", []), "전부 빈 응답": (120, "none", []), "5% 실패": (6, "raise", []), "15% 실패": (18, "raise", []),
++      "꼭 90%": (12, "raise", []), "90% 바로 밑": (13, "raise", []), "일부만 어제까지": (40, "old", []), "5%만 어제까지": (6, "old", []),
++      "지정 실행": (120, "raise", ["--tickers", "000001,000002"]), "백필": (120, "raise", ["--backfill", "--years", "1"]), "시험 실행": (120, "raise", ["--limit", "5"])}
++
++# ─────────────────────────────────────────── B
++STUB = r'''
++import json, os, runpy, sys
++sys.path.insert(0, os.environ["T_REPO"])
++import requests
++MODE = json.loads(os.environ["T_MODE"]); N = [0]
++class R:
++    def __init__(s, code, text): s.status_code, s.text, s.content, s.cookies = code, text, text.encode(), {}
++    def json(s):
++        try: return json.loads(s.text)
++        except ValueError as e: raise requests.exceptions.JSONDecodeError("Expecting value", s.text, 0)
++def fake(self, method, url, **k):
++    N[0] += 1; d = k.get("data") or {}
++    mk = {"STK": "kospi", "KSQ": "kosdaq"}.get(d.get("mktId"), "?"); m = MODE.get(mk, "ok")
++    if m == "old": m = "empty" if d.get("trdDd") == "20990106" else "ok"
++    if m == "503first": m = "503" if d.get("trdDd") == "20990106" else "empty"
++    if m == "conn": raise requests.exceptions.ConnectionError("down")
++    if m == "html": return R(200, "<html>점검</html>")
++    if m == "503": return R(503, "x")
++    if m == "empty": return R(200, '{"output": []}')
++    z = m == "zero"
++    return R(200, json.dumps({"output": [{"ISU_SRT_CD": f"{i:06d}", "ISU_CD": "x", "ISU_ABBRV": "n", "ISU_ABBRV_STR": "n", "TDD_CLSPRC": "1,000", "FLUC_TP_CD": "1", "CMPPREVDD_PRC": "0", "FLUC_RT": "0",
++        "EPS": "0" if z else "100", "PER": "0" if z else "10.0", "BPS": "0" if z else "2,000", "PBR": "0" if z else f"0.{i:02d}", "DPS": "0", "DVD_YLD": "0.00"} for i in range(1, 21)]}))
++requests.Session.request = fake
++if os.environ.get("T_IMPORT"):
++    import types
++    k = types.ModuleType("krx_public")
++    def boom(): raise requests.exceptions.JSONDecodeError("Expecting value", "<html>", 0)
++    k.load_stock = boom; k.watch = k.reason = None; sys.modules["krx_public"] = k
++sys.argv = ["fetch_valuation.py", "--date", "20990106"]
++try:
++    runpy.run_path(os.path.join(os.environ["T_REPO"], "fetch_valuation.py"), run_name="__main__")
++finally:
++    print("REQUESTS", N[0]); assert requests.Session.request is fake
++'''
++
++
++def val(a):
++    mode, imp = a
++    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
++        if mode.get("blocklogs"):
++            (Path(d) / "logs").write_text("x")
++        p = run(["-c", STUB], d, T_REPO=str(REPO), T_MODE=json.dumps(mode), **({"T_IMPORT": "1"} if imp else {}))
++        f = Path(d) / "logs" / "valuation_status.json"
++        return {"rc": p.returncode, "out": p.stdout, "err": p.stderr, "files": {x.name: x.read_bytes() for x in Path(d).glob("valuation_*.csv")},
++                "st": json.loads(f.read_text(encoding="utf-8")) if f.exists() else None, "n": int(p.stdout.rsplit("REQUESTS", 1)[1]) if "REQUESTS" in p.stdout else -1}
++
++
++both = lambda m: ({"kospi": m, "kosdaq": m}, False)
++KV = {"정상": both("ok"), "결과 파일 못 씀": ({"kospi": "ok", "kosdaq": "ok", "blocklogs": 1}, False), "점검": both("html"), "503": both("503"), "접속": both("conn"), "빈 표": both("empty"), "0뿐": both("zero"),
++      "코스닥만 점검": ({"kospi": "ok", "kosdaq": "html"}, False), "코스닥만 앞 날짜": ({"kospi": "ok", "kosdaq": "old"}, False), "불러오기": ({}, True), "첫날만 503": both("503first")}
++
++# ─────────────────────────────────────────── C
++WORK = r'''
++import os, sys, time, json
++sys.path.insert(0, os.environ["T_REPO"]); time.sleep = lambda s: None
++import requests
++class R:
++    status_code = 200; text = "<html>점검</html>"; content = b"x"; cookies = {}
++    def json(s): raise requests.exceptions.JSONDecodeError("Expecting value", "<", 0)
++requests.Session.request = lambda self, m, u, **k: R()
++import market_flows_obs as m
++m.worker(5, "x.db")
++'''
++
++
++def flow_worker(_):
++    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
++        p = run(["-c", WORK], d, T_REPO=str(REPO))
++        ln = next((x for x in p.stdout.splitlines() if x.startswith("STATUS ")), "STATUS {}")
++        return json.loads(ln[7:])
++
++
++def flow_main(_):
++    t = Path(tempfile.mkdtemp(prefix="mf_"))
++    try:
++        w = t / "repo"; (w / "docs").mkdir(parents=True); (t / "dh-q7m3k-data").mkdir()
++        shutil.copy2(REPO / "market_flows_obs.py", w)
++        (w / "krx_public.py").write_text("watch = reason = None\ndef load_stock():\n    raise ValueError('not json')\n", encoding="utf-8")
++        c = sqlite3.connect(t / "dh-q7m3k-data" / "market_flows_10y.db")
++        c.execute("CREATE TABLE investor_daily(market TEXT, date TEXT, investor TEXT, buy_val INT, sell_val INT, net_val INT, buy_qty INT, sell_qty INT, net_qty INT, is_aggregate INT, fetched_at TEXT, source TEXT, PRIMARY KEY(market,date,investor))")
++        c.execute("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)"); c.commit(); c.close()
++        p = run(["market_flows_obs.py"], w)
++        f = w / "docs" / "market_flows_obs.json"
++        return p.returncode, p.stdout, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
++    finally:
++        shutil.rmtree(t, ignore_errors=True)
++
++
++with ThreadPoolExecutor(8) as ex:                                            # 서로 독립 — 함께 돌린다
++    fp = {k: ex.submit(price, v) for k, v in KP.items()}; fv = {k: ex.submit(val, v) for k, v in KV.items()}
++    f1, f2 = ex.submit(flow_worker, 0), ex.submit(flow_main, 0)
++    P = {k: v.result() for k, v in fp.items()}; V = {k: v.result() for k, v in fv.items()}; FW, FM = f1.result(), f2.result()
++
++print("A. 시세 본표")
++check("정상 → 0 · 오늘 행 120", P["정상"]["rc"] == 0 and P["정상"]["n"].get("20990106") == 120, P["정상"])
++for k in ("전부 오류", "전부 빈 응답"):
++    check(f"{k} → 3 · 한 줄 안내 · 있던 행은 그대로", P[k]["rc"] == 3 and "0/120" in P[k]["out"] and sum(P[k]["n"].values()) == P[k]["before"], P[k]["rc"])
++check("15% 실패 → 3 · 받은 종목은 적재", P["15% 실패"]["rc"] == 3 and P["15% 실패"]["n"].get("20990106") == 102, P["15% 실패"]["rc"])
++check("5% 실패 → 0", P["5% 실패"]["rc"] == 0 and P["5% 실패"]["n"].get("20990106") == 114, P["5% 실패"]["rc"])
++check("경계: 꼭 90% → 0 · 바로 밑 → 3", (P["꼭 90%"]["rc"], P["90% 바로 밑"]["rc"]) == (0, 3), (P["꼭 90%"]["rc"], P["90% 바로 밑"]["rc"]))
++check("응답은 다 왔는데 120종목 중 40종목이 어제까지만 → 3 · 5% 면 0", (P["일부만 어제까지"]["rc"], P["5%만 어제까지"]["rc"]) == (3, 0) and P["일부만 어제까지"]["n"].get("20990106") == 80, (P["일부만 어제까지"]["rc"], P["5%만 어제까지"]["rc"]))
++check("시험(--limit)·지정(--tickers)·백필 실행은 종전대로 0", all(P[k]["rc"] == 0 for k in ("시험 실행", "지정 실행", "백필")), [P[k]["rc"] for k in ("시험 실행", "지정 실행", "백필")])
++
++print("B. 가치 자료")
++v = V["정상"]
++check("정상 → 0 · 두 파일 · 요청 2번(늘지 않음)", v["rc"] == 0 and sorted(v["files"]) == ["valuation_kosdaq_20990106.csv", "valuation_kospi_20990106.csv"] and v["n"] == 2, (v["rc"], v["n"], v["err"][-200:]))
++check("정상 → 결과 파일에 두 시장 모두 그날", lambda: v["st"] == {"run_id": "20990106", "markets": {"kospi": {"used": "20990106", "why": ""}, "kosdaq": {"used": "20990106", "why": ""}}}, v["st"])
++WANT = "\ufeffticker,PBR,PER,DIV,BPS,EPS\n" + "".join(f"{i:06d},{round(i / 100, 2)},10.0,0.0,2000,100\n" for i in range(1, 21))
++norm = lambda b: b.decode("utf-8").replace("\r\n", "\n")
++check("정상 → 파일 내용이 글자 그대로(20행 · 칸 순서 · 소수 자리)", all(norm(x) == WANT for x in v["files"].values()) and len(v["files"]) == 2, norm(next(iter(v["files"].values()), b""))[:120])
++check("결과 파일을 못 써도 → 0 · 가치 파일은 그대로", V["결과 파일 못 씀"]["rc"] == 0 and V["결과 파일 못 씀"]["files"] == v["files"], V["결과 파일 못 씀"]["err"][-120:])
++x = V["첫날만 503"]
++check("까닭은 요청한 날짜의 것(뒤 날짜의 빈 표가 덮지 않음)", lambda: x["st"]["markets"]["kospi"]["why"] == "HTTP 503", x["st"])
++for k, w in (("점검", "점검 화면 추정"), ("503", "HTTP 503"), ("접속", "접속 실패 ConnectionError"), ("빈 표", "빈 표"), ("0뿐", "값이 비어 있음")):
++    x = V[k]
++    check(f"{k} → 3 · 파일 없음 · 까닭 '{w}' · 요청 20번(종전과 같음)", lambda: x["rc"] == 3 and not x["files"] and x["st"]["markets"]["kospi"] == {"used": None, "why": w} and w in x["out"] and x["n"] == 20, (x["rc"], x["n"], x["out"][-160:]))
++    check(f"  …'로그인' 글자·긴 오류 글 없음", "로그인" not in x["out"] and "Traceback" not in x["err"])
++x = V["코스닥만 점검"]
++check("한 시장만 빠짐 → 2 · 코스피 파일만(내용 그대로)", lambda: norm(x["files"]["valuation_kospi_20990106.csv"]) == WANT and x["rc"] == 2 and list(x["files"]) == ["valuation_kospi_20990106.csv"] and x["st"]["markets"]["kosdaq"]["why"] == "점검 화면 추정", x["rc"])
++x = V["코스닥만 앞 날짜"]
++check("앞 날짜로 채운 시장 → 0 · 결과 파일에 실제 날짜", lambda: x["rc"] == 0 and len(x["files"]) == 2 and x["st"]["markets"]["kosdaq"] == {"used": "20990105", "why": "빈 표"} and "실데이터일: 20990105" in x["out"], x["st"])
++x = V["불러오기"]
++check("불러오기 단계 오류 → 3 · 한 줄 · 긴 오류 글 없음", x["rc"] == 3 and "불러오지 못함" in x["out"] and "Traceback" not in x["err"] and (x["st"] or {}).get("run_id") == "20990106" and "불러오기 오류" in x["st"]["markets"]["kosdaq"]["why"], (x["rc"], x["err"][-100:]))
++
++sys.path.insert(0, str(REPO))
++
++
++def watch_passes():
++    """watch 는 접속 오류를 그대로 넘기고, 나가면 원래 함수로 되돌린다."""
++    import krx_public as kp
++    import requests
++    real = requests.Session.request
++    def boom(self, *a, **k): raise requests.exceptions.ConnectionError("x")
++    requests.Session.request = boom
++    try:
++        try:
++            with kp.watch() as seen:
++                requests.get("http://example.invalid")
++            return False
++        except requests.exceptions.ConnectionError:
++            return requests.Session.request is boom and seen == ["접속 실패 ConnectionError"]
++    finally:
++        requests.Session.request = real
++
++
++check("응답을 지켜보는 장치는 접속 오류를 삼키지 않고, 끝나면 원래대로 돌아온다", watch_passes)
++
++print("C. 시장 수급")
++check("점검 화면 → 시장마다 까닭", lambda: all("점검 화면 추정" in FW["markets"][m]["why"] for m in ("KOSPI", "KOSDAQ")), FW)
++check("자식이 불러오기에서 죽음 → 까닭이 로그에 · '종료코드 0' 문구 없음 · 종료코드 0", FM[0] == 0 and "ValueError" in FM[1] and "종료코드" not in FM[1], FM[1])
++check("  …결과 파일에도 failed 와 까닭", lambda: FM[2]["refresh_status"]["status"] == "failed" and "ValueError" in FM[2]["refresh_status"]["why"], FM[2])
++
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_price_krx_failures 통과"))
++sys.exit(1 if fails else 0)
+diff --git a/universe_ohlcv.py b/universe_ohlcv.py
+index cc7d686..656bebd 100644
+--- a/universe_ohlcv.py
++++ b/universe_ohlcv.py
+@@ -36,6 +36,9 @@ ADJ_TOL = 0.05                # [2026-09-04] 재확인 창에서 기존 종가
+                               #   보고 그 종목의 전 기간을 다시 받는다. 7일 창만 덮어쓰면 과거는 옛 배수로 남아 가짜 급등이 생김
+                               #   (실측 2026-08-21~25 감자 재상장 15종목: +400~+1,577% 단절 — patch_note/20260904_ops_fixes.md)
+ SLEEP = 0.0                   # FDR 은 rate limit 부담 적음. 필요시 0.1~0.3 으로.
++OK_RATE_MIN = 0.9             # [이슈 #18-1] 일상 증분에서 시세를 받은 종목, 또는 그 가운데 마지막 날 행까지 받은 종목이 이 비율 밑이면
++                              #   종료코드 3 → .bat 이 실패 단계로 모아 텔레그램 ⚠️. 실측: 남은 로그 87개는 모두 스킵 0 · 마지막 날 행 비율은
++                              #   82일 중 최저 94.7%(12/02). 알림만 — 받은 행은 그대로 적재하고 배치도 계속된다.
+ 
+ SCHEMA = """
+ CREATE TABLE IF NOT EXISTS daily_ohlcv (
+@@ -368,6 +371,7 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
+ 
+     end = today.strftime("%Y-%m-%d")
+     n_ok = n_skip = n_rows = n_readj = 0
++    last_days = []
+     _revs = []   # [2026-09-21] 종가 정정 감시용 (date, old, new)
+     t0 = time.time()
+ 
+@@ -414,6 +418,7 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
+             added = upsert_ohlcv(con, code, mkt, shares, res, fetched_at, shares_by_date=smap)
+             n_rows += added
+             n_ok += 1
++            last_days.append(str(res.index[-1])[:10].replace("-", ""))
+ 
+         if SLEEP:
+             time.sleep(SLEEP)
+@@ -441,6 +446,20 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
+         log_revisions(_agg, n_ok, fetched_at)
+         log_revision_details(_revs, today.strftime("%Y%m%d"), fetched_at, _agg)   # [2026-09-22] 상세(측정만·실패 격리)
+     print(f"       소요 {time.time()-t0:.0f}초. DB: {DB_PATH}")
++    if backfill or tickers or limit:
++        return 0
++    return ok_rc(n_ok, len(universe), last_days)
++
++
++def ok_rc(n_ok, n_total, last_days):
++    """받은 종목 비율 → 종료코드(0 또는 3). last_days = 종목마다 받은 마지막 날짜 — 일부만 어제에서 멈춘 것을 잡는다(모두 멈춘 날은
++    점검표 price_stop_note 가 본다). 대상이 0종목이어도 3."""
++    day = max(last_days, default="")
++    n_day = last_days.count(day) if day else 0
++    if n_total and min(n_ok, n_day) / n_total >= OK_RATE_MIN:
++        return 0
++    print(f"   ⚠️ 시세를 받은 종목 {n_ok}/{n_total} · 마지막 날({day or '없음'}) 행까지 받은 종목 {n_day} — 기준 {OK_RATE_MIN:.0%} 미만, 종료코드 3 으로 끝냄(받은 행은 적재됨)")
++    return 3
+ 
+ 
+ def status():
+@@ -477,10 +496,10 @@ def main():
+ 
+     if args.status:
+         status()
+-        return
+-    collect(backfill=args.backfill, years=args.years,
+-            limit=args.limit, incremental_window=args.window, tickers=args.tickers)
++        return 0
++    return collect(backfill=args.backfill, years=args.years,
++                   limit=args.limit, incremental_window=args.window, tickers=args.tickers)
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+diff --git a/v3_daily.py b/v3_daily.py
+index 17df5cb..fe8ddeb 100644
+--- a/v3_daily.py
++++ b/v3_daily.py
+@@ -58,7 +58,7 @@ def main():
+     # 1) 밸류에이션 (네트워크). pykrx 미설치/네트워크 실패해도 계속 진행.
+     rc = run([sys.executable, "fetch_valuation.py", "--date", run_id])
+     if rc != 0:
+-        print("[v3_daily] 밸류에이션 수집 실패/건너뜀 — value_score 없이 진행")
++        print("[v3_daily] 밸류에이션 일부 또는 전부 못 받음 — 못 받은 시장만 value_score 없이 진행")
+ 
+     # 2) 조용한 재점수화 + 보관 폴더 누적
+     rc = run([sys.executable, "v3_rescore.py",

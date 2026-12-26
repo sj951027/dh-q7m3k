@@ -1,0 +1,1044 @@
+diff --git a/.github/scripts/batch_watch_decide.py b/.github/scripts/batch_watch_decide.py
+index c0028e2..d2feea9 100644
+--- a/.github/scripts/batch_watch_decide.py
++++ b/.github/scripts/batch_watch_decide.py
+@@ -11,8 +11,12 @@ GitHub 예약이 늦게 도는 만큼 틀어졌다(실측: 최근 12번 모두 6
+   2. 그날이 skip_dates.txt 에 있으면 건너뜀.
+   3. 마지막 자동 push('Auto update …' 커밋, docs/)가 **그날 20:00 뒤**면 정상, 아니면 미실행.
+      (다음 날 아침 다시 돌린 것도 '그날 20:00 뒤'라 정상으로 친다.)
++  4. [이슈 #17-3] push 는 있는데 끝 표식(docs/batch_done.json — 배치가 마지막 올리기 직전에 쓴다)이 그날 20:00 앞이면
++     '끝까지 못 감'(unfinished). 배치는 하루 두 번 올려서, 첫 올리기 뒤에 멈춰도 3번만으로는 정상으로 보였다.
++     표식 파일이 아직 없거나 못 읽으면 3번 결과를 그대로 쓴다.
+ 스크리너를 돌리지 않는다. 날짜·커밋 시각만 본다.
+ """
++import json
+ import os
+ import subprocess
+ import sys
+@@ -46,8 +50,8 @@ def read_skip_dates(text):
+     return out
+ 
+ 
+-def decide(now_epoch, last_epoch, skip_dates=()):
+-    """판단 결과(dict): verdict(ok · missed · skip_listed · skip_none) · today(YYYYMMDD) · label('11/30(월)') · last."""
++def decide(now_epoch, last_epoch, skip_dates=(), done_epoch=None):
++    """판단 결과(dict): verdict(ok · missed · unfinished · skip_listed · skip_none) · today(YYYYMMDD) · label('11/30(월)') · last."""
+     now = datetime.fromtimestamp(now_epoch, KST)
+     last = (datetime.fromtimestamp(last_epoch, KST).strftime("%Y%m%d %H:%M")
+             if last_epoch is not None else "none")
+@@ -61,6 +65,8 @@ def decide(now_epoch, last_epoch, skip_dates=()):
+         return out
+     start = datetime.combine(d, START, KST).timestamp()
+     out["verdict"] = "ok" if (last_epoch is not None and last_epoch >= start) else "missed"
++    if out["verdict"] == "ok" and done_epoch is not None and done_epoch < start:
++        out["verdict"] = "unfinished"
+     return out
+ 
+ 
+@@ -75,12 +81,21 @@ def _last_auto_push_epoch():
+         return None
+ 
+ 
++def _done_epoch(path="docs/batch_done.json"):
++    """끝 표식의 시각(epoch). 없거나 못 읽으면 None."""
++    try:
++        with open(path, encoding="utf-8") as f:
++            return int(json.load(f)["epoch"])
++    except Exception:
++        return None
++
++
+ def main():
+     skip = set()
+     if os.path.exists("skip_dates.txt"):
+         with open("skip_dates.txt", encoding="utf-8", errors="replace") as f:
+             skip = read_skip_dates(f.read())
+-    res = decide(_time.time(), _last_auto_push_epoch(), skip)
++    res = decide(_time.time(), _last_auto_push_epoch(), skip, _done_epoch())
+     print(f"batch day {res['today'] or '-'} {res['label']} · last auto push (KST): {res['last']} · verdict: {res['verdict']}")
+     out_path = os.environ.get("GITHUB_OUTPUT")
+     if out_path:
+diff --git a/.github/workflows/batch_watch.yml b/.github/workflows/batch_watch.yml
+index c766ec2..3508c48 100644
+--- a/.github/workflows/batch_watch.yml
++++ b/.github/workflows/batch_watch.yml
+@@ -64,3 +64,21 @@ jobs:
+           curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
+             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
+             "https://api.telegram.org/bot${TOKEN}/sendMessage"
++
++      - name: Telegram alert (first push seen, no end marker)
++        if: steps.decide.outputs.verdict == 'unfinished'
++        shell: bash
++        env:
++          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
++          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
++          LABEL: ${{ steps.decide.outputs.label }}
++          LAST: ${{ steps.decide.outputs.last }}
++        run: |
++          set -euo pipefail
++          if [ -z "${TOKEN:-}" ] || [ -z "${CHAT:-}" ]; then
++            echo "::error::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 이 없어 알림을 못 보냄 (감지 결과: UNFINISHED)"; exit 1
++          fi
++          MSG="⚠️ 스크리너 끝 표식 없음(PC 밖 확인): ${LABEL} 배치의 첫 올리기는 있는데 끝 표식이 GitHub 에 없어요. 마지막 자동 push: ${LAST}. 대형 단계에서 멈췄거나, 배치는 끝났는데 마지막 올리기만 실패했을 수 있어요(그날 밤 알림에 git_push 가 있었으면 뒤쪽). 아침에 다시 돌리는 중이면 무시해도 돼요."
++          curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
++            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
++            "https://api.telegram.org/bot${TOKEN}/sendMessage"
+diff --git a/.gitignore b/.gitignore
+index 84bb83d..58b92fe 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -94,6 +94,7 @@ large_report.html
+ /telegram_pending.flag
+ /deploy_ok.flag
+ /batch_failed.flag
++/inner_failed.flag
+ # 실행 로그(auto/manual 래퍼 산출물, 2026-08-11) — 머신 로컬, 추적 제외
+ /logs/
+ 
+diff --git a/kis_flows.py b/kis_flows.py
+index 7e3086f..5d75bdd 100644
+--- a/kis_flows.py
++++ b/kis_flows.py
+@@ -537,8 +537,20 @@ def upsert_short(con, ticker, by_date, fetched_at):
+     return new, len(by_date) - new
+ 
+ 
++FAIL_RATE_MAX = 0.05     # [이슈 #11] 종목별 실패가 이 비율 이상이면 종료코드 2 → .bat 이 실패 단계로 모아 텔레그램 ⚠️.
++                         #   남은 배치 로그 실측(종목 2,000개 이상 단계): 11/18 의 483(17.5%)·1,143(45.5%) 말고는 최대 18(0.7%).
++
++
++def fail_rc(n_fail, n_total, what):
++    """실패 비율 → 종료코드(0 또는 2). 적재한 값은 건드리지 않는다."""
++    if n_total and n_fail / n_total >= FAIL_RATE_MAX:
++        print(f"   ⚠️  {what} 실패 {n_fail}/{n_total}종목({n_fail / n_total:.1%}) — 기준 {FAIL_RATE_MAX:.0%} 이상, 종료코드 2 로 끝냄(적재분은 그대로)")
++        return 2
++    return 0
++
++
+ def run_short_phase(con, tickers, token, ak, sk, sleep, days, with_credit, with_loan):
+-    """공매도(+옵션) 적재 단계. main 의 연기금 적재 뒤에 이어서 호출."""
++    """공매도(+옵션) 적재 단계. main 의 연기금 적재 뒤에 이어서 호출. 반환 종료코드(0 또는 2)."""
+     from datetime import timedelta
+     today = datetime.now()
+     d2 = today.strftime("%Y%m%d")
+@@ -571,6 +583,7 @@ def run_short_phase(con, tickers, token, ak, sk, sleep, days, with_credit, with_
+         "SELECT COUNT(*), COUNT(DISTINCT date) FROM short_flows").fetchone()
+     print(f"💾 short_flows 누적: {total:,}행 · 거래일 {days_n}일"
+           + (f" · 실패 {n_fail}(다음 실행 보충)" if n_fail else ""))
++    return fail_rc(n_fail, len(tickers), apis)
+ 
+ 
+ def run_verify(con, tickers, token, app_key, app_secret, date, limit):
+@@ -743,6 +756,7 @@ def main():
+         print("   15:40 이후 재실행하면 자동 백필됩니다(윈도 ~30거래일). 공매도 단계는 계속 진행.")
+         print("   (강제 시도: --force-daily)")
+ 
++    rc = 0
+     if not skip_daily:
+         fetched_at = datetime.now().strftime("%Y%m%d_%H%M")
+         n_new = n_rep = n_fail = 0
+@@ -767,20 +781,22 @@ def main():
+         if n_fail:
+             print(f"   (실패 {n_fail}종목은 저장 안 함 — 내일 윈도 재기록이 자동 보충)")
+         print("✅ 연기금 등 세부 수급 적재 완료.")
++        rc = fail_rc(n_fail, len(tickers), "일별 수급")
+ 
+     # 공매도(+옵션 신용·대차) 단계 — 같은 토큰·유니버스 재사용. 기본 ON.
+     if not args.no_short:
+         print()
+-        run_short_phase(con, tickers, token, app_key, app_secret,
+-                        args.sleep, args.short_days, args.with_credit, args.with_loan)
++        rc = max(rc, run_short_phase(con, tickers, token, app_key, app_secret,
++                                     args.sleep, args.short_days, args.with_credit, args.with_loan) or 0)
+ 
+     con.close()
+     print("\n✅ 전체 완료. 수급·공매도는 관측 적재 — 검증 후에만 활용(점수 미투입).")
++    return rc
+ 
+ 
+ if __name__ == "__main__":
+     try:
+-        main()
++        sys.exit(main() or 0)
+     except Exception as e:
+         print(f"\n❌ 실패: {e}")
+         sys.exit(1)
+diff --git a/notify_telegram.py b/notify_telegram.py
+index e376efb..e7462a4 100644
+--- a/notify_telegram.py
++++ b/notify_telegram.py
+@@ -25,6 +25,20 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ 
++
++def _esc(s):
++    """[이슈 #17-2] 경고 글의 < > & 를 텔레그램 HTML 용으로 바꾼다 — 낱개 '<' 하나로 알림 전체가 400 으로 거절될 수 있다."""
++    return html.escape(str(s), quote=False)
++
++
++_TAG = re.compile(r"</?(?:b|i|u|s|a|pre|code|strong|em)(?:\s[^<>]*)?>")
++
++
++def _plain(msg):
++    """HTML 글 → 일반 글자(우리가 쓰는 태그만 떼고 &lt; 등을 되돌림). 텔레그램 길이 한도(4096) 안쪽으로 자른다."""
++    return html.unescape(_TAG.sub("", str(msg)))[:4000]
++
++
+ # 대시보드/필터 주소 (네 GitHub Pages)
+ DASHBOARD_URL = "https://sj951027.github.io/dh-q7m3k/"
+ FILTER_URL = "https://sj951027.github.io/dh-q7m3k/filter.html"
+@@ -455,7 +469,7 @@ def _freshness_warnings():
+             if src.startswith("seed:") and len(src) >= 13:
+                 at = src[5:13]                      # 시드는 저장 시각이 아니라 시드 기준일(ohlcv 최신일)
+             if src.startswith("seed") or (px_last and at and at < px_last):
+-                out.append(f"⚠️ 상장목록 예비 캐시 사용 중(기준 {at[4:6]}/{at[6:]}{', DB 시드' if src.startswith('seed') else ''}) — FDR 목록 서버 복구 대기")
++                out.append(f"⚠️ 상장목록 예비 캐시 사용 중(기준 {at[4:6]}/{at[6:]}{', DB 시드' if src.startswith('seed') else ''}) — 목록을 새로 못 받음(까닭은 배치 로그)")
+     except Exception:
+         pass
+     return out
+@@ -607,7 +621,7 @@ def _status_lines_v3():
+             # [2026-12-25 D104 · 이슈 #17-1] 여기서 바로 끝나면 아래 ④의 경고(자료 뒤처짐·배치 단계 실패·가치 자료 없음)가 통째로 빠지고
+             #   제목이 '이상 없음'이 됐다 → ⚠️ 를 달고 경고 줄을 그대로 싣는다. 모델 목록이 없어도 나오는 줄만 나온다. 표시 전용.
+             ev = _change_events_v3([], 40, lambda m: 40)
+-            return ["⚠️ 📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"] + (["", "🔔 " + " · ".join(ev)] if ev else [])
++            return ["⚠️ 📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"] + (["", "🔔 " + _esc(" · ".join(ev))] if ev else [])
+         min_oos = d.get("min_oos", 40)
+         need = lambda m: 60 if m.get("track") == "large" else min_oos
+         act = [m for m in d["models"]
+@@ -706,7 +720,7 @@ def _status_lines_v3():
+         ev = _change_events_v3(act, min_oos, need)
+         if ev:
+             out.append("")
+-            out.append("🔔 " + " · ".join(ev))
++            out.append("🔔 " + _esc(" · ".join(ev)))
+         return out
+     except Exception:
+         # [2026-11-07 Codex 4-2] 이 경로는 ⚠️ 가 없어 제목이 "✅ 이상 없음" 이 됐다 → 확인 필요로 표시(표시 전용, 임계값·게이트 무변경).
+@@ -840,16 +854,59 @@ def _input_coverage_warnings():
+ V3_ARCHIVE = HERE / "v3_archive"   # v3_rescore.py 가 그날 점수와 함께 남기는 보관 파일(value_source 칸)
+ 
+ 
++VALUE_STATUS = "logs/valuation_status.json"              # (HERE 기준) fetch_valuation.py 가 남기는 시장별 결과(까닭·실제 자료 날짜). 없으면 까닭 없이 알린다
++BACKUP_STATUS = "logs/backup_status.json"                # (HERE 기준) cleanup.py 가 남기는 지난 백업 결과. 없으면 줄 없음
++MKT_KO = {"kospi": "코스피", "kosdaq": "코스닥"}
++
++
++def _value_status(run_id):
++    """그 run 의 시장별 수집 결과 {시장: {"used", "why"}}. 파일이 없거나 다른 run 것이면 {}."""
++    try:
++        d = json.loads((HERE / VALUE_STATUS).read_text(encoding="utf-8"))
++        return d["markets"] if str(d.get("run_id")) == str(run_id) else {}
++    except Exception:
++        return {}
++
++
++def _value_stale_warning(run_id=None):
++    """[이슈 #17-4 나] 그날 값을 못 받아 앞 날짜 값으로 채점된 시장을 알린다. 휴장일 번호의 run 은 앞 날짜가 정상이라 뺀다."""
++    try:
++        rid = str(run_id or _run_id_v3())
++        if rid in _skip_dates():
++            return []
++        by = {}
++        for mkt, v in _value_status(rid).items():
++            used = str(v.get("used") or "")
++            if len(used) == 8 and used < rid:
++                by.setdefault(used, []).append(MKT_KO.get(mkt, mkt))
++        return [f"⚠️ 가치 자료가 {d[4:6]}/{d[6:]} 값({'·'.join(ms)})" for d, ms in sorted(by.items())]
++    except Exception:
++        return []
++
++
++def _backup_warning():
++    """[이슈 #18-3] 지난 배치의 DB 백업이 실패했으면 한 줄. 백업은 알림 뒤에 돌아 다음 배치에서 알린다."""
++    try:
++        d = json.loads((HERE / BACKUP_STATUS).read_text(encoding="utf-8"))
++        if d.get("ok") is False:
++            at = str(d.get("at", ""))
++            return [f"⚠️ 지난 DB 백업 실패({at[4:6]}/{at[6:8]}) — 앞 백업은 그대로"]
++    except Exception:
++        pass
++    return []
++
++
+ def _value_missing_warning(run_id=None):
+     """[2026-11-29 D55 ③] 그날 v3 가 가치 자료 없이 채점됐으면 경고 한 줄(없으면 빈 목록). 표시 전용 — 점수·판정·보류 무관.
+     왜: 2026-08-24 · 2026-11-23 두 날 KRX 로그인 실패로 가치 점수 0(v3)·ROE 중립값(lowvol)으로 채점됐는데 알림은 "이상 없음"이었다
+     (8/24 는 석 달 뒤에야 알았다 — research/RESEARCH_frozen_repro_cause_20261129.md §4).
+-    기준: 그날 보관 파일 v3_{시장}_{run}.csv 의 value_source 가 **있는 시장 모두** 전부 'UNAVAILABLE_OFFLINE'(v3_rescore.attach_valuation 이 가치 파일이 없을 때 찍는 값).
++    기준: 그날 보관 파일 v3_{시장}_{run}.csv 의 value_source 가 전부 'UNAVAILABLE_OFFLINE'(v3_rescore.attach_valuation 이 가치 파일이 없을 때 찍는 값).
++    [이슈 #17-4 가] 시장별로 본다 — 전에는 두 시장이 모두 비어야 떠서, 한 시장만 빠지면 까닭이 안 나왔다.
+     보관 파일이 없거나 칸이 없으면 판단하지 않는다(경고 없음). 문구는 휴대폰에서 꺾이지 않게 짧게."""
+     try:
+         import csv
+         rid = run_id or _run_id_v3()
+-        seen = miss = 0
++        miss = []
+         for mkt in ("kospi", "kosdaq"):
+             p = V3_ARCHIVE / f"v3_{mkt}_{rid}.csv"
+             if not p.exists():
+@@ -859,11 +916,13 @@ def _value_missing_warning(run_id=None):
+                 if "value_source" not in (rd.fieldnames or []):
+                     continue
+                 vals = [r.get("value_source") for r in rd]
+-            if vals:
+-                seen += 1
+-                miss += all(v == "UNAVAILABLE_OFFLINE" for v in vals)
+-        if seen and miss == seen:
+-            return ["⚠️ 가치 자료 없음(KRX 응답)"]   # [2026-12-24 P50] 로그인을 안 쓰므로 문구를 바꿈
++            if vals and all(v == "UNAVAILABLE_OFFLINE" for v in vals):
++                miss.append(mkt)
++        if miss:
++            st = _value_status(rid)
++            why = sorted({str((st.get(m) or {}).get("why") or "") for m in miss} - {""})
++            who = "두 시장" if len(miss) == 2 else MKT_KO[miss[0]]
++            return [f"⚠️ 가치 자료 없음({' · '.join([who] + why)})"]
+     except Exception:
+         pass
+     return []
+@@ -907,6 +966,23 @@ def _krx_password_reminder(today=None, path=None):
+         return []
+ 
+ 
++OBS_ONLY = {"fetch_consensus", "dart_events", "dart_backfill",
++            "build_daily_lists", "build_scoreboard"}   # [2026-09-21] 표시 전용 산출물(날짜 탭·성적표)
++
++
++def _failed_steps(files=("batch_failed.flag", "inner_failed.flag")):
++    """실패한 단계 이름(중복 없이). batch_failed.flag = .bat 의 단계 · inner_failed.flag = run_and_diversify.py 안쪽 단계(이슈 #13)."""
++    out = []
++    for f in files:
++        try:
++            for n in (HERE / f).read_text(encoding="utf-8", errors="ignore").replace(",", " ").split():
++                if n not in out:
++                    out.append(n)
++        except OSError:
++            pass
++    return out
++
++
+ def _change_events_v3(act, min_oos, need):
+     """어제와 달라진 것 + 데이터 신선도 경고. v2 의 ④ 블록과 같은 규칙(표시 전용)."""
+     by = {m["model"]: m for m in act}
+@@ -940,23 +1016,19 @@ def _change_events_v3(act, min_oos, need):
+     except Exception:
+         pass
+     ev += _value_missing_warning()           # [2026-11-29 D55 ③] 가치 자료 없이 채점된 날(안에서 예외를 삼킨다)
++    ev += _value_stale_warning()             # [이슈 #17-4 나] 앞 날짜 값으로 채운 시장
++    ev += _backup_warning()                  # [이슈 #18-3] 지난 백업 실패
+     ev += _krx_password_reminder()           # [2026-11-29] KRX 비밀번호 기한 알림(파일 없으면 아무것도 안 함)
+     # [2026-09-13] 배치 단계 실패(run_all_and_diversify.bat 이 종료코드를 모아 batch_failed.flag 에 씀)
+     try:
+-        bf = HERE / "batch_failed.flag"
+-        if bf.exists():
+-            names = bf.read_text(encoding="utf-8", errors="ignore").strip()
+-            if names:
+-                # [2026-09-16] 관측 전용 수집기(점수·추천·판정에 안 들어감)의 실패는 🔔 로만 알리고 첫 줄을 '확인 필요'로 바꾸지 않는다.
+-                #   09-16 첫 사례: fetch_consensus(네이버 구조 변경) 실패 감지가 작동해 첫 줄이 ⚠️ 가 됐는데, 스크리너 결과와는 무관.
+-                OBS_ONLY = {"fetch_consensus", "dart_events", "dart_backfill",
+-                            "build_daily_lists", "build_scoreboard"}   # [2026-09-21] 표시 전용 산출물(날짜 탭·성적표)
+-                parts = [n for n in names.replace(",", " ").split() if n]
+-                crit = [n for n in parts if n not in OBS_ONLY]; obs = [n for n in parts if n in OBS_ONLY]
+-                if crit:
+-                    ev.append(f"⚠️ 배치 단계 실패: {' '.join(crit)} — 로그 확인")
+-                if obs:
+-                    ev.append(f"관측 수집 실패(점수·추천 무관): {' '.join(obs)} — 다음 실행 때 재시도")
++        # [2026-09-16] 관측 전용 수집기(점수·추천·판정에 안 들어감)의 실패는 🔔 로만 알리고 첫 줄을 '확인 필요'로 바꾸지 않는다.
++        #   09-16 첫 사례: fetch_consensus(네이버 구조 변경) 실패 감지가 작동해 첫 줄이 ⚠️ 가 됐는데, 스크리너 결과와는 무관.
++        parts = _failed_steps()
++        crit = [n for n in parts if n not in OBS_ONLY]; obs = [n for n in parts if n in OBS_ONLY]
++        if crit:
++            ev.append(f"⚠️ 배치 단계 실패: {' '.join(crit)} — 로그 확인")
++        if obs:
++            ev.append(f"관측 수집 실패(점수·추천 무관): {' '.join(obs)} — 다음 실행 때 재시도")
+     except Exception:
+         pass
+     return ev
+@@ -1047,8 +1119,10 @@ def send(message=None):
+ 
+     msg = message or build_message()
+     # [2026-12-09] 잠깐 끊긴 것(접속 오류·429·5xx)은 두 번 더 해 본다(10초·30초 뒤). 400·401 같은 것은 다시 해도 같아 바로 끝낸다.
++    # [이슈 #17-2] 400(글 모양 거절)이면 태그를 뺀 글로 딱 한 번 더 보낸다 — 알림이 통째로 사라지지 않게.
+     import time as _time
+     last = ""
++    plain_tried = False
+     for _wait in (0, 10, 30):
+         if _wait:
+             print(f"   ↻ 텔레그램 재시도({_wait}초 뒤) — 직전: {last}")
+@@ -1065,6 +1139,19 @@ def send(message=None):
+                 print("   ✅ 텔레그램 알림 전송 완료")
+                 return True
+             last = f"{r.status_code} {r.text[:200]}"
++            if r.status_code == 400:
++                print(f"   ↻ 글 모양이 거절돼 태그를 뺀 글로 한 번 더 — 직전: {last}")
++                plain_tried = True
++                r = requests.post(
++                    f"https://api.telegram.org/bot{token}/sendMessage",
++                    data={"chat_id": chat_id, "text": _plain(msg),
++                          "disable_web_page_preview": "true"},
++                    timeout=15)
++                if r.status_code == 200 and r.json().get("ok"):
++                    print("   ✅ 텔레그램 알림 전송 완료(일반 글자)")
++                    return True
++                last = f"{r.status_code} {r.text[:200]}"
++                break
+             if r.status_code not in (429, 500, 502, 503, 504):
+                 break
+         except Exception as e:
+@@ -1072,6 +1159,8 @@ def send(message=None):
+             if type(e).__name__ == "ReadTimeout":     # 요청은 갔는데 답이 늦은 것 — 이미 전송됐을 수 있어 같은 알림이 두 번 가지 않게 멈춘다
+                 last += " (보냈을 수 있어 다시 보내지 않음)"
+                 break
++            if plain_tried:                           # 일반 글자는 한 번만
++                break
+     print(f"   ⚠️  텔레그램 전송 실패: {last}")
+     return False
+ 
+@@ -1103,8 +1192,25 @@ MONEY_HOLD = False   # 2026-09-16 밤 정정 완료(build_cross_sim.simulate) 
+ MONEY_DAILY_V3 = False   # [2026-10-02] 매일 알림의 '💰 최근 1개월' 블록 — 끔(성적표 줄로 대체)
+ MONEY_HOLD_LINE = "💰 최근 1개월 따라사기: 계산 오류 확인(매수 전 하루 수익 포함) — 정정 전까지 표시 보류"
+ 
++def failed_only_message():
++    """[이슈 #17-3 다] 배포 보류인 날 끝에 보내는 글 — .bat 의 실패 단계만(관측 전용 수집기는 뺀다). 없으면 None."""
++    names = [n for n in _failed_steps(("batch_failed.flag",)) if n not in OBS_ONLY]
++    if not names:
++        return None
++    return ("⚠️ <b>배포 보류한 날의 배치 단계 실패</b>\n\n"
++            + "\n".join(f"• {_esc(n)}" for n in names) + "\n\n로그 확인")
++
++
+ def main():
+     _load_dotenv()
++    if "--failed-only" in sys.argv[1:]:
++        msg = failed_only_message()
++        if msg is None:
++            return 0
++        print("   " + _plain(msg).replace("\n", "\n   "))
++        ok = send(message=msg)
++        has = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
++        return 1 if (has and not ok) else 0
+     print(f"\n{'━'*64}\n▶  텔레그램 알림\n{'━'*64}")
+     print("   메시지 미리보기:\n")
+     preview = re.sub(r"<[^>]+>", "", build_message())   # 콘솔엔 태그 빼고
+diff --git a/run_all_and_diversify.bat b/run_all_and_diversify.bat
+index c4cff23..8642124 100644
+--- a/run_all_and_diversify.bat
++++ b/run_all_and_diversify.bat
+@@ -144,7 +144,8 @@ rem [2026-09-13] push only when the completeness gate passed (deploy_ok.flag wri
+ rem   Before this, a gate hold was bypassed by this unconditional push (seen 2026-09-08).
+ if exist deploy_ok.flag (
+   rem [2026-12-09] a failed final push becomes a failed step - telegram warning line - instead of a silent print
+-  python -c "import sys, run_and_diversify as r; sys.exit(1 if r.git_push() is False else 0)"
++  rem [issue 17-3] mark_batch_done writes docs/batch_done.json so the outside watch can tell a finished batch from a stopped one
++  python -c "import sys, run_and_diversify as r; r.mark_batch_done(); sys.exit(1 if r.git_push() is False else 0)"
+   if errorlevel 1 set "FAILED=%FAILED% git_push"
+ ) else (
+   echo [Large] push skipped - deploy gate held ^(deploy_ok.flag absent^)
+@@ -168,6 +169,8 @@ if exist telegram_pending.flag (
+   del telegram_pending.flag
+ ) else (
+   echo [Notify] skipped - no pending flag ^(gate hold alert already sent, or not deferred^)
++  rem [issue 17-3] gate hold day: steps that failed after the hold alert are reported here
++  if exist batch_failed.flag python notify_telegram.py --failed-only
+ )
+ 
+ echo.
+diff --git a/run_and_diversify.py b/run_and_diversify.py
+index 0ff14ab..47b17eb 100644
+--- a/run_and_diversify.py
++++ b/run_and_diversify.py
+@@ -28,6 +28,7 @@ run_and_diversify.py — 스크리너 + 분산 추천을 한 번에 실행
+ """
+ 
+ import argparse
++import json
+ import os
+ import subprocess
+ import sys
+@@ -38,6 +39,11 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ 
++# [이슈 #13] 이 스크립트 안쪽 단계 가운데 0 아닌 코드로 끝난 것. 텔레그램이 읽는다(notify_telegram._failed_steps).
++#   batch_failed.flag 에 쓰지 않는 까닭: 그 파일은 .bat 이 배치 끝에서 지우거나 덮어쓴다. 표시 전용 — 배포 게이트(deploy_ok)와 무관.
++INNER_FAILED_FLAG = HERE / "inner_failed.flag"
++FAILED_STEPS = []
++
+ 
+ def load_dotenv(path=None):
+     """.env 파일을 읽어 os.environ에 채운다. 이미 설정된 변수는 덮어쓰지 않음.
+@@ -96,6 +102,57 @@ def check_dart_key():
+     return False
+ 
+ 
++def _step_name(args_list):
++    """실패 표시에 쓸 단계 이름(빈칸 없음): 'lowvol_score' · 'build_lowvol_filter:lv_e'."""
++    name = Path(args_list[0]).stem
++    if "--model" in args_list[:-1]:
++        name += ":" + args_list[args_list.index("--model") + 1]
++    return name
++
++
++def clear_failed_steps():
++    """지난 실행이 남긴 실패 목록을 지운다. 못 지워도 배치를 멈추지 않는다."""
++    FAILED_STEPS.clear()
++    try:
++        INNER_FAILED_FLAG.unlink(missing_ok=True)
++    except Exception as e:
++        print(f"   ⚠️  지난 실패 목록을 못 지움(비치명): {type(e).__name__}")
++
++
++def note_failed_step(name):
++    """실패한 단계를 파일에 남긴다(실패할 때마다 바로). 못 써도 배치를 멈추지 않는다."""
++    if name not in FAILED_STEPS:
++        FAILED_STEPS.append(name)
++    try:
++        INNER_FAILED_FLAG.write_text(" ".join(FAILED_STEPS), encoding="utf-8")
++    except Exception as e:
++        print(f"   ⚠️  실패 목록을 못 씀(비치명): {type(e).__name__}")
++
++
++def abort(why, code=1):
++    """[이슈 #17-3 나] 배포 전에 멈추는 길 — .bat 이 바로 끝나 평소 알림이 안 나가므로 여기서 한 줄 보내고 끝낸다.
++    알림이 죽어도 종료코드는 그대로. 오류 글은 싣지 않는다(경로·키가 섞일 수 있음 — 종류 이름만)."""
++    try:
++        import notify_telegram
++        notify_telegram.send(message=("⚠️ 배치 중단 — 뒤 단계를 돌리지 않음\n\n"
++                                      f"까닭: {why}\n"
++                                      "대시보드는 직전 정상 회차일 수 있음. 로그 확인 후 재실행 권장."))
++    except Exception as e:
++        print(f"   ⚠️  중단 알림 단계 오류: {type(e).__name__}")
++    sys.exit(code)
++
++
++def mark_batch_done():
++    """[이슈 #17-3 가] 배치가 마지막 올리기까지 왔다는 표식(docs/batch_done.json) — PC 밖 감시가 읽는다. .bat 이 마지막 올리기 직전에 부른다.
++    첫 올리기만 하고 멈춘 날엔 이 표식이 옛 날짜로 남는다. 못 써도 배치를 멈추지 않는다."""
++    try:
++        t = time.time()
++        (HERE / "docs" / "batch_done.json").write_text(
++            json.dumps({"epoch": int(t), "finished_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t))}), encoding="utf-8")
++    except Exception as e:
++        print(f"   ⚠️  끝 표식을 못 씀(비치명): {type(e).__name__}")
++
++
+ def run_script(args_list, label):
+     print(f"\n{'━'*64}\n▶  {label}\n{'━'*64}")
+     _t0 = time.time()
+@@ -105,6 +162,7 @@ def run_script(args_list, label):
+     _ts = f"{_m}분 {_s}초" if _m else f"{_s}초"
+     if rc != 0:
+         print(f"   ⚠️  {label} 종료 코드 {rc}  (소요 {_ts})")
++        note_failed_step(_step_name(args_list))
+     else:
+         print(f"   ⏱  {label} 소요 {_ts}")
+     return rc
+@@ -250,13 +308,15 @@ def main():
+     print("  🚀 스크리너 + 섹터 분산 추천  통합 실행")
+     print("=" * 64)
+ 
++    clear_failed_steps()
++
+     if not check_dart_key():
+-        sys.exit(1)
++        abort("DART 키 확인 실패(.env)")
+ 
+     # 1) 스크리너
+     if not args.skip_screener:
+         if not (HERE / "run_all_v2_6.py").exists():
+-            print("❌ run_all_v2_6.py 를 찾을 수 없습니다 (같은 폴더에 있어야 함)."); sys.exit(1)
++            print("❌ run_all_v2_6.py 를 찾을 수 없습니다 (같은 폴더에 있어야 함)."); abort("run_all_v2_6.py 없음")
+         rc = run_script(["run_all_v2_6.py"], "1단계: 스크리너 (KOSPI + KOSDAQ)")
+         if rc != 0:
+             print("\n❌ 스크리너가 실패해 분산 단계를 건너뜁니다. 위 로그를 확인하세요.")
+@@ -296,7 +356,7 @@ def main():
+ 
+     # 2) 분산 추천 — v3 점수 기준(파일에 v3 있으면 자동 사용, 없으면 v2.6 폴백)
+     if not (HERE / "diversify_picks.py").exists():
+-        print("❌ diversify_picks.py 를 찾을 수 없습니다."); sys.exit(1)
++        print("❌ diversify_picks.py 를 찾을 수 없습니다."); abort("diversify_picks.py 없음")
+     rc = run_script(["diversify_picks.py",
+                 "--max-per-sector", str(args.max_per_sector),
+                 "--top", str(args.top)],
+@@ -514,6 +574,10 @@ def main():
+             else:
+                 _reasons = ([f"• 단계 실패: {cf}" for cf in critical_fail]
+                             + [f"• {it}" for it in gate_issues])
++                # [이슈 #13] 위 세 치명 단계 말고도 실패한 안쪽 단계가 있으면 같이 적는다(보류인 날은 끝 알림이 없다)
++                _inner = [s for s in FAILED_STEPS if s not in ("v3_daily", "diversify_picks", "build_dashboard")]
++                if _inner:
++                    _reasons.append(f"• 그 밖의 실패 단계: {' '.join(_inner)}")
+                 alert = ("⚠️ 스크리너 — 배포 보류(데이터 불완전/단계 실패)\n\n"
+                          + "\n".join(_reasons)
+                          + "\n\n대시보드는 직전 정상 회차 유지. 원인 확인 후 재실행 권장.")
+@@ -532,4 +596,9 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    try:
++        main()
++    except Exception as e:          # SystemExit·Ctrl+C 는 여기 안 걸린다(종료코드 그대로)
++        import traceback
++        traceback.print_exc()
++        abort(f"잡히지 않은 오류({type(e).__name__})")
+diff --git a/tests/run_tests.py b/tests/run_tests.py
+index 25cab8c..648d038 100644
+--- a/tests/run_tests.py
++++ b/tests/run_tests.py
+@@ -9,6 +9,7 @@ except Exception:
+ from pathlib import Path
+ HERE = Path(__file__).resolve().parent
+ FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_extra_ohlcv_readjust.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_large_fallback_close.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_stage3_dart_status.py", "test_dart_backfill_streak.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_krx_public.py", "test_shadow_kis_valuation.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py", "test_v32a_official_close.py", "test_ls_t1_official_close.py", "test_lv_e_official_close.py", "test_verdict_util.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
++FILES += ["test_alert_exit_codes.py"]
+ fail = 0
+ for f in FILES:
+     print(f"━━ {f}")
+diff --git a/tests/test_alert_exit_codes.py b/tests/test_alert_exit_codes.py
+new file mode 100644
+index 0000000..f003693
+--- /dev/null
++++ b/tests/test_alert_exit_codes.py
+@@ -0,0 +1,403 @@
++# -*- coding: utf-8 -*-
++"""실패한 단계가 알림까지 가는 길(이슈 #13 · #17 · #11) — 가짜 단계·가짜 전송만. 네트워크·운영 DB·실제 텔레그램은 건드리지 않는다.
++
++계약:
++  A. run_and_diversify: 안쪽 단계가 0 아닌 코드로 끝나면 inner_failed.flag 에 이름이 남는다 · 종료코드와 배포 게이트는 그대로 ·
++     지난 목록은 지워진다 · 목록을 못 써도 배치는 끝까지 간다 · 배포 전에 멈추는 길마다 알림 정확히 한 번.
++  B. notify_telegram: 안쪽 실패가 '배치 단계 실패' 줄로 · 관측 수집기는 제목을 안 바꿈 · 배치 실패만 있던 날의 문구는 그대로.
++  C. 경고 글의 < & 를 바꾼다 · 400 이면 일반 글자로 한 번만 더.
++  D. 가치 자료: 빠진 시장 이름·까닭 · 앞 날짜 값으로 채운 시장 · 지난 백업 실패.
++  E. 배포 보류인 날의 --failed-only.  F. 배치 파일의 올리기·알림 블록(cmd 로 실제 실행).
++  G. kis_flows: 실패 비율 5% 이상이면 종료코드 2.  H. PC 밖 감시: 끝 표식이 없으면 '끝까지 못 감'.
++실행: python tests/test_alert_exit_codes.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import contextlib
++import importlib.util
++import io
++import json
++import os
++import re
++import shutil
++import sqlite3
++import subprocess
++import sys
++import tempfile
++from concurrent.futures import ThreadPoolExecutor
++from datetime import datetime, timedelta, timezone
++from pathlib import Path
++
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++sys.path.insert(0, str(REPO))
++fails = 0
++
++
++def check(name, cond):
++    """cond 는 값 또는 함수. 함수가 예외를 내면 실패로 센다(고치기 전 코드에서도 끝까지 돌게)."""
++    global fails
++    info = ""
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"  ({type(e).__name__}: {str(e)[:80]})"
++    print(("  ✓ " if ok else "  ✗ ") + name + info)
++    fails += not ok
++
++
++def quiet(fn, *a, **k):
++    b = io.StringIO()
++    with contextlib.redirect_stdout(b):
++        r = fn(*a, **k)
++    return r, b.getvalue()
++
++
++# ─────────────────────────────────────────── A
++print("A. run_and_diversify — 가짜 단계")
++SRC = (REPO / "run_and_diversify.py").read_text(encoding="utf-8")
++STEPS = sorted(set(re.findall(r'run_script\(\["([\w.]+\.py)"', SRC)))
++STEP = """import json, os, sys
++with open('ran.txt', 'a', encoding='utf-8') as f: f.write(json.dumps([os.path.basename(sys.argv[0])] + sys.argv[1:]) + '\\n')
++bad = json.load(open('bad.json', encoding='utf-8'))
++key = os.path.basename(sys.argv[0])[:-3] + (':' + sys.argv[sys.argv.index('--model') + 1] if '--model' in sys.argv else '')
++sys.exit(bad.get(key, 0))
++"""
++NT = "def send(message=None):\n    open('sent.txt', 'a', encoding='utf-8').write((message or 'NORMAL') + '\\n@@\\n')\n    return True\n"
++KEY = "0123456789abcdef0123456789abcdef01234567"
++
++
++def rad(bad=None, prep=None, key=KEY, missing=()):
++    d = Path(tempfile.mkdtemp(prefix="rad_"))
++    try:
++        shutil.copy2(REPO / "run_and_diversify.py", d)
++        for s in STEPS:
++            if s not in missing:
++                (d / s).write_text(STEP, encoding="utf-8")
++        (d / "notify_telegram.py").write_text(NT, encoding="utf-8")
++        (d / "bad.json").write_text(json.dumps(bad or {}), encoding="utf-8")
++        if prep:
++            prep(d)
++        env = {**os.environ, "DART_API_KEY": key, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
++        p = subprocess.run([sys.executable, "run_and_diversify.py", "--defer-telegram"], cwd=d, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
++        rd = lambda f: (d / f).read_text(encoding="utf-8") if (d / f).is_file() else None
++        return {"rc": p.returncode, "out": p.stdout + p.stderr, "flag": rd("inner_failed.flag"), "ok": (d / "deploy_ok.flag").is_file(),
++                "pending": (d / "telegram_pending.flag").is_file(), "sent": [x for x in (rd("sent.txt") or "").split("\n@@\n") if x], "ran": (rd("ran.txt") or "").splitlines()}
++    finally:
++        shutil.rmtree(d, ignore_errors=True)
++
++
++CASES = {
++    "평소": {},
++    "저변동": dict(bad={"lowvol_score": 1}),
++    "여럿": dict(bad={"freeze_scores": 1, "build_wu_filter:px_a": 1, "dart_events": 1}),
++    "지난목록": dict(prep=lambda d: (d / "inner_failed.flag").write_text("old_step", encoding="utf-8")),
++    "못씀": dict(bad={"lowvol_score": 1}, prep=lambda d: (d / "inner_failed.flag").mkdir()),
++    "보류": dict(bad={"v3_daily": 1, "wu_score": 1}),
++    "키없음": dict(key=""),
++    "파일없음": dict(missing=("diversify_picks.py",)),
++    "스크리너없음": dict(missing=("run_all_v2_6.py",)),
++    "알림죽음": dict(key="", prep=lambda d: (d / "notify_telegram.py").write_text("def send(message=None):\n    raise RuntimeError('boom')\n", encoding="utf-8")),
++    "스크리너": dict(bad={"run_all_v2_6": 3}),
++    "예외": dict(prep=lambda d: (d / "deploy_ok.flag").mkdir()),
++}
++with ThreadPoolExecutor(6) as ex:
++    A = dict(zip(CASES, ex.map(lambda k: rad(**CASES[k]), CASES)))
++a = A["평소"]
++check(f"평소 날: 단계 {len(a['ran'])}개가 모두 돌고 실패 목록 없음 · 종료코드 0 · 배포 정상", len(a["ran"]) >= 30 and a["flag"] is None and a["rc"] == 0 and a["ok"] and a["pending"] and not a["sent"])
++a = A["저변동"]
++check("lowvol_score 가 1 로 끝남 → 목록에 이름", a["flag"] == "lowvol_score")
++check("  …종료코드 0·배포 게이트·뒤 단계는 그대로(표시 전용)", a["rc"] == 0 and a["ok"] and a["pending"] and len(a["ran"]) == len(A["평소"]["ran"]))
++check("여러 단계 · 모델 이름까지 구분", (A["여럿"]["flag"] or "").split() == ["freeze_scores", "build_wu_filter:px_a", "dart_events"])
++check("지난 실행의 목록은 지워진다", A["지난목록"]["flag"] is None and A["지난목록"]["rc"] == 0)
++check("목록을 못 지우고 못 써도 배치는 끝까지 간다", A["못씀"]["rc"] == 0 and A["못씀"]["ok"] and len(A["못씀"]["ran"]) == len(A["평소"]["ran"]))
++a = A["보류"]
++check("배포 보류 날: 보류 알림 한 번에 그 밖의 실패 단계도 적힌다", len(a["sent"]) == 1 and "배포 보류" in a["sent"][0] and "wu_score" in a["sent"][0] and "v3_daily" not in a["sent"][0] and not a["ok"])
++for k, w in (("키없음", "DART 키"), ("파일없음", "diversify_picks.py"), ("스크리너없음", "run_all_v2_6.py"), ("예외", "PermissionError" if os.name == "nt" else "Error")):
++    check(f"배포 전에 멈춤({k}) → 알림 정확히 한 번 · 까닭 · 종료코드 1", len(A[k]["sent"]) == 1 and w in A[k]["sent"][0] and A[k]["rc"] == 1)
++check("중단 알림에 오류 원문(경로)을 싣지 않는다", len(A["예외"]["sent"]) == 1 and "deploy_ok" not in A["예외"]["sent"][0] and "rad_" not in A["예외"]["sent"][0])
++check("중단 알림이 죽어도 종료코드 1 그대로", A["알림죽음"]["rc"] == 1 and "중단 알림 단계 오류" in A["알림죽음"]["out"] and "Traceback" not in A["알림죽음"]["out"])
++check("스크리너 실패는 종전 알림 한 번만(겹치지 않음) · 종료코드 3", len(A["스크리너"]["sent"]) == 1 and "스크리너 실패" in A["스크리너"]["sent"][0] and A["스크리너"]["rc"] == 3)
++
++# ─────────────────────────────────────────── B · C · D
++import notify_telegram as nt
++KEEP = {k: getattr(nt, k) for k in ("HERE", "V3_ARCHIVE", "_freshness_warnings", "_input_coverage_warnings", "_krx_password_reminder", "_run_id_v3", "_uni_latest2")}
++KEEP2 = {}
++VS, BS = "logs/valuation_status.json", "logs/backup_status.json"          # 쓰는 쪽(fetch_valuation·cleanup)과 읽는 쪽이 같은 자리를 봐야 한다
++T = Path(tempfile.mkdtemp(prefix="nt_"))
++try:
++    (T / "docs").mkdir(); (T / "logs").mkdir(); (T / "arc").mkdir()
++    nt.HERE, nt.V3_ARCHIVE = T, T / "arc"
++    nt._freshness_warnings = nt._input_coverage_warnings = lambda: []
++    nt._krx_password_reminder = lambda *a, **k: []
++    nt._run_id_v3 = lambda: "20990102"; nt._uni_latest2 = lambda m: (None, None)
++    (T / "docs" / "leaderboard.json").write_text('{"status": "pending"}', encoding="utf-8")
++    ev = lambda: nt._change_events_v3([], 40, lambda m: 40)
++
++    def flags(batch=None, inner=None):
++        for f, v in (("batch_failed.flag", batch), ("inner_failed.flag", inner)):
++            (T / f).unlink(missing_ok=True)
++            if v is not None:
++                (T / f).write_text(v, encoding="utf-8")
++
++    print("B. 실패 줄")
++    flags(); check("실패 없음 → 줄 없음", lambda: ev() == [])
++    flags(batch=" large_score kis_flows_short\n")
++    check("배치 단계만 실패한 날의 문구는 종전 그대로", lambda: ev() == ["⚠️ 배치 단계 실패: large_score kis_flows_short — 로그 확인"])
++    flags(inner="lowvol_score"); check("안쪽 단계 실패 → 경고 줄 · 제목 '확인 필요'", lambda: ev() == ["⚠️ 배치 단계 실패: lowvol_score — 로그 확인"] and "확인 필요" in nt.build_message().split("\n")[0])
++    flags(inner="dart_events"); check("dart_events 만 실패 → 제목을 안 바꾸는 줄", lambda: len(ev()) == 1 and "dart_events" in ev()[0] and "⚠️" not in ev()[0])
++    flags(batch=" large_score\n", inner="wu_score large_score"); check("둘 다 있으면 합치고 겹친 이름은 한 번", lambda: ev() == ["⚠️ 배치 단계 실패: large_score wu_score — 로그 확인"])
++    flags()
++
++    print("C. 글 모양")
++    nt._freshness_warnings = lambda: ["⚠️ 산출 상태: 생성일 20261223 < 기준 20261224 & 확인"]
++    m = nt.build_message()
++    check("경고 글의 < & 를 바꾼다", "&lt; 기준 20261224 &amp; 확인" in m)
++    check("우리가 쓴 태그 밖에는 낱개 < 가 없다", "<" not in re.sub(r"</?(?:b|i|a|pre)(?:\s[^<>]*)?>", "", m))
++    lb = T / "docs" / "leaderboard.json"
++    lb.write_text(json.dumps({"status": "ok", "min_oos": 40, "models": [{"model": "v30", "track": "v3", "oos_days": 40, "verdict": "유의"}]}), encoding="utf-8")
++    m = nt.build_message()
++    check("리더보드가 정상인 날(평소 길)도 바꾼다", "갱신 대기" not in m and "만들기 실패" not in m and "&lt; 기준 20261224 &amp; 확인" in m and "<" not in re.sub(r"</?(?:b|i|a|pre)(?:\s[^<>]*)?>", "", m))
++    lb.write_text('{"status": "pending"}', encoding="utf-8")
++    nt._freshness_warnings = lambda: []
++    import requests
++    import time as _t
++    real, rs, envs = requests.post, _t.sleep, {k: os.environ.get(k) for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")}
++
++    class Resp:
++        def __init__(self, c): self.status_code, self.text = c, "x"
++        def json(self): return {"ok": self.status_code == 200}
++
++    def send(seq, msg="<b>제목</b> 1 &lt; 2"):
++        calls, it, waits = [], iter(seq), []
++
++        def post(url, data=None, timeout=None):
++            calls.append(data); v = next(it)
++            if isinstance(v, Exception):
++                raise v
++            return Resp(v)
++        requests.post = post; _t.sleep = waits.append
++        r, _ = quiet(nt.send, message=msg)
++        return r, calls, waits
++    try:
++        os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"] = "TEST", "0"
++        r = send([400, 200])
++        check("400 → 태그 없는 글로 한 번 더 → 보냄", r[0] is True and len(r[1]) == 2 and "parse_mode" not in r[1][1] and r[1][1]["text"] == "제목 1 < 2")
++        r = send([400, 400, 200]); check("또 400 → 거기서 끝(딱 한 번만 더)", r[0] is False and len(r[1]) == 2)
++        r = send([400, requests.exceptions.ConnectionError("c"), 200]); check("일반 글자에서 접속 오류 → 거기서 끝", r[0] is False and len(r[1]) == 2 and r[2] == [])
++        r = send([400, 503, 200]); check("일반 글자에서 503 → 거기서 끝", r[0] is False and len(r[1]) == 2)
++        r = send([401, 200]); check("401 은 종전대로 바로 끝", r[0] is False and len(r[1]) == 1)
++        r = send([502, 400, 200]); check("502 → 400 → 일반 글자", r[0] is True and len(r[1]) == 3 and r[2] == [10])
++        r = send([400, 200], msg="가" * 5000); check("너무 긴 글 때문에 400 이어도 잘라서 보낸다", r[0] is True and len(r[1][1]["text"]) <= 4096)
++
++        print("E. 배포 보류인 날의 끝 알림")
++
++        def only(batch, ok=True):
++            flags(batch=batch, inner="wu_score")
++            sent, env_read, old, av, ld = [], [], nt.send, sys.argv, nt._load_dotenv
++            nt.send = lambda message=None: sent.append(message if env_read else "토큰을 읽기 전에 보냄") or ok
++            nt._load_dotenv = lambda: env_read.append(1); sys.argv = ["notify_telegram.py", "--failed-only"]
++            try:
++                rc, _ = quiet(nt.main)
++            finally:
++                nt.send, sys.argv, nt._load_dotenv = old, av, ld
++            return rc, sent
++        r = only(" large_score\n")
++        check("실패 단계가 있으면 그 이름만 한 번(안쪽 단계는 보류 알림이 이미 적었다)", r[0] == 0 and len(r[1]) == 1 and r[1][0] and "large_score" in r[1][0] and "wu_score" not in r[1][0] and "이상 없음" not in r[1][0])
++        r = only(" fetch_consensus\n"); check("관측 전용 수집기만 실패 → 보내지 않는다", r == (0, []))
++        r = only(" large_score\n", ok=False); check("못 보내면 종료코드 1", r[0] == 1 and len(r[1]) == 1)
++        r = only(None); check("없으면 보내지 않는다", r == (0, []))
++        flags()
++    finally:
++        requests.post, _t.sleep = real, rs
++        for k, v in envs.items():
++            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
++
++    print("D. 가치 자료 · 백업")
++
++    def arc(rid, **v):
++        for mk, x in v.items():
++            (T / "arc" / f"v3_{mk}_{rid}.csv").write_text("ticker,value_source\n" + "".join(f"{i:06d},{x}\n" for i in range(3)), encoding="utf-8")
++    N, Y = "UNAVAILABLE_OFFLINE", "PYKRX"
++    arc("20990101", kospi=N, kosdaq=Y); arc("20990102", kospi=Y, kosdaq=N); arc("20990103", kospi=N, kosdaq=N); arc("20990104", kospi=Y, kosdaq=Y)
++    W = nt._value_missing_warning
++    st = lambda rid, **m: (T / VS).write_text(json.dumps({"run_id": rid, "markets": m}), encoding="utf-8")
++    check("코스피만 빠짐 → 이름", lambda: W("20990101") == ["⚠️ 가치 자료 없음(코스피)"])
++    check("코스닥만 빠짐 → 이름", lambda: W("20990102") == ["⚠️ 가치 자료 없음(코스닥)"])
++    check("둘 다 빠짐", lambda: W("20990103") == ["⚠️ 가치 자료 없음(두 시장)"])
++    check("평소 날 → 없음", lambda: W("20990104") == [])
++    st("20990103", kospi={"used": None, "why": "점검 화면 추정"}, kosdaq={"used": None, "why": "점검 화면 추정"})
++    check("까닭이 있으면 같이(겹치면 한 번)", lambda: W("20990103") == ["⚠️ 가치 자료 없음(두 시장 · 점검 화면 추정)"])
++    check("다른 날의 까닭은 안 섞인다", lambda: W("20990102") == ["⚠️ 가치 자료 없음(코스닥)"])
++    st("20990104", kospi={"used": "20990104", "why": ""}, kosdaq={"used": "20990103", "why": "빈 표"})
++    check("한 시장이 앞 날짜 값 → 그 시장과 실제 날짜", lambda: nt._value_stale_warning("20990104") == ["⚠️ 가치 자료가 01/03 값(코스닥)"])
++    st("20990104", kospi={"used": "20990104", "why": ""}, kosdaq={"used": "20990104", "why": ""})
++    check("평소 날 → 없음", lambda: nt._value_stale_warning("20990104") == [])
++    st("20990104", kospi={"used": "20990103", "why": ""}, kosdaq={"used": "20990103", "why": ""})
++    (T / "skip_dates.txt").write_text("20990104\n", encoding="utf-8")
++    check("휴장일 번호의 run 은 앞 날짜가 정상 → 없음", lambda: nt._value_stale_warning("20990104") == [])
++    (T / VS).write_text("깨짐", encoding="utf-8")
++    check("결과 파일이 깨져도 예외 없음", lambda: nt._value_stale_warning("20990104") == [] and len(W("20990103")) == 1)
++    b = lambda s: (T / BS).write_text(s, encoding="utf-8")
++    b('{"ok": false, "at": "20981231_2150"}'); check("지난 백업 실패 → 한 줄(본문에도)", lambda: nt._backup_warning() == ["⚠️ 지난 DB 백업 실패(12/31) — 앞 백업은 그대로"] and "백업 실패" in nt.build_message())
++    b('{"ok": true, "at": "20981231_2150"}'); check("성공 → 없음", lambda: nt._backup_warning() == [])
++    (T / BS).unlink(); check("파일 없음 → 없음", lambda: nt._backup_warning() == [])
++    rd_ = lambda f: (REPO / f).read_text(encoding="utf-8")
++    check("읽는 자리 = 쓰는 자리(패치 2 가 아직 없으면 쓰는 쪽은 건너뜀)", lambda: (nt.VALUE_STATUS, nt.BACKUP_STATUS) == (VS, BS)
++          and ("STATUS_PATH" not in rd_("fetch_valuation.py") or 'os.path.join("logs", "valuation_status.json")' in rd_("fetch_valuation.py"))
++          and ("BACKUP_STATUS" not in rd_("cleanup.py") or 'HERE / "logs" / "backup_status.json"' in rd_("cleanup.py")))
++    nt._run_id_v3 = lambda: "20990102"
++    check("빠진 시장이 본문에 실리고 제목이 '확인 필요'", lambda: "가치 자료 없음(코스닥)" in nt.build_message() and "확인 필요" in nt.build_message().split("\n")[0])
++    nt._run_id_v3 = lambda: "20990104"; (T / "skip_dates.txt").unlink()
++    st("20990104", kospi={"used": "20990104", "why": ""}, kosdaq={"used": "20990103", "why": "빈 표"})
++    check("앞 날짜 값도 본문에 실린다", lambda: "가치 자료가 01/03 값(코스닥)" in nt.build_message())
++    ntsrc = (REPO / "notify_telegram.py").read_text(encoding="utf-8")
++    check("상장목록 예비 캐시 줄이 원인을 단정하지 않는다", "서버 복구 대기" not in ntsrc)
++finally:
++    for k, v in {**KEEP, **KEEP2}.items():
++        setattr(nt, k, v)
++    shutil.rmtree(T, ignore_errors=True)
++
++# ─────────────────────────────────────────── F
++print("F. 배치 파일의 올리기·알림 블록")
++bat = (REPO / "run_all_and_diversify.bat").read_bytes()
++check("ASCII 만", all(c < 128 for c in bat))
++if os.name == "nt":
++    s = bat.decode("ascii").replace("\r\n", "\n")
++    blk = s[s.index("if exist deploy_ok.flag (\n"):s.index("[Heal]")].rsplit("\necho.\n", 1)[0]
++
++    def runbat(failed, hold):
++        d = Path(tempfile.mkdtemp(prefix="bat_"))
++        try:
++            (d / "run_and_diversify.py").write_text("def L(s): open('calls.txt','a').write(s+'\\n')\ndef mark_batch_done(): L('mark')\ndef git_push(): L('push')\n", encoding="utf-8")
++            (d / "notify_telegram.py").write_text("import sys\nopen('calls.txt','a').write('notify '+' '.join(sys.argv[1:])+'\\n')\n", encoding="utf-8")
++            if not hold:
++                (d / "deploy_ok.flag").write_text("ok"); (d / "telegram_pending.flag").write_text("p")
++            (d / "b.bat").write_bytes(("@echo off\n" + (f'set "FAILED= {failed}"\n' if failed else 'set "FAILED="\n') + blk + "\necho END\n").replace("\n", "\r\n").encode("ascii"))
++            env = {k: v for k, v in os.environ.items() if k.upper() != "NODEFAULTCURRENTDIRECTORYINEXEPATH"}
++            env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
++            p = subprocess.run(["cmd", "/d", "/c", "b.bat"], cwd=d, env=env, capture_output=True, text=True, errors="replace")
++            c = (d / "calls.txt").read_text().splitlines() if (d / "calls.txt").exists() else []
++            return [x.strip() for x in c], "END" in p.stdout
++        finally:
++            shutil.rmtree(d, ignore_errors=True)
++    with ThreadPoolExecutor(4) as ex:
++        F = list(ex.map(lambda a: runbat(*a), [("", False), ("large_score", False), ("large_score", True), ("", True)]))
++    head = s[s.index("python universe_ohlcv.py\n"):s.index("set EXIT_CODE=")] + s[s.index("python large_universe.py\n"):s.index("[Large] build report")].rsplit("\necho.\n", 1)[0]
++
++    def runhead(codes, push="None"):
++        """수집·대형 단계 줄을 실제 cmd 로 돌려 FAILED 에 모이는 이름을 본다(가짜 파이썬 파일이 정한 코드로 끝난다)."""
++        d = Path(tempfile.mkdtemp(prefix="hd_"))
++        try:
++            for f in set(re.findall(r"python ([\w]+\.py)", head)):
++                (d / f).write_text(f"import sys\nif sys.argv[1:2] != ['-m']: sys.exit({codes!r}.get({f[:-3]!r} + ('_short' if '--no-daily' in sys.argv else '_daily' if '--no-short' in sys.argv else ''), 0))\n", encoding="utf-8")
++            (d / "r.py").write_text(f"def mark_batch_done(): pass\ndef git_push(): return {push}\n", encoding="utf-8")
++            (d / "deploy_ok.flag").write_text("ok")
++            tail = blk[:blk.index("rem telegram_pending.flag")].replace("run_and_diversify as r", "r")
++            (d / "b.bat").write_bytes(('@echo off\nset "FAILED="\n' + head + "\n" + tail + "\necho END[%FAILED%]\n").replace("\n", "\r\n").encode("ascii"))
++            env = {k: v for k, v in os.environ.items() if k.upper() != "NODEFAULTCURRENTDIRECTORYINEXEPATH"}; env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
++            p = subprocess.run(["cmd", "/d", "/c", "b.bat"], cwd=d, env=env, capture_output=True, text=True, errors="replace")
++            f = d / "batch_failed.flag"
++            return (f.read_text().split() if f.exists() else []), "END[" in p.stdout
++        finally:
++            shutil.rmtree(d, ignore_errors=True)
++    with ThreadPoolExecutor(3) as ex:
++        Q = list(ex.map(lambda a: runhead(*a), [({},), ({"universe_ohlcv": 3, "kis_flows_daily": 2, "kis_flows_short": 2},), ({}, "False")]))
++    check("수집 단계가 모두 0 → 실패 목록 없음", Q[0] == ([], True))
++    check("새 종료코드 3(시세)·2(KIS 앞·뒤)가 실패 목록에 모인다", Q[1] == (["universe_ohlcv", "kis_flows_daily", "kis_flows_short"], True))
++    check("마지막 올리기 실패도 모인다", Q[2] == (["git_push"], True))
++    check("평소 날: 끝 표식 → 올리기 → 평소 알림", F[0] == (["mark", "push", "notify"], True))
++    check("실패가 있는 평소 날: 알림은 종전대로 한 번", F[1][0].count("notify") == 1 and F[1][1])
++    check("보류 날 + 실패 → --failed-only 한 번 · 올리기·표식 없음", F[2] == (["notify --failed-only"], True))
++    check("보류 날 + 실패 없음 → 아무것도 안 보냄", F[3] == ([], True))
++rv = {}
++exec(compile("import json, time\nfrom pathlib import Path\n" + (re.search(r"def mark_batch_done\(\):.*?(?=\n\n\ndef )", SRC, re.S) or re.match("", "")).group(0), "m", "exec"), rv)
++with tempfile.TemporaryDirectory() as d:
++    (Path(d) / "docs").mkdir(); rv["HERE"] = Path(d)
++    check("끝 표식을 쓴다", lambda: (rv["mark_batch_done"](), abs(json.loads((Path(d) / "docs" / "batch_done.json").read_text(encoding="utf-8"))["epoch"] - datetime.now().timestamp()) < 60)[1])
++    rv["HERE"] = Path(d) / "nope"
++    check("못 써도 예외 없음", lambda: quiet(rv["mark_batch_done"])[0] is None)
++
++# ─────────────────────────────────────────── G
++print("G. kis_flows 실패 비율")
++G = r'''
++import os, sys, time
++sys.path.insert(0, os.environ["T_REPO"]); sys.stdout.reconfigure(encoding="utf-8")
++import kis_flows as K
++nf, mode = int(os.environ["T_FAIL"]), os.environ["T_MODE"]
++os.environ["KIS_APP_KEY"] = os.environ["KIS_APP_SECRET"] = "x"
++tk = [(f"{i:06d}", "n") for i in range(100)]
++K.load_env = lambda *a: None; K.get_token = lambda *a: "t"; K.load_all_tickers = lambda include_extras=True: ("r", tk); time.sleep = lambda s: None
++def bad(t):
++    if int(t) < nf: raise RuntimeError("boom")
++def rows(t, *a): bad(t); return t
++K.fetch_rows = rows; K.parse_rows = lambda r, f: r
++def up(con, t, r): con.execute("CREATE TABLE IF NOT EXISTS got(t)"); con.execute("INSERT INTO got VALUES(?)", (t,)); con.commit(); return 1, 0
++K.upsert_flows = up
++def cs(t, *a): bad(t); return {"20990101": {}}
++K.collect_short = cs; K.upsert_short = lambda con, t, d, f: up(con, t, d)
++sys.argv = ["kis_flows.py", "--universe", "all", "--sleep", "0", "--flows-db", "f.db"] + (["--no-short", "--force-daily"] if mode == "daily" else ["--no-daily", "--with-credit", "--with-loan"])
++src = open(K.__file__, encoding="utf-8").read(); tail = src[src.index('if __name__ == "__main__":'):]
++exec(compile(tail, "tail", "exec"), {**vars(K), "__name__": "__main__"})
++'''
++
++
++def kis(a):
++    mode, nf = a
++    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
++        e = {**os.environ, "T_REPO": str(REPO), "T_FAIL": str(nf), "T_MODE": mode, "PYTHONUTF8": "1"}
++        p = subprocess.run([sys.executable, "-c", G], cwd=d, env=e, capture_output=True, text=True, encoding="utf-8", errors="replace")
++        c = sqlite3.connect(Path(d) / "f.db")
++        try:
++            n = c.execute("SELECT COUNT(*) FROM got").fetchone()[0]
++        except sqlite3.Error:
++            n = 0
++        c.close()
++        return p.returncode, n
++with ThreadPoolExecutor(6) as ex:
++    keys = [(m, n) for m in ("daily", "short") for n in (0, 1, 4, 5, 17, 100)]
++    K = dict(zip(keys, ex.map(kis, keys)))
++for m, ko in (("daily", "일별 수급"), ("short", "공매도·신용·대차")):
++    check(f"{ko}: 실패 0·1·4% → 0", all(K[(m, n)][0] == 0 for n in (0, 1, 4)))
++    check(f"{ko}: 실패 5·17·100% → 2", all(K[(m, n)][0] == 2 for n in (5, 17, 100)))
++    check(f"{ko}: 받은 종목은 어느 경우든 그대로 적재", all(K[(m, n)][1] == 100 - n for n in (0, 1, 4, 5, 17, 100)))
++
++# ─────────────────────────────────────────── H
++print("H. PC 밖 감시")
++sp = importlib.util.spec_from_file_location("bw", REPO / ".github" / "scripts" / "batch_watch_decide.py")
++bw = importlib.util.module_from_spec(sp); sp.loader.exec_module(bw)
++E = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=timezone(timedelta(hours=9))).timestamp()
++D = lambda now, last, done, skip=(): bw.decide(E(now), E(last) if last else None, skip, E(done) if done else None)["verdict"]
++NOW = "2026-12-29 08:00"
++check("첫 올리기만 있고 표식은 앞 배치 것 → 끝까지 못 감", lambda: D(NOW, "2026-12-28 20:42", "2026-12-24 21:03") == "unfinished")
++check("둘 다 있음 → 정상", lambda: D(NOW, "2026-12-28 21:10", "2026-12-28 21:09") == "ok")
++check("올리기도 없음 → 종전대로 미실행", lambda: D(NOW, "2026-12-24 21:03", "2026-12-24 21:02") == "missed")
++check("표식이 아직 없는 저장소 → 종전 규칙 그대로", lambda: D(NOW, "2026-12-28 20:42", None) == "ok")
++check("skip 날짜는 종전대로", lambda: D(NOW, "2026-12-24 21:03", "2026-12-24 21:02", {"20261228"}) == "skip_listed")
++check("다음 날 아침 다시 돌려 끝난 것은 정상", lambda: D("2026-12-29 13:00", "2026-12-29 08:30", "2026-12-29 08:29") == "ok")
++
++
++def watch_main(done_age_days):
++    """임시 git 저장소에서 감시 스크립트를 처음부터 끝까지 돌린다(지금 = 배치 다음 날 08:00 으로 고정)."""
++    d = Path(tempfile.mkdtemp(prefix="bw_"))
++    cwd, env, tm = os.getcwd(), os.environ.get("GITHUB_OUTPUT"), bw._time
++    try:
++        (d / "docs").mkdir(); rv["HERE"] = d; rv["mark_batch_done"]()
++        f = d / "docs" / "batch_done.json"; j = json.loads(f.read_text(encoding="utf-8")); j["epoch"] = int(E("2026-12-28 21:09") - done_age_days * 86400); f.write_text(json.dumps(j), encoding="utf-8")
++        ge = {**os.environ, "GIT_AUTHOR_DATE": "2026-12-28T20:42:00+09:00", "GIT_COMMITTER_DATE": "2026-12-28T20:42:00+09:00"}
++        for a in (["init", "-q"], ["add", "docs"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "Auto update 2026-12-28 20:42"]):
++            subprocess.run(["git"] + a, cwd=d, env=ge, capture_output=True)
++        os.chdir(d); os.environ["GITHUB_OUTPUT"] = str(d / "o.txt")
++        bw._time = type("T", (), {"time": staticmethod(lambda: E("2026-12-29 08:00"))})
++        quiet(bw.main)
++        return dict(x.split("=", 1) for x in (d / "o.txt").read_text(encoding="utf-8").splitlines())["verdict"]
++    finally:
++        os.chdir(cwd); bw._time = tm
++        os.environ.pop("GITHUB_OUTPUT", None) if env is None else os.environ.__setitem__("GITHUB_OUTPUT", env)
++        shutil.rmtree(d, ignore_errors=True)
++
++
++check("끝에서 끝까지: 배치가 쓴 표식을 감시가 읽는다 — 앞 배치 것이면 '끝 표식 없음' · 그날 것이면 정상", lambda: (watch_main(4), watch_main(0)) == ("unfinished", "ok"))
++check("감시 파일에 '끝까지 못 감' 알림 단계가 있다", "outputs.verdict == 'unfinished'" in (REPO / ".github" / "workflows" / "batch_watch.yml").read_text(encoding="utf-8"))
++
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_alert_exit_codes 통과"))
++sys.exit(1 if fails else 0)
+diff --git a/tests/test_batch_alert_paths.py b/tests/test_batch_alert_paths.py
+index fdbe045..5cfff8a 100644
+--- a/tests/test_batch_alert_paths.py
++++ b/tests/test_batch_alert_paths.py
+@@ -4,7 +4,8 @@
+ 계약:
+   A. run_and_diversify.git_push: 반환 True(올림)/None(올릴 것 없음)/False(못 올림) · 커밋에는 docs/ 만 —
+      사용자가 미리 올려 둔(staged) 다른 파일은 커밋하지 않고 그대로 남긴다 · 새 파일·지운 파일도 docs/ 안이면 올라간다.
+-  B. notify_telegram.send: 접속 오류·429·5xx 는 10초·30초 뒤 두 번 더 · 400·401 과 응답 시간 초과(보냈을 수 있음)는 다시 보내지 않는다.
++  B. notify_telegram.send: 접속 오류·429·5xx 는 10초·30초 뒤 두 번 더 · 401 과 응답 시간 초과(보냈을 수 있음)는 다시 보내지 않는다 ·
++     400 은 태그를 뺀 글로 한 번만 더(이슈 #17-2 — 상세 시험은 test_alert_exit_codes.py).
+      notify_telegram.main: 토큰이 있는데 못 보냈으면 1 · 보냈거나 토큰이 없어 건너뛰면 0.
+   C. 스크리너가 실패하면 run_and_diversify 가 실패 알림을 한 번 보내고 종료코드를 그대로 돌려준다.
+ 실행: python tests/test_batch_alert_paths.py
+@@ -153,8 +154,8 @@ try:
+     check("성공 → True · 한 번 · 기다림 없음", r is True and n == 1 and sl == [])
+     r, n, sl, o = run([Resp(401)])
+     check("401 → False · 한 번(다시 보내지 않음)", r is False and n == 1 and sl == [] and "전송 실패: 401" in o)
+-    r, n, sl, o = run([Resp(400)])
+-    check("400 → False · 한 번", r is False and n == 1)
++    r, n, sl, o = run([Resp(400), Resp(400)])
++    check("400 → 일반 글자로 한 번 더 → 그래도 400 이면 False · 두 번 · 기다림 없음", r is False and n == 2 and sl == [])
+     r, n, sl, o = run([Resp(502), requests.exceptions.ConnectionError("c"), Resp(200, True)])
+     check("502 → 접속 오류 → 성공: True · 세 번 · 10초·30초", r is True and n == 3 and sl == [10, 30])
+     r, n, sl, o = run([Resp(500), Resp(429), Resp(503)])
+diff --git a/tests/test_telegram_scoreboard.py b/tests/test_telegram_scoreboard.py
+index f8e4ae2..c4a62e8 100644
+--- a/tests/test_telegram_scoreboard.py
++++ b/tests/test_telegram_scoreboard.py
+@@ -101,7 +101,7 @@ with _tf.TemporaryDirectory() as _d:
+     (Path(_d) / "v3_kospi_20990105.csv").write_text("ticker,value_score\n000001,0\n", encoding="utf-8")
+     check("두 시장 모두 가치 자료 없음 → 경고 한 줄(⚠️ 로 시작)", len(W("20990101")) == 1 and W("20990101")[0].startswith("⚠️"))
+     check("평소 날 → 경고 없음", W("20990102") == [])
+-    check("한 시장만 없거나 일부만 없음 → 경고 없음", W("20990103") == [])
++    check("한 시장만 없음 → 그 시장 이름(이슈 #17-4) · 일부만 없는 시장은 안 적음", W("20990103") == ["⚠️ 가치 자료 없음(코스피)"])
+     check("보관 파일이 한 시장뿐이고 그게 전부 없음 → 경고", len(W("20990104")) == 1)
+     check("보관 파일 없음·칸 없음 → 판단하지 않음(예외 없음)", W("20990199") == [] and W("20990105") == [])
+     check("경고 문구는 어림 폭 34 이하(휴대폰)", sum(2 if ord(c) > 0x2E7F else 1 for c in "🔔 " + W("20990101")[0]) <= 34)

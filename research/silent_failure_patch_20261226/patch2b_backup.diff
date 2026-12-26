@@ -1,0 +1,470 @@
+diff --git a/cleanup.py b/cleanup.py
+index ba982b8..7a7bdb7 100644
+--- a/cleanup.py
++++ b/cleanup.py
+@@ -38,10 +38,15 @@ import argparse
+ import datetime as dt
+ import glob
+ import gzip
++import hashlib
++import json
+ import os
+ import re
+ import shutil
+ import sqlite3
++import sys
++import tempfile
++import time
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+@@ -184,6 +189,97 @@ def _load_dotenv_backup_keys():
+         pass
+ 
+ 
++BACKUP_STATUS = HERE / "logs" / "backup_status.json"   # 지난 백업 결과 — 텔레그램이 다음 배치에서 읽는다(백업은 알림 뒤에 돈다)
++BACKUP_FAILED = []                                      # 이번 실행에서 실패한 백업 이름
++BACKUP_WAIT_S = 60                                      # DB 가 다른 프로그램의 쓰기로 잠겨 있을 때 기다리는 상한(초) — 넘으면 실패로 친다
++
++
++def _sha(fh):
++    h = hashlib.sha256()
++    for b in iter(lambda: fh.read(1 << 20), b""):
++        h.update(b)
++    return h.hexdigest()
++
++
++def verified_backup(src, out, must_have):
++    """[이슈 #18-3] 열리는 것이 확인된 백업만 out 이름으로 남긴다. 확인에 실패하면 예외 — 만들던 것만 지우고 앞 백업은 그대로.
++    ① SQLite 백업 기능으로 사본(쓰기 중이어도 어긋나지 않음) ② 사본에 quick_check · must_have 표에 행이 있는지
++    ③ 압축 → 다시 풀어 사본과 지문(sha256) 대조 — 지문이 같으면 ②의 결과가 푼 파일에도 그대로 성립한다
++    ④ 백업 폴더에 .part 로 옮겨 지문 재확인 → 이름 바꾸기. ①~③ 은 이 PC 임시 폴더에서 한다(동기화 폴더에 중간 파일을 안 남김)."""
++    part = out.with_name(out.name + ".part")
++    for old in Path(tempfile.gettempdir()).glob("dh_backup_*"):       # 도중에 꺼진 지난 실행이 남긴 사본(하루 넘은 것만)
++        try:
++            if time.time() - old.stat().st_mtime > 86400:
++                shutil.rmtree(old, ignore_errors=True)
++        except OSError:
++            pass
++    tmpd = Path(tempfile.mkdtemp(prefix="dh_backup_"))
++    try:
++        snap, gz = tmpd / "snap.db", tmpd / "snap.db.gz"
++        s = sqlite3.connect(f"{Path(src).resolve().as_uri()}?mode=ro", uri=True)
++        d = sqlite3.connect(snap)
++        until = time.monotonic() + BACKUP_WAIT_S
++
++        def waiting(status, remaining, total):          # 잠겨 있으면 backup() 은 끝없이 다시 해 본다 → 상한에서 멈춘다
++            if time.monotonic() > until and status != sqlite3.SQLITE_DONE:
++                raise TimeoutError(f"DB 가 {BACKUP_WAIT_S}초 넘게 잠겨 있음")
++        try:
++            s.backup(d, progress=waiting)
++        finally:
++            d.close(); s.close()
++        c = sqlite3.connect(snap)
++        try:
++            r = c.execute("PRAGMA quick_check(1)").fetchone()[0]
++            if r != "ok":
++                raise RuntimeError(f"quick_check: {str(r)[:80]}")
++            if not c.execute(f"SELECT 1 FROM {must_have} LIMIT 1").fetchone():
++                raise RuntimeError(f"{must_have} 표가 비어 있음")
++        finally:
++            c.close()
++        with open(snap, "rb") as f_in, gzip.open(gz, "wb", compresslevel=6) as f_out:
++            shutil.copyfileobj(f_in, f_out, 1 << 20)
++        with open(snap, "rb") as a, gzip.open(gz, "rb") as b:
++            if _sha(a) != _sha(b):
++                raise RuntimeError("압축을 푼 내용이 사본과 다름")
++        shutil.copyfile(gz, part)
++        with open(gz, "rb") as a, open(part, "rb") as b:
++            if _sha(a) != _sha(b):
++                raise RuntimeError("백업 폴더에 쓴 내용이 다름")
++        for k in range(5):                              # 동기화 프로그램이 잠깐 잡고 있으면 조금 뒤 다시
++            try:
++                os.replace(part, out)
++                break
++            except PermissionError:
++                if k == 4:
++                    raise
++                time.sleep(2)
++    finally:
++        shutil.rmtree(tmpd, ignore_errors=True)
++        try:
++            part.unlink(missing_ok=True)
++        except OSError:
++            pass
++
++
++def _prune(paths, keep):
++    """오래된 백업 지우기. 새 백업이 확인된 뒤에만 부른다. 못 지워도 백업 실패가 아니다(다음에 다시)."""
++    for p in paths[:-keep]:
++        try:
++            p.unlink()
++            print(f"   🗑  오래된 백업 삭제: {p.name}")
++        except OSError as e:
++            print(f"   ℹ️  오래된 백업을 못 지움(다음에 다시): {p.name} — {type(e).__name__}")
++
++
++def _note_backup(ok):
++    """백업 결과를 남긴다(못 써도 비치명). 시작할 때 ok=False 로 먼저 적어, 도중에 꺼지면 실패로 남게 한다."""
++    try:
++        BACKUP_STATUS.parent.mkdir(exist_ok=True)
++        BACKUP_STATUS.write_text(json.dumps({"ok": bool(ok), "at": f"{dt.datetime.now():%Y%m%d_%H%M}", "failed": BACKUP_FAILED}), encoding="utf-8")
++    except Exception as e:
++        print(f"   ⚠️  백업 결과 파일을 못 씀(비치명): {type(e).__name__}")
++
++
+ def backup_db(keep=4, min_gap_days=7, ohlcv_gap_days=7):
+     """history.db gzip 백업 + ohlcv 재생성불가 테이블 덤프. 매일 호출해도 안전 —
+     최신 백업이 min_gap_days 이내면 건너뜀(주 1회 유지). keep=4 → 약 한 달치 보존.
+@@ -195,6 +291,8 @@ def backup_db(keep=4, min_gap_days=7, ohlcv_gap_days=7):
+     src = HERE / "history.db"
+     if not src.exists():
+         print("   ⚠️  history.db 없음 — 백업 생략")
++        BACKUP_FAILED.append("history")
++        _note_backup(False)
+         return
+     bdir = Path(os.environ.get("BACKUP_DIR", "").strip() or (HERE / "backup"))
+     bdir.mkdir(parents=True, exist_ok=True)
+@@ -208,13 +306,14 @@ def backup_db(keep=4, min_gap_days=7, ohlcv_gap_days=7):
+         except Exception:
+             pass  # 이름 파싱 실패 시 안전하게 백업 진행
+     out = bdir / f"history_{dt.date.today():%Y%m%d}.db.gz"
+-    with open(src, "rb") as f_in, gzip.open(out, "wb", compresslevel=6) as f_out:
+-        shutil.copyfileobj(f_in, f_out)
+-    print(f"   💾 DB 백업: {out.name} ({out.stat().st_size/1048576:.1f} MB)")
+-    olds = sorted(bdir.glob("history_*.db.gz"))
+-    for p in olds[:-keep]:
+-        p.unlink()
+-        print(f"   🗑  오래된 백업 삭제: {p.name}")
++    _note_backup(False)                                 # 끝까지 가면 맨 아래에서 덮어쓴다
++    try:
++        verified_backup(src, out, "stage3_final")
++        print(f"   💾 DB 백업: {out.name} ({out.stat().st_size/1048576:.1f} MB) · 열림 확인")
++        _prune(sorted(bdir.glob("history_*.db.gz")), keep)
++    except Exception as e:
++        BACKUP_FAILED.append("history")
++        print(f"   ⚠️  DB 백업 실패 — 앞 백업은 그대로 둠: {type(e).__name__}: {str(e)[:120]}")
+     mode = os.environ.get("BACKUP_OHLCV", "full").strip().lower()
+     # [2026-10-18] ohlcv 전체 사본은 따로 주 1회 가드(history 가 매일이 돼도 여기는 그대로)
+     olds_o = sorted(bdir.glob(f"ohlcv_{mode}_*.db.gz")) if mode in ("full", "core") else []
+@@ -230,39 +329,31 @@ def backup_db(keep=4, min_gap_days=7, ohlcv_gap_days=7):
+         backup_ohlcv_full(bdir, keep=2)   # 전체 사본(주 1회, ~수백MB) — 복원 최단
+     elif mode == "core":
+         backup_ohlcv_core(bdir, keep=keep)  # 재생성불가 테이블만(몇 MB) — 경량
++    elif mode not in ("off", "skip"):
++        BACKUP_FAILED.append("ohlcv")
++        print(f"   ⚠️  BACKUP_OHLCV 값을 모름({mode}) — full/core/off 가운데 하나여야 함. 시세 DB 백업 안 함")
+     # "off" 면 생략
++    _note_backup(not BACKUP_FAILED)
+ 
+ 
+ def backup_ohlcv_full(bdir, keep=2):
+     """ohlcv.db 전체를 sqlite 백업 API 로 정합하게 복제 후 gzip (2026-07-11).
+     ⚠️ 단순 파일복사는 쓰기 중이면 malformed 사본이 나올 수 있음(실측) —
+-    Connection.backup() 은 페이지 단위 정합 복제라 안전. keep=2(용량 고려)."""
++    Connection.backup() 은 페이지 단위 정합 복제라 안전. keep=2(용량 고려). 열림 확인은 verified_backup."""
+     ohlcv = Path(os.environ.get("OHLCV_DB", "").strip()
+                  or (HERE / ".." / "dh-q7m3k-data" / "ohlcv.db"))
+     if not ohlcv.exists():
++        BACKUP_FAILED.append("ohlcv")
+         print(f"   ⚠️  ohlcv.db 없음({ohlcv}) — 전체 백업 생략")
+         return
+-    tmp = bdir / f"_t_ohlcv_{dt.date.today():%Y%m%d}.db"
+     out = bdir / f"ohlcv_full_{dt.date.today():%Y%m%d}.db.gz"
+     try:
+-        if tmp.exists():
+-            tmp.unlink()
+-        src_con = sqlite3.connect(f"file:{ohlcv}?mode=ro", uri=True)
+-        dst_con = sqlite3.connect(tmp)
+-        src_con.backup(dst_con)
+-        dst_con.close(); src_con.close()
+-        with open(tmp, "rb") as f_in, gzip.open(out, "wb", compresslevel=6) as f_out:
+-            shutil.copyfileobj(f_in, f_out)
+-        tmp.unlink()
+-        print(f"   💾 ohlcv 전체 백업: {out.name} ({out.stat().st_size/1048576:.1f} MB)")
+-        olds = sorted(bdir.glob("ohlcv_full_*.db.gz"))
+-        for p in olds[:-keep]:
+-            p.unlink()
+-            print(f"   🗑  오래된 백업 삭제: {p.name}")
++        verified_backup(ohlcv, out, "daily_ohlcv")
++        print(f"   💾 ohlcv 전체 백업: {out.name} ({out.stat().st_size/1048576:.1f} MB) · 열림 확인")
++        _prune(sorted(bdir.glob("ohlcv_full_*.db.gz")), keep)
+     except Exception as e:
+-        print(f"   ⚠️  ohlcv 전체 백업 실패(비치명): {e}")
+-        if tmp.exists():
+-            tmp.unlink()
++        BACKUP_FAILED.append("ohlcv")
++        print(f"   ⚠️  ohlcv 전체 백업 실패(비치명) — 앞 백업은 그대로 둠: {e}")
+ 
+ 
+ def backup_ohlcv_core(bdir, keep=4):
+@@ -273,6 +364,7 @@ def backup_ohlcv_core(bdir, keep=4):
+     ohlcv = Path(os.environ.get("OHLCV_DB", "").strip()
+                  or (HERE / ".." / "dh-q7m3k-data" / "ohlcv.db"))
+     if not ohlcv.exists():
++        BACKUP_FAILED.append("ohlcv")
+         print(f"   ⚠️  ohlcv.db 없음({ohlcv}) — 핵심테이블 백업 생략")
+         return
+     import sqlite3
+@@ -301,6 +393,7 @@ def backup_ohlcv_core(bdir, keep=4):
+         dst.close()
+         if not copied:
+             tmp.unlink()
++            BACKUP_FAILED.append("ohlcv")
+             print("   ⚠️  ohlcv 핵심테이블 없음 — 덤프 생략")
+             return
+         with open(tmp, "rb") as f_in, gzip.open(out, "wb", compresslevel=6) as f_out:
+@@ -313,9 +406,12 @@ def backup_ohlcv_core(bdir, keep=4):
+             p.unlink()
+             print(f"   🗑  오래된 백업 삭제: {p.name}")
+     except Exception as e:
++        BACKUP_FAILED.append("ohlcv")
+         print(f"   ⚠️  ohlcv 핵심 백업 실패(비치명): {e}")
+-        if tmp.exists():
+-            tmp.unlink()
++        try:
++            dst.close(); tmp.unlink(missing_ok=True)
++        except (OSError, NameError, sqlite3.Error):
++            pass
+ 
+ 
+ def empty_trash():
+@@ -357,7 +453,12 @@ def main():
+         return
+ 
+     if args.backup_db and not args.dry_run:
+-        backup_db(keep=args.backup_keep, min_gap_days=args.backup_gap)
++        try:
++            backup_db(keep=args.backup_keep, min_gap_days=args.backup_gap)
++        except Exception as e:                          # 백업 폴더를 못 여는 날(동기화 드라이브가 안 붙음 등) — 정리는 계속, 다음 알림에 실패 줄
++            BACKUP_FAILED.append("folder")
++            print(f"   ⚠️  백업 폴더를 쓸 수 없음 — 백업 없이 정리만: {type(e).__name__}")
++            _note_backup(False)
+ 
+     runs = db_run_ids()
+     root_t = collect_root(args)
+@@ -428,3 +529,4 @@ def main():
+ 
+ if __name__ == "__main__":
+     main()
++    sys.exit(1 if BACKUP_FAILED else 0)
+diff --git a/tests/run_tests.py b/tests/run_tests.py
+index 648d038..b4d424b 100644
+--- a/tests/run_tests.py
++++ b/tests/run_tests.py
+@@ -10,6 +10,7 @@ from pathlib import Path
+ HERE = Path(__file__).resolve().parent
+ FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_extra_ohlcv_readjust.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_large_fallback_close.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_stage3_dart_status.py", "test_dart_backfill_streak.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_krx_public.py", "test_shadow_kis_valuation.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py", "test_v32a_official_close.py", "test_ls_t1_official_close.py", "test_lv_e_official_close.py", "test_verdict_util.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
+ FILES += ["test_alert_exit_codes.py"]
++FILES += ["test_backup_verified.py"]
+ fail = 0
+ for f in FILES:
+     print(f"━━ {f}")
+diff --git a/tests/test_backup_verified.py b/tests/test_backup_verified.py
+new file mode 100644
+index 0000000..ecf2c66
+--- /dev/null
++++ b/tests/test_backup_verified.py
+@@ -0,0 +1,202 @@
++# -*- coding: utf-8 -*-
++"""백업이 열리는지 확인(이슈 #18-3) — 임시 폴더의 작은 가짜 DB 만. 실제 history.db · 실제 백업 폴더는 건드리지 않는다.
++
++계약: 확인된 백업만 정식 이름으로 남는다 · 실패하면 앞 백업을 하나도 지우지 않고 종료코드 1 + 결과 파일(ok=false) ·
++      성공하면 풀었을 때 quick_check ok 이고 모든 표가 원본과 같다 · 보존 개수·같은 날 건너뛰기는 종전대로.
++실행: python tests/test_backup_verified.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import contextlib
++import datetime as dt
++import gzip
++import importlib.util
++import io
++import json
++import os
++import re
++import shutil
++import sqlite3
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++fails = 0
++
++
++def check(name, cond, info=""):
++    global fails
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"{type(e).__name__}: {e}"
++    print(("  ✓ " if ok else "  ✗ ") + name + ("" if ok else f"  ({str(info)[:200]})"))
++    fails += not ok
++
++
++def make_db(p, table, rows=4000):
++    c = sqlite3.connect(p)
++    c.execute(f"CREATE TABLE {table}(run_id TEXT, ticker TEXT, x REAL, note TEXT)"); c.execute("CREATE TABLE other(a INT)")
++    c.executemany(f"INSERT INTO {table} VALUES(?,?,?,?)", [("20990101", f"{i:06d}", i * 0.1, "가" * 40) for i in range(rows)])
++    c.executemany("INSERT INTO other VALUES(?)", [(i,) for i in range(50)]); c.execute(f"CREATE INDEX ix ON {table}(ticker)"); c.commit(); c.close()
++
++
++def dump(p):
++    c = sqlite3.connect(p)
++    try:
++        return {t: c.execute(f"SELECT * FROM {t} ORDER BY rowid").fetchall() for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
++    finally:
++        c.close()
++
++
++class Box:
++    """저장소 흉내: cleanup.py 사본 + 가짜 DB + 앞 백업 n개."""
++    def __init__(self, olds=5, bdir=None):
++        self.t = Path(tempfile.mkdtemp(prefix="bk_")); self.tmp = self.t / "tmp"; self.tmp.mkdir(); self.r = self.t / "repo"; self.r.mkdir()
++        src = (REPO / "cleanup.py").read_text(encoding="utf-8")
++        (self.r / "cleanup.py").write_text(re.sub(r"(?m)^BACKUP_WAIT_S = \d+", "BACKUP_WAIT_S = 2", src).replace("time.sleep(2)", "time.sleep(0.2)"), encoding="utf-8")   # 시험에서만 짧게
++        make_db(self.r / "history.db", "stage3_final"); make_db(self.t / "o.db", "daily_ohlcv")
++        self.b = self.t / "내 드라이브 bk"; self.b.mkdir(); self.bdir = bdir or str(self.b)
++        self.olds = [f"history_{dt.date.today() - dt.timedelta(days=k):%Y%m%d}.db.gz" for k in range(olds, 0, -1)]
++        for n in self.olds:
++            (self.b / n).write_bytes(b"old " + n.encode())
++        self.new = f"history_{dt.date.today():%Y%m%d}.db.gz"
++
++    def run(self, mode="off", keep=3):
++        env = {**os.environ, "PYTHONUTF8": "1", "BACKUP_DIR": self.bdir, "BACKUP_OHLCV": mode, "OHLCV_DB": str(self.t / "o.db"), "TEMP": str(self.tmp), "TMP": str(self.tmp), "TMPDIR": str(self.tmp)}
++        try:
++            p = self._run(env, keep)
++        except subprocess.TimeoutExpired:
++            return "시간초과", ""
++        return p.returncode, p.stdout + p.stderr
++
++    def _run(self, env, keep):
++        return subprocess.run([sys.executable, "cleanup.py", "--yes", "--no-dart", "--backup-db", "--backup-gap", "1", "--backup-keep", str(keep)], cwd=self.r, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
++
++    def names(self):
++        return sorted(p.name for p in self.b.iterdir())
++
++    def status(self):
++        f = self.r / "logs" / "backup_status.json"
++        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
++
++    def restore(self, name):
++        q = self.t / "restored.db"; q.unlink(missing_ok=True)
++        with gzip.open(self.b / name, "rb") as a, open(q, "wb") as b:
++            shutil.copyfileobj(a, b)
++        return q
++
++    def close(self):
++        shutil.rmtree(self.t, ignore_errors=True)
++
++
++kept = lambda B: B.names() == sorted(B.olds)          # 새 파일·중간 파일 없이 앞 백업만 그대로
++
++print("A. 정상")
++B = Box()
++rc, out = B.run(mode="full")
++q = B.restore(B.new)
++c = sqlite3.connect(q); qc = c.execute("PRAGMA quick_check").fetchone()[0]; c.close()
++check("종료코드 0 · 풀어서 quick_check ok · 모든 표·행이 원본과 같음", rc == 0 and qc == "ok" and dump(q) == dump(B.r / "history.db"), out)
++check("보존 개수대로 오래된 것만 지움(3개) · 중간 파일 없음", [n for n in B.names() if n.startswith("history_")] == sorted(B.olds + [B.new])[-3:] and not [n for n in B.names() if not n.endswith(".db.gz")], B.names())
++o = [n for n in B.names() if n.startswith("ohlcv_full_")]
++check("시세 DB 전체 백업도 같은 확인을 거침", lambda: len(o) == 1 and dump(B.restore(o[0])) == dump(B.t / "o.db"), out)
++check("결과 파일 ok=true · 임시 폴더에 사본이 안 남음", lambda: B.status()["ok"] is True and not list(B.tmp.iterdir()), (B.status(), list(B.tmp.iterdir())))
++rc, out = B.run()
++check("같은 날 다시 → 건너뜀 · 종료코드 0 · 결과 파일 그대로", lambda: rc == 0 and "건너뜀" in out and B.status()["ok"] is True, out)
++B.close()
++
++print("B. 원본이 깨짐")
++B = Box()
++raw = bytearray((B.r / "history.db").read_bytes()); n = len(raw) // 4096
++for k in range(n // 3, n // 3 + 6):
++    raw[k * 4096:(k + 1) * 4096] = b"\xff" * 4096
++(B.r / "history.db").write_bytes(raw)
++rc, out = B.run()
++check("새 백업을 남기지 않음 · 앞 백업 5개 그대로(보존 3개여도 안 지움) · 종료코드 1", rc == 1 and kept(B), (rc, B.names()))
++check("임시 폴더에 사본이 안 남음", not list(B.tmp.iterdir()), list(B.tmp.iterdir()))
++check("결과 파일 ok=false · 로그 한 줄", lambda: B.status()["ok"] is False and "앞 백업은 그대로" in out, B.status())
++B.close()
++
++print("B2. 시세 DB 쪽 실패")
++B = Box(); fo = [f"ohlcv_full_202001{k:02d}.db.gz" for k in (1, 2, 3)]
++for n in fo:
++    (B.b / n).write_bytes(b"old")
++raw = bytearray((B.t / "o.db").read_bytes()); n = len(raw) // 4096; raw[(n // 3) * 4096:(n // 3 + 6) * 4096] = b"\xff" * (6 * 4096); (B.t / "o.db").write_bytes(raw)
++rc, out = B.run(mode="full")
++check("시세 DB 만 깨짐 → 옛 시세 백업 3개 그대로 · history 백업은 정상 · 종료코드 1 · failed=['ohlcv']", lambda: rc == 1 and [x for x in B.names() if x.startswith("ohlcv")] == fo and B.new in B.names() and B.status()["failed"] == ["ohlcv"], (rc, B.names(), B.status()))
++B.close()
++for ko, mode, prep in (("시세 DB 파일이 없음", "full", lambda B: (B.t / "o.db").unlink()), ("core 인데 시세 DB 가 없음", "core", lambda B: (B.t / "o.db").unlink()), ("설정값 오타", "ful", lambda B: None)):
++    B = Box(); prep(B); rc, out = B.run(mode=mode)
++    check(f"{ko} → 성공으로 적지 않는다", lambda: rc == 1 and B.status()["ok"] is False and B.status()["failed"] == ["ohlcv"] and B.new in B.names(), (rc, B.status()))
++    B.close()
++
++print("C. 원본이 빈 파일(quick_check 만으로는 ok 로 나온다)")
++B = Box(); (B.r / "history.db").write_bytes(b"")
++rc, out = B.run()
++check("실패로 잡고 앞 백업을 지킴", rc == 1 and kept(B), (rc, B.names()))
++B.close()
++
++print("D. 다른 프로그램이 쓰는 중")
++B = Box()
++w = sqlite3.connect(B.r / "history.db", isolation_level=None)
++w.execute("PRAGMA cache_size=5"); w.execute("BEGIN"); w.execute("UPDATE stage3_final SET note = note || '나나나', x = -1")   # 캐시가 넘쳐 파일이 이미 일부 바뀐 상태
++rc, out = B.run()
++torn = B.new in B.names() and any(r[2] == -1 for r in (lambda: dump(B.restore(B.new)).get("stage3_final", []))()) if B.new in B.names() else False
++check("쓰다 만 내용이 백업으로 남지 않는다", not torn, B.names())
++check("실패로 잡고 앞 백업을 지킴", rc == 1 and kept(B), (rc, B.names()))
++w.execute("ROLLBACK"); w.close()
++rc, out = B.run()
++check("쓰기가 끝난 뒤 다시 → 정상 백업 · 결과 파일이 ok 로 바뀜", lambda: rc == 0 and dump(B.restore(B.new)) == dump(B.r / "history.db") and B.status()["ok"] is True, out)
++B.close()
++
++print("D2. 오래된 백업을 못 지움 · 도중에 꺼짐")
++B = Box(); hold = open(B.b / B.olds[0], "rb")                                # 다른 프로그램이 잡고 있음(윈도우에서는 못 지운다)
++rc, out = B.run(); hold.close()
++check("새 백업은 성공 → 실패로 적지 않는다", lambda: rc == 0 and B.status()["ok"] is True and B.new in B.names(), (rc, out))
++B.close()
++B = Box(); (B.r / "logs").mkdir(); (B.r / "logs" / "backup_status.json").write_text('{"ok": true, "at": "20200101_2200"}', encoding="utf-8")
++c = (B.r / "cleanup.py").read_text(encoding="utf-8")
++(B.r / "cleanup.py").write_text(c.replace("def main():", "gzip.open = lambda *a, **k: os._exit(9)\n\n\ndef main():", 1), encoding="utf-8")   # 압축하는 순간 꺼짐
++rc, out = B.run()
++check("앞날의 성공 기록이 남지 않고 실패로 남는다 · 앞 백업 그대로", lambda: rc == 9 and B.status()["ok"] is False and kept(B), (rc, B.status(), B.names()))
++B.close()
++
++print("E. 백업 폴더에서 끊김 · 폴더가 없음")
++B = Box()
++sp = importlib.util.spec_from_file_location("cl", B.r / "cleanup.py"); cl = importlib.util.module_from_spec(sp); sp.loader.exec_module(cl)
++
++
++def cut(name):
++    """그 함수만 '뒤가 잘린 파일'을 쓰게 바꿔 backup_db 를 돌린다."""
++    real = getattr(cl.shutil, name)
++
++    def bad(a, b, *x, **k):
++        if name == "copyfile":
++            Path(b).write_bytes(Path(a).read_bytes()[:-2000]); return b
++        b.write(a.read()[:-8192])
++    setattr(cl.shutil, name, bad)
++    os.environ.update(BACKUP_DIR=B.bdir, BACKUP_OHLCV="off")
++    try:
++        with contextlib.redirect_stdout(io.StringIO()):
++            cl.backup_db(keep=3, min_gap_days=1)
++    finally:
++        setattr(cl.shutil, name, real); os.environ.pop("BACKUP_DIR", None); os.environ.pop("BACKUP_OHLCV", None)
++
++
++for name, ko in (("copyfile", "폴더로 옮기다 잘림"), ("copyfileobj", "압축하다 잘림")):
++    cut(name); check(f"{ko} → 정식 이름으로 안 남고 앞 백업 그대로", kept(B), B.names())
++    for p in B.b.iterdir():
++        if p.name not in B.olds:
++            p.unlink()
++B.close()
++B = Box(); (B.t / "f").write_text("x"); B.bdir = str(B.t / "f" / "sub")       # 드라이브가 안 붙은 날의 꼴
++(B.r / "valuation_kospi_20200101.csv").write_text("x")
++rc, out = B.run()
++check("백업 폴더를 못 열어도 정리는 하고 · 종료코드 1 · 결과 파일 ok=false", lambda: rc == 1 and "Traceback" not in out and not (B.r / "valuation_kospi_20200101.csv").exists() and B.status()["ok"] is False, out[-200:])
++B.close()
++
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_backup_verified 통과"))
++sys.exit(1 if fails else 0)
