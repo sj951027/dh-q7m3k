@@ -1,0 +1,1443 @@
+﻿출처,corp_code,연도,기간,표,옛id,옛이름,새id,새이름,옛금액,새금액
+캐시(배치),00111810,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-245.7,888.4
+캐시(배치),00127802,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-165.5,-354.6
+캐시(배치),00372129,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),90.1,287.2
+캐시(배치),00113207,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-919.6,1286.1
+캐시(배치),01364747,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.6,3.3
+캐시(배치),00897752,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-665.4,37.1
+캐시(배치),00536541,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1944.5,111.6
+캐시(배치),01237540,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-278.4,73.1
+캐시(배치),00116949,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-845.5,5279.1
+캐시(배치),01686755,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-147.4,73.3
+캐시(배치),00583424,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,66.2,3358.3
+캐시(배치),00120076,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,43.6,1431.2
+캐시(배치),00628860,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,33.9,599.8
+캐시(배치),00416414,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-13.8,57.7
+캐시(배치),00961570,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,18.1
+캐시(배치),01284876,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업손익,35.3,10.5
+캐시(배치),00613318,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),36.8,713.4
+캐시(배치),00129387,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-26.7,-16.4
+캐시(배치),00177320,2025,Y,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),-3.8,7.1
+캐시(배치),00563545,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.8,10.2
+캐시(배치),00156691,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.3,150.2
+캐시(배치),01067808,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-514.3,24.9
+캐시(배치),00208444,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,138.6,138.0
+캐시(배치),00480783,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),10.9,86.5
+캐시(배치),01365825,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-134.7,677.1
+캐시(배치),00127802,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-13.4,40.5
+캐시(배치),00409788,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-186.8,454.8
+캐시(배치),00480783,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-147.4,72.9
+캐시(배치),00125521,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-403.4,461.2
+캐시(배치),01203312,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-34.6,1170.8
+캐시(배치),00231664,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.0,-33.1
+캐시(배치),00154462,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,45.1,3680.0
+캐시(배치),00494476,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),160.6,65.3
+캐시(배치),01358463,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-91.7,43.0
+캐시(배치),01965324,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,150.8,-636.4
+캐시(배치),00102353,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-47.6,-51.6
+캐시(배치),00982023,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,113.4,2053.6
+캐시(배치),01365825,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),40.1,884.9
+캐시(배치),00409788,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),39.7,755.0
+캐시(배치),00862880,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-10.3,-44.9
+캐시(배치),00261443,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-824.1,1196.3
+캐시(배치),01364747,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-32.0,-167.2
+캐시(배치),01686755,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-186.0,19.3
+캐시(배치),00163512,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-28.3,1122.0
+캐시(배치),00166227,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-512.2,765.8
+캐시(배치),00219361,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-57.0,273.2
+캐시(배치),00177320,2026,H1,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),0.9,-4.7
+캐시(배치),01965324,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.7,-22.4
+캐시(배치),01722437,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-101.4,59.9
+캐시(배치),00626011,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-61.4,10.8
+캐시(배치),00397252,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-29.8,-32.1
+캐시(배치),01237540,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-62.5,819.2
+캐시(배치),00144164,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1381.2,1476.6
+캐시(배치),00609661,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,10.1,51.7
+캐시(배치),00109587,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.3,103.0
+캐시(배치),00226316,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-153.1,204.7
+캐시(배치),01218299,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.9,61.6
+캐시(배치),00828761,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-140.8,-6.1
+캐시(배치),01152470,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,-3.2,206.6
+캐시(배치),00138242,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),212.3,361.6
+캐시(배치),00609661,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,68.1,170.1
+캐시(배치),00102353,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-286.7,73.4
+캐시(배치),00135111,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-37.0,23.9
+캐시(배치),01562589,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,90.1,1334.0
+캐시(배치),01562589,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-16.0,201.4
+캐시(배치),00113535,2026,Q3,CFS,dart_NonOperatingProfitLoss,외환손익,dart_OperatingIncomeLoss,영업이익(손실),-51.1,587.8
+캐시(배치),00397252,2025,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-127.3,56.6
+캐시(배치),01965324,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.9,-15.5
+캐시(배치),01319899,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),376.4,-1235.0
+캐시(배치),00876643,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,1.4,27.1
+캐시(배치),00494476,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),61.3,52.7
+캐시(배치),00117577,2026,Q3,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-12.5,1428.1
+캐시(배치),01128613,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-556.6,356.9
+캐시(배치),00118026,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-574.6,1496.8
+캐시(배치),00138242,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),145.1,88.4
+캐시(배치),00261443,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4452.8,160.8
+캐시(배치),00416414,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),15.5,82.1
+캐시(배치),00759513,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-858.5,130.6
+캐시(배치),00163512,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-15.3,337.4
+캐시(배치),00144164,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,13.3,-439.4
+캐시(배치),00156691,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),16.9,470.1
+캐시(배치),00366137,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1001.1,-220.0
+캐시(배치),00877059,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1080.6,6400.9
+캐시(배치),00116949,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,73.0,2054.4
+캐시(배치),00154462,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-488.3,1300.5
+캐시(배치),01722437,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.1,94.1
+캐시(배치),01497124,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,10.8
+캐시(배치),00162461,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4732.1,-3647.6
+캐시(배치),00118026,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-271.8,1514.6
+캐시(배치),01497124,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,23.4
+캐시(배치),01067808,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-195.8,-23.7
+캐시(배치),00563545,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),24.0,-9.4
+캐시(배치),01010110,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-336.1,635.5
+캐시(배치),00583424,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-449.2,1152.4
+캐시(배치),00427483,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-49.5,1967.8
+캐시(배치),00111421,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-13.3,-14.5
+캐시(배치),00481454,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1177.3,1305.2
+캐시(배치),01965324,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-319.1,1050.9
+캐시(배치),00923792,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.2,-32.9
+캐시(배치),00162461,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-670.9,905.0
+캐시(배치),01032486,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.8,4.8
+캐시(배치),00177320,2026,Q3,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),-8.0,0.8
+캐시(배치),00102353,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-12.2,84.0
+캐시(배치),00129387,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3.3,95.5
+캐시(배치),00982023,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-475.3,696.2
+캐시(배치),00231664,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.3,1380.8
+캐시(배치),01319899,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),173.2,-112.2
+캐시(배치),00158565,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,35.0,104.9
+캐시(배치),00145446,2026,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,5.2,14.1
+캐시(배치),00136925,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.9,46.2
+캐시(배치),00550994,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-96.7,38.0
+캐시(배치),00628860,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-239.9,96.0
+캐시(배치),00897752,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-48.8,-124.8
+캐시(배치),01128613,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-207.0,36.6
+캐시(배치),01965324,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.9,-17.6
+캐시(배치),00208444,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,108.8,350.2
+캐시(배치),01203312,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2.2,440.2
+캐시(배치),00131832,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1978.1,1708.4
+캐시(배치),00759513,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-245.1,83.9
+캐시(배치),00120076,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-11.4,1178.4
+캐시(배치),00563545,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-19.2,98.5
+캐시(배치),01218299,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),11.8,9.5
+캐시(배치),01686755,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-125.4,215.3
+캐시(배치),00550994,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-160.5,78.9
+캐시(배치),00109587,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-8.2,13.7
+캐시(배치),00118026,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-493.2,5161.3
+캐시(배치),01965324,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-98.5,905.5
+캐시(배치),00144164,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1286.0,4428.3
+캐시(배치),00133706,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,56.2,16.4
+캐시(배치),00372129,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-48.6,56.0
+캐시(배치),00427483,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-279.6,713.4
+캐시(배치),01152470,2025,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,55.0,-148.1
+캐시(배치),01032486,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.1,1.2
+캐시(배치),00923792,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.8,-15.6
+캐시(배치),00118804,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-506.3,1724.5
+캐시(배치),00138242,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),148.6,52.2
+캐시(배치),00138242,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1103.7,-298.4
+캐시(배치),00208444,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,338.7,734.0
+캐시(배치),00626011,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,2.2,-2.6
+캐시(배치),00113191,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.8,684.5
+캐시(배치),01965324,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,43.7,587.4
+캐시(배치),00113207,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,100.0,308.7
+캐시(배치),01497124,2026,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,4.3
+캐시(배치),00118804,2026,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-677.7,610.5
+캐시(배치),00995993,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.9,-41.3
+캐시(배치),00113207,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1478.6,608.4
+캐시(배치),01562589,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-19.3,603.4
+캐시(배치),00113191,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-86.6,4709.4
+캐시(배치),00536541,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-3380.4,2137.6
+캐시(배치),00165680,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-2436.9,135.1
+캐시(배치),00111810,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-181.8,2617.9
+캐시(배치),00961570,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-35.4,-18.8
+캐시(배치),00226316,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-78.2,250.2
+캐시(배치),00120076,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-963.8,2921.9
+캐시(배치),00613318,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-17.9,134.5
+캐시(배치),00131832,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1713.4,3613.5
+캐시(배치),00628860,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,143.8,79.4
+캐시(배치),00166227,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-287.1,105.4
+캐시(배치),00138242,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1097.0,-504.4
+캐시(배치),00165680,2026,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-48.6,551.8
+dart_hist 2022~2026,00106641,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-567.2,30085.9
+dart_hist 2022~2026,00106641,2025,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-1100.8,27647.7
+dart_hist 2022~2026,00106641,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,972.4,14622.5
+dart_hist 2022~2026,00135917,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),10.7,3065.2
+dart_hist 2022~2026,00135917,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),37.5,4357.4
+dart_hist 2022~2026,00135917,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-90.5,4295.9
+dart_hist 2022~2026,00135917,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),4.8,524.9
+dart_hist 2022~2026,00135917,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),12.1,1558.8
+dart_hist 2022~2026,00135917,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-7.2,1480.3
+dart_hist 2022~2026,00135917,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),19.6,1206.7
+dart_hist 2022~2026,00135917,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-4.8,1728.7
+dart_hist 2022~2026,00135917,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-5.8,1059.8
+dart_hist 2022~2026,00135917,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-10.8,638.6
+dart_hist 2022~2026,00135917,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.1,1358.7
+dart_hist 2022~2026,00135917,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),11.9,1407.7
+dart_hist 2022~2026,00129387,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,47.8,189.8
+dart_hist 2022~2026,00129387,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3.3,95.5
+dart_hist 2022~2026,00129387,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.7,-35.7
+dart_hist 2022~2026,00129387,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-4.2,81.4
+dart_hist 2022~2026,00129387,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,8.5,13.5
+dart_hist 2022~2026,00129387,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.2,18.2
+dart_hist 2022~2026,00129387,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.0,137.5
+dart_hist 2022~2026,00113562,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-19.5,3962.9
+dart_hist 2022~2026,00113562,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),22.7,310.6
+dart_hist 2022~2026,00113562,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-9.5,647.4
+dart_hist 2022~2026,00113562,2023,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-9.4,2367.0
+dart_hist 2022~2026,00113562,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),20.5,511.5
+dart_hist 2022~2026,00113562,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),11.5,328.2
+dart_hist 2022~2026,00113562,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-11.0,238.6
+dart_hist 2022~2026,00113562,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.2,130.1
+dart_hist 2022~2026,00113562,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-13.2,482.7
+dart_hist 2022~2026,00113562,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.5,680.2
+dart_hist 2022~2026,00113562,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),17.3,-284.6
+dart_hist 2022~2026,00113562,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-4.4,30.6
+dart_hist 2022~2026,00111847,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),153.7,225.6
+dart_hist 2022~2026,00111847,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),93.3,470.1
+dart_hist 2022~2026,00111847,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),24.8,183.9
+dart_hist 2022~2026,00111847,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-32.1,165.9
+dart_hist 2022~2026,00111847,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),27.5,-33.9
+dart_hist 2022~2026,00111847,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),30.1,232.7
+dart_hist 2022~2026,00111847,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,27.6,384.9
+dart_hist 2022~2026,00103176,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-6.4,4077.7
+dart_hist 2022~2026,00103176,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-50.5,1487.8
+dart_hist 2022~2026,00103176,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,3.1,1875.0
+dart_hist 2022~2026,00103176,2023,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-5.8,256.4
+dart_hist 2022~2026,00103176,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-3.5,688.4
+dart_hist 2022~2026,00103176,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-5.2,680.6
+dart_hist 2022~2026,00103176,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2.7,1418.2
+dart_hist 2022~2026,00103176,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1.2,1446.8
+dart_hist 2022~2026,00103176,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-1.9,193.1
+dart_hist 2022~2026,00103176,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.1,302.7
+dart_hist 2022~2026,00103176,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-1.0,-21.4
+dart_hist 2022~2026,00103176,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-16.5,333.6
+dart_hist 2022~2026,00163691,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-0.1,128.1
+dart_hist 2022~2026,01294110,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,18.8,177.4
+dart_hist 2022~2026,01294110,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.7,50.1
+dart_hist 2022~2026,01294110,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,8.0,29.7
+dart_hist 2022~2026,01294110,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.7,38.0
+dart_hist 2022~2026,01294110,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,10.7,60.7
+dart_hist 2022~2026,00144252,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),136.7,12.0
+dart_hist 2022~2026,00149947,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-460.9,1003.0
+dart_hist 2022~2026,00149947,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-5.7,262.5
+dart_hist 2022~2026,00149947,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-11.7,116.4
+dart_hist 2022~2026,00149947,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.0,265.4
+dart_hist 2022~2026,00149947,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.1,335.8
+dart_hist 2022~2026,00120076,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-903.1,4331.1
+dart_hist 2022~2026,00120076,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-287.6,4891.9
+dart_hist 2022~2026,00120076,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-963.8,2921.9
+dart_hist 2022~2026,00120076,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,195.4,1107.1
+dart_hist 2022~2026,00120076,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,412.9,1296.1
+dart_hist 2022~2026,00120076,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,171.6,1546.7
+dart_hist 2022~2026,00120076,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,5.0,1168.8
+dart_hist 2022~2026,00120076,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,95.8,550.4
+dart_hist 2022~2026,00120076,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-43.8,647.9
+dart_hist 2022~2026,00120076,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,21.0,1088.9
+dart_hist 2022~2026,00120076,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-11.4,1178.4
+dart_hist 2022~2026,00113207,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-392.6,1151.7
+dart_hist 2022~2026,00113207,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-919.6,1286.1
+dart_hist 2022~2026,00113207,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),44.7,271.0
+dart_hist 2022~2026,00113207,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-489.2,285.6
+dart_hist 2022~2026,00113207,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,142.1,295.3
+dart_hist 2022~2026,00113207,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-620.1,604.1
+dart_hist 2022~2026,00113207,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1478.6,608.4
+dart_hist 2022~2026,00164973,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-278.1,7882.2
+dart_hist 2022~2026,00164973,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-442.1,12440.7
+dart_hist 2022~2026,00164973,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-367.3,12609.9
+dart_hist 2022~2026,00164973,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-76.0,3590.6
+dart_hist 2022~2026,00164973,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-90.1,5581.6
+dart_hist 2022~2026,00164973,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-58.7,4652.5
+dart_hist 2022~2026,00164973,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-89.0,2956.4
+dart_hist 2022~2026,00164973,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-107.2,2837.0
+dart_hist 2022~2026,00164973,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-93.5,3975.1
+dart_hist 2022~2026,00164973,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),5.6,7076.8
+dart_hist 2022~2026,00164973,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-71.8,3244.9
+dart_hist 2022~2026,00164973,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-94.9,5286.9
+dart_hist 2022~2026,00125974,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-503.8,-266.1
+dart_hist 2022~2026,00125974,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-8.6,-11.5
+dart_hist 2022~2026,00125974,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1833.5,-69.5
+dart_hist 2022~2026,00117577,2024,Y,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),294.6,5062.4
+dart_hist 2022~2026,00117577,2025,Y,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-86.3,4877.3
+dart_hist 2022~2026,00117577,2025,Q1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-9.1,1163.9
+dart_hist 2022~2026,00117577,2025,H1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),163.7,992.8
+dart_hist 2022~2026,00117577,2025,Q3,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-47.5,1228.6
+dart_hist 2022~2026,00117577,2026,Q1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-5.6,1728.6
+dart_hist 2022~2026,00117577,2026,H1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-28.7,1277.2
+dart_hist 2022~2026,00163512,2023,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-54.8,1225.3
+dart_hist 2022~2026,00163512,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-1.2,1000.9
+dart_hist 2022~2026,00163512,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-28.3,1122.0
+dart_hist 2022~2026,00163512,2024,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-0.4,233.9
+dart_hist 2022~2026,00163512,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.0,368.6
+dart_hist 2022~2026,00163512,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.2,399.5
+dart_hist 2022~2026,00163512,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.4,273.2
+dart_hist 2022~2026,00163512,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),15.6,370.0
+dart_hist 2022~2026,00163512,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-22.0,308.2
+dart_hist 2022~2026,00163512,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-30.8,198.4
+dart_hist 2022~2026,00163512,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-23.5,298.3
+dart_hist 2022~2026,00105271,2023,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-368.8,3125.3
+dart_hist 2022~2026,00105271,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-131.2,4711.2
+dart_hist 2022~2026,00105271,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-3465.2,4276.2
+dart_hist 2022~2026,00105271,2024,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-2.6,1069.1
+dart_hist 2022~2026,00105271,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-11.0,1405.6
+dart_hist 2022~2026,00105271,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.3,1253.3
+dart_hist 2022~2026,00105271,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,165.2,1034.4
+dart_hist 2022~2026,00105271,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-56.8,1403.8
+dart_hist 2022~2026,00105271,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-19.5,1172.6
+dart_hist 2022~2026,00105271,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,164.4,881.3
+dart_hist 2022~2026,00105271,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-113.6,1288.8
+dart_hist 2022~2026,00154462,2023,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-144.7,1520.0
+dart_hist 2022~2026,00154462,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3099.8,2492.8
+dart_hist 2022~2026,00154462,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,45.1,3680.0
+dart_hist 2022~2026,00154462,2024,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,106.6,830.4
+dart_hist 2022~2026,00154462,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,4254.0,122.2
+dart_hist 2022~2026,00154462,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-71.6,749.9
+dart_hist 2022~2026,00154462,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,224.7,1288.6
+dart_hist 2022~2026,00154462,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-246.8,801.2
+dart_hist 2022~2026,00154462,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),84.7,1042.6
+dart_hist 2022~2026,00154462,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),249.3,1377.9
+dart_hist 2022~2026,00154462,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-6.9,1227.8
+dart_hist 2022~2026,00111810,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1661.4,2819.1
+dart_hist 2022~2026,00111810,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-181.8,2617.9
+dart_hist 2022~2026,00111810,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-165.2,611.4
+dart_hist 2022~2026,00111810,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-161.0,853.3
+dart_hist 2022~2026,00111810,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4.9,805.4
+dart_hist 2022~2026,00111810,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),201.1,477.8
+dart_hist 2022~2026,00111810,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-360.8,766.4
+dart_hist 2022~2026,00110893,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1048.0,835.9
+dart_hist 2022~2026,00110893,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-367.8,3014.0
+dart_hist 2022~2026,00110893,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,325.9,362.3
+dart_hist 2022~2026,00110893,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-35.8,36.4
+dart_hist 2022~2026,00110893,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,858.8,387.9
+dart_hist 2022~2026,00110893,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-273.7,1357.4
+dart_hist 2022~2026,00110893,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-85.0,736.4
+dart_hist 2022~2026,00110893,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,916.2,1024.6
+dart_hist 2022~2026,00110893,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-392.2,3599.3
+dart_hist 2022~2026,00138242,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-93.3,14.3
+dart_hist 2022~2026,00138242,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),212.3,361.6
+dart_hist 2022~2026,00138242,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),43.5,151.2
+dart_hist 2022~2026,00138242,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,98.8,105.8
+dart_hist 2022~2026,00138242,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),11.1,-400.2
+dart_hist 2022~2026,00138242,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),76.1,56.8
+dart_hist 2022~2026,00138242,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-94.5,80.1
+dart_hist 2022~2026,00138242,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),142.9,14.2
+dart_hist 2022~2026,00138242,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),209.9,95.9
+dart_hist 2022~2026,00138242,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),148.6,52.2
+dart_hist 2022~2026,00113191,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-22.4,3636.7
+dart_hist 2022~2026,00113191,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-66.2,4054.3
+dart_hist 2022~2026,00113191,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-86.6,4709.4
+dart_hist 2022~2026,00113191,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.6,448.2
+dart_hist 2022~2026,00113191,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-6.9,759.9
+dart_hist 2022~2026,00113191,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-5.1,1274.1
+dart_hist 2022~2026,00113191,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),6.0,1171.7
+dart_hist 2022~2026,00113191,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-24.7,1234.6
+dart_hist 2022~2026,00113191,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2.6,1379.5
+dart_hist 2022~2026,00113191,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-22.0,1538.9
+dart_hist 2022~2026,00113191,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-7.8,2912.5
+dart_hist 2022~2026,00113191,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-3.3,1750.5
+dart_hist 2022~2026,00127802,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-165.5,-354.6
+dart_hist 2022~2026,00127802,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-15.2,-38.1
+dart_hist 2022~2026,00127802,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-14.4,16.9
+dart_hist 2022~2026,00109587,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.3,103.0
+dart_hist 2022~2026,00109587,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,5.9,35.0
+dart_hist 2022~2026,00109587,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.1,23.4
+dart_hist 2022~2026,00118804,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,91.5,2082.3
+dart_hist 2022~2026,00118804,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-506.3,1724.5
+dart_hist 2022~2026,00118804,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-26.2,584.6
+dart_hist 2022~2026,00118804,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-372.9,538.4
+dart_hist 2022~2026,00118804,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,5.4,403.7
+dart_hist 2022~2026,00118804,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,308.2,665.9
+dart_hist 2022~2026,00118804,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,311.2,592.9
+dart_hist 2022~2026,00156691,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),16.9,470.1
+dart_hist 2022~2026,00156691,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4.4,196.9
+dart_hist 2022~2026,00156691,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.5,129.2
+dart_hist 2022~2026,00159102,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),208.2,22350.0
+dart_hist 2022~2026,00159102,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),120.7,24249.3
+dart_hist 2022~2026,00159102,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),796.1,23839.5
+dart_hist 2022~2026,00159102,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,15.9,5355.0
+dart_hist 2022~2026,00159102,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),37.4,7592.0
+dart_hist 2022~2026,00159102,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),157.9,7868.0
+dart_hist 2022~2026,00159102,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,-49.0,6290.4
+dart_hist 2022~2026,00159102,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,7.8,6197.8
+dart_hist 2022~2026,00159102,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),523.1,7984.8
+dart_hist 2022~2026,00159102,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),90.9,4413.1
+dart_hist 2022~2026,00159102,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.4,4130.3
+dart_hist 2022~2026,00159102,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),133.9,11738.8
+dart_hist 2022~2026,00125521,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,216.7,1388.2
+dart_hist 2022~2026,00125521,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,197.8,1477.9
+dart_hist 2022~2026,00125521,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-16.2,677.2
+dart_hist 2022~2026,00125521,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,174.7,1193.1
+dart_hist 2022~2026,00125521,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-141.9,1059.0
+dart_hist 2022~2026,00125521,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,252.7,683.6
+dart_hist 2022~2026,00125521,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,375.0,1438.2
+dart_hist 2022~2026,00125521,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,350.8,1257.6
+dart_hist 2022~2026,00111421,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),55.3,173.6
+dart_hist 2022~2026,00111421,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),45.4,91.3
+dart_hist 2022~2026,00111421,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-5.3,-120.3
+dart_hist 2022~2026,00111421,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),14.1,-14.1
+dart_hist 2022~2026,00111421,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),7.4,55.4
+dart_hist 2022~2026,00111421,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.9,50.3
+dart_hist 2022~2026,00111421,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-6.2,-36.1
+dart_hist 2022~2026,00111421,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.0,-19.8
+dart_hist 2022~2026,00111421,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.5,-10.2
+dart_hist 2022~2026,00111421,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.4,-32.7
+dart_hist 2022~2026,00111421,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.1,-4.3
+dart_hist 2022~2026,00118026,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1161.8,4647.3
+dart_hist 2022~2026,00118026,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-3054.8,5013.2
+dart_hist 2022~2026,00118026,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-493.2,5161.3
+dart_hist 2022~2026,00118026,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-291.9,1248.4
+dart_hist 2022~2026,00118026,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,14.0,1461.6
+dart_hist 2022~2026,00118026,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-271.8,1514.6
+dart_hist 2022~2026,00166227,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-512.2,765.8
+dart_hist 2022~2026,00166227,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-29.8,85.3
+dart_hist 2022~2026,00166227,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-108.9,216.9
+dart_hist 2022~2026,00131832,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1713.4,3613.5
+dart_hist 2022~2026,00131832,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-880.6,1681.4
+dart_hist 2022~2026,00131832,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1117.7,1897.6
+dart_hist 2022~2026,00131832,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-312.1,-303.5
+dart_hist 2022~2026,00148832,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,28.8,26.2
+dart_hist 2022~2026,00148832,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,4.2,114.2
+dart_hist 2022~2026,00148832,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,61.3,99.3
+dart_hist 2022~2026,00148832,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,-0.3,55.5
+dart_hist 2022~2026,00148832,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,-0.8,52.9
+dart_hist 2022~2026,00148832,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,1.0,18.6
+dart_hist 2022~2026,00148832,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,4.4,32.5
+dart_hist 2022~2026,00148832,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,19.6,12.7
+dart_hist 2022~2026,00148832,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,40.2,21.7
+dart_hist 2022~2026,00148832,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,1.1,48.8
+dart_hist 2022~2026,00148832,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,39.4,9.5
+dart_hist 2022~2026,00148832,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업손익,8.3,50.0
+dart_hist 2022~2026,00114686,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-5.1,-64.5
+dart_hist 2022~2026,00111722,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-1419.9,5210.4
+dart_hist 2022~2026,00111722,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,363.8,11880.8
+dart_hist 2022~2026,00111722,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1642.5,19151.0
+dart_hist 2022~2026,00111722,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-381.3,2704.7
+dart_hist 2022~2026,00111722,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,34.0,2732.9
+dart_hist 2022~2026,00111722,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-140.0,3707.6
+dart_hist 2022~2026,00111722,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-1.2,3461.8
+dart_hist 2022~2026,00111722,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,197.8,5004.4
+dart_hist 2022~2026,00111722,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,2244.0,2228.0
+dart_hist 2022~2026,00111722,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-174.2,13750.4
+dart_hist 2022~2026,00111722,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,387.9,24898.7
+dart_hist 2022~2026,01933981,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.1,-0.2
+dart_hist 2022~2026,01933981,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.5,-0.2
+dart_hist 2022~2026,01933981,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.5,-0.1
+dart_hist 2022~2026,00124805,2023,Y,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),100.1,90.3
+dart_hist 2022~2026,00124805,2024,Y,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),18.1,68.5
+dart_hist 2022~2026,00124805,2025,Y,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),71.4,169.5
+dart_hist 2022~2026,00124805,2023,Q3,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),14.6,2.3
+dart_hist 2022~2026,00124805,2024,Q1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),18.2,-8.4
+dart_hist 2022~2026,00124805,2024,H1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-2.2,80.8
+dart_hist 2022~2026,00124805,2024,Q3,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),11.3,-14.9
+dart_hist 2022~2026,00124805,2025,Q1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-3.3,-24.8
+dart_hist 2022~2026,00124805,2025,H1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),24.6,131.8
+dart_hist 2022~2026,00124805,2025,Q3,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),27.6,53.8
+dart_hist 2022~2026,00124805,2026,Q1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),31.7,-39.9
+dart_hist 2022~2026,00124805,2026,H1,OFS,dart_NonOperatingProfitLoss,기타손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),51.3,13.1
+dart_hist 2022~2026,00116949,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1002.4,4903.9
+dart_hist 2022~2026,00116949,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1011.3,5229.2
+dart_hist 2022~2026,00116949,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-845.5,5279.1
+dart_hist 2022~2026,00116949,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-219.3,1236.6
+dart_hist 2022~2026,00116949,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-84.1,1485.9
+dart_hist 2022~2026,00116949,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-502.4,1299.4
+dart_hist 2022~2026,00116949,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-206.9,1376.8
+dart_hist 2022~2026,00116949,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-517.2,1215.9
+dart_hist 2022~2026,00116949,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-15.6,1186.9
+dart_hist 2022~2026,00116949,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-25.4,1446.2
+dart_hist 2022~2026,00116949,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,73.0,2054.4
+dart_hist 2022~2026,00150536,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,255.7,25.3
+dart_hist 2022~2026,00150536,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-4.4,33.7
+dart_hist 2022~2026,00150536,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-15.4,42.2
+dart_hist 2022~2026,00145446,2026,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,5.2,14.1
+dart_hist 2022~2026,00116301,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익 합계,dart_OperatingIncomeLoss,영업이익,-56.1,301.2
+dart_hist 2022~2026,00121570,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,71.3,-9.6
+dart_hist 2022~2026,00165680,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,161.4,912.3
+dart_hist 2022~2026,00165680,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-418.3,-51.8
+dart_hist 2022~2026,00165680,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-2436.9,135.1
+dart_hist 2022~2026,00165680,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-94.7,121.2
+dart_hist 2022~2026,00165680,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,127.9,276.3
+dart_hist 2022~2026,00165680,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-96.8,-169.9
+dart_hist 2022~2026,00165680,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-18.2,-24.7
+dart_hist 2022~2026,00165680,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-64.4,86.6
+dart_hist 2022~2026,00165680,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-1986.4,114.4
+dart_hist 2022~2026,00165680,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-84.4,204.2
+dart_hist 2022~2026,00165680,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-220.8,611.4
+dart_hist 2022~2026,00162461,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-11234.6,-3002.4
+dart_hist 2022~2026,00162461,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4732.1,-3647.6
+dart_hist 2022~2026,00162461,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-984.0,303.1
+dart_hist 2022~2026,00162461,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-2504.8,1020.7
+dart_hist 2022~2026,00162461,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-322.9,-74.2
+dart_hist 2022~2026,00162461,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1349.8,926.1
+dart_hist 2022~2026,00162461,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-483.9,3065.3
+dart_hist 2022~2026,01949140,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,-0.3
+dart_hist 2022~2026,01949140,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.6,-0.2
+dart_hist 2022~2026,01949140,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.6,-0.1
+dart_hist 2022~2026,00125664,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-43.2,59.6
+dart_hist 2022~2026,00125664,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-20.7,44.5
+dart_hist 2022~2026,00125664,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-53.3,58.1
+dart_hist 2022~2026,00125664,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-8.0,24.4
+dart_hist 2022~2026,00125664,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4.3,9.3
+dart_hist 2022~2026,00125664,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.8,16.0
+dart_hist 2022~2026,00125664,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-12.7,26.1
+dart_hist 2022~2026,01965324,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,150.8,-636.4
+dart_hist 2022~2026,01965324,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-98.5,905.5
+dart_hist 2022~2026,01965324,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,43.7,587.4
+dart_hist 2022~2026,00112651,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-249.1,313.5
+dart_hist 2022~2026,00112651,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-509.0,515.3
+dart_hist 2022~2026,00112651,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-99.6,145.7
+dart_hist 2022~2026,00112651,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-6.6,-8.5
+dart_hist 2022~2026,00112651,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-97.1,76.7
+dart_hist 2022~2026,00112651,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-38.4,238.1
+dart_hist 2022~2026,00112651,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-116.3,223.8
+dart_hist 2022~2026,00132637,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-87.9,919.0
+dart_hist 2022~2026,00132637,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-12.3,661.6
+dart_hist 2022~2026,00132637,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-3.4,125.5
+dart_hist 2022~2026,00132637,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-70.2,259.1
+dart_hist 2022~2026,00132637,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-9.6,202.0
+dart_hist 2022~2026,00132637,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,59.0,130.4
+dart_hist 2022~2026,00132637,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-53.5,313.8
+dart_hist 2022~2026,00166573,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),19.1,130.2
+dart_hist 2022~2026,00166573,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.0,93.8
+dart_hist 2022~2026,00166573,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),18.9,78.9
+dart_hist 2022~2026,00267942,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),30.6,28.2
+dart_hist 2022~2026,00267942,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),15.1,37.9
+dart_hist 2022~2026,00267942,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),50.6,10.4
+dart_hist 2022~2026,00267942,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),6.0,6.7
+dart_hist 2022~2026,00267942,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,9.6
+dart_hist 2022~2026,00267942,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.1,10.1
+dart_hist 2022~2026,00267942,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),4.6,9.1
+dart_hist 2022~2026,00267942,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.8,0.9
+dart_hist 2022~2026,00267942,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),7.2,37.1
+dart_hist 2022~2026,00136925,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-31.7,86.0
+dart_hist 2022~2026,00136925,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.0,24.2
+dart_hist 2022~2026,00136925,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.9,12.9
+dart_hist 2022~2026,00136925,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),7.3,58.8
+dart_hist 2022~2026,00136925,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.8,33.3
+dart_hist 2022~2026,00136925,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.9,43.9
+dart_hist 2022~2026,00135111,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.3,64.4
+dart_hist 2022~2026,00158565,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,174.9,318.2
+dart_hist 2022~2026,00158565,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,63.7,106.7
+dart_hist 2022~2026,00158565,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,57.2,172.3
+dart_hist 2022~2026,00144164,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-472.7,2871.8
+dart_hist 2022~2026,00144164,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1286.0,4428.3
+dart_hist 2022~2026,00144164,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,116.8,469.5
+dart_hist 2022~2026,00144164,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,455.9,430.1
+dart_hist 2022~2026,00144164,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-61.4,1129.1
+dart_hist 2022~2026,00144164,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-684.3,1206.7
+dart_hist 2022~2026,00144164,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-197.1,1734.5
+dart_hist 2022~2026,00144164,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1304.3,2276.9
+dart_hist 2022~2026,00144164,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,13.3,-439.4
+dart_hist 2022~2026,00156910,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,85.4
+dart_hist 2022~2026,00156910,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.4,117.4
+dart_hist 2022~2026,00156910,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,93.2
+dart_hist 2022~2026,00156910,2023,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,12.8
+dart_hist 2022~2026,00156910,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,26.3
+dart_hist 2022~2026,00156910,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.4,32.2
+dart_hist 2022~2026,00156910,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,17.6
+dart_hist 2022~2026,00156910,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,9.1
+dart_hist 2022~2026,00156910,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,10.9
+dart_hist 2022~2026,00156910,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,20.6
+dart_hist 2022~2026,00156910,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.0,49.4
+dart_hist 2022~2026,00156910,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,26.2
+dart_hist 2022~2026,00131197,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-570.6,533.2
+dart_hist 2022~2026,00131197,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-46.1,273.9
+dart_hist 2022~2026,00131197,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-162.9,276.2
+dart_hist 2022~2026,00136101,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,-표준계정코드 미사용-,영업이익(손실),1.3,43.0
+dart_hist 2022~2026,00136101,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.5,-101.0
+dart_hist 2022~2026,00136101,2023,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,-3.0
+dart_hist 2022~2026,00136101,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-2.6,25.0
+dart_hist 2022~2026,00136101,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-107.7
+dart_hist 2022~2026,00136101,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,-2.6
+dart_hist 2022~2026,00136101,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.5,-13.3
+dart_hist 2022~2026,00136101,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-5.4
+dart_hist 2022~2026,00136101,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.3,-4.9
+dart_hist 2022~2026,00136101,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-21.2,1.6
+dart_hist 2022~2026,00136101,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,18.1
+dart_hist 2022~2026,00191588,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),35.7,98.8
+dart_hist 2022~2026,00191588,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),14.8,24.4
+dart_hist 2022~2026,00191588,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),30.8,26.0
+dart_hist 2022~2026,00184667,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-1437.5,550.0
+dart_hist 2022~2026,00184667,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-1268.8,323.7
+dart_hist 2022~2026,00184667,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,1.3,-89.7
+dart_hist 2022~2026,00184667,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,89.2,110.0
+dart_hist 2022~2026,00184667,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.3,74.3
+dart_hist 2022~2026,00184667,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),562.3,117.6
+dart_hist 2022~2026,00184667,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-6.4,142.5
+dart_hist 2022~2026,00149594,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,26.9,821.4
+dart_hist 2022~2026,00149594,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,53.5,968.7
+dart_hist 2022~2026,00149594,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-8.9,1279.2
+dart_hist 2022~2026,00149594,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),13.8,239.7
+dart_hist 2022~2026,00149594,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1.2,283.3
+dart_hist 2022~2026,00149594,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,46.7,188.3
+dart_hist 2022~2026,00149594,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-4.6,247.1
+dart_hist 2022~2026,00149594,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-9.3,290.3
+dart_hist 2022~2026,00149594,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-15.5,321.5
+dart_hist 2022~2026,00149594,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,31.6,301.8
+dart_hist 2022~2026,00149594,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,10.4,290.9
+dart_hist 2022~2026,00149594,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-51.8,386.8
+dart_hist 2022~2026,00149646,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,607.6,34322.8
+dart_hist 2022~2026,00149646,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-265.8,35940.9
+dart_hist 2022~2026,00149646,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,90.1,36555.9
+dart_hist 2022~2026,00149646,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,201.3,9685.3
+dart_hist 2022~2026,00149646,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-25.6,10297.4
+dart_hist 2022~2026,00149646,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-28.8,8275.9
+dart_hist 2022~2026,00149646,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-413.3,11260.8
+dart_hist 2022~2026,00149646,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,250.7,10240.3
+dart_hist 2022~2026,00149646,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,34.8,9274.5
+dart_hist 2022~2026,00149646,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,347.9,9767.4
+dart_hist 2022~2026,00149646,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,409.7,9325.5
+dart_hist 2022~2026,00149646,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,168.2,9151.0
+dart_hist 2022~2026,00102353,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-286.7,73.4
+dart_hist 2022~2026,00102353,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-3.6,44.5
+dart_hist 2022~2026,00102353,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-12.2,84.0
+dart_hist 2022~2026,00156895,2023,Y,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,0.2,177.3
+dart_hist 2022~2026,00156895,2024,Y,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-0.3,83.9
+dart_hist 2022~2026,00156895,2025,Y,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-1.4,118.9
+dart_hist 2022~2026,00156895,2023,Q3,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,1.3,6.0
+dart_hist 2022~2026,00156895,2024,Q1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-1.5,62.8
+dart_hist 2022~2026,00156895,2024,H1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-0.3,45.2
+dart_hist 2022~2026,00156895,2024,Q3,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,1.5,-0.1
+dart_hist 2022~2026,00156895,2025,Q1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-1.9,7.7
+dart_hist 2022~2026,00156895,2025,H1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-0.6,30.9
+dart_hist 2022~2026,00156895,2025,Q3,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,1.1,23.3
+dart_hist 2022~2026,00156895,2026,Q1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-2.0,80.5
+dart_hist 2022~2026,00156895,2026,H1,CFS,dart_NonOperatingProfitLoss,Ⅱ. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,Ⅰ. 영업이익,-0.3,381.4
+dart_hist 2022~2026,00192499,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-540.1,407.8
+dart_hist 2022~2026,00192499,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-29.3,349.7
+dart_hist 2022~2026,00192499,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,27.6,36.8
+dart_hist 2022~2026,00192499,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,68.4,158.9
+dart_hist 2022~2026,00192499,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-62.8,193.3
+dart_hist 2022~2026,00192499,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-107.3,86.9
+dart_hist 2022~2026,00192499,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-33.6,176.4
+dart_hist 2022~2026,00133706,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-141.8,193.2
+dart_hist 2022~2026,00133706,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-472.4,31.2
+dart_hist 2022~2026,00133706,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-16.2,41.7
+dart_hist 2022~2026,00133706,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,17.7,20.2
+dart_hist 2022~2026,00133706,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-27.6,1.9
+dart_hist 2022~2026,00133706,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-513.1,45.6
+dart_hist 2022~2026,00133706,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-22.1,46.8
+dart_hist 2022~2026,00122737,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-513.4,4711.8
+dart_hist 2022~2026,00122737,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-496.1,4919.5
+dart_hist 2022~2026,00122737,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-76.6,1280.7
+dart_hist 2022~2026,00122737,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-60.9,1132.9
+dart_hist 2022~2026,00122737,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),8.9,1230.3
+dart_hist 2022~2026,00122737,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-156.8,1252.0
+dart_hist 2022~2026,00122737,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),91.9,1409.2
+dart_hist 2022~2026,00122737,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-59.2,1937.0
+dart_hist 2022~2026,00126292,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,43.2,8537.0
+dart_hist 2022~2026,00126292,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,17.0,2004.9
+dart_hist 2022~2026,00126292,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,18.8,2136.4
+dart_hist 2022~2026,00126292,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,21.1,2100.2
+dart_hist 2022~2026,00126292,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,3.2,2086.4
+dart_hist 2022~2026,00156859,2023,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,dart_OperatingIncomeLoss,III. 영업이익(손실),677.5,-620.0
+dart_hist 2022~2026,00156859,2024,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,dart_OperatingIncomeLoss,III. 영업이익(손실),206.9,-749.3
+dart_hist 2022~2026,00156859,2025,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익(손실),211.4,337.2
+dart_hist 2022~2026,00156859,2024,Q1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,30.1,65.0
+dart_hist 2022~2026,00156859,2024,H1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익(손실),44.1,-389.4
+dart_hist 2022~2026,00156859,2024,Q3,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익(손실),41.1,24.8
+dart_hist 2022~2026,00156859,2025,Q1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,67.3,60.1
+dart_hist 2022~2026,00156859,2025,H1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익(손실),77.0,195.7
+dart_hist 2022~2026,00156859,2025,Q3,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익(손실),16.6,115.1
+dart_hist 2022~2026,00156859,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,114.8,91.8
+dart_hist 2022~2026,00156859,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,54.5,171.1
+dart_hist 2022~2026,00112998,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-15.7,272.7
+dart_hist 2022~2026,00208444,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,338.7,734.0
+dart_hist 2022~2026,00208444,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,139.3,91.7
+dart_hist 2022~2026,00208444,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,138.6,138.0
+dart_hist 2022~2026,00126256,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1606.7,23983.8
+dart_hist 2022~2026,00126256,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,3139.2,24997.5
+dart_hist 2022~2026,00126256,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,4158.8,25804.7
+dart_hist 2022~2026,00126256,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),329.0,5963.6
+dart_hist 2022~2026,00126256,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),844.4,7463.1
+dart_hist 2022~2026,00126256,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),882.4,9055.3
+dart_hist 2022~2026,00126256,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,962.2,7962.4
+dart_hist 2022~2026,00126256,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,885.0,7539.6
+dart_hist 2022~2026,00126256,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,942.2,9154.1
+dart_hist 2022~2026,00126256,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1379.0,8158.4
+dart_hist 2022~2026,00126256,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1715.7,13578.1
+dart_hist 2022~2026,00126256,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,2390.8,6226.2
+dart_hist 2022~2026,00158963,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.4,495.8
+dart_hist 2022~2026,00158963,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),59.4,112.6
+dart_hist 2022~2026,00158963,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),281.8,133.0
+dart_hist 2022~2026,00231105,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익합계,dart_OperatingIncomeLoss,영업손익,5.2,725.6
+dart_hist 2022~2026,00231105,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익합계,dart_OperatingIncomeLoss,영업손익,25.0,198.5
+dart_hist 2022~2026,00231105,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익합계,dart_OperatingIncomeLoss,영업손익,4.6,359.4
+dart_hist 2022~2026,00219361,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-545.9,714.2
+dart_hist 2022~2026,00219361,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-794.1,418.4
+dart_hist 2022~2026,00219361,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-26.2,65.1
+dart_hist 2022~2026,00219361,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-89.4,52.8
+dart_hist 2022~2026,00219361,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.6,209.2
+dart_hist 2022~2026,00219361,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-468.0,182.1
+dart_hist 2022~2026,00219361,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-57.0,273.2
+dart_hist 2022~2026,00233653,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-26.1,-12.9
+dart_hist 2022~2026,00261285,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타이익및손실,dart_OperatingIncomeLoss,영업이익(손실),34.9,8339.4
+dart_hist 2022~2026,00177320,2024,Y,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업손실,-0.2,-15.5
+dart_hist 2022~2026,00177320,2025,Y,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),-3.8,7.1
+dart_hist 2022~2026,00177320,2025,Q1,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업손실,0.1,-3.3
+dart_hist 2022~2026,00177320,2025,H1,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),-5.1,7.3
+dart_hist 2022~2026,00177320,2025,Q3,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),1.0,5.9
+dart_hist 2022~2026,00177320,2026,Q1,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업손실,2.6,-5.2
+dart_hist 2022~2026,00177320,2026,H1,OFS,dart_NonOperatingProfitLoss,Ⅵ.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익(손실),0.9,-4.7
+dart_hist 2022~2026,00261443,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2301.2,-1092.2
+dart_hist 2022~2026,00261443,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4452.8,160.8
+dart_hist 2022~2026,00261443,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,260.3,52.2
+dart_hist 2022~2026,00261443,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-483.7,150.8
+dart_hist 2022~2026,00261443,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4426.1,-74.7
+dart_hist 2022~2026,00261443,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),740.1,1132.8
+dart_hist 2022~2026,00261443,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),28.8,1738.6
+dart_hist 2022~2026,00198192,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-7.6,20.6
+dart_hist 2022~2026,00246417,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),91.7,55.5
+dart_hist 2022~2026,00246417,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),86.7,65.7
+dart_hist 2022~2026,00246417,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-40.1,104.3
+dart_hist 2022~2026,00231664,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.8,1539.3
+dart_hist 2022~2026,00231664,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),0.2,1756.8
+dart_hist 2022~2026,00231664,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.3,1380.8
+dart_hist 2022~2026,00231664,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,0.7
+dart_hist 2022~2026,00231664,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.0,97.9
+dart_hist 2022~2026,00231664,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),0.3,870.2
+dart_hist 2022~2026,00231664,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.0,37.7
+dart_hist 2022~2026,00231664,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.1,153.8
+dart_hist 2022~2026,00231664,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.0,1630.1
+dart_hist 2022~2026,00231664,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.0,-9.4
+dart_hist 2022~2026,00231664,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.1,154.3
+dart_hist 2022~2026,00231664,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),0.1,757.7
+dart_hist 2022~2026,00103644,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,63.9,288.4
+dart_hist 2022~2026,00266952,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,222.2,173.8
+dart_hist 2022~2026,00266952,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-287.4,204.1
+dart_hist 2022~2026,00266952,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,306.2,552.4
+dart_hist 2022~2026,00266952,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외이익,dart_OperatingIncomeLoss,영업이익,69.4,126.1
+dart_hist 2022~2026,00266952,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-39.8,-3.1
+dart_hist 2022~2026,00266952,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-96.9,42.3
+dart_hist 2022~2026,00266952,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외이익,dart_OperatingIncomeLoss,영업이익,-14.2,84.7
+dart_hist 2022~2026,00266952,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),169.6,171.9
+dart_hist 2022~2026,00266952,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,128.3,269.1
+dart_hist 2022~2026,00266952,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,65.3,56.0
+dart_hist 2022~2026,00266952,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,150.4,82.3
+dart_hist 2022~2026,00256715,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),105.6,-8.3
+dart_hist 2022~2026,00256715,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),13.1,0.4
+dart_hist 2022~2026,00256715,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.9,-14.3
+dart_hist 2022~2026,00348292,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),30.6,-14.1
+dart_hist 2022~2026,00348292,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),55.4,2.8
+dart_hist 2022~2026,00348292,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),28.0,4.1
+dart_hist 2022~2026,00348292,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.5,0.6
+dart_hist 2022~2026,00348292,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),7.5,-1.9
+dart_hist 2022~2026,00348292,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.9,6.2
+dart_hist 2022~2026,00348292,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.4,2.0
+dart_hist 2022~2026,00348292,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.7,21.9
+dart_hist 2022~2026,00348292,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.0,6.3
+dart_hist 2022~2026,00296263,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,2.8,54.4
+dart_hist 2022~2026,00296263,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,5.7,57.8
+dart_hist 2022~2026,00296263,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.7,13.5
+dart_hist 2022~2026,00296263,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.2,13.9
+dart_hist 2022~2026,00296263,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,2.2,15.9
+dart_hist 2022~2026,00296263,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.1,9.9
+dart_hist 2022~2026,00296263,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.0,12.0
+dart_hist 2022~2026,00305297,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.3,377.9
+dart_hist 2022~2026,00305297,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,46.2,154.3
+dart_hist 2022~2026,00305297,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,26.6,160.4
+dart_hist 2022~2026,00349097,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.4,111.0
+dart_hist 2022~2026,00298270,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,276.4,332.8
+dart_hist 2022~2026,00298270,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,30.6,19.3
+dart_hist 2022~2026,00298270,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,24.6,53.8
+dart_hist 2022~2026,00206659,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-18.2,431.7
+dart_hist 2022~2026,00206659,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.0,71.1
+dart_hist 2022~2026,00359580,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),71.2,897.4
+dart_hist 2022~2026,00359580,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),52.1,386.2
+dart_hist 2022~2026,00382199,2023,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2609.8,61008.5
+dart_hist 2022~2026,00382199,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-4057.6,64586.7
+dart_hist 2022~2026,00382199,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-3155.7,70233.6
+dart_hist 2022~2026,00382199,2023,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익 (손실),-1419.2,17041.3
+dart_hist 2022~2026,00382199,2024,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2701.3,20682.4
+dart_hist 2022~2026,00382199,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,262.6,18525.4
+dart_hist 2022~2026,00382199,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-966.9,18699.0
+dart_hist 2022~2026,00382199,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,219.0,19442.1
+dart_hist 2022~2026,00382199,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-173.6,20142.6
+dart_hist 2022~2026,00382199,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-256.5,19546.2
+dart_hist 2022~2026,00382199,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,180.9,21544.5
+dart_hist 2022~2026,00382199,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,373.5,24762.8
+dart_hist 2022~2026,00369657,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,223.4,1242.0
+dart_hist 2022~2026,00369657,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,188.6,1770.0
+dart_hist 2022~2026,00369657,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,30.7,349.4
+dart_hist 2022~2026,00369657,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-1.2,534.4
+dart_hist 2022~2026,00369657,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,61.0,482.6
+dart_hist 2022~2026,00369657,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,58.4,473.0
+dart_hist 2022~2026,00369657,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,132.0,735.1
+dart_hist 2022~2026,00397058,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),100.5,128.4
+dart_hist 2022~2026,00397058,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),54.3,175.5
+dart_hist 2022~2026,00397058,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),20.1,40.1
+dart_hist 2022~2026,00397058,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),46.0,6.9
+dart_hist 2022~2026,00397058,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.7,42.7
+dart_hist 2022~2026,00397058,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),14.3,64.9
+dart_hist 2022~2026,00397058,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.9,27.0
+dart_hist 2022~2026,00397058,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),15.0,41.4
+dart_hist 2022~2026,00397058,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),14.2,31.8
+dart_hist 2022~2026,00397058,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.7,24.4
+dart_hist 2022~2026,00353878,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-69.0,20.7
+dart_hist 2022~2026,00353878,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.9,-58.4
+dart_hist 2022~2026,00353878,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-2.0,-39.2
+dart_hist 2022~2026,00378628,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-146.1,317.5
+dart_hist 2022~2026,00378628,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,5.3,16.8
+dart_hist 2022~2026,00378628,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-6.5,49.7
+dart_hist 2022~2026,00397252,2025,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-127.3,56.6
+dart_hist 2022~2026,00397252,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,6.9,3.1
+dart_hist 2022~2026,00397252,2026,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,-10.3,5.8
+dart_hist 2022~2026,00427483,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-913.9,1479.4
+dart_hist 2022~2026,00427483,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-49.5,1967.8
+dart_hist 2022~2026,00427483,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-139.6,387.0
+dart_hist 2022~2026,00427483,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-144.6,578.6
+dart_hist 2022~2026,00427483,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-21.6,568.9
+dart_hist 2022~2026,00427483,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),117.6,222.1
+dart_hist 2022~2026,00427483,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-461.8,680.7
+dart_hist 2022~2026,00426068,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-74.0,-105.1
+dart_hist 2022~2026,00426068,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-163.0,-59.1
+dart_hist 2022~2026,00426068,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-16.6,-27.6
+dart_hist 2022~2026,00426068,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-7.7,-19.5
+dart_hist 2022~2026,00426068,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-20.6,-14.2
+dart_hist 2022~2026,00426068,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),14.1,11.3
+dart_hist 2022~2026,00426068,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.7,-4.8
+dart_hist 2022~2026,00426068,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.9,-6.7
+dart_hist 2022~2026,00481454,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1553.1,5885.9
+dart_hist 2022~2026,00481454,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1158.4,5758.6
+dart_hist 2022~2026,00481454,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-399.8,1456.3
+dart_hist 2022~2026,00481454,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-322.8,1515.1
+dart_hist 2022~2026,00481454,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-317.5,1402.2
+dart_hist 2022~2026,00481454,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-142.1,1465.5
+dart_hist 2022~2026,00481454,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1749.3,1751.7
+dart_hist 2022~2026,00481454,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-65.2,1085.1
+dart_hist 2022~2026,00481454,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-179.7,1470.3
+dart_hist 2022~2026,00481454,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,12.2,1822.4
+dart_hist 2022~2026,00471068,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-16.5,15.7
+dart_hist 2022~2026,00330424,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,5.4,392.2
+dart_hist 2022~2026,00330424,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,2.8,580.8
+dart_hist 2022~2026,00177816,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.4,82.9
+dart_hist 2022~2026,00372129,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),90.1,287.2
+dart_hist 2022~2026,00372129,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),34.2,96.1
+dart_hist 2022~2026,00361008,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-20.5,379.1
+dart_hist 2022~2026,00409788,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),39.7,755.0
+dart_hist 2022~2026,00409788,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-10.5,124.4
+dart_hist 2022~2026,00409788,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),162.3,203.9
+dart_hist 2022~2026,00409788,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-33.0,183.5
+dart_hist 2022~2026,00409788,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-285.2,353.2
+dart_hist 2022~2026,00409788,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-186.8,454.8
+dart_hist 2022~2026,00539274,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-54.1,587.2
+dart_hist 2022~2026,00112332,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-41.5,1691.2
+dart_hist 2022~2026,00112332,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),10.0,1221.3
+dart_hist 2022~2026,00112332,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),42.0,1945.1
+dart_hist 2022~2026,00112332,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),543.9,91.8
+dart_hist 2022~2026,00112332,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),34.9,221.2
+dart_hist 2022~2026,00112332,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-20.9,68.9
+dart_hist 2022~2026,00112332,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-9.9,393.5
+dart_hist 2022~2026,00112332,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-12.9,650.4
+dart_hist 2022~2026,00112332,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.7,617.7
+dart_hist 2022~2026,00112332,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-20.9,683.9
+dart_hist 2022~2026,00112332,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-6.0,236.5
+dart_hist 2022~2026,00493510,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,13.0,2.9
+dart_hist 2022~2026,00536541,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-936.1,-2930.4
+dart_hist 2022~2026,00536541,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-3380.4,2137.6
+dart_hist 2022~2026,00536541,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-259.7,13.7
+dart_hist 2022~2026,00536541,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-721.9,162.3
+dart_hist 2022~2026,00536541,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-55.4,1493.9
+dart_hist 2022~2026,00536541,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,2326.9,563.9
+dart_hist 2022~2026,00536541,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,538.2,335.8
+dart_hist 2022~2026,00547583,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-122.0,46934.1
+dart_hist 2022~2026,00547583,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1969.8,48551.8
+dart_hist 2022~2026,00547583,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1080.5,53509.0
+dart_hist 2022~2026,00547583,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,558.6,11861.9
+dart_hist 2022~2026,00547583,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-1624.4,15631.4
+dart_hist 2022~2026,00547583,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,859.8,13590.9
+dart_hist 2022~2026,00547583,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1561.8,13314.0
+dart_hist 2022~2026,00547583,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,465.0,14889.3
+dart_hist 2022~2026,00547583,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,534.0,14933.2
+dart_hist 2022~2026,00547583,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,528.4,14782.5
+dart_hist 2022~2026,00547583,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,573.6,16536.0
+dart_hist 2022~2026,00547583,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,674.7,15943.8
+dart_hist 2022~2026,00580199,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-28.5,203.5
+dart_hist 2022~2026,00580199,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-104.2,170.0
+dart_hist 2022~2026,00580199,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-9.3,54.8
+dart_hist 2022~2026,00580199,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),19.2,63.2
+dart_hist 2022~2026,00580199,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-11.2,89.0
+dart_hist 2022~2026,00580199,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),23.3,73.7
+dart_hist 2022~2026,00580199,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-5.1,47.6
+dart_hist 2022~2026,00113058,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,225.9,10570.4
+dart_hist 2022~2026,00113058,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,760.2,10969.7
+dart_hist 2022~2026,00113058,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-147.7,11472.5
+dart_hist 2022~2026,00113058,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-448.9,345.3
+dart_hist 2022~2026,00113058,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,782.0,4009.1
+dart_hist 2022~2026,00113058,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,6.1,3796.0
+dart_hist 2022~2026,00113058,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,25.5,1281.8
+dart_hist 2022~2026,00113058,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,59.0,3713.6
+dart_hist 2022~2026,00113058,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,80.9,2407.0
+dart_hist 2022~2026,00113058,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-25.0,3548.9
+dart_hist 2022~2026,00113058,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,38.2,4807.8
+dart_hist 2022~2026,00113058,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,5.3,6267.8
+dart_hist 2022~2026,00494476,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),160.6,65.3
+dart_hist 2022~2026,00494476,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.3,8.2
+dart_hist 2022~2026,00494476,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),61.3,52.7
+dart_hist 2022~2026,00228712,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,106.7,9.6
+dart_hist 2022~2026,00416414,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.9,35.5
+dart_hist 2022~2026,00416414,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),15.5,82.1
+dart_hist 2022~2026,00486097,2025,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,8.0,123.2
+dart_hist 2022~2026,00486097,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,4.1,33.2
+dart_hist 2022~2026,00486097,2026,H1,OFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,1.9,78.2
+dart_hist 2022~2026,00583424,2023,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-116.0,1081.7
+dart_hist 2022~2026,00583424,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3024.4,2204.8
+dart_hist 2022~2026,00583424,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,66.2,3358.3
+dart_hist 2022~2026,00583424,2024,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,86.4,726.8
+dart_hist 2022~2026,00583424,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,4240.7,41.5
+dart_hist 2022~2026,00583424,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-79.1,651.7
+dart_hist 2022~2026,00583424,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),240.0,1177.3
+dart_hist 2022~2026,00583424,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-219.9,736.6
+dart_hist 2022~2026,00583424,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),67.8,918.9
+dart_hist 2022~2026,00583424,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,232.6,1267.1
+dart_hist 2022~2026,00583424,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-10.0,1173.4
+dart_hist 2022~2026,00447609,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-39.5,525.9
+dart_hist 2022~2026,00447609,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-106.8,160.3
+dart_hist 2022~2026,00447609,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),110.5,344.8
+dart_hist 2022~2026,00480783,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),10.9,86.5
+dart_hist 2022~2026,00480783,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),25.0,48.8
+dart_hist 2022~2026,00480783,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),26.4,64.0
+dart_hist 2022~2026,00112165,2025,Y,CFS,dart_NonOperatingProfitLoss,VI.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익,-230.2,185.5
+dart_hist 2022~2026,00112165,2026,Q1,CFS,dart_NonOperatingProfitLoss,VI.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익,4.1,28.2
+dart_hist 2022~2026,00112165,2026,H1,CFS,dart_NonOperatingProfitLoss,VI.영업외손익,dart_OperatingIncomeLoss,Ⅴ.영업이익,-13.3,87.3
+dart_hist 2022~2026,00593032,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-12.0,1261.4
+dart_hist 2022~2026,00593032,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-59.6,1681.1
+dart_hist 2022~2026,00593032,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3.0,301.0
+dart_hist 2022~2026,00593032,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-31.5,442.6
+dart_hist 2022~2026,00593032,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,12.4,161.3
+dart_hist 2022~2026,00593032,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,2.1,444.0
+dart_hist 2022~2026,00593032,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-1.2,440.8
+dart_hist 2022~2026,00478900,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),20.4,55.8
+dart_hist 2022~2026,00478900,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.3,103.0
+dart_hist 2022~2026,00524421,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외수익,dart_OperatingIncomeLoss,영업이익(손실),79.3,578.4
+dart_hist 2022~2026,00524421,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외수익,dart_OperatingIncomeLoss,영업이익(손실),65.8,222.0
+dart_hist 2022~2026,00524421,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외수익,dart_OperatingIncomeLoss,영업이익,169.2,260.3
+dart_hist 2022~2026,00628860,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,-280.7,329.2
+dart_hist 2022~2026,00628860,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익,33.9,599.8
+dart_hist 2022~2026,00628860,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),19.0,47.4
+dart_hist 2022~2026,00628860,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-51.7,64.6
+dart_hist 2022~2026,00628860,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-11.8,102.3
+dart_hist 2022~2026,00628860,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-13.6,185.9
+dart_hist 2022~2026,00628860,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,65.3,264.7
+dart_hist 2022~2026,00628860,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,132.3,69.5
+dart_hist 2022~2026,00628860,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,143.8,79.4
+dart_hist 2022~2026,00351427,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.3,17.0
+dart_hist 2022~2026,00351427,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.1,1.1
+dart_hist 2022~2026,00351427,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.7,-22.3
+dart_hist 2022~2026,00351427,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.0,-7.8
+dart_hist 2022~2026,00351427,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.9,0.8
+dart_hist 2022~2026,00351427,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.0,-40.8
+dart_hist 2022~2026,00351427,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.0,8.7
+dart_hist 2022~2026,00351427,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.2,11.7
+dart_hist 2022~2026,00351427,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.1,-14.3
+dart_hist 2022~2026,00351427,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.1,-1.7
+dart_hist 2022~2026,00562360,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-94.5,10.8
+dart_hist 2022~2026,00562360,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.0,-7.5
+dart_hist 2022~2026,00562360,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),42.5,-22.8
+dart_hist 2022~2026,00550994,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-160.5,78.9
+dart_hist 2022~2026,00550994,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.6,32.4
+dart_hist 2022~2026,00550994,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-26.6,16.8
+dart_hist 2022~2026,00550994,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),4.7,9.2
+dart_hist 2022~2026,00550994,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,13.3,9.4
+dart_hist 2022~2026,00550994,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-15.5,66.1
+dart_hist 2022~2026,00340096,2023,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,0.7,319.3
+dart_hist 2022~2026,00340096,2024,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.2,157.0
+dart_hist 2022~2026,00340096,2025,Y,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.2,351.2
+dart_hist 2022~2026,00340096,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.0,-8.3
+dart_hist 2022~2026,00340096,2024,Q1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.0,150.8
+dart_hist 2022~2026,00340096,2024,H1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,0.0,94.5
+dart_hist 2022~2026,00340096,2024,Q3,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.2,-33.2
+dart_hist 2022~2026,00340096,2025,Q1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.1,-13.7
+dart_hist 2022~2026,00340096,2025,H1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,0.0,44.5
+dart_hist 2022~2026,00340096,2025,Q3,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,0.0,98.1
+dart_hist 2022~2026,00340096,2026,Q1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-0.0,150.9
+dart_hist 2022~2026,00340096,2026,H1,CFS,dart_NonOperatingProfitLoss,IV. 영업외손익,ifrs-full_ProfitLossFromOperatingActivities,III. 영업이익,-2.5,223.5
+dart_hist 2022~2026,00679314,2024,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,71.9,910.3
+dart_hist 2022~2026,00679314,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,27.2,1120.4
+dart_hist 2022~2026,00679314,2024,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-10.8,226.1
+dart_hist 2022~2026,00679314,2024,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3.5,207.2
+dart_hist 2022~2026,00679314,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.4,211.5
+dart_hist 2022~2026,00679314,2025,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,16.9,265.8
+dart_hist 2022~2026,00679314,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,5.4,342.6
+dart_hist 2022~2026,00679314,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,6.4,253.6
+dart_hist 2022~2026,00679314,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,7.3,461.3
+dart_hist 2022~2026,00530185,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,3.2,214.6
+dart_hist 2022~2026,00530185,2025,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,5.0,235.0
+dart_hist 2022~2026,00530185,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업이익,2.0,220.0
+dart_hist 2022~2026,00525642,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),-710.0,-220.8
+dart_hist 2022~2026,00525642,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),81.8,175.7
+dart_hist 2022~2026,00525642,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손실,dart_OperatingIncomeLoss,영업손실,-35.3,-89.6
+dart_hist 2022~2026,00525642,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),104.1,0.7
+dart_hist 2022~2026,00525642,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),-24.1,12.6
+dart_hist 2022~2026,00525642,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),66.4,189.1
+dart_hist 2022~2026,00525642,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),179.0,29.2
+dart_hist 2022~2026,00525642,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-13.1,-7.9
+dart_hist 2022~2026,00688996,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-2648.7,64353.2
+dart_hist 2022~2026,00688996,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-10600.1,80452.6
+dart_hist 2022~2026,00688996,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-3345.7,85177.1
+dart_hist 2022~2026,00688996,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-434.2,19531.1
+dart_hist 2022~2026,00688996,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-9479.6,23554.5
+dart_hist 2022~2026,00688996,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,669.8,23022.5
+dart_hist 2022~2026,00688996,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-734.0,23575.5
+dart_hist 2022~2026,00688996,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,135.8,22930.3
+dart_hist 2022~2026,00688996,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,2101.7,21329.7
+dart_hist 2022~2026,00688996,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-735.6,23349.9
+dart_hist 2022~2026,00688996,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-964.3,27275.7
+dart_hist 2022~2026,00688996,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,202.1,27125.5
+dart_hist 2022~2026,00862880,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-6.1,-17.1
+dart_hist 2022~2026,00862880,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.7,-31.4
+dart_hist 2022~2026,00862880,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.3,8.7
+dart_hist 2022~2026,00759513,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-485.7,974.6
+dart_hist 2022~2026,00759513,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-858.5,130.6
+dart_hist 2022~2026,00759513,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-82.7,70.6
+dart_hist 2022~2026,00759513,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-138.3,128.0
+dart_hist 2022~2026,00759513,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-20.0,221.1
+dart_hist 2022~2026,00759513,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-74.0,458.8
+dart_hist 2022~2026,00759513,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-29.7,549.0
+dart_hist 2022~2026,00226316,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-78.2,250.2
+dart_hist 2022~2026,00226316,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),29.7,-14.3
+dart_hist 2022~2026,00226316,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-8.0,43.5
+dart_hist 2022~2026,00626011,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,2.2,-2.6
+dart_hist 2022~2026,00626011,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-84.9,-3.0
+dart_hist 2022~2026,00626011,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.2,10.8
+dart_hist 2022~2026,00613318,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),268.0,-205.6
+dart_hist 2022~2026,00613318,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),36.8,713.4
+dart_hist 2022~2026,00613318,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),106.7,-70.2
+dart_hist 2022~2026,00613318,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),102.2,-109.8
+dart_hist 2022~2026,00613318,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),64.7,-35.6
+dart_hist 2022~2026,00613318,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),31.9,95.2
+dart_hist 2022~2026,00613318,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),43.7,83.6
+dart_hist 2022~2026,00613318,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),42.1,311.2
+dart_hist 2022~2026,00613318,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-26.5,194.2
+dart_hist 2022~2026,00613318,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,5.4,109.7
+dart_hist 2022~2026,00683061,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-61.5,102.9
+dart_hist 2022~2026,00683061,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.3,20.8
+dart_hist 2022~2026,00683061,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.5,15.0
+dart_hist 2022~2026,00683061,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-7.6,32.6
+dart_hist 2022~2026,00563545,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-80.2,379.2
+dart_hist 2022~2026,00563545,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),24.0,-9.4
+dart_hist 2022~2026,00563545,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.0,-191.3
+dart_hist 2022~2026,00563545,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),11.1,-21.2
+dart_hist 2022~2026,00563545,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-16.7,52.9
+dart_hist 2022~2026,00563545,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-12.9,54.8
+dart_hist 2022~2026,00563545,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-19.2,98.5
+dart_hist 2022~2026,00860332,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-895.8,29335.0
+dart_hist 2022~2026,00860332,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-477.4,31888.9
+dart_hist 2022~2026,00860332,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2888.2,28727.3
+dart_hist 2022~2026,00860332,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-295.3,8087.0
+dart_hist 2022~2026,00860332,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),384.1,7707.9
+dart_hist 2022~2026,00860332,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-181.8,10056.0
+dart_hist 2022~2026,00860332,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-411.2,9015.4
+dart_hist 2022~2026,00860332,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1173.5,7217.4
+dart_hist 2022~2026,00860332,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),492.8,9497.3
+dart_hist 2022~2026,00860332,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),300.2,8623.1
+dart_hist 2022~2026,00860332,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),661.0,8548.3
+dart_hist 2022~2026,00860332,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,1069.9,9675.5
+dart_hist 2022~2026,00858364,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),743.9,8011.7
+dart_hist 2022~2026,00858364,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1158.7,8759.2
+dart_hist 2022~2026,00858364,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1920.2,9026.8
+dart_hist 2022~2026,00858364,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),158.1,2675.1
+dart_hist 2022~2026,00858364,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),306.3,3114.8
+dart_hist 2022~2026,00858364,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),261.5,2943.1
+dart_hist 2022~2026,00858364,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),509.0,2415.3
+dart_hist 2022~2026,00858364,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),218.4,2058.4
+dart_hist 2022~2026,00858364,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1418.4,2558.6
+dart_hist 2022~2026,00858364,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),206.1,3804.0
+dart_hist 2022~2026,00858364,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.6,2831.2
+dart_hist 2022~2026,00858364,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,398.4,2356.5
+dart_hist 2022~2026,00878915,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-19.0,5342.5
+dart_hist 2022~2026,00878915,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-106.6,2634.3
+dart_hist 2022~2026,00878915,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익,-17.2,5832.4
+dart_hist 2022~2026,00878915,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-27.3,1583.6
+dart_hist 2022~2026,00878915,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-36.1,1585.1
+dart_hist 2022~2026,00878915,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-2.0,334.7
+dart_hist 2022~2026,00878915,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),57.3,1136.5
+dart_hist 2022~2026,00878915,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-30.0,2090.9
+dart_hist 2022~2026,00878915,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-9.9,1985.5
+dart_hist 2022~2026,00878915,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),59.0,1557.1
+dart_hist 2022~2026,00878915,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익,72.3,1939.2
+dart_hist 2022~2026,00878915,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외순이익(손실),ifrs-full_ProfitLossFromOperatingActivities,영업이익,22.8,1827.4
+dart_hist 2022~2026,00883980,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),63.7,212.4
+dart_hist 2022~2026,00883980,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.5,85.6
+dart_hist 2022~2026,00366137,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,588.4,2265.3
+dart_hist 2022~2026,00366137,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,239.4,1912.6
+dart_hist 2022~2026,00366137,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-121.9,754.5
+dart_hist 2022~2026,00366137,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,49.5,483.1
+dart_hist 2022~2026,00366137,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-263.4,588.4
+dart_hist 2022~2026,00366137,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,501.7,328.0
+dart_hist 2022~2026,00366137,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,919.5,516.6
+dart_hist 2022~2026,00577593,2026,Q1,CFS,dart_NonOperatingProfitLoss,금융손익,dart_OperatingIncomeLoss,영업이익(손실),0.3,-2.8
+dart_hist 2022~2026,00577593,2026,H1,CFS,dart_NonOperatingProfitLoss,금융손익,dart_OperatingIncomeLoss,영업이익(손실),0.3,11.0
+dart_hist 2022~2026,00923792,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.1,-37.7
+dart_hist 2022~2026,00923792,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.2,-32.9
+dart_hist 2022~2026,00923792,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.3,-7.3
+dart_hist 2022~2026,00923792,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.7,-10.5
+dart_hist 2022~2026,00923792,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,-6.8
+dart_hist 2022~2026,00923792,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-0.7
+dart_hist 2022~2026,00923792,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.6,-1.9
+dart_hist 2022~2026,00980122,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-4.8,7999.8
+dart_hist 2022~2026,00980122,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),18.2,9060.8
+dart_hist 2022~2026,00980122,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),123.9,9523.1
+dart_hist 2022~2026,00980122,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-28.2,2305.9
+dart_hist 2022~2026,00980122,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),34.9,2279.6
+dart_hist 2022~2026,00980122,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),6.6,2588.0
+dart_hist 2022~2026,00980122,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-10.1,2610.3
+dart_hist 2022~2026,00980122,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),16.6,2174.7
+dart_hist 2022~2026,00980122,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),118.7,2669.0
+dart_hist 2022~2026,00980122,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-10.9,2810.8
+dart_hist 2022~2026,00980122,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),39.9,2213.1
+dart_hist 2022~2026,00980122,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-38.9,3056.0
+dart_hist 2022~2026,00995993,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-12.8,-52.5
+dart_hist 2022~2026,00995993,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.9,-60.4
+dart_hist 2022~2026,01305869,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-28.3,-64.8
+dart_hist 2022~2026,01305869,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-6.7,-58.7
+dart_hist 2022~2026,01305869,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-14.6,-43.7
+dart_hist 2022~2026,01305869,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.3,-15.9
+dart_hist 2022~2026,01305869,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-13.5
+dart_hist 2022~2026,01305869,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.2,-11.0
+dart_hist 2022~2026,01305869,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,-8.9
+dart_hist 2022~2026,01305869,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.3,-7.9
+dart_hist 2022~2026,01305869,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.4,-9.1
+dart_hist 2022~2026,01305869,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.3,-8.7
+dart_hist 2022~2026,01305869,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.5,-4.1
+dart_hist 2022~2026,01010110,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,660.8,2487.3
+dart_hist 2022~2026,01010110,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,89.5,2321.3
+dart_hist 2022~2026,01010110,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,150.7,670.7
+dart_hist 2022~2026,01010110,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-40.2,594.7
+dart_hist 2022~2026,01010110,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,63.1,547.5
+dart_hist 2022~2026,01010110,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-98.3,543.2
+dart_hist 2022~2026,01010110,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,127.3,591.5
+dart_hist 2022~2026,01010110,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,234.0,684.7
+dart_hist 2022~2026,01010110,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,115.9,700.7
+dart_hist 2022~2026,00876643,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-9.6,48.5
+dart_hist 2022~2026,00609661,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,50.5,105.2
+dart_hist 2022~2026,00609661,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,68.1,170.1
+dart_hist 2022~2026,00609661,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,12.0,34.4
+dart_hist 2022~2026,00609661,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,3.8,59.5
+dart_hist 2022~2026,00609661,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.3,29.7
+dart_hist 2022~2026,00609661,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,15.5,58.4
+dart_hist 2022~2026,00609661,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,10.1,51.7
+dart_hist 2022~2026,01042429,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-24.8,2.8
+dart_hist 2022~2026,01046708,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-11.6,289.4
+dart_hist 2022~2026,01046708,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-6.0,92.0
+dart_hist 2022~2026,01046708,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,30.2,66.1
+dart_hist 2022~2026,01046708,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),51.7,68.0
+dart_hist 2022~2026,01046708,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.7,82.4
+dart_hist 2022~2026,00877059,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,598.4,5807.5
+dart_hist 2022~2026,00877059,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-18.1,5864.4
+dart_hist 2022~2026,00508344,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-74.1,536.7
+dart_hist 2022~2026,00508344,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-232.8,377.9
+dart_hist 2022~2026,00508344,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익 합계,dart_OperatingIncomeLoss,영업이익(손실),-33.4,-9.8
+dart_hist 2022~2026,00508344,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익 합계,dart_OperatingIncomeLoss,영업이익,83.5,25.6
+dart_hist 2022~2026,00508344,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익 합계,dart_OperatingIncomeLoss,영업이익(손실),-32.7,27.4
+dart_hist 2022~2026,00508344,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-44.0,71.4
+dart_hist 2022~2026,00508344,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-48.7,335.4
+dart_hist 2022~2026,00508344,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-34.6,89.4
+dart_hist 2022~2026,00508344,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-187.4,-93.5
+dart_hist 2022~2026,00508344,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-155.8,-428.2
+dart_hist 2022~2026,01067808,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-514.3,24.9
+dart_hist 2022~2026,01067808,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),58.1,17.2
+dart_hist 2022~2026,01067808,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-72.5,-9.5
+dart_hist 2022~2026,00962922,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.2,10.2
+dart_hist 2022~2026,00962922,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),5.6,15.1
+dart_hist 2022~2026,00962922,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,0.8
+dart_hist 2022~2026,00962922,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.2,-1.2
+dart_hist 2022~2026,00962922,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.5,13.3
+dart_hist 2022~2026,00962922,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.5,7.0
+dart_hist 2022~2026,00962922,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.5,8.3
+dart_hist 2022~2026,00962922,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.6,3.8
+dart_hist 2022~2026,00962922,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.7,4.8
+dart_hist 2022~2026,00962922,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.7,-2.2
+dart_hist 2022~2026,01075126,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-16.1,2.9
+dart_hist 2022~2026,01075126,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-18.6,-32.2
+dart_hist 2022~2026,01075126,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.0,-6.3
+dart_hist 2022~2026,01105621,2023,Y,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),132.7,-19.2
+dart_hist 2022~2026,01105621,2024,Y,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-243.4,-35.2
+dart_hist 2022~2026,01105621,2025,Y,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),94.7,94.4
+dart_hist 2022~2026,01105621,2024,Q1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),2.8,-10.5
+dart_hist 2022~2026,01105621,2024,H1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-27.8,-11.6
+dart_hist 2022~2026,01105621,2024,Q3,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-61.6,-7.4
+dart_hist 2022~2026,01105621,2025,Q1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),112.9,1.9
+dart_hist 2022~2026,01105621,2025,H1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-6.0,74.5
+dart_hist 2022~2026,01105621,2025,Q3,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-1.2,-5.3
+dart_hist 2022~2026,01105621,2026,Q1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익,-15.1,-17.9
+dart_hist 2022~2026,01105621,2026,H1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-5.4,129.1
+dart_hist 2022~2026,00828761,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-31.2,56.5
+dart_hist 2022~2026,01093007,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-5.1,667.8
+dart_hist 2022~2026,01093007,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,1.1,201.0
+dart_hist 2022~2026,01093007,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-3.0,252.6
+dart_hist 2022~2026,00225706,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.7,332.4
+dart_hist 2022~2026,00225706,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.2,93.2
+dart_hist 2022~2026,00225706,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.6,93.5
+dart_hist 2022~2026,01073261,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-2.8,42.8
+dart_hist 2022~2026,01073261,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,4.5,60.5
+dart_hist 2022~2026,01073261,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-9.7,63.6
+dart_hist 2022~2026,01032486,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-1.0,10.6
+dart_hist 2022~2026,01032486,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.5,6.4
+dart_hist 2022~2026,01032486,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.8,4.8
+dart_hist 2022~2026,01032486,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.1,2.5
+dart_hist 2022~2026,01032486,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.0,1.7
+dart_hist 2022~2026,01032486,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.2,0.9
+dart_hist 2022~2026,01032486,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.2,1.4
+dart_hist 2022~2026,01032486,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.2,1.5
+dart_hist 2022~2026,01032486,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.2,1.0
+dart_hist 2022~2026,01032486,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.2,1.4
+dart_hist 2022~2026,01032486,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-0.1,1.9
+dart_hist 2022~2026,01128613,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-556.6,356.9
+dart_hist 2022~2026,01128613,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-21.0,-48.5
+dart_hist 2022~2026,01128613,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-95.4,72.9
+dart_hist 2022~2026,01160363,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-588.6,-341.1
+dart_hist 2022~2026,01160363,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-616.5,1433.1
+dart_hist 2022~2026,01160363,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-163.6,22.7
+dart_hist 2022~2026,01160363,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-203.7,490.0
+dart_hist 2022~2026,01160363,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-130.7,504.8
+dart_hist 2022~2026,01160363,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-85.2,209.4
+dart_hist 2022~2026,01160363,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-162.6,180.1
+dart_hist 2022~2026,00982023,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,111.3,1375.8
+dart_hist 2022~2026,00982023,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,113.4,2053.6
+dart_hist 2022~2026,00982023,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-50.4,426.0
+dart_hist 2022~2026,00982023,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,4.6,477.3
+dart_hist 2022~2026,00982023,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-83.4,521.8
+dart_hist 2022~2026,00982023,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,77.1,630.7
+dart_hist 2022~2026,00982023,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,71.8,645.4
+dart_hist 2022~2026,00982023,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,90.3,829.7
+dart_hist 2022~2026,01152470,2024,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,249.7,-122.9
+dart_hist 2022~2026,01152470,2025,Y,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,55.0,-148.1
+dart_hist 2022~2026,01152470,2025,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,23.1,-52.4
+dart_hist 2022~2026,01152470,2025,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,17.1,-117.8
+dart_hist 2022~2026,01152470,2025,Q3,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,15.1,106.2
+dart_hist 2022~2026,01152470,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,-0.5,2121.0
+dart_hist 2022~2026,01152470,2026,H1,CFS,dart_NonOperatingProfitLoss,기타손익,dart_OperatingIncomeLoss,영업손익,-0.4,676.3
+dart_hist 2022~2026,01238169,2024,Y,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-289.5,5435.9
+dart_hist 2022~2026,01238169,2025,Y,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-54.9,5582.6
+dart_hist 2022~2026,01238169,2025,Q1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),12.1,1313.8
+dart_hist 2022~2026,01238169,2025,H1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-161.2,1214.5
+dart_hist 2022~2026,01238169,2025,Q3,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),44.6,1378.7
+dart_hist 2022~2026,01238169,2026,Q1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-6.7,1654.7
+dart_hist 2022~2026,01238169,2026,H1,CFS,dart_NonOperatingProfitLoss,순기타수익(비용),dart_OperatingIncomeLoss,영업이익(손실),-25.7,1325.7
+dart_hist 2022~2026,01237540,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),54.2,868.0
+dart_hist 2022~2026,01237540,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-62.5,819.2
+dart_hist 2022~2026,01237540,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-6.9,263.7
+dart_hist 2022~2026,01237540,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-56.8,222.4
+dart_hist 2022~2026,01237540,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.1,206.3
+dart_hist 2022~2026,01237540,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),32.8,168.9
+dart_hist 2022~2026,01237540,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),150.1,104.5
+dart_hist 2022~2026,00897752,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-49.5,-227.5
+dart_hist 2022~2026,00897752,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-665.4,37.1
+dart_hist 2022~2026,00897752,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-10.5,28.2
+dart_hist 2022~2026,00897752,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-99.1,28.9
+dart_hist 2022~2026,00897752,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-37.9,5.5
+dart_hist 2022~2026,00897752,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-8.0,-34.1
+dart_hist 2022~2026,00897752,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),38.3,-38.1
+dart_hist 2022~2026,01203312,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-16.6,164.6
+dart_hist 2022~2026,01203312,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-1.9,1329.7
+dart_hist 2022~2026,01203312,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-34.6,1170.8
+dart_hist 2022~2026,01203312,2023,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-7.9,168.9
+dart_hist 2022~2026,01203312,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-0.5,515.2
+dart_hist 2022~2026,01203312,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-0.6,352.1
+dart_hist 2022~2026,01203312,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-2.2,360.4
+dart_hist 2022~2026,01203312,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.3,155.8
+dart_hist 2022~2026,01203312,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-10.0,698.0
+dart_hist 2022~2026,01203312,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.4,207.1
+dart_hist 2022~2026,01203312,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.7,324.0
+dart_hist 2022~2026,01203312,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,0.3,269.7
+dart_hist 2022~2026,01267170,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),177.3,-451.8
+dart_hist 2022~2026,01267170,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),168.8,-2.1
+dart_hist 2022~2026,01267170,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-31.8,-124.5
+dart_hist 2022~2026,01267170,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-47.5,242.8
+dart_hist 2022~2026,01267170,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-29.5,-9.6
+dart_hist 2022~2026,01267170,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),39.7,155.7
+dart_hist 2022~2026,01267170,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-83.7,-188.9
+dart_hist 2022~2026,01267170,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-158.2,323.5
+dart_hist 2022~2026,00599151,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-7.6,63.3
+dart_hist 2022~2026,00599151,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-3.1,-60.5
+dart_hist 2022~2026,00599151,2023,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.1,3.1
+dart_hist 2022~2026,00599151,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-7.6,11.1
+dart_hist 2022~2026,00599151,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.0,-24.7
+dart_hist 2022~2026,00599151,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),5.7,0.3
+dart_hist 2022~2026,00599151,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.6,0.1
+dart_hist 2022~2026,00599151,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),13.5,-13.4
+dart_hist 2022~2026,00599151,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.1,-2.7
+dart_hist 2022~2026,00599151,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),-0.0,-14.4
+dart_hist 2022~2026,00599151,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.3,15.7
+dart_hist 2022~2026,00961570,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),36.2,-41.0
+dart_hist 2022~2026,00961570,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,18.1
+dart_hist 2022~2026,00961570,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.4,-11.2
+dart_hist 2022~2026,00961570,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-17.5,-9.9
+dart_hist 2022~2026,00961570,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),9.8,8.7
+dart_hist 2022~2026,00961570,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),18.8,-13.3
+dart_hist 2022~2026,00961570,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),7.2,-78.8
+dart_hist 2022~2026,01181515,2025,Y,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,-737.7,44.2
+dart_hist 2022~2026,01181515,2026,Q1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.2,60.0
+dart_hist 2022~2026,01181515,2026,H1,CFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.9,85.8
+dart_hist 2022~2026,01110474,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),41.4,-45.3
+dart_hist 2022~2026,01110474,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),9.1,-9.0
+dart_hist 2022~2026,01110474,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),0.5,-9.4
+dart_hist 2022~2026,01110474,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),-1.4,-14.8
+dart_hist 2022~2026,01110474,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업이익(손실),-29.6,-9.9
+dart_hist 2022~2026,01319899,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),493.2,-1384.3
+dart_hist 2022~2026,01319899,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),376.4,-1235.0
+dart_hist 2022~2026,01319899,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),13.2,-151.3
+dart_hist 2022~2026,01319899,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),22.3,-374.0
+dart_hist 2022~2026,01319899,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),37.9,-193.7
+dart_hist 2022~2026,01319899,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-33.1,-445.4
+dart_hist 2022~2026,01319899,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-7.0,-157.4
+dart_hist 2022~2026,01267967,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.5,-39.2
+dart_hist 2022~2026,01267967,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-27.5,-53.2
+dart_hist 2022~2026,01275489,2024,Y,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,-71.4
+dart_hist 2022~2026,01275489,2025,Y,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,-82.4
+dart_hist 2022~2026,01275489,2024,Q3,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,-17.3
+dart_hist 2022~2026,01275489,2025,Q1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,-16.5
+dart_hist 2022~2026,01275489,2025,H1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,-20.8
+dart_hist 2022~2026,01275489,2025,Q3,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,-20.0
+dart_hist 2022~2026,01275489,2026,Q1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.1,-24.4
+dart_hist 2022~2026,01275489,2026,H1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,-26.4
+dart_hist 2022~2026,00914341,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-146.7,-18.5
+dart_hist 2022~2026,00914341,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-30.9,-12.1
+dart_hist 2022~2026,00914341,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-25.8,-17.2
+dart_hist 2022~2026,00914341,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),37.1,-27.7
+dart_hist 2022~2026,01350869,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,184.2,34990.3
+dart_hist 2022~2026,01350869,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-323.4,42551.9
+dart_hist 2022~2026,01350869,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,4153.6,36748.1
+dart_hist 2022~2026,01350869,2023,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,285.3,12182.5
+dart_hist 2022~2026,01350869,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-67.3,11506.9
+dart_hist 2022~2026,01350869,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-64.2,12533.2
+dart_hist 2022~2026,01350869,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,236.9,11770.2
+dart_hist 2022~2026,01350869,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,-46.7,8692.6
+dart_hist 2022~2026,01350869,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,780.3,11084.5
+dart_hist 2022~2026,01350869,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,5410.2,9880.3
+dart_hist 2022~2026,01350869,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,400.4,8081.6
+dart_hist 2022~2026,01350869,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익,25.2,13156.7
+dart_hist 2022~2026,01365825,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),40.1,884.9
+dart_hist 2022~2026,01365825,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-20.6,205.6
+dart_hist 2022~2026,01365825,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),35.2,234.0
+dart_hist 2022~2026,01365825,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),40.6,471.8
+dart_hist 2022~2026,01365825,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),46.2,502.6
+dart_hist 2022~2026,01226234,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-107.3,-101.4
+dart_hist 2022~2026,01226234,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-20.1,-84.5
+dart_hist 2022~2026,01226234,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-327.6,-92.7
+dart_hist 2022~2026,01226234,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.2,-34.6
+dart_hist 2022~2026,01226234,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.4,-1.9
+dart_hist 2022~2026,01226234,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,3.8,-22.6
+dart_hist 2022~2026,01226234,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-8.4,-15.0
+dart_hist 2022~2026,01226234,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.6,-25.3
+dart_hist 2022~2026,01226234,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-4.4,-38.8
+dart_hist 2022~2026,01226234,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손실,-40.4,-37.9
+dart_hist 2022~2026,01419135,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,4.9,6.3
+dart_hist 2022~2026,01419135,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.5,0.0
+dart_hist 2022~2026,01419135,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.6,1.3
+dart_hist 2022~2026,01419135,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,1.1,4.4
+dart_hist 2022~2026,01419135,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.9,0.2
+dart_hist 2022~2026,01419135,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.1,-0.3
+dart_hist 2022~2026,01419135,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.1,-0.5
+dart_hist 2022~2026,01419135,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.7,-0.3
+dart_hist 2022~2026,01419135,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.0,-1.8
+dart_hist 2022~2026,01419135,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.9,-5.4
+dart_hist 2022~2026,01562589,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),92.7,731.8
+dart_hist 2022~2026,01562589,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),99.0,1560.2
+dart_hist 2022~2026,01562589,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,90.1,1334.0
+dart_hist 2022~2026,01562589,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),26.3,486.2
+dart_hist 2022~2026,01562589,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,25.1,586.6
+dart_hist 2022~2026,01562589,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,24.6,548.3
+dart_hist 2022~2026,01562589,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,22.0,713.8
+dart_hist 2022~2026,01562589,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,21.8,424.6
+dart_hist 2022~2026,01562589,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),20.4,373.1
+dart_hist 2022~2026,01562589,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-18.2,416.0
+dart_hist 2022~2026,01562589,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-19.3,603.4
+dart_hist 2022~2026,01494154,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,IV. 영업이익(손실),-0.1,-122.6
+dart_hist 2022~2026,01494154,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-57.0,-116.7
+dart_hist 2022~2026,01494154,2024,Q1,CFS,dart_NonOperatingProfitLoss,VI. 영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),0.4,-28.5
+dart_hist 2022~2026,01494154,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),-1.7,-37.5
+dart_hist 2022~2026,01494154,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,V. 영업이익(손실),0.8,-20.8
+dart_hist 2022~2026,01494154,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-23.8
+dart_hist 2022~2026,01494154,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-4.2,-40.0
+dart_hist 2022~2026,01494154,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.2,-23.3
+dart_hist 2022~2026,01494154,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.2,-20.5
+dart_hist 2022~2026,01494154,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-31.5,-45.9
+dart_hist 2022~2026,01364747,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),19.5,35.2
+dart_hist 2022~2026,01364747,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-32.0,-167.2
+dart_hist 2022~2026,01364747,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),8.6,0.7
+dart_hist 2022~2026,01364747,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-1.6,22.4
+dart_hist 2022~2026,01364747,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.7,-64.3
+dart_hist 2022~2026,01364747,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-31.4,-47.3
+dart_hist 2022~2026,01364747,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-3.2,-72.8
+dart_hist 2022~2026,01364747,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),9.5,-39.1
+dart_hist 2022~2026,01364747,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),17.6,3.3
+dart_hist 2022~2026,01622720,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-269.6,-724.5
+dart_hist 2022~2026,01622720,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-54.2,84.9
+dart_hist 2022~2026,01622720,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-73.8,99.6
+dart_hist 2022~2026,00309460,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.0,106.1
+dart_hist 2022~2026,00309460,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),9.1,64.9
+dart_hist 2022~2026,00309460,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),6.8,72.6
+dart_hist 2022~2026,00309460,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.5,22.0
+dart_hist 2022~2026,00309460,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.6,-3.0
+dart_hist 2022~2026,00309460,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.6,31.1
+dart_hist 2022~2026,00309460,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.9,3.6
+dart_hist 2022~2026,00309460,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.6,39.3
+dart_hist 2022~2026,00309460,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.6,16.4
+dart_hist 2022~2026,00309460,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.7,8.8
+dart_hist 2022~2026,00309460,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),3.1,28.4
+dart_hist 2022~2026,01686755,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-186.0,19.3
+dart_hist 2022~2026,01686755,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-147.4,73.3
+dart_hist 2022~2026,01218299,2023,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),15.5,182.3
+dart_hist 2022~2026,01218299,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),27.6,2.0
+dart_hist 2022~2026,01218299,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),11.8,9.5
+dart_hist 2022~2026,01218299,2024,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),10.0,3.0
+dart_hist 2022~2026,01218299,2024,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),6.8,20.8
+dart_hist 2022~2026,01218299,2024,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.6,-14.1
+dart_hist 2022~2026,01218299,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.6,-22.7
+dart_hist 2022~2026,01218299,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.0,1.6
+dart_hist 2022~2026,01218299,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),3.5,21.3
+dart_hist 2022~2026,01218299,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),2.8,-37.1
+dart_hist 2022~2026,01218299,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),1.9,61.6
+dart_hist 2022~2026,01722437,2024,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,-181.2,31.3
+dart_hist 2022~2026,01722437,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),12.1,94.1
+dart_hist 2022~2026,01722437,2025,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-69.1,18.3
+dart_hist 2022~2026,01722437,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-72.8,-49.1
+dart_hist 2022~2026,01722437,2025,Q3,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-64.7,33.9
+dart_hist 2022~2026,01722437,2026,Q1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-118.6,123.5
+dart_hist 2022~2026,01722437,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-76.1,151.4
+dart_hist 2022~2026,01497124,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-26.1,-24.3
+dart_hist 2022~2026,01497124,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,22.0
+dart_hist 2022~2026,01497124,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,23.4
+dart_hist 2022~2026,01497124,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,6.6
+dart_hist 2022~2026,01497124,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,2.4
+dart_hist 2022~2026,01497124,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.1,3.6
+dart_hist 2022~2026,01497124,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,3.1
+dart_hist 2022~2026,01497124,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,4.5
+dart_hist 2022~2026,01497124,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,17.2
+dart_hist 2022~2026,01497124,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,3.9
+dart_hist 2022~2026,01497124,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),0.0,10.8
+dart_hist 2022~2026,01781847,2023,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.5,-0.3
+dart_hist 2022~2026,01781847,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.1,-0.4
+dart_hist 2022~2026,01781847,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.6,-0.9
+dart_hist 2022~2026,01781847,2024,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.5,-0.3
+dart_hist 2022~2026,01781847,2024,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,-0.0
+dart_hist 2022~2026,01781847,2024,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,-0.1
+dart_hist 2022~2026,01781847,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.4,-0.2
+dart_hist 2022~2026,01781847,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.4,-0.0
+dart_hist 2022~2026,01781847,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.4,-0.6
+dart_hist 2022~2026,01781847,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.3,-0.2
+dart_hist 2022~2026,01781847,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.3,-0.1
+dart_hist 2022~2026,01284876,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.1,37.8
+dart_hist 2022~2026,01284876,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,9.2,0.3
+dart_hist 2022~2026,01284876,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업손익,-18.7,-4.2
+dart_hist 2022~2026,01284876,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업손익,6.9,1.9
+dart_hist 2022~2026,01284876,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외이익(손실),dart_OperatingIncomeLoss,영업손익,35.3,10.5
+dart_hist 2022~2026,01207901,2024,Y,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,7.0,50.7
+dart_hist 2022~2026,01207901,2025,Y,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,3.1,46.7
+dart_hist 2022~2026,01207901,2025,Q1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.3,9.0
+dart_hist 2022~2026,01207901,2025,H1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.8,8.3
+dart_hist 2022~2026,01207901,2025,Q3,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,1.3,9.3
+dart_hist 2022~2026,01207901,2026,Q1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,1.6,10.9
+dart_hist 2022~2026,01207901,2026,H1,OFS,dart_NonOperatingProfitLoss,기타영업외손익,dart_OperatingIncomeLoss,영업이익,0.4,4.9
+dart_hist 2022~2026,01714997,2025,Y,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-92.0,19.7
+dart_hist 2022~2026,01714997,2025,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-10.2,5.6
+dart_hist 2022~2026,01714997,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익(손실),-0.0,11.5
+dart_hist 2022~2026,01461730,2026,H1,CFS,dart_NonOperatingProfitLoss,영업외손익,dart_OperatingIncomeLoss,영업이익,0.9,25.6
+dart_hist 2022~2026,01866528,2024,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.2,-0.4
+dart_hist 2022~2026,01866528,2025,Y,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),2.6,-0.5
+dart_hist 2022~2026,01866528,2025,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.7,-0.2
+dart_hist 2022~2026,01866528,2025,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.7,-0.1
+dart_hist 2022~2026,01866528,2025,Q3,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),1.5,-0.1
+dart_hist 2022~2026,01866528,2026,Q1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.5,-0.2
+dart_hist 2022~2026,01866528,2026,H1,OFS,dart_NonOperatingProfitLoss,영업외손익,ifrs-full_ProfitLossFromOperatingActivities,영업이익(손실),0.6,-0.1

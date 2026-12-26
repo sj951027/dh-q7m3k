@@ -1,0 +1,19 @@
+﻿출처,방법,계정id,응답
+dart_hist 2015~2022,id,dart_OperatingIncomeLoss,56043
+dart_hist 2015~2022,이름,-표준계정코드 미사용-,300
+dart_hist 2015~2022,-,(찾지 못함),68
+dart_hist 2015~2022,이름,ifrs_GrossProfit,8
+dart_hist 2015~2022,이름,(id 없음),5
+dart_hist 2015~2022,이름,ifrs-full_GrossProfit,2
+dart_hist 2022~2026,id,dart_OperatingIncomeLoss,35129
+dart_hist 2022~2026,id,dart_NonOperatingProfitLoss,1282
+dart_hist 2022~2026,id,ifrs-full_ProfitLossFromOperatingActivities,383
+dart_hist 2022~2026,이름,-표준계정코드 미사용-,32
+dart_hist 2022~2026,-,(찾지 못함),5
+dart_hist 2022~2026,이름,ifrs-full_OtherOperatingIncomeExpense,2
+dart_hist 2022~2026,이름,ifrs-full_Revenue,1
+캐시(배치),id,dart_OperatingIncomeLoss,2200
+캐시(배치),id,dart_NonOperatingProfitLoss,160
+캐시(배치),이름,(id 없음),16
+캐시(배치),id,ifrs-full_ProfitLossFromOperatingActivities,4
+캐시(배치),이름,-표준계정코드 미사용-,1

@@ -1,0 +1,208 @@
+diff --git a/price_jump.py b/price_jump.py
+new file mode 100644
+index 0000000..c8028cc
+--- /dev/null
++++ b/price_jump.py
+@@ -0,0 +1,74 @@
++# -*- coding: utf-8 -*-
++"""price_jump.py — 하루 등락 상한(32%)에 걸린 날 가운데 '공식 종가로는 가격제한폭 안인 날'을 되살리는 자 (이슈 #15 ②)
++
++왜: 2026-09-14 부터 시세 DB 종가는 애프터마켓 값이라 정규장 상한가(+30%) 종목의 DB 하루 변화가 32% 를 넘을 수 있다
++    (사는 쪽 날의 DB 종가가 공식 종가보다 낮았던 만큼 커진다). 판정식은 그 종목을 표본에서 뺀다 — 급등·급락한 종목만 골라 빠진다.
++무엇: 지금 규칙(|DB 하루 변화| > 32% 이면 뺀다)은 그대로 두고, 아래를 **모두** 만족하는 날만 상한 위반으로 치지 않는다.
++  ① 전날·그날 모두 공식 종가가 확정돼 있다(`daily_flows` 의 지난 날짜 행 — 받은 날 > 그 날짜)
++  ② 공식 종가의 하루 변화가 ±30.5% 안이다(가격제한폭 30% + 호가 반올림 여유 0.5%p)
++  ③ DB ÷ 공식 비율의 수준이 앞뒤로 이어진다(앞 5거래일 중앙값과 뒤 5거래일 중앙값의 차이 5% 안) — 병합·분할이면 이 수준이 바뀐다
++  ④ 그 이틀의 비율이 제 수준에서 12% 안이다 — 애프터마켓에서 크게 튄 값이면 DB 수익 자체를 믿을 수 없어 되살리지 않는다
++상한가·하한가만 고르는 규칙이 아니다 — 공식 변화가 30% 에 못 미쳐도 위를 만족하면 되살린다(9/14~12/23 되살린 27칸 가운데 4칸은 공식 변화 29% 미만).
++새로 빼는 일은 없다. 하나라도 모르면(공식 종가 없음·당일 행·앞뒤 자료 부족) 지금처럼 뺀다.
++
++쓰는 법(판정 도구): `close.pct_change(fill_method=None).abs()` 자리에
++    chg = price_jump.daily_change(close)                                          # 기본 = 지금 규칙과 같은 값
++    chg = price_jump.daily_change(close, price_jump.load_official(OHLCV_DB, close))   # 되살리기 켬
++leaderboard.py 는 돈 잣대 구현 동결 파일(PREREGISTER_ops_adoption.md §1·§8)이라 고치지 않는다 — 새 판정 도구가 이 파일을 불러 쓴다.
++남은 두 판정(ls_t1 h60 · lv_e 2차 창)은 지금 규칙 그대로(D90·D92). 어느 판정부터 켤지는 사전등록에 값 보기 전에 적는다.
++"""
++import sqlite3
++
++import numpy as np
++import pandas as pd
++
++CAP = 0.32          # 지금 상한 — leaderboard.JUMP_CAP 과 같은 값(시험이 확인한다)
++OFFICIAL_LIMIT = 0.305   # 가격제한폭 30% + 호가 반올림 여유. 실측(9/14~12/23) 되살린 날의 최대는 30.0%
++LEVEL_TOL = 0.05    # universe_ohlcv.ADJ_TOL(수정주가 재조정으로 보는 문턱)과 같은 값 — 실측: 되살린 날 최대 3.5% · 진짜 단절 13칸은 32% 이상
++SPIKE_TOL = 0.12    # D74 의 비율 문턱(두 종가가 크게 갈렸다고 보는 값)과 같은 값 — 실측: 되살린 날 최대 6.6%
++SPAN, MIN_OBS = 5, 2     # 앞뒤로 보는 거래일 · 그 안에 있어야 할 확정 비율 수(D77 덧붙임 2 와 같은 5일·2일)
++
++
++def load_official(ohlcv_db, close):
++    """close(날짜×종목)와 같은 모양의 **확정된** 공식 종가. 받은 날이 그 날짜보다 뒤가 아닌 행(당일 행)·0 이하는 빈 칸."""
++    con = sqlite3.connect(f"file:{ohlcv_db}?mode=ro", uri=True)
++    try:
++        f = pd.read_sql("SELECT date, ticker, close, fetched_at FROM daily_flows WHERE date BETWEEN ? AND ? AND close > 0",
++                        con, params=[str(close.index[0]), str(close.index[-1])])
++    finally:
++        con.close()
++    got = f["fetched_at"].astype(str).str.replace(r"\D", "", regex=True).str[:8]
++    f = f[got > f["date"].astype(str)]
++    return f.pivot(index="date", columns="ticker", values="close").reindex(index=close.index, columns=close.columns).astype(float)
++
++
++def _level(q):
++    q = q[np.isfinite(q)]
++    return float(np.median(q)) if len(q) >= MIN_OBS else np.nan
++
++
++def is_within_limit_day(db, off, i):
++    """한 종목의 DB 종가·공식 종가(날짜 순 배열)에서 i 번째 날이 '공식 종가로는 가격제한폭 안이고 DB 와 이어지는 날'인가(위 ①~④). 모르면 False."""
++    if i < 1 or not np.all(np.isfinite([db[i - 1], db[i], off[i - 1], off[i]])) or min(db[i - 1], db[i], off[i - 1], off[i]) <= 0:
++        return False
++    if abs(off[i] / off[i - 1] - 1) > OFFICIAL_LIMIT:
++        return False
++    with np.errstate(divide="ignore", invalid="ignore"):
++        before = _level(db[max(0, i - SPAN):i] / off[max(0, i - SPAN):i]); after = _level(db[i:i + SPAN] / off[i:i + SPAN])
++    if not (np.isfinite(before) and np.isfinite(after)) or abs(after / before - 1) > LEVEL_TOL:
++        return False
++    return abs(db[i - 1] / off[i - 1] / before - 1) <= SPIKE_TOL and abs(db[i] / off[i] / after - 1) <= SPIKE_TOL
++
++
++def daily_change(close, official=None, cap=CAP):
++    """날짜×종목 |하루 변화|. official 을 안 주면 지금 판정식과 같은 값 그대로.
++    주면 cap 을 넘은 날 가운데 공식 종가로는 가격제한폭 안인 날만 **공식 종가의 |하루 변화|**(30.5% 이하)로 바꾼다 — 나머지 칸은 손대지 않는다."""
++    chg = close.pct_change(fill_method=None).abs()
++    if official is None:
++        return chg
++    off = official.reindex(index=close.index, columns=close.columns).to_numpy(float)
++    db, out = close.to_numpy(float), chg.to_numpy(float).copy()
++    for i, j in zip(*np.where(out > cap)):
++        if is_within_limit_day(db[:, j], off[:, j], i):
++            out[i, j] = min(out[i, j], abs(off[i, j] / off[i - 1, j] - 1))
++    return pd.DataFrame(out, index=chg.index, columns=chg.columns)
+diff --git a/tests/test_price_jump_rule.py b/tests/test_price_jump_rule.py
+new file mode 100644
+index 0000000..e080d15
+--- /dev/null
++++ b/tests/test_price_jump_rule.py
+@@ -0,0 +1,122 @@
++# -*- coding: utf-8 -*-
++"""price_jump.py — 32% 상한에 걸린 날 가운데 '공식 종가로는 가격제한폭 안인 날'만 되살리는지(이슈 #15 ②). 꾸민 시세·임시 DB 만, 네트워크·운영 DB 미접촉.
++
++계약:
++  A. 공식 종가를 안 주면 지금 식(close.pct_change().abs())과 글자 그대로 같다(0-diff).
++  B. 공식 종가로는 가격제한폭 안인 날(공식 ±30.5% 안 · 비율 수준이 이어짐 — 상한가·하한가가 아니어도)은 되살린다 — 판정식의 표본에 다시 든다.
++  C. 진짜 병합·분할 단절 · 공식도 크게 뛴 날 · 애프터마켓에서 크게 튄 값 · 공식 종가 없음 · 당일 행(확정 전)은 지금처럼 뺀다.
++  D. 새로 빼는 일이 없다. 상한 안쪽 칸의 값은 바뀌지 않는다(32% 아래 단절 = 이슈 #10 의 자리는 그대로).
++  E. 공식 종가는 확정된 행만 읽는다.  F. 문턱 네 개와 앞뒤 구간은 사전등록에 적힐 숫자다 — 바로 안은 되살리고 바로 밖은 뺀다.
++실행: python tests/test_price_jump_rule.py   (다른 폴더의 코드를 시험하려면 환경변수 DQ_ROOT)
++"""
++import os
++import sqlite3
++import sys
++import tempfile
++from pathlib import Path
++
++REPO = Path(os.environ.get("DQ_ROOT") or Path(__file__).resolve().parent.parent)
++sys.path.insert(0, str(REPO)); os.chdir(REPO)
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++
++import numpy as np          # noqa: E402
++import pandas as pd         # noqa: E402
++import leaderboard as L     # noqa: E402
++try:
++    import price_jump as PJ  # noqa: E402
++except ImportError:
++    print("  FAIL  price_jump.py 가 없다(고치기 전 코드)"); sys.exit(1)
++
++P = F = 0
++
++
++def check(name, cond, info=""):
++    global P, F
++    if cond:
++        P += 1; print(f"  ok    {name}")
++    else:
++        F += 1; print(f"  FAIL  {name}  {str(info)[:300]}")
++
++
++DAYS = [d.strftime("%Y%m%d") for d in pd.bdate_range("2026-10-01", periods=16)]
++K = 8                                       # 사건이 난 날
++
++
++def series(off_ret=0.0, pre_gap=0.0, day_gap=0.0, base=10000.0):
++    """공식 종가(K 날 off_ret 만큼 변함) · DB 종가(전날 pre_gap · 그날 day_gap 만큼 공식과 다름)."""
++    o = np.full(16, base); o[K:] = base * (1 + off_ret); d = o.copy()
++    d[K - 1] *= 1 + pre_gap; d[K] *= 1 + day_gap
++    return d, o
++
++
++T = {"상한가": series(0.2999, -0.03), "하한가": series(-0.30, 0.05), "평범": series(0.05, 0.01), "정리매매": series(-0.55), "공식31.5%": series(0.315, -0.03),
++     "튄날": series(-0.05, -0.03, 0.40), "되튐": series(0.0, -0.34)}
++d, o = series(0.02); d[:K] /= 5; T["병합단절"] = (d, o)                       # 5:1 병합이 DB 앞쪽에 반영되지 않음
++d, o = series(0.28); d[:K] *= 0.93; T["작은단절+급등"] = (d, o)               # 급등 28% + 수준 이동 7.5%
++d, o = series(0.2999, -0.03); o = o.copy(); o[K - 1] = np.nan; T["전날공식없음"] = (d, o)
++d, o = series(0.2999, -0.03); o = np.full(16, np.nan); T["공식전혀없음"] = (d, o)
++d, o = series(0.2999, -0.03); d = d / 5; T["나중분할"] = (d, o)               # 뒤에 분할돼 DB 만 통째로 1/5 — 비율 수준은 앞뒤가 같다
++# 문턱 바로 안·밖(F)
++T["전날튐11%"], T["전날튐13%"], T["그날튐11%"], T["그날튐13%"] = series(0.20, -0.11), series(0.17, -0.13), series(0.20, 0.0, 0.11), series(0.17, 0.0, 0.13)
++for g in (4, 6):
++    d, o = series(0.28); d[:K] /= 1 + g / 100; T[f"수준{g}%"] = (d, o)
++for nm, keep in (("앞확정하루", [K - 1, *range(K, 16)]), ("앞확정이틀", [K - 2, K - 1, *range(K, 16)]), ("앞하루+엿새전", [K - 6, K - 1, *range(K, 16)]),
++                 ("뒤확정하루", [*range(K), K]), ("뒤확정이틀", [*range(K), K, K + 1]), ("뒤하루+엿새뒤", [*range(K), K, K + 5])):
++    d, o = series(0.2999, -0.03); m = np.full(16, np.nan); m[keep] = o[keep]; T[nm] = (d, m)
++d, o = series(0.0); d[:K] *= 0.8; T["10번이슈"] = (d, o)   # 25% 단절(상한 아래)
++close = pd.DataFrame({k: v[0] for k, v in T.items()}, index=DAYS); off = pd.DataFrame({k: v[1] for k, v in T.items()}, index=DAYS)
++now = close.pct_change(fill_method=None).abs()
++new = PJ.daily_change(close, off)
++over, left = now > L.JUMP_CAP, new > L.JUMP_CAP
++revived = set(close.columns[(over & ~left).any()])
++
++print("[A] 기본값")
++check("공식 종가를 안 주면 지금 식과 같은 표", PJ.daily_change(close).equals(now))
++check("상한 숫자는 leaderboard.JUMP_CAP 과 같다", PJ.CAP == L.JUMP_CAP == 0.32)
++check("넘겨받은 시세 표를 고치지 않는다", close.equals(pd.DataFrame({k: v[0] for k, v in T.items()}, index=DAYS)))
++print("[B] 되살리는 날")
++check("(전제) 지금 규칙은 상한가·하한가 날을 뺀다", over.loc[DAYS[K], ["상한가", "하한가", "나중분할"]].all(), now.loc[DAYS[K]].to_dict())
++check("정상 상한가 · 하한가 · 뒤에 분할된 종목의 상한가를 되살린다", {"상한가", "하한가", "나중분할"} <= revived, revived)
++
++
++def fwd(pct, e, h):          # leaderboard.model_ic · 판정 도구의 fwd_ret 과 같은 식
++    f = close.iloc[e + h] / close.iloc[e] - 1
++    return f.where(pct.iloc[e + 1:e + h + 1].max() <= L.JUMP_CAP)
++
++
++a, b = fwd(now, 5, 6), fwd(new, 5, 6)
++check("판정식 표본: 지금은 빠지고(빈 값), 켜면 든다", np.isnan(a["상한가"]) and np.isfinite(b["상한가"]))
++print("[C] 지금처럼 빼는 날")
++for k in ("병합단절", "작은단절+급등", "정리매매", "공식31.5%", "튄날", "되튐", "전날공식없음", "공식전혀없음"):
++    check(f"{k} → 그대로 뺀다", over[k].any() and k not in revived and np.isnan(b[k]), new[k].max())
++print("[D] 새로 빼지 않음")
++check("새로 상한을 넘은 칸 0", not (left & ~over).any().any())
++check("상한 안쪽 칸의 값은 그대로(32% 아래 단절도 지금처럼 통과)", ((new == now) | now.isna() | over).all().all() and np.isfinite(b["10번이슈"]) == np.isfinite(a["10번이슈"]))
++rng = np.random.default_rng(1); R = pd.DataFrame(10000 * np.exp(np.cumsum(rng.normal(0, .15, (300, 40)), 0))); G = R * np.exp(rng.normal(0, .05, R.shape))
++G = G.mask(rng.random(R.shape) < .1); x, y = R.pct_change(fill_method=None).abs() > .32, PJ.daily_change(R, G) > .32
++check("마구잡이 시세 12,000칸에서도 새로 빼는 칸 0 · 되살린 칸은 있음", not (y & ~x).any().any() and (x & ~y).any().any(), int((x & ~y).sum().sum()))
++
++print("[F] 문턱과 구간")
++check("숫자 다섯 개: 공식 30.5% · 수준 5% · 튐 12% · 앞뒤 5일 · 최소 2일", (PJ.OFFICIAL_LIMIT, PJ.LEVEL_TOL, PJ.SPIKE_TOL, PJ.SPAN, PJ.MIN_OBS) == (0.305, 0.05, 0.12, 5, 2))
++for yes, no in (("전날튐11%", "전날튐13%"), ("그날튐11%", "그날튐13%"), ("수준4%", "수준6%"), ("앞확정이틀", "앞확정하루"), ("앞확정이틀", "앞하루+엿새전"), ("뒤확정이틀", "뒤확정하루"), ("뒤확정이틀", "뒤하루+엿새뒤")):
++    check(f"{yes} → 되살림 · {no} → 뺌", over.loc[DAYS[K], [yes, no]].all() and yes in revived and no not in revived, (new.loc[DAYS[K], [yes, no]].to_dict()))
++check("공식 종가 표의 날짜·종목 순서가 달라도, 남는 종목이 있어도 같은 결과", PJ.daily_change(close, off.assign(딴종목=1.0).iloc[::-1, ::-1]).equals(new))
++
++print("[E] 공식 종가 읽기 — 확정된 행만")
++db = os.path.join(tempfile.mkdtemp(), "o.db"); con = sqlite3.connect(db)
++con.execute("CREATE TABLE daily_flows (ticker TEXT, date TEXT, close REAL, fetched_at TEXT)")
++for i, dd in enumerate(DAYS):
++    nxt = DAYS[i + 1] if i + 1 < len(DAYS) else dd
++    con.execute("INSERT INTO daily_flows VALUES (?,?,?,?)", ("상한가", dd, off["상한가"].iloc[i], f"{nxt}_2030"))             # 다음 날 다시 받음
++    con.execute("INSERT INTO daily_flows VALUES (?,?,?,?)", ("하한가", dd, off["하한가"].iloc[i], f"{dd}_2030" if i == K else f"{nxt}_2030"))   # K 날 행만 당일 값 그대로
++    con.execute("INSERT INTO daily_flows VALUES (?,?,?,?)", ("평범", dd, 0, f"{nxt}_2030"))
++con.commit(); con.close()
++g = PJ.load_official(db, close)
++check("모양이 시세 표와 같다 · 마지막 날(당일 받은 행)은 빈 칸", g.shape == close.shape and np.isnan(g["상한가"].iloc[-1]) and np.isfinite(g["상한가"].iloc[-2]))
++check("0 원은 빈 칸", g["평범"].isna().all())
++z = PJ.daily_change(close, g) > L.JUMP_CAP
++check("그날 공식 값이 확정 전이면 안 되살리고, 확정된 종목만 되살린다", not z["상한가"].any() and z["하한가"].any())
++
++print(f"\n{'❌ 실패 ' + str(F) if F else '✅ test_price_jump_rule 통과'} ({P}/{P + F}항목)")
++sys.exit(1 if F else 0)

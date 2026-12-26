@@ -1,0 +1,51 @@
+응답 수: {'캐시(배치)': 2381, 'dart_hist 2022~2026': 36834, 'dart_hist 2015~2022': 56426}
+
+지금 코드(HEAD)가 집는 줄:
+                 출처 방법                                        계정id    응답
+dart_hist 2015~2022 id                    dart_OperatingIncomeLoss 56043
+dart_hist 2015~2022 이름                                -표준계정코드 미사용-   300
+dart_hist 2015~2022  -                                     (찾지 못함)    68
+dart_hist 2015~2022 이름                            ifrs_GrossProfit     8
+dart_hist 2015~2022 이름                                     (id 없음)     5
+dart_hist 2015~2022 이름                       ifrs-full_GrossProfit     2
+dart_hist 2022~2026 id                    dart_OperatingIncomeLoss 35129
+dart_hist 2022~2026 id                 dart_NonOperatingProfitLoss  1282
+dart_hist 2022~2026 id ifrs-full_ProfitLossFromOperatingActivities   383
+dart_hist 2022~2026 이름                                -표준계정코드 미사용-    32
+dart_hist 2022~2026  -                                     (찾지 못함)     5
+dart_hist 2022~2026 이름       ifrs-full_OtherOperatingIncomeExpense     2
+dart_hist 2022~2026 이름                           ifrs-full_Revenue     1
+             캐시(배치) id                    dart_OperatingIncomeLoss  2200
+             캐시(배치) id                 dart_NonOperatingProfitLoss   160
+             캐시(배치) 이름                                     (id 없음)    16
+             캐시(배치) id ifrs-full_ProfitLossFromOperatingActivities     4
+             캐시(배치) 이름                                -표준계정코드 미사용-     1
+
+정확 일치로 바꾸면 달라지는 응답 1442 · 옛 id 별 {'dart_NonOperatingProfitLoss': 1442} · 새 id 별 {'dart_OperatingIncomeLoss': 1036, 'ifrs-full_ProfitLossFromOperatingActivities': 405, '-표준계정코드 미사용-': 1}
+  새 이름: {'영업이익(손실)': 725, '영업이익': 586, '영업손익': 43, '영업손실': 14, '영업활동으로부터의 이익(손실)': 13, 'V. 영업이익(손실)': 13, 'III. 영업이익': 13, 'Ⅰ. 영업이익': 12, 'Ⅴ.영업이익(손실)': 7, 'III. 영업이익(손실)': 7, 'Ⅴ.영업손실': 3, 'Ⅴ.영업이익': 3, '영업이익 (손실)': 1, 'V. 영업이익': 1, 'IV. 영업이익(손실)': 1}
+  새로 못 찾음: 0 · 회사 205
+  부호가 반대: 689 / 1442
+  연도별: {('캐시(배치)', 2026): 101, ('캐시(배치)', 2025): 59, ('dart_hist 2022~2026', 2023): 82, ('dart_hist 2022~2026', 2024): 315, ('dart_hist 2022~2026', 2025): 533, ('dart_hist 2022~2026', 2026): 352}
+두 안(정확 일치 / NonOperating 만 제외)이 다른 응답: 0
+DQ_ROOT 의 코드: {'캐시(배치) · 옛 규칙과 같음 · False': 160, '캐시(배치) · 정확 일치와 같음 · True': 2381, '캐시(배치) · 옛 규칙과 같음 · True': 2221, 'dart_hist 2022~2026 · 옛 규칙과 같음 · True': 35552, 'dart_hist 2022~2026 · 정확 일치와 같음 · True': 36834, 'dart_hist 2022~2026 · 옛 규칙과 같음 · False': 1282, 'dart_hist 2015~2022 · 옛 규칙과 같음 · True': 56426, 'dart_hist 2015~2022 · 정확 일치와 같음 · True': 56426}
+id 를 지우고 이름만으로 골라도 같은 줄: {('캐시(배치)', True): 2362, ('캐시(배치)', False): 2, ('dart_hist 2022~2026', True): 36740, ('dart_hist 2022~2026', False): 53, ('dart_hist 2015~2022', True): 56037, ('dart_hist 2015~2022', False): 6}
+  다른 줄(id 로 집은 이름 → 이름만으로 집은 이름): [(('dart_hist 2022~2026', '영업활동으로부터의 이익(손실)', None), 14), (('dart_hist 2022~2026', 'III. 영업이익', '2. 비지배지분에 귀속될 계속영업손익'), 12), (('dart_hist 2022~2026', '영업순손익', None), 9), (('dart_hist 2022~2026', '영  업  이  익', None), 7), (('dart_hist 2015~2022', '영업수익', '영업이익'), 5), (('dart_hist 2022~2026', '영업수익', '영업이익'), 4), (('dart_hist 2022~2026', 'III. 영업이익(손실)', '계속영업이익(손실)'), 3), (('캐시(배치)', '영업활동으로부터의 이익(손실)', None), 2), (('dart_hist 2022~2026', '영엽손실', None), 1), (('dart_hist 2022~2026', 'III. 영업이익(손실)', 'VII. 계속영업이익(손실)'), 1), (('dart_hist 2022~2026', 'III. 영업이익', '계속영업이익(손실)'), 1), (('dart_hist 2022~2026', '영업총손실', '계속영업손실'), 1)]
+이름에 '계속영업·중단영업'이 든 줄을 집은 응답: {('옛', 'id 로', 'dart_hist 2015~2022', '00428321', 2020, 'Y', 'CFS', 'dart_OperatingIncomeLoss', '계속영업이익'): 1, ('새', 'id 로', 'dart_hist 2015~2022', '00428321', 2020, 'Y', 'CFS', 'dart_OperatingIncomeLoss', '계속영업이익'): 1}
+영업이익 id 줄이 둘 이상인 응답: 0
+
+영업현금흐름이 집는 id:
+   ('dart_hist 2022~2026', 'ifrs-full_CashFlowsFromUsedInOperatingActivities') 36626
+   ('dart_hist 2015~2022', 'ifrs-full_CashFlowsFromUsedInOperatingActivities') 27988
+   ('dart_hist 2015~2022', 'ifrs_CashFlowsFromUsedInOperatingActivities') 27633
+   ('캐시(배치)', 'ifrs-full_CashFlowsFromUsedInOperatingActivities') 2356
+   ('dart_hist 2015~2022', '-표준계정코드 미사용-') 632
+   ('dart_hist 2022~2026', '-표준계정코드 미사용-') 129
+   ('dart_hist 2015~2022', 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities') 26
+   ('dart_hist 2015~2022', 'dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities') 25
+   ('dart_hist 2022~2026', 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities') 14
+   ('dart_hist 2022~2026', 'ifrs-full_CashFlowsFromUsedInOperations') 12
+   ('dart_hist 2022~2026', 'dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities') 12
+   ('캐시(배치)', '-표준계정코드 미사용-') 8
+   ('dart_hist 2015~2022', 'ifrs_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities') 6
+   ('dart_hist 2022~2026', 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations') 4
+   ('캐시(배치)', 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities') 1
