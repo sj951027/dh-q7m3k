@@ -138,3 +138,5 @@ krx_password_due.txt
 
 # KIS 현재가 shadow 기록 스위치(이 PC 에만 — 파일이 있으면 run_auto_logged.bat 이 배치 뒤에 부른다)
 shadow_kis_on.flag
+# 2026-12-26 D110: CBOE 값에서 나온 열 — 로컬 DB 에서 다시 만든다(RESEARCH_crash_fragility_vix_20261226.md 9절)
+research/out_crash_fragility/vix_vars.csv
