@@ -5,7 +5,7 @@
 ## 항상 (어느 세션에서나)
 - 콘솔 cp949 · heredoc · `taskkill /IM python.exe` → `CLAUDE.md` 실행 주의(한글 출력은 `python -X utf8`, 스크립트는 Write 도구로 파일부터).
 - `leaderboard.py` 를 점검용으로 돌리지 않는다(`docs/leaderboard*.json` 을 덮어쓴다) → `lb.model_ic` 를 불러 계산, 돌렸으면 `git checkout -- docs/`.
-- `git diff --stat` 은 줄바꿈 차이로 부풀어 보인다 → `git diff -c core.autocrlf=false` 로 확인, 줄바꿈만 바뀐 파일은 커밋 안 함.
+- 실제 변경 줄 수는 그냥 `git diff --stat` 으로 본다(이 PC 는 autocrlf=true · `git -c core.autocrlf=false diff` 는 CRLF 파일을 통째로 바뀐 것처럼 보여 준다). 줄바꿈만 바뀐 파일은 커밋 안 함.
 - 커밋에서 뺀다: `panel.pkl` · `docs/`(배치가 push) · `research/large_verdict_status.md`(배치가 매일 다시 써서 늘 변경으로 뜬다 — 무해 · **판정 전엔 중간 값이 있으니 `git diff` 에서도 뺀다**).
 - 배치가 다시 만드는 `docs/` 페이지는 산출물이 아니라 생성 코드(`build_*.py`)를 고친다.
 - 텔레그램·DB 쓰기는 드라이런으로만 확인, 실제 발송은 배치에.
