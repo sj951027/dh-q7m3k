@@ -1,0 +1,6318 @@
+{
+ "cols": [
+  "rcept_no",
+  "pblntf_ty",
+  "corp_code",
+  "corp_name",
+  "stock_code",
+  "corp_cls",
+  "report_nm",
+  "rcept_dt",
+  "flr_nm",
+  "rm",
+  "first_seen_at",
+  "seen_mode"
+ ],
+ "scan_done": [
+  [
+   "B",
+   "20160101",
+   "20261201",
+   132
+  ],
+  [
+   "D",
+   "20160101",
+   "20240601",
+   102
+  ],
+  [
+   "I",
+   "20160101",
+   "20261201",
+   132
+  ]
+ ],
+ "dup_rcept_no": 0,
+ "wide_rows": 43536,
+ "not_supply_titles_top": [
+  [
+   "유동성공급계약의체결",
+   88
+  ],
+  [
+   "유동성공급계약의변경",
+   87
+  ],
+  [
+   "유동성공급계약의해지",
+   36
+  ],
+  [
+   "기타경영사항(자율공시)(자동차부품공급계약의진행사항안내)",
+   6
+  ],
+  [
+   "투자판단관련주요경영사항(태양전지용단결정실리콘웨이퍼공급계약체결)",
+   6
+  ],
+  [
+   "투자판단관련주요경영사항(황반변성치료제(아일리아주성분Aflibercept)",
+   5
+  ],
+  [
+   "기타주요경영사항(조회공시요구(풍문또는보도)(베트남타이선그룹향대규모공급계약",
+   3
+  ],
+  [
+   "투자판단관련주요경영사항(황반변성치료제(주성분Aflibercept)바이오시",
+   3
+  ],
+  [
+   "수시공시의무관련사항(공정공시)(비에녹스(BIENOX보툴리눔톡신)공급계약체",
+   3
+  ],
+  [
+   "수시공시의무관련사항(공정공시)(검사기및카트리지공급계약체결의건)",
+   3
+  ],
+  [
+   "기타경영사항(자율공시)(태양전지공급계약체결)",
+   2
+  ],
+  [
+   "기타경영사항(자율공시)(한국바스프(주)와의STEELDRUM공급계약체결)",
+   2
+  ]
+ ],
+ "supply_titles_missed_by_like_공급계약": [],
+ "supply_rows_by_ty": [
+  [
+   "I",
+   43178
+  ]
+ ],
+ "clean_orig_total": 17898,
+ "clean_by_cls": [
+  [
+   "K",
+   9449
+  ],
+  [
+   "Y",
+   7231
+  ],
+  [
+   "E",
+   1176
+  ],
+  [
+   "N",
+   42
+  ]
+ ],
+ "clean_by_year": {
+  "2016": 1483,
+  "2017": 1507,
+  "2018": 1552,
+  "2019": 1451,
+  "2020": 1719,
+  "2021": 1920,
+  "2022": 1768,
+  "2023": 1506,
+  "2024": 1414,
+  "2025": 1542,
+  "2026": 2036
+ },
+ "clean_by_year_cls": {
+  "2016": {
+   "Y": 482,
+   "K": 811,
+   "E": 189,
+   "N": 1
+  },
+  "2017": {
+   "Y": 492,
+   "K": 848,
+   "E": 166,
+   "N": 1
+  },
+  "2024": {
+   "Y": 686,
+   "K": 672,
+   "E": 54,
+   "N": 2
+  },
+  "2026": {
+   "K": 1180,
+   "Y": 848,
+   "N": 5,
+   "E": 3
+  }
+ },
+ "clean_n_corps": 1293,
+ "clean_rm_정": 7880,
+ "rm_values_clean": [
+  [
+   "코",
+   5123
+  ],
+  [
+   "코정",
+   5009
+  ],
+  [
+   "유",
+   4846
+  ],
+  [
+   "유정",
+   2812
+  ],
+  [
+   "넥정",
+   59
+  ],
+  [
+   "넥",
+   49
+  ]
+ ],
+ "sign_orig_incl_subsid": 19522,
+ "sign_subsid_orig": 1624,
+ "sign_corr": 22595,
+ "cancel_orig": 791,
+ "cancel_corr": 29,
+ "sign_and_cancel_both": [],
+ "neither_sign_nor_cancel": [
+  [
+   "주권매매거래정지(단일판매공급계약)",
+   182
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약의진행사항안내)",
+   14
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약진행사항)",
+   7
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약진행사항공시)",
+   6
+  ],
+  [
+   "기타주요경영사항(단일판매공급계약철회)",
+   6
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약의진행사항)",
+   5
+  ],
+  [
+   "기타주요경영사항(단일판매공급계약건의진행사항)",
+   3
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약건의진행사항)",
+   2
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약건의진행사항공시)",
+   2
+  ],
+  [
+   "기타경영사항(자율공시)(단일판매공급계약에대한진행사항)",
+   1
+  ]
+ ],
+ "tags_all": [
+  [
+   "기재정정",
+   22620
+  ],
+  [
+   "첨부추가",
+   147
+  ],
+  [
+   "첨부정정",
+   10
+  ]
+ ],
+ "volunt_by_year": {
+  "2016": {
+   "sign_orig": 1537,
+   "volunt": 532,
+   "clean": 1483,
+   "clean_volunt": 532
+  },
+  "2017": {
+   "sign_orig": 1581,
+   "volunt": 616,
+   "clean": 1507,
+   "clean_volunt": 608
+  },
+  "2020": {
+   "sign_orig": 1859,
+   "volunt": 389,
+   "clean": 1719,
+   "clean_volunt": 387
+  },
+  "2024": {
+   "sign_orig": 1567,
+   "volunt": 170,
+   "clean": 1414,
+   "clean_volunt": 170
+  },
+  "2026": {
+   "sign_orig": 2223,
+   "volunt": 294,
+   "clean": 2036,
+   "clean_volunt": 294
+  }
+ },
+ "clean_volunt_total": 4156,
+ "sign_orig_volunt_total": 4193,
+ "rcept_dt_ne_rcept_no_date": 0,
+ "clean_no_stock_code": 0,
+ "clean_E_no_stock_code": 0,
+ "rcept_no_digit9_by_cls": {
+  "Y": {
+   "8": 7126,
+   "9": 105
+  },
+  "K": {
+   "9": 9433,
+   "6": 16
+  },
+  "N": {
+   "6": 42
+  },
+  "E": {
+   "9": 594,
+   "8": 532,
+   "6": 50
+  }
+ },
+ "clean_same_day_has_corr": 771,
+ "I_month_counts": {
+  "201601": 2063,
+  "201706": 2478,
+  "202612": 6015
+ },
+ "I_max_dt": "20261224",
+ "plan_n": [
+  [
+   "orig",
+   22
+  ],
+  [
+   "corr",
+   12
+  ],
+  [
+   "orig_q1",
+   6
+  ],
+  [
+   "cancel",
+   6
+  ],
+  [
+   "subsid",
+   4
+  ],
+  [
+   "odd_title",
+   4
+  ]
+ ],
+ "live_vs_index": {
+  "20160317": {
+   "live_total": 774,
+   "index_total": 774,
+   "live_supply": 10,
+   "index_supply": 10,
+   "same_set": true,
+   "keys": [
+    "corp_cls",
+    "corp_code",
+    "corp_name",
+    "flr_nm",
+    "rcept_dt",
+    "rcept_no",
+    "report_nm",
+    "rm",
+    "stock_code"
+   ]
+  },
+  "20170914": {
+   "live_total": 98,
+   "index_total": 98,
+   "live_supply": 6,
+   "index_supply": 6,
+   "same_set": true,
+   "keys": [
+    "corp_cls",
+    "corp_code",
+    "corp_name",
+    "flr_nm",
+    "rcept_dt",
+    "rcept_no",
+    "report_nm",
+    "rm",
+    "stock_code"
+   ]
+  }
+ },
+ "budget_stop": null,
+ "calls_used": 63,
+ "nodoc": [],
+ "orig_n": 32,
+ "orig_core3": 28,
+ "orig_core3_by_year": {
+  "2016": [
+   5,
+   7
+  ],
+  "2017": [
+   7,
+   7
+  ],
+  "2019": [
+   4,
+   5
+  ],
+  "2020": [
+   0,
+   1
+  ],
+  "2021": [
+   4,
+   4
+  ],
+  "2023": [
+   4,
+   4
+  ],
+  "2025": [
+   4,
+   4
+  ]
+ },
+ "orig_core3_fail": [
+  {
+   "rcept_no": "20200217900179",
+   "corp": "스포츠서울",
+   "nm": "기타주요경영사항(단일판매공급계약체결 미이행)",
+   "amount": null,
+   "sales": null,
+   "pct": null,
+   "mine": {},
+   "withheld": false
+  },
+  {
+   "rcept_no": "20190919900339",
+   "corp": "SK오션플랜트",
+   "nm": "기타경영사항(자율공시)(단일판매공급계약체결 미이행에 따른 공시)",
+   "amount": null,
+   "sales": null,
+   "pct": null,
+   "mine": {},
+   "withheld": false
+  },
+  {
+   "rcept_no": "20161202800094",
+   "corp": "한화에어로스페이스",
+   "nm": "기타경영사항(자율공시)(단일판매 공급계약 체결 진행사항)",
+   "amount": null,
+   "sales": null,
+   "pct": null,
+   "mine": {},
+   "withheld": false
+  },
+  {
+   "rcept_no": "20160331800736",
+   "corp": "한화오션",
+   "nm": "기타경영사항(자율공시)(단일판매·공급계약 체결 건의 진행사항 공시)",
+   "amount": null,
+   "sales": null,
+   "pct": null,
+   "mine": {},
+   "withheld": false
+  }
+ ],
+ "orig_pct_selfcheck": [
+  28,
+  28
+ ],
+ "orig_pct_selfcheck_fail": [],
+ "orig_two_parsers_agree": [
+  32,
+  32
+ ],
+ "orig_two_parsers_disagree": [],
+ "orig_field_contract_name": 28,
+ "orig_field_counterparty": 28,
+ "orig_field_start": 28,
+ "orig_field_end": 28,
+ "orig_field_contract_date": 28,
+ "orig_field_large_corp": 11,
+ "orig_field_sales_basis_year": 27,
+ "orig_gap_dist": [
+  [
+   "0",
+   14
+  ],
+  [
+   "1",
+   13
+  ],
+  [
+   "none",
+   4
+  ],
+  [
+   "2-4",
+   1
+  ]
+ ],
+ "orig_gap_outliers": [
+  {
+   "rcept_no": "20200217900179",
+   "dt": "20200217",
+   "contract_date": null,
+   "gap": null,
+   "corp": "스포츠서울"
+  },
+  {
+   "rcept_no": "20190919900339",
+   "dt": "20190919",
+   "contract_date": null,
+   "gap": null,
+   "corp": "SK오션플랜트"
+  },
+  {
+   "rcept_no": "20161202800094",
+   "dt": "20161202",
+   "contract_date": null,
+   "gap": null,
+   "corp": "한화에어로스페이스"
+  },
+  {
+   "rcept_no": "20160331800736",
+   "dt": "20160331",
+   "contract_date": null,
+   "gap": null,
+   "corp": "한화오션"
+  }
+ ],
+ "orig_withheld": [
+  0,
+  32
+ ],
+ "orig_withheld_with_amount": 0,
+ "orig_forms": [
+  [
+   "basic",
+   18
+  ],
+  [
+   "kosdaq_new",
+   10
+  ],
+  [
+   null,
+   4
+  ]
+ ],
+ "orig_sales_lag": [
+  [
+   1,
+   19
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   null,
+   5
+  ]
+ ],
+ "orig_sales_lag_q1": [
+  [
+   2,
+   8
+  ],
+  [
+   null,
+   3
+  ]
+ ],
+ "q1_detail": [
+  {
+   "rcept_no": "20160122900040",
+   "dt": "20160122",
+   "basis_year": 2014
+  },
+  {
+   "rcept_no": "20170110900392",
+   "dt": "20170110",
+   "basis_year": 2015
+  },
+  {
+   "rcept_no": "20210203900527",
+   "dt": "20210203",
+   "basis_year": 2019
+  },
+  {
+   "rcept_no": "20170316900895",
+   "dt": "20170316",
+   "basis_year": 2015
+  },
+  {
+   "rcept_no": "20190131900591",
+   "dt": "20190131",
+   "basis_year": 2017
+  },
+  {
+   "rcept_no": "20210121900148",
+   "dt": "20210121",
+   "basis_year": 2019
+  },
+  {
+   "rcept_no": "20230117900479",
+   "dt": "20230117",
+   "basis_year": 2021
+  },
+  {
+   "rcept_no": "20250227800067",
+   "dt": "20250227",
+   "basis_year": 2023
+  },
+  {
+   "rcept_no": "20170308900131",
+   "dt": "20170308",
+   "basis_year": null
+  },
+  {
+   "rcept_no": "20200217900179",
+   "dt": "20200217",
+   "basis_year": null
+  },
+  {
+   "rcept_no": "20160331800736",
+   "dt": "20160331",
+   "basis_year": null
+  }
+ ],
+ "corr_n": 12,
+ "corr_core3": 11,
+ "corr_is_corr_flag": 12,
+ "corr_has_orig_date": 12,
+ "corr_gap": {
+  "n": 12,
+  "median": 476,
+  "over_365": 8,
+  "le_4": 0,
+  "all": [
+   170,
+   224,
+   317,
+   365,
+   386,
+   415,
+   476,
+   661,
+   1287,
+   2015,
+   2156,
+   3459
+  ]
+ },
+ "corr_link": {
+  "one": 10,
+  "zero": 2,
+  "many": 0,
+  "zero_pre2016": 2
+ },
+ "corr_items": [
+  {
+   "rcept_no": "20160226900685",
+   "items": [
+    "계약기간"
+   ],
+   "reason": "계약종료일 변경"
+  },
+  {
+   "rcept_no": "20160610800186",
+   "items": [
+    "2. 계약내역 - 계약금액(원)",
+    "2. 계약내역 - 매출액대비(%)",
+    "9. 기타 투자판단과 관련한 중요사항"
+   ],
+   "reason": "변경계약 체결"
+  },
+  {
+   "rcept_no": "20171221800700",
+   "items": [
+    "2. 계약내역 계약금액(원)",
+    "4. 계약내역 매출액대비(%)"
+   ],
+   "reason": "계약금액 변경"
+  },
+  {
+   "rcept_no": "20170601900329",
+   "items": [
+    "1. 판매공급계약 내용",
+    "3. 계약상대방",
+    "4. 판매공급지역",
+    "9. 공시유보 관련 내용"
+   ],
+   "reason": "공시유보 기한 종료에 따른 정정"
+  },
+  {
+   "rcept_no": "20170524800251",
+   "items": [
+    "2.계약내역-계약금액(원)",
+    "2.계약내역-매출액대비(%)"
+   ],
+   "reason": "추가계약으로 인한 계약금액 변경"
+  },
+  {
+   "rcept_no": "20190906900321",
+   "items": [
+    "계약기간-종료일"
+   ],
+   "reason": "고객 요청에 의한 일부장비 납기일(종료일) 변경"
+  },
+  {
+   "rcept_no": "20191112900488",
+   "items": [
+    "계약기간 종료일"
+   ],
+   "reason": "외주생산업체의 생산일정 지연으로 납기일 연기"
+  },
+  {
+   "rcept_no": "20210916900178",
+   "items": [
+    "2. 계약내역",
+    "5. 계약기간",
+    "10. 기타 투자판단에 참고할 사항"
+   ],
+   "reason": "변경계약에 따른 계약금액, 계약기간 정정"
+  },
+  {
+   "rcept_no": "20210928800437",
+   "items": [
+    "2. 계약내역",
+    "계약금액(원)",
+    "매출액대비(%)",
+    "9. 기타 투자판단과 관련한 중요사항"
+   ],
+   "reason": "변경도급계약체결"
+  },
+  {
+   "rcept_no": "20231228900868",
+   "items": [
+    "5. 계약기간 - 시작일 - 종료일"
+   ],
+   "reason": "현지 사정에 따른 납기일 변경"
+  },
+  {
+   "rcept_no": "20231122800450",
+   "items": [
+    "8. 기타 투자판단과 관련한 중요사항"
+   ],
+   "reason": "세부사항 정정"
+  },
+  {
+   "rcept_no": "20250409800276",
+   "items": [
+    "5. 계약기간 종료일"
+   ],
+   "reason": "계약기간 변경"
+  }
+ ],
+ "body_has_rcept_no": [
+  0,
+  54
+ ],
+ "body_has_rcept_no_which": [],
+ "cancel": {
+  "n": 6,
+  "amount": 6,
+  "reason": 3,
+  "by": [
+   [
+    "20160719900283",
+    3000000000.0,
+    false
+   ],
+   [
+    "20160629900273",
+    2531743200.0,
+    false
+   ],
+   [
+    "20170124900421",
+    11101846400.0,
+    false
+   ],
+   [
+    "20250318800725",
+    26109630900.0,
+    true
+   ],
+   [
+    "20251128800786",
+    45857460000.0,
+    true
+   ],
+   [
+    "20250723800401",
+    6435540171.0,
+    true
+   ]
+  ]
+ },
+ "subsid": {
+  "n": 4,
+  "core3": 4
+ },
+ "bytes_avg_all": 9238,
+ "nfiles": [
+  [
+   1,
+   54
+  ]
+ ],
+ "samples": [
+  {
+   "form": "basic",
+   "contract_name": "검독수리-B Batch-Ⅰ후속함(2~4번함) 건조",
+   "amount": 199119999999.0,
+   "recent_sales": 3115473121166.0,
+   "pct": 6.39,
+   "large_corp": "해당",
+   "counterparty": "방위사업청",
+   "cp_relation": "-",
+   "start": "2016-10-11",
+   "end": "2019-12-30",
+   "contract_date": "2016-10-11",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20161012800028",
+   "dt": "20161012",
+   "cls": "Y",
+   "corp": "HJ중공업",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7573,
+   "nodoc": false,
+   "mine": {
+    "amount": 199119999999.0,
+    "recent_sales": 3115473121166.0,
+    "pct": 6.39
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "KUH(수리온) 해양경찰헬기 공급계약",
+   "amount": 48704000000.0,
+   "recent_sales": 2901032362728.0,
+   "pct": 1.7,
+   "large_corp": "해당",
+   "counterparty": "조달청",
+   "cp_relation": "-",
+   "start": "2016-12-05",
+   "end": "2019-11-20",
+   "contract_date": "2016-12-05",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20161206800104",
+   "dt": "20161206",
+   "cls": "Y",
+   "corp": "한국항공우주",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7540,
+   "nodoc": false,
+   "mine": {
+    "amount": 48704000000.0,
+    "recent_sales": 2901032362728.0,
+    "pct": 1.7
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "말라리아 RDT 공급 계약 건",
+   "amount": 4511717100.0,
+   "recent_sales": 32305084242.0,
+   "pct": 14.0,
+   "large_corp": null,
+   "counterparty": "JSI (John Snow, Inc.)",
+   "cp_relation": "-",
+   "start": "2016-01-22",
+   "end": "2016-03-22",
+   "contract_date": "2016-01-22",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2014,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20160122900040",
+   "dt": "20160122",
+   "cls": "K",
+   "corp": "엑세스바이오",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 9214,
+   "nodoc": false,
+   "mine": {
+    "amount": 4511717100.0,
+    "recent_sales": 32305084242.0,
+    "pct": 14.0
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "디스플레이검사장비",
+   "amount": 9999774787.0,
+   "recent_sales": 90855337784.0,
+   "pct": 11.01,
+   "large_corp": null,
+   "counterparty": "LG Display",
+   "cp_relation": "-",
+   "start": "2016-11-02",
+   "end": "2017-03-15",
+   "contract_date": "2016-11-02",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20161103900295",
+   "dt": "20161103",
+   "cls": "K",
+   "corp": "동아엘텍",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 7881,
+   "nodoc": false,
+   "mine": {
+    "amount": 9999774787.0,
+    "recent_sales": 90855337784.0,
+    "pct": 11.01
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "5가혼합백신 '유펜타' UNICEF 입찰 수주",
+   "amount": 91745739800.0,
+   "recent_sales": 450526355034.0,
+   "pct": 20.36,
+   "large_corp": "미해당",
+   "counterparty": "UNICEF Supply Division",
+   "cp_relation": "-",
+   "start": "2017-01-01",
+   "end": "2019-12-31",
+   "contract_date": "2016-10-19",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2015-04-01",
+    "2016-02-11"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20161020800006",
+   "dt": "20161020",
+   "cls": "E",
+   "corp": "LG생명과학",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 8997,
+   "nodoc": false,
+   "mine": {
+    "amount": 91745739800.0,
+    "recent_sales": 450526355034.0,
+    "pct": 20.36
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "화공플랜트 기자재 수주",
+   "amount": 19898628822.0,
+   "recent_sales": 191355118619.0,
+   "pct": 10.4,
+   "large_corp": "미해당",
+   "counterparty": "FDH JV",
+   "cp_relation": "-",
+   "start": "2017-05-15",
+   "end": "2018-02-24",
+   "contract_date": "2017-05-15",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2016,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20170516800066",
+   "dt": "20170516",
+   "cls": "Y",
+   "corp": "DKME",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7769,
+   "nodoc": false,
+   "mine": {
+    "amount": 19898628822.0,
+    "recent_sales": 191355118619.0,
+    "pct": 10.4
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "WIND TOWER 공급계약 체결",
+   "amount": 12033821702.0,
+   "recent_sales": 311217960775.0,
+   "pct": 3.87,
+   "large_corp": "미해당",
+   "counterparty": "Simens Wind Power A/S",
+   "cp_relation": "-",
+   "start": "2017-05-25",
+   "end": "2017-11-10",
+   "contract_date": "2017-05-25",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2016,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20170525800383",
+   "dt": "20170525",
+   "cls": "Y",
+   "corp": "씨에스윈드",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7036,
+   "nodoc": false,
+   "mine": {
+    "amount": 12033821702.0,
+    "recent_sales": 311217960775.0,
+    "pct": 3.87
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "2018년 Dermal Filler 신제품 Prostrolane Inner B, Natural B and Blanc B products",
+   "amount": 8463333760.0,
+   "recent_sales": 46841163968.0,
+   "pct": 18.07,
+   "large_corp": null,
+   "counterparty": "Seikosha Co.,Ltd.(i-seikohsha)",
+   "cp_relation": "-",
+   "start": "2017-11-02",
+   "end": "2020-11-01",
+   "contract_date": "2017-11-02",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2016,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20171102900126",
+   "dt": "20171102",
+   "cls": "K",
+   "corp": "케어젠",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 9427,
+   "nodoc": false,
+   "mine": {
+    "amount": 8463333760.0,
+    "recent_sales": 46841163968.0,
+    "pct": 18.07
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "복합화력 발전설비 공급계약 체결",
+   "amount": 25377750000.0,
+   "recent_sales": 313183103649.0,
+   "pct": 8.1,
+   "large_corp": null,
+   "counterparty": "Alghanim International",
+   "cp_relation": "-",
+   "start": "2017-09-19",
+   "end": "2018-10-19",
+   "contract_date": "2017-09-19",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2016,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20170920900036",
+   "dt": "20170920",
+   "cls": "K",
+   "corp": "비에이치아이",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 7213,
+   "nodoc": false,
+   "mine": {
+    "amount": 25377750000.0,
+    "recent_sales": 313183103649.0,
+    "pct": 8.1
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "RUDDER ASSEMBLY",
+   "amount": 367537360.0,
+   "recent_sales": 64055455930.0,
+   "pct": 0.57,
+   "large_corp": null,
+   "counterparty": "(주)현대미포조선",
+   "cp_relation": "-",
+   "start": "2017-01-10",
+   "end": "2017-11-21",
+   "contract_date": "2017-01-10",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20170110900392",
+   "dt": "20170110",
+   "cls": "E",
+   "corp": "트레스",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 7059,
+   "nodoc": false,
+   "mine": {
+    "amount": 367537360.0,
+    "recent_sales": 64055455930.0,
+    "pct": 0.57
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "순천 벌교-주암(3-2공구) 도로확장공사",
+   "amount": 77622100813.0,
+   "recent_sales": 3358253405224.0,
+   "pct": 2.31,
+   "large_corp": "해당",
+   "counterparty": "조달청",
+   "cp_relation": "-",
+   "start": "2019-06-18",
+   "end": "2027-06-15",
+   "contract_date": "2019-06-18",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2018,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20190619800091",
+   "dt": "20190619",
+   "cls": "Y",
+   "corp": "코오롱글로벌",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7476,
+   "nodoc": false,
+   "mine": {
+    "amount": 77622100813.0,
+    "recent_sales": 3358253405224.0,
+    "pct": 2.31
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "MBC주말특별기획드라마 '두 번은 없다' 제작공급",
+   "amount": 10551456000.0,
+   "recent_sales": 13212173668.0,
+   "pct": 79.8,
+   "large_corp": null,
+   "counterparty": "(주)문화방송",
+   "cp_relation": "-",
+   "start": "2019-11-02",
+   "end": "2020-04-30",
+   "contract_date": "2019-11-28",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2018,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20191129900122",
+   "dt": "20191129",
+   "cls": "K",
+   "corp": "팬엔터테인먼트",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 10360,
+   "nodoc": false,
+   "mine": {
+    "amount": 10551456000.0,
+    "recent_sales": 13212173668.0,
+    "pct": 79.8
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "tvN 드라마<위대한쇼> 제작",
+   "amount": 8940754272.0,
+   "recent_sales": 27311088490.0,
+   "pct": 32.74,
+   "large_corp": null,
+   "counterparty": "스튜디오드래곤(주)",
+   "cp_relation": "-",
+   "start": "2019-10-21",
+   "end": "2019-12-10",
+   "contract_date": "2019-07-12",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2018,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20190715900049",
+   "dt": "20190715",
+   "cls": "E",
+   "corp": "로아앤코홀딩스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 10194,
+   "nodoc": false,
+   "mine": {
+    "amount": 8940754272.0,
+    "recent_sales": 27311088490.0,
+    "pct": 32.74
+   },
+   "has_rn": false,
+   "gap": 3
+  },
+  {
+   "form": "basic",
+   "contract_name": "시화 MTV 반달섬 C1-1BL 생활숙박시설 신축공사",
+   "amount": 901493000000.0,
+   "recent_sales": 16970859431638.0,
+   "pct": 5.31,
+   "large_corp": "해당",
+   "counterparty": "주식회사 엠티브이반달섬씨원개발피에프브이",
+   "cp_relation": "-",
+   "start": "-",
+   "end": "-",
+   "contract_date": "2021-04-15",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2020,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20210415800342",
+   "dt": "20210415",
+   "cls": "Y",
+   "corp": "현대건설",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7601,
+   "nodoc": false,
+   "mine": {
+    "amount": 901493000000.0,
+    "recent_sales": 16970859431638.0,
+    "pct": 5.31
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "안성 코스모스 물류센터 신축 PROJECT",
+   "amount": 46289000000.0,
+   "recent_sales": 695685232873.0,
+   "pct": 6.65,
+   "large_corp": null,
+   "counterparty": "주식회사 코스모스로지스",
+   "cp_relation": "-",
+   "start": "2021-02-04",
+   "end": "2023-02-03",
+   "contract_date": "2021-02-03",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2019,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2021-02-03"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20210203900527",
+   "dt": "20210203",
+   "cls": "K",
+   "corp": "성도이엔지",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 9034,
+   "nodoc": false,
+   "mine": {
+    "amount": 46289000000.0,
+    "recent_sales": 695685232873.0,
+    "pct": 6.65
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "해저케이블 구매, 공급 계약",
+   "amount": 23000000000.0,
+   "recent_sales": 196498598791.0,
+   "pct": 11.7,
+   "large_corp": null,
+   "counterparty": "주식회사 한국해양기술",
+   "cp_relation": "-",
+   "start": "2021-09-28",
+   "end": "2023-12-31",
+   "contract_date": "2021-09-28",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2020,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20210928900287",
+   "dt": "20210928",
+   "cls": "E",
+   "corp": "비디아이",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 9012,
+   "nodoc": false,
+   "mine": {
+    "amount": 23000000000.0,
+    "recent_sales": 196498598791.0,
+    "pct": 11.7
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "국회대로 지하차도 및 상부공원화(1단계) 건설공사",
+   "amount": 56920743000.0,
+   "recent_sales": 1221553531537.0,
+   "pct": 4.7,
+   "large_corp": "해당",
+   "counterparty": "서울특별시 도시기반시설본부",
+   "cp_relation": "-",
+   "start": "2018-08-08",
+   "end": "2024-12-31",
+   "contract_date": "2023-12-15",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2022,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20231215801872",
+   "dt": "20231215",
+   "cls": "Y",
+   "corp": "한신공영",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7352,
+   "nodoc": false,
+   "mine": {
+    "amount": 56920743000.0,
+    "recent_sales": 1221553531537.0,
+    "pct": 4.7
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "2023년 GWH ax AP 단가계약",
+   "amount": 10322400000.0,
+   "recent_sales": 64859341705.0,
+   "pct": 15.92,
+   "large_corp": null,
+   "counterparty": "(주)케이티",
+   "cp_relation": "-",
+   "start": "2023-07-11",
+   "end": "2024-06-30",
+   "contract_date": "2023-07-11",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2022,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20230711900156",
+   "dt": "20230711",
+   "cls": "K",
+   "corp": "다보링크",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 8755,
+   "nodoc": false,
+   "mine": {
+    "amount": 10322400000.0,
+    "recent_sales": 64859341705.0,
+    "pct": 15.92
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "JB금융그룹 신사옥 개발사업",
+   "amount": 128700000000.0,
+   "recent_sales": 1962419334798.0,
+   "pct": 6.56,
+   "large_corp": "미해당",
+   "counterparty": "㈜전북은행, ㈜광주은행, 제이비우리캐피탈㈜",
+   "cp_relation": "-",
+   "start": "2023-12-28",
+   "end": "2027-05-28",
+   "contract_date": "2023-12-28",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2022,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20231229800306",
+   "dt": "20231229",
+   "cls": "E",
+   "corp": "디엘건설",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7331,
+   "nodoc": false,
+   "mine": {
+    "amount": 128700000000.0,
+    "recent_sales": 1962419334798.0,
+    "pct": 6.56
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "대포병탐지레이더-II PBL",
+   "amount": 83228000000.0,
+   "recent_sales": 3276339508425.0,
+   "pct": 2.54,
+   "large_corp": "해당",
+   "counterparty": "방위사업청",
+   "cp_relation": "-",
+   "start": "2025-06-19",
+   "end": "2030-06-30",
+   "contract_date": "2025-06-19",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2024,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20250619800589",
+   "dt": "20250619",
+   "cls": "Y",
+   "corp": "LIG디펜스앤에어로스페이스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7245,
+   "nodoc": false,
+   "mine": {
+    "amount": 83228000000.0,
+    "recent_sales": 3276339508425.0,
+    "pct": 2.54
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "경구용 콜레라 백신(유비콜) 납품",
+   "amount": 8357982750.0,
+   "recent_sales": 96035297831.0,
+   "pct": 8.7,
+   "large_corp": null,
+   "counterparty": "UNICEF",
+   "cp_relation": "-",
+   "start": "2025-04-14",
+   "end": "2025-06-13",
+   "contract_date": "2025-04-14",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2024,
+   "sales_basis_kind": "별도",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20250415900305",
+   "dt": "20250415",
+   "cls": "K",
+   "corp": "유바이오로직스",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 8416,
+   "nodoc": false,
+   "mine": {
+    "amount": 8357982750.0,
+    "recent_sales": 96035297831.0,
+    "pct": 8.7
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "물류센터 로봇 자동화 솔루션 제작/설치",
+   "amount": 990000000.0,
+   "recent_sales": 6888405852.0,
+   "pct": 14.4,
+   "large_corp": null,
+   "counterparty": "주식회사 파스토",
+   "cp_relation": "-",
+   "start": "2025-07-30",
+   "end": "2026-07-29",
+   "contract_date": "2025-07-30",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2024,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig",
+   "rcept_no": "20250731900094",
+   "dt": "20250731",
+   "cls": "K",
+   "corp": "씨메스로보틱스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 9645,
+   "nodoc": false,
+   "mine": {
+    "amount": 990000000.0,
+    "recent_sales": 6888405852.0,
+    "pct": 14.4
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "굴절 소방차(Platform Truck) 外 소방차 및 소방장비 계약",
+   "amount": 23094817636.0,
+   "recent_sales": 327817238937.0,
+   "pct": 7.05,
+   "large_corp": null,
+   "counterparty": "FIRE AND RESCUE POLICE DEPARTMENT, MINISTRY OF PUBLIC SECURITY, VIETNAM",
+   "cp_relation": "없음",
+   "start": "2017-03-15",
+   "end": "2018-02-07",
+   "contract_date": "2017-03-15",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20170316900895",
+   "dt": "20170316",
+   "cls": "K",
+   "corp": "현대에버다임",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 7727,
+   "nodoc": false,
+   "mine": {
+    "amount": 23094817636.0,
+    "recent_sales": 327817238937.0,
+    "pct": 7.05
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "5G 용 통신장비(3.5GHZ MMR) 공급계약",
+   "amount": 14481392184.0,
+   "recent_sales": 203720734864.0,
+   "pct": 7.11,
+   "large_corp": null,
+   "counterparty": "KMW Communications",
+   "cp_relation": "관계회사(미국현지법인)",
+   "start": "2019-01-31",
+   "end": "2019-07-31",
+   "contract_date": "2019-01-31",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2017,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20190131900591",
+   "dt": "20190131",
+   "cls": "K",
+   "corp": "케이엠더블유",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 9367,
+   "nodoc": false,
+   "mine": {
+    "amount": 14481392184.0,
+    "recent_sales": 203720734864.0,
+    "pct": 7.11
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "위탁용역계약(FLT3 동반진단 NGS 검사)",
+   "amount": 196480000.0,
+   "recent_sales": 1477558594.0,
+   "pct": 13.3,
+   "large_corp": null,
+   "counterparty": "㈜파로스아이바이오",
+   "cp_relation": "-",
+   "start": "2021-01-21",
+   "end": "2022-06-30",
+   "contract_date": "2021-01-21",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2019,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20210121900148",
+   "dt": "20210121",
+   "cls": "K",
+   "corp": "엔젠바이오",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 10572,
+   "nodoc": false,
+   "mine": {
+    "amount": 196480000.0,
+    "recent_sales": 1477558594.0,
+    "pct": 13.3
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "'23년 11ax Giga AP 공급계약",
+   "amount": 23328864000.0,
+   "recent_sales": 206357125229.0,
+   "pct": 11.3,
+   "large_corp": null,
+   "counterparty": "SK브로드밴드(주)",
+   "cp_relation": "-",
+   "start": "2023-01-16",
+   "end": "2023-12-31",
+   "contract_date": "2023-01-16",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2021,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20230117900479",
+   "dt": "20230117",
+   "cls": "K",
+   "corp": "에치에프알",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 8729,
+   "nodoc": false,
+   "mine": {
+    "amount": 23328864000.0,
+    "recent_sales": 206357125229.0,
+    "pct": 11.3
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "수도권광역급행철도 B노선(용산-상봉) 제 4공구 건설공사",
+   "amount": 95745100000.0,
+   "recent_sales": 361917141434.0,
+   "pct": 26.45,
+   "large_corp": "미해당",
+   "counterparty": "(주)케이씨씨건설",
+   "cp_relation": "-",
+   "start": "2025-02-27",
+   "end": "2029-12-30",
+   "contract_date": "2025-02-27",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2023,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20250227800067",
+   "dt": "20250227",
+   "cls": "Y",
+   "corp": "삼호개발",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 7168,
+   "nodoc": false,
+   "mine": {
+    "amount": 95745100000.0,
+    "recent_sales": 361917141434.0,
+    "pct": 26.45
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "디스플레이 제조장비",
+   "amount": 11617891981.0,
+   "recent_sales": 89512778924.0,
+   "pct": 12.98,
+   "large_corp": null,
+   "counterparty": "Shenzhen China Star Optoelectronics Technology Co.,Ltd.",
+   "cp_relation": "-",
+   "start": "2017-03-08",
+   "end": "2017-06-07",
+   "contract_date": "2017-03-08",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "orig_q1",
+   "rcept_no": "20170308900131",
+   "dt": "20170308",
+   "cls": "K",
+   "corp": "인베니아",
+   "nm": "단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 7942,
+   "nodoc": false,
+   "mine": {
+    "amount": 11617891981.0,
+    "recent_sales": 89512778924.0,
+    "pct": 12.98
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "(광양) 2제강 1,2전로 경동장치 공급",
+   "amount": 4980000000.0,
+   "recent_sales": 57006664507.0,
+   "pct": 8.7,
+   "large_corp": null,
+   "counterparty": "주식회사포스코",
+   "cp_relation": "없음",
+   "start": "2015-02-26",
+   "end": "2016-05-30",
+   "contract_date": "2015-02-26",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2013,
+   "sales_basis_kind": null,
+   "is_corr": true,
+   "corr_date": "2016-02-26",
+   "corr_orig_date": "2015-02-27",
+   "corr_reason": "계약종료일 변경",
+   "related": [
+    "2015-02-27"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20160226900685",
+   "dt": "20160226",
+   "cls": "K",
+   "corp": "우림피티에스",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 11411,
+   "nodoc": false,
+   "mine": {
+    "amount": 4980000000.0,
+    "recent_sales": 57006664507.0,
+    "pct": 8.7
+   },
+   "has_rn": false,
+   "gap": 365,
+   "link_cands": 0,
+   "link_cands_orig": 0,
+   "link_date_before_2016": true
+  },
+  {
+   "form": "basic",
+   "contract_name": "수원~광명고속도로 민간투자사업 건설공사",
+   "amount": 379112566690.0,
+   "recent_sales": 749059625327.0,
+   "pct": 50.61,
+   "large_corp": "미해당",
+   "counterparty": "수도권서부고속도로(주)",
+   "cp_relation": "-",
+   "start": "2006-12-21",
+   "end": "-",
+   "contract_date": "2006-12-21",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2005,
+   "sales_basis_kind": null,
+   "is_corr": true,
+   "corr_date": "2016-06-10",
+   "corr_orig_date": "2015-12-30",
+   "corr_reason": "변경계약 체결",
+   "related": [
+    "2015-12-30"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20160610800186",
+   "dt": "20160610",
+   "cls": "E",
+   "corp": "고려개발",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 12740,
+   "nodoc": false,
+   "mine": {
+    "amount": 374074896580.0,
+    "recent_sales": 749059625327.0,
+    "pct": 49.94
+   },
+   "has_rn": false,
+   "gap": 3459,
+   "link_cands": 0,
+   "link_cands_orig": 0,
+   "link_date_before_2016": true
+  },
+  {
+   "form": "basic",
+   "contract_name": "전주지방법원청사 신축1차 건축공사",
+   "amount": 25176702375.0,
+   "recent_sales": 65525474946.0,
+   "pct": 38.42,
+   "large_corp": "미해당",
+   "counterparty": "대법원",
+   "cp_relation": "-",
+   "start": "2016-11-10",
+   "end": "2019-10-25",
+   "contract_date": "2016-11-01",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2017-12-21",
+   "corr_orig_date": "2016-11-01",
+   "corr_reason": "계약금액 변경",
+   "related": [
+    "2016-10-20",
+    "2016-11-01",
+    "2017-03-27",
+    "2017-05-25"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20171221800700",
+   "dt": "20171221",
+   "cls": "Y",
+   "corp": "범양건영",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 13192,
+   "nodoc": false,
+   "mine": {
+    "amount": 25159685991.0,
+    "recent_sales": 65525474946.0,
+    "pct": 38.4
+   },
+   "has_rn": false,
+   "gap": 415,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": null,
+   "contract_name": "제조장비 공급계약",
+   "amount": null,
+   "recent_sales": null,
+   "pct": 35.08,
+   "large_corp": null,
+   "counterparty": "삼성디스플레이베트남",
+   "cp_relation": "-",
+   "start": "2016-12-13",
+   "end": "2017-05-31",
+   "contract_date": "2016-12-13",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2017-06-01",
+   "corr_orig_date": "2016-12-14",
+   "corr_reason": "공시유보 기한 종료에 따른 정정",
+   "related": [
+    "2016-12-14"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20170601900329",
+   "dt": "20170601",
+   "cls": "K",
+   "corp": "APS",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 13202,
+   "nodoc": false,
+   "mine": {
+    "amount": 102842295625.0,
+    "recent_sales": 293175235015.0,
+    "pct": 35.08
+   },
+   "has_rn": false,
+   "gap": 170,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "basic",
+   "contract_name": "중앙선 도담~영천 복선전철 제 7공구 노반신설 기타공사",
+   "amount": 37724500000.0,
+   "recent_sales": 266875785478.0,
+   "pct": 14.13,
+   "large_corp": "미해당",
+   "counterparty": "한신공영(주)",
+   "cp_relation": "-",
+   "start": "2016-07-11",
+   "end": "2019-11-09",
+   "contract_date": "2016-07-11",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2017-05-24",
+   "corr_orig_date": "2016-07-11",
+   "corr_reason": "추가계약으로 인한 계약금액 변경",
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20170524800251",
+   "dt": "20170524",
+   "cls": "Y",
+   "corp": "삼호개발",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 11775,
+   "nodoc": false,
+   "mine": {
+    "amount": 19569000000.0,
+    "recent_sales": 266875785478.0,
+    "pct": 7.33
+   },
+   "has_rn": false,
+   "gap": 317,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "반도체 검사장비 공급계약 체결",
+   "amount": 6782411100.0,
+   "recent_sales": 222772282250.0,
+   "pct": 3.04,
+   "large_corp": null,
+   "counterparty": "Micron Semiconductor Co., Ltd.",
+   "cp_relation": "-",
+   "start": "2018-08-16",
+   "end": "2019-10-12",
+   "contract_date": "2018-08-16",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2017,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2019-09-06",
+   "corr_orig_date": "2018-08-16",
+   "corr_reason": "고객 요청에 의한 일부장비 납기일(종료일) 변경",
+   "related": [
+    "2018-08-16",
+    "2018-12-13",
+    "2019-01-04",
+    "2019-02-28"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20190906900321",
+   "dt": "20190906",
+   "cls": "K",
+   "corp": "테크윙",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 14293,
+   "nodoc": false,
+   "mine": {
+    "amount": 6782411100.0,
+    "recent_sales": 222772282250.0,
+    "pct": 3.04
+   },
+   "has_rn": false,
+   "gap": 386,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "메모리 컨트롤러 IC공급",
+   "amount": 23016016584.0,
+   "recent_sales": 110264722595.0,
+   "pct": 20.8,
+   "large_corp": null,
+   "counterparty": "에스케이하이닉스 주식회사",
+   "cp_relation": "-",
+   "start": "2019-04-02",
+   "end": "2019-11-29",
+   "contract_date": "2019-04-02",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2018,
+   "sales_basis_kind": "별도",
+   "is_corr": true,
+   "corr_date": "2019-11-12",
+   "corr_orig_date": "2019-08-07",
+   "corr_reason": "외주생산업체의 생산일정 지연으로 납기일 연기",
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20191112900488",
+   "dt": "20191112",
+   "cls": "K",
+   "corp": "에이디테크놀로지",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 13282,
+   "nodoc": false,
+   "mine": {
+    "amount": 23016016584.0,
+    "recent_sales": 110264722595.0,
+    "pct": 20.8
+   },
+   "has_rn": false,
+   "gap": 224,
+   "link_cands": 1,
+   "link_cands_orig": 0,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "경북도청 이전 신도시 주상복합 신축사업",
+   "amount": 39452000000.0,
+   "recent_sales": 333043729040.0,
+   "pct": 11.84,
+   "large_corp": null,
+   "counterparty": "(주)에이치디홀딩스",
+   "cp_relation": "-",
+   "start": "2019-12-20",
+   "end": "2024-09-15",
+   "contract_date": "2019-11-25",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2018,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2021-09-16",
+   "corr_orig_date": "2019-11-25",
+   "corr_reason": "변경계약에 따른 계약금액, 계약기간 정정",
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20210916900178",
+   "dt": "20210916",
+   "cls": "K",
+   "corp": "대원",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 13235,
+   "nodoc": false,
+   "mine": {
+    "amount": 39452000000.0,
+    "recent_sales": 333043729040.0,
+    "pct": 11.84
+   },
+   "has_rn": false,
+   "gap": 661,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "basic",
+   "contract_name": "중앙선 도담~영천 복선전철 제10공구 노반신설 기타공사",
+   "amount": 130944037818.0,
+   "recent_sales": 1523544063190.0,
+   "pct": 8.59,
+   "large_corp": "미해당",
+   "counterparty": "한국철도시설공단",
+   "cp_relation": "-",
+   "start": "-",
+   "end": "2022-12-20",
+   "contract_date": "2015-11-03",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2014,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2021-09-28",
+   "corr_orig_date": "2020-12-21",
+   "corr_reason": "변경도급계약체결",
+   "related": [
+    "2015-11-04",
+    "2018-12-20",
+    "2020-04-08",
+    "2020-12-21"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20210928800437",
+   "dt": "20210928",
+   "cls": "Y",
+   "corp": "금호건설",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 14182,
+   "nodoc": false,
+   "mine": {
+    "amount": 126634248018.0,
+    "recent_sales": 1523544063190.0,
+    "pct": 8.31
+   },
+   "has_rn": false,
+   "gap": 2156,
+   "link_cands": 1,
+   "link_cands_orig": 0,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "kosdaq_new",
+   "contract_name": "링룽타이어 광서공장 완제품자동창고 및 물류자동화 프로젝트",
+   "amount": 20066246000.0,
+   "recent_sales": 72414808384.0,
+   "pct": 27.71,
+   "large_corp": null,
+   "counterparty": "SAFE-RUN INTELLIGENT EQUIPMENT Co., LTD",
+   "cp_relation": "-",
+   "start": "2018-06-22",
+   "end": "2024-03-31",
+   "contract_date": "2018-06-22",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": "미해당",
+   "sales_basis_year": 2017,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2023-12-28",
+   "corr_orig_date": "2023-10-30",
+   "corr_reason": "현지 사정에 따른 납기일 변경",
+   "related": [
+    "2018-06-25",
+    "2018-10-22",
+    "2018-10-22",
+    "2019-05-14",
+    "2019-11-11",
+    "2020-05-06",
+    "2020-11-04",
+    "2021-05-17",
+    "2021-11-12",
+    "2022-01-12",
+    "2022-03-25",
+    "2022-05-31",
+    "2022-07-27",
+    "2022-09-30",
+    "2022-10-31",
+    "2022-12-28",
+    "2023-02-27",
+    "2023-04-28",
+    "2023-06-29",
+    "2023-08-29",
+    "2023-10-30"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20231228900868",
+   "dt": "20231228",
+   "cls": "K",
+   "corp": "엠엑스로보틱스",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 22309,
+   "nodoc": false,
+   "mine": {
+    "amount": 20066246000.0,
+    "recent_sales": 72414808384.0,
+    "pct": 27.71
+   },
+   "has_rn": false,
+   "gap": 2015,
+   "link_cands": 1,
+   "link_cands_orig": 0,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "basic",
+   "contract_name": "서하남JCT 지장 송전선로 전력구 설치공사 중 터널 및 수직구 공사",
+   "amount": 15761900000.0,
+   "recent_sales": 380903410441.0,
+   "pct": 4.1,
+   "large_corp": "미해당",
+   "counterparty": "극동건설(주)",
+   "cp_relation": "-",
+   "start": "2020-05-14",
+   "end": "2023-11-20",
+   "contract_date": "2020-05-14",
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2023-11-22",
+   "corr_orig_date": "2023-11-22",
+   "corr_reason": "세부사항 정정",
+   "related": [
+    "2023-11-22"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20231122800450",
+   "dt": "20231122",
+   "cls": "Y",
+   "corp": "동아지질",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 10500,
+   "nodoc": false,
+   "mine": {
+    "amount": 15761900000.0,
+    "recent_sales": 380903410441.0,
+    "pct": 4.1
+   },
+   "has_rn": false,
+   "gap": 1287,
+   "link_cands": 1,
+   "link_cands_orig": 0,
+   "link_date_before_2016": false
+  },
+  {
+   "form": "basic",
+   "contract_name": "광주 도시철도 2호선 1단계 2공구 건설공사",
+   "amount": 78938084000.0,
+   "recent_sales": 1221553531537.0,
+   "pct": 6.5,
+   "large_corp": "해당",
+   "counterparty": "광주광역시 도시철도건설본부",
+   "cp_relation": "-",
+   "start": "2019-10-01",
+   "end": "2025-12-20",
+   "contract_date": "2023-12-20",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2022,
+   "sales_basis_kind": "연결",
+   "is_corr": true,
+   "corr_date": "2025-04-09",
+   "corr_orig_date": "2023-12-21",
+   "corr_reason": "계약기간 변경",
+   "related": [
+    "2023-12-21",
+    "2024-11-29",
+    "2025-03-28"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "corr",
+   "rcept_no": "20250409800276",
+   "dt": "20250409",
+   "cls": "Y",
+   "corp": "한신공영",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 11698,
+   "nodoc": false,
+   "mine": {
+    "amount": 78938084000.0,
+    "recent_sales": 1221553531537.0,
+    "pct": 6.5
+   },
+   "has_rn": false,
+   "gap": 476,
+   "link_cands": 1,
+   "link_cands_orig": 1,
+   "link_date_before_2016": false
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": 15285107701.0,
+   "pct": 19.6,
+   "large_corp": null,
+   "counterparty": "(주)키트국제무역",
+   "cp_relation": "-",
+   "start": "2014-11-24",
+   "end": "2016-11-23",
+   "contract_date": null,
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2013,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2014-11-25",
+    "2015-11-23"
+   ],
+   "cancel_amount": 3000000000.0,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": "2016-07-19",
+   "grp": "cancel",
+   "rcept_no": "20160719900283",
+   "dt": "20160719",
+   "cls": "K",
+   "corp": "CNT85",
+   "nm": "단일판매ㆍ공급계약해지",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 7746,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 15285107701.0,
+    "pct": 19.6
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": 28232845559.0,
+   "pct": 8.97,
+   "large_corp": null,
+   "counterparty": "(주)지에치엠",
+   "cp_relation": "-",
+   "start": "2016-06-02",
+   "end": "2017-03-31",
+   "contract_date": null,
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2016-06-03"
+   ],
+   "cancel_amount": 2531743200.0,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": "2016-06-28",
+   "grp": "cancel",
+   "rcept_no": "20160629900273",
+   "dt": "20160629",
+   "cls": "K",
+   "corp": "에스아이리소스",
+   "nm": "단일판매ㆍ공급계약해지(자율공시)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 6188,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 28232845559.0,
+    "pct": 8.97
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": 63540760471.0,
+   "pct": 17.47,
+   "large_corp": null,
+   "counterparty": "AL OJAIMI CONTRACTING",
+   "cp_relation": "관계없음",
+   "start": "2017-01-01",
+   "end": "2017-11-30",
+   "contract_date": null,
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2015,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2016-12-02"
+   ],
+   "cancel_amount": 11101846400.0,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": "2017-01-24",
+   "grp": "cancel",
+   "rcept_no": "20170124900421",
+   "dt": "20170124",
+   "cls": "K",
+   "corp": "비츠로시스",
+   "nm": "단일판매ㆍ공급계약해지",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 8024,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 63540760471.0,
+    "pct": 17.47
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": "혈액제제 공급 계약",
+   "amount": null,
+   "recent_sales": 148118296123.0,
+   "pct": 17.63,
+   "large_corp": "미해당",
+   "counterparty": "Asia Pharma Co., Ltd.",
+   "cp_relation": "-",
+   "start": "2023-06-30",
+   "end": "2028-06-29",
+   "contract_date": null,
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2024-11-28"
+   ],
+   "cancel_amount": 26109630900.0,
+   "cancel_pct": null,
+   "cancel_reason": "계약상대방의 해지통보에 따른 계약해지",
+   "cancel_date": "2025-03-18",
+   "grp": "cancel",
+   "rcept_no": "20250318800725",
+   "dt": "20250318",
+   "cls": "Y",
+   "corp": "SK디스커버리",
+   "nm": "단일판매ㆍ공급계약해지(자회사의 주요경영사항)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 8511,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 148118296123.0,
+    "pct": 17.63
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": "인천 구월동 오피스텔 신축공사",
+   "amount": null,
+   "recent_sales": 603129522484.0,
+   "pct": 7.6,
+   "large_corp": "미해당",
+   "counterparty": "(주)유진디랩",
+   "cp_relation": "계열회사",
+   "start": "-",
+   "end": "-",
+   "contract_date": null,
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2022-03-03"
+   ],
+   "cancel_amount": 45857460000.0,
+   "cancel_pct": null,
+   "cancel_reason": "계약상대 (주)유진디랩의 공사도급계약 해지 요청에 따른 합의해지",
+   "cancel_date": "2025-11-28",
+   "grp": "cancel",
+   "rcept_no": "20251128800786",
+   "dt": "20251128",
+   "cls": "Y",
+   "corp": "동양",
+   "nm": "단일판매ㆍ공급계약해지",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7398,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 603129522484.0,
+    "pct": 7.6
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": "동해신항 진입도로 건설공사",
+   "amount": null,
+   "recent_sales": 120763371366.0,
+   "pct": 5.33,
+   "large_corp": "미해당",
+   "counterparty": "해양수산부 동해지방해양수산청",
+   "cp_relation": "-",
+   "start": "2022-10-24",
+   "end": "2025-10-07",
+   "contract_date": null,
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2023,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2022-10-05",
+    "2023-12-26"
+   ],
+   "cancel_amount": 6435540171.0,
+   "cancel_pct": null,
+   "cancel_reason": "계약일로터 현재까지 발주처 사정에 의한 장기간 공사정지",
+   "cancel_date": "2025-07-23",
+   "grp": "cancel",
+   "rcept_no": "20250723800401",
+   "dt": "20250723",
+   "cls": "Y",
+   "corp": "범양건영",
+   "nm": "단일판매ㆍ공급계약해지",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 7583,
+   "nodoc": false,
+   "mine": {
+    "recent_sales": 120763371366.0,
+    "pct": 5.33
+   },
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": "basic",
+   "contract_name": "OLED 제조장비",
+   "amount": 141551865000.0,
+   "recent_sales": 512046195060.0,
+   "pct": 27.64,
+   "large_corp": null,
+   "counterparty": "Mianyang BOE Optoelectronics Technology Co.,Ltd",
+   "cp_relation": "-",
+   "start": "2018-01-15",
+   "end": "2019-04-30",
+   "contract_date": "2018-01-15",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2016,
+   "sales_basis_kind": "별도",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "subsid",
+   "rcept_no": "20180116900107",
+   "dt": "20180116",
+   "cls": "K",
+   "corp": "APS",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "rm": "코정",
+   "nfiles": 1,
+   "nbytes": 9886,
+   "nodoc": false,
+   "mine": {
+    "amount": 141551865000.0,
+    "recent_sales": 512046195060.0,
+    "pct": 27.64
+   },
+   "has_rn": false,
+   "gap": 1
+  },
+  {
+   "form": "basic",
+   "contract_name": "LPGC 2척",
+   "amount": 176700000000.0,
+   "recent_sales": 3918000000000.0,
+   "pct": 4.51,
+   "large_corp": "해당",
+   "counterparty": "아시아 소재 선사",
+   "cp_relation": "-",
+   "start": "2021-04-09",
+   "end": "2023-03-03",
+   "contract_date": "2021-04-09",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2020,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "subsid",
+   "rcept_no": "20210412800171",
+   "dt": "20210412",
+   "cls": "Y",
+   "corp": "HD현대",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 9374,
+   "nodoc": false,
+   "mine": {
+    "amount": 176700000000.0,
+    "recent_sales": 3918000000000.0,
+    "pct": 4.51
+   },
+   "has_rn": false,
+   "gap": 3
+  },
+  {
+   "form": "basic",
+   "contract_name": "컨테이너선 4척",
+   "amount": 1099700000000.0,
+   "recent_sales": 5958700000000.0,
+   "pct": 18.46,
+   "large_corp": "해당",
+   "counterparty": "아시아 지역 선사",
+   "cp_relation": "-",
+   "start": "2024-11-29",
+   "end": "2028-11-06",
+   "contract_date": "2024-11-29",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2023,
+   "sales_basis_kind": "개별",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "subsid",
+   "rcept_no": "20241129800761",
+   "dt": "20241129",
+   "cls": "Y",
+   "corp": "HD현대",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "rm": "유정",
+   "nfiles": 1,
+   "nbytes": 9267,
+   "nodoc": false,
+   "mine": {
+    "amount": 1099700000000.0,
+    "recent_sales": 5958700000000.0,
+    "pct": 18.46
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": "basic",
+   "contract_name": "동탄물류단지 C블럭 신축공사",
+   "amount": 115827800000.0,
+   "recent_sales": 1920605104866.0,
+   "pct": 6.03,
+   "large_corp": "해당",
+   "counterparty": "(주)케이에코로지스",
+   "cp_relation": "계열회사",
+   "start": "2018-10-01",
+   "end": "2020-09-30",
+   "contract_date": "2018-09-28",
+   "withhold_reason": "-",
+   "withhold_until": "-",
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": 2017,
+   "sales_basis_kind": "연결",
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "subsid",
+   "rcept_no": "20180928800965",
+   "dt": "20180928",
+   "cls": "Y",
+   "corp": "HL홀딩스",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 8503,
+   "nodoc": false,
+   "mine": {
+    "amount": 115827800000.0,
+    "recent_sales": 1920605104866.0,
+    "pct": 6.03
+   },
+   "has_rn": false,
+   "gap": 0
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": null,
+   "pct": null,
+   "large_corp": null,
+   "counterparty": null,
+   "cp_relation": null,
+   "start": null,
+   "end": null,
+   "contract_date": null,
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "odd_title",
+   "rcept_no": "20200217900179",
+   "dt": "20200217",
+   "cls": "E",
+   "corp": "스포츠서울",
+   "nm": "기타주요경영사항(단일판매공급계약체결 미이행)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 4494,
+   "nodoc": false,
+   "mine": {},
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": null,
+   "pct": null,
+   "large_corp": null,
+   "counterparty": null,
+   "cp_relation": null,
+   "start": null,
+   "end": null,
+   "contract_date": null,
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2016-09-20",
+    "2016-07-20"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "odd_title",
+   "rcept_no": "20190919900339",
+   "dt": "20190919",
+   "cls": "Y",
+   "corp": "SK오션플랜트",
+   "nm": "기타경영사항(자율공시)(단일판매공급계약체결 미이행에 따른 공시)",
+   "rm": "코",
+   "nfiles": 1,
+   "nbytes": 5638,
+   "nodoc": false,
+   "mine": {},
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": null,
+   "pct": null,
+   "large_corp": null,
+   "counterparty": null,
+   "cp_relation": null,
+   "start": null,
+   "end": null,
+   "contract_date": null,
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2014-12-03",
+    "2015-12-02"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "odd_title",
+   "rcept_no": "20161202800094",
+   "dt": "20161202",
+   "cls": "Y",
+   "corp": "한화에어로스페이스",
+   "nm": "기타경영사항(자율공시)(단일판매 공급계약 체결 진행사항)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 5663,
+   "nodoc": false,
+   "mine": {},
+   "has_rn": false,
+   "gap": null
+  },
+  {
+   "form": null,
+   "contract_name": null,
+   "amount": null,
+   "recent_sales": null,
+   "pct": null,
+   "large_corp": null,
+   "counterparty": null,
+   "cp_relation": null,
+   "start": null,
+   "end": null,
+   "contract_date": null,
+   "withhold_reason": null,
+   "withhold_until": null,
+   "withheld": false,
+   "conditional": null,
+   "sales_basis_year": null,
+   "sales_basis_kind": null,
+   "is_corr": false,
+   "corr_date": null,
+   "corr_orig_date": null,
+   "corr_reason": null,
+   "related": [
+    "2015-01-22"
+   ],
+   "cancel_amount": null,
+   "cancel_pct": null,
+   "cancel_reason": null,
+   "cancel_date": null,
+   "grp": "odd_title",
+   "rcept_no": "20160331800736",
+   "dt": "20160331",
+   "cls": "Y",
+   "corp": "한화오션",
+   "nm": "기타경영사항(자율공시)(단일판매·공급계약 체결 건의 진행사항 공시)",
+   "rm": "유",
+   "nfiles": 1,
+   "nbytes": 5102,
+   "nodoc": false,
+   "mine": {},
+   "has_rn": false,
+   "gap": null
+  }
+ ],
+ "eye": {
+  "20161012800028": {
+   "grp": "orig",
+   "dt": "20161012",
+   "corp": "HJ중공업",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    199119999999.0,
+    3115473121166.0,
+    6.39,
+    "방위사업청",
+    "2016-10-11",
+    "2016-10-11",
+    "2019-12-30"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "3,115,473,121,166"
+    ],
+    [
+     "매출액대비(%)",
+     "6.39"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "방위사업청"
+    ],
+    [
+     "종료일",
+     "2019-12-30"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2016-10-11"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1. 상기 최근 매출액은 2015년말 연결 재무제표 기준입니다. 2. 상기 계약금액 및 계약기간은 선박건조 진행상황에 따라 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20161206800104": {
+   "grp": "orig",
+   "dt": "20161206",
+   "corp": "한국항공우주",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    48704000000.0,
+    2901032362728.0,
+    1.7,
+    "조달청",
+    "2016-12-05",
+    "2016-12-05",
+    "2019-11-20"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "2,901,032,362,728"
+    ],
+    [
+     "매출액대비(%)",
+     "1.7"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "조달청"
+    ],
+    [
+     "종료일",
+     "2019-11-20"
+    ],
+    [
+     "7. 계약(수주)일",
+     "2016-12-05"
+    ],
+    [
+     "가. 본 계약은 수리온 파생형헬기사업으로 수리온 기반의 해양경찰헬기를 납품하는 계약임. 나. 수리온 기반의 해양경찰용 헬기가 처음 도입되는 사업으로 이번 사업을 통해 수리온은 경찰, 소방, 산림, 해경 등 주요 정부기관용 헬기플랫폼을 모두 보유하게 됨. 다. 상기 2항의 계약금액은 부가세 영세율 적용 금액임.(백만원 미만 절사) 라. 상기 2항의 최근매출액은 2015년 연결기준 금액임. 마. 상기의 내용은 향후 진행상황에 따라 변경될 수 있으며, 변경이 생길 경우 재공시 하겠음."
+    ]
+   ]
+  },
+  "20160122900040": {
+   "grp": "orig",
+   "dt": "20160122",
+   "corp": "엑세스바이오",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    4511717100.0,
+    32305084242.0,
+    14.0,
+    "JSI (John Snow, Inc.)",
+    "2016-01-22",
+    "2016-01-22",
+    "2016-03-22"
+   ],
+   "rows": [
+    [
+     "최근 매출액(원)",
+     "32,305,084,242"
+    ],
+    [
+     "매출액 대비(%)",
+     "14.0"
+    ],
+    [
+     "3. 계약상대방",
+     "JSI (John Snow, Inc.)"
+    ],
+    [
+     "종료일",
+     "2016-03-22"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2016-01-22"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "1. 최근사업연도 매출액은 2014년도 연결 재무제표 기준으로, 적용환율은 서울외국환중개 2014년도 기간평균환율인 1,053.22원/USD 적용하여 환산함. 2. 계약금액의 적용환율은 서울외국환중개 2016년도 1월 22일 매매기준환율인 1,209.90원/USD 적용하여 환산함 3. 본 계약은 2 차례에 걸쳐 선적이 이루어지며, 선적이행일자는 아래와 같음. 선적이행일자는 변동 가능함 - 1차 선적일: 2016년 2월 1일 (한국시간 2월 2일/ $1,864,500) - 2차 선적일: 2016년 3월 21일(한국시간 3월 22일/ $1,864,500) 4. 구매의향서(PO) 접수 일자는 미국 현지 시간 2016년 1월 21일이며, 시차로 인하여 한국 기준 일시는 2016년 1월 22일임 5. JSI는 미국 공공 보건 연구 및 자문기관으로 설립되어, 비영리 기구인 JSI Research & Training Institute, Inc.와 함께 세계 공공보건 부문 복지 향상을 위해 기술 및 운영 자문 등 다양한 활동을 펼치고 있으며, 또한 아프리카 지역에 다량의 의약품 및 진단 시약 공급을 지원하고 있음"
+    ]
+   ]
+  },
+  "20161103900295": {
+   "grp": "orig",
+   "dt": "20161103",
+   "corp": "동아엘텍",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    9999774787.0,
+    90855337784.0,
+    11.01,
+    "LG Display",
+    "2016-11-02",
+    "2016-11-02",
+    "2017-03-15"
+   ],
+   "rows": [
+    [
+     "최근 매출액(원)",
+     "90,855,337,784"
+    ],
+    [
+     "매출액 대비(%)",
+     "11.01"
+    ],
+    [
+     "3. 계약상대방",
+     "LG Display"
+    ],
+    [
+     "종료일",
+     "2017-03-15"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2016-11-02"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 최근매출액은 2015년말 연결 재무제표 매출액 기준입니다. - 상기 계약금액은 8,757,904USD이며 2016년 11월 2일 서울외환중개 최초고시환율 1,141.80 /USD 환율을 적용하였습니다."
+    ]
+   ]
+  },
+  "20161020800006": {
+   "grp": "orig",
+   "dt": "20161020",
+   "corp": "LG생명과학",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    91745739800.0,
+    450526355034.0,
+    20.36,
+    "UNICEF Supply Division",
+    "2016-10-19",
+    "2017-01-01",
+    "2019-12-31"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "450,526,355,034"
+    ],
+    [
+     "매출액대비(%)",
+     "20.36"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "UNICEF Supply Division"
+    ],
+    [
+     "종료일",
+     "2019-12-31"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2016-10-19"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 적용환율: 1,132.3원/USD (`16.10.19 매매기준) - 계약금액은 총 $81,026,000 - 상기 최근매출액은 2015년 연결기준임 - 당사가 개발한 5가 혼합백신 '유펜타'의 UNICEF 국제입찰 참여 결과 로 2017년부터 UNICEF에 납품 예정임 - 상기 계약내용과 관련 추후 변동 있을시 공시 예정임"
+    ]
+   ]
+  },
+  "20170516800066": {
+   "grp": "orig",
+   "dt": "20170516",
+   "corp": "DKME",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    19898628822.0,
+    191355118619.0,
+    10.4,
+    "FDH JV",
+    "2017-05-15",
+    "2017-05-15",
+    "2018-02-24"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "191,355,118,619"
+    ],
+    [
+     "매출액대비(%)",
+     "10.4"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "FDH JV"
+    ],
+    [
+     "종료일",
+     "2018-02-24"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2017-05-15"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1. 상기 공사수주의 계약금액은 USD17,659,415.00이고 2017년 5월 15일자 최초매매기준율 1,126.80원/1USD을 적용하였습니다. 2. 상기 최근매출액은 2016년 사업연도 K-IFRS 기준 재무제표입니다. 3. 공사기간과 계약금액 등은 공사 진행과정에 따라 변동 될 수 있습니다."
+    ]
+   ]
+  },
+  "20170525800383": {
+   "grp": "orig",
+   "dt": "20170525",
+   "corp": "씨에스윈드",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    12033821702.0,
+    311217960775.0,
+    3.87,
+    "Simens Wind Power A/S",
+    "2017-05-25",
+    "2017-05-25",
+    "2017-11-10"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "311,217,960,775"
+    ],
+    [
+     "매출액대비(%)",
+     "3.87"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "Simens Wind Power A/S"
+    ],
+    [
+     "종료일",
+     "2017-11-10"
+    ],
+    [
+     "7. 계약(수주)일",
+     "2017-05-25"
+    ],
+    [
+     "- 상기 최근 매출액은 2016년말 연결재무제표 기준이며, 상기 계약금액은 수주금액 USD 10,681,538.88에 공시일 (2017.05.25) 기준환율인 USD/KRW 1,126.60을 적용하여 산출하였습니다. - 상기 계약기간 종료일은 순차별로 생산되는 Wind Tower의 최종 공급일 기준입니다."
+    ]
+   ]
+  },
+  "20171102900126": {
+   "grp": "orig",
+   "dt": "20171102",
+   "corp": "케어젠",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    8463333760.0,
+    46841163968.0,
+    18.07,
+    "Seikosha Co.,Ltd.(i-seikohsha)",
+    "2017-11-02",
+    "2017-11-02",
+    "2020-11-01"
+   ],
+   "rows": [
+    [
+     "최근 매출액(원)",
+     "46,841,163,968"
+    ],
+    [
+     "매출액 대비(%)",
+     "18.07"
+    ],
+    [
+     "3. 계약상대방",
+     "Seikosha Co.,Ltd.(i-seikohsha)"
+    ],
+    [
+     "종료일",
+     "2020-11-01"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2017-11-02"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "1. 적용환율_2017.11.02 최초고시 매매기준율/USD) : 1,116.80 원 2. 계약금액 및 공급기간 - 1년차(2017년11월 ~ 2018년11월) USD 2,059,200 ( 2,299,714,560원) - 2년차(2018년11월 ~ 2019년11월) USD 2,508,000 ( 2,800,934,400원) - 3년차(2019년11월 ~ 2020년11월) USD 3,011,000 ( 3,362,684,800원) ----------------------------------------------------------------- 소 계 : USD 7,578,200 ( 8,463,333,760원) 3. 계약금액은 최소주문수량이며, 영업환경 등의 변화에 따라 다소 증감할 수 있습니다. 4. 상기 최근매출액은 2016년 연결기준금액임."
+    ]
+   ]
+  },
+  "20170920900036": {
+   "grp": "orig",
+   "dt": "20170920",
+   "corp": "비에이치아이",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    25377750000.0,
+    313183103649.0,
+    8.1,
+    "Alghanim International",
+    "2017-09-19",
+    "2017-09-19",
+    "2018-10-19"
+   ],
+   "rows": [
+    [
+     "최근 매출액 (원)",
+     "313,183,103,649"
+    ],
+    [
+     "매출액 대비 (%)",
+     "8.1"
+    ],
+    [
+     "3. 계약상대방",
+     "Alghanim International"
+    ],
+    [
+     "종료일",
+     "2018-10-19"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2017-09-19"
+    ],
+    [
+     "1. 계약금액은 USD 22,500,000이며 '17.09.19 기준 1USD=1,127.90를 적용하였습니다. 2. 최근 매출액은 2016년도말 연결재무제표 기준입니다."
+    ]
+   ]
+  },
+  "20170110900392": {
+   "grp": "orig",
+   "dt": "20170110",
+   "corp": "트레스",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    367537360.0,
+    64055455930.0,
+    0.57,
+    "(주)현대미포조선",
+    "2017-01-10",
+    "2017-01-10",
+    "2017-11-21"
+   ],
+   "rows": [
+    [
+     "최근 매출액 (원)",
+     "64,055,455,930"
+    ],
+    [
+     "매출액 대비 (%)",
+     "0.57"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)현대미포조선"
+    ],
+    [
+     "종료일",
+     "2017-11-21"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2017-01-10"
+    ]
+   ]
+  },
+  "20190619800091": {
+   "grp": "orig",
+   "dt": "20190619",
+   "corp": "코오롱글로벌",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    77622100813.0,
+    3358253405224.0,
+    2.31,
+    "조달청",
+    "2019-06-18",
+    "2019-06-18",
+    "2027-06-15"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "3,358,253,405,224"
+    ],
+    [
+     "매출액대비(%)",
+     "2.31"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "조달청"
+    ],
+    [
+     "종료일",
+     "2027-06-15"
+    ],
+    [
+     "7. 계약(수주)일",
+     "2019-06-18"
+    ],
+    [
+     "- 상기 2. 계약금액은 부가세가 포함된 금액으로, 당사지분 80% 해당금액 입니다. (총 계약금액 97,027,626,015원) - 상기 2. 계약내역 중 최근매출액은 2018년 말 연결 기준입니다. - 공사기간은 실착공일로부터 약 2920일 입니다. - 계약금액 및 공사기간 등은 공사진행 상황에 따라 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20191129900122": {
+   "grp": "orig",
+   "dt": "20191129",
+   "corp": "팬엔터테인먼트",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    10551456000.0,
+    13212173668.0,
+    79.8,
+    "(주)문화방송",
+    "2019-11-28",
+    "2019-11-02",
+    "2020-04-30"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "10,551,456,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "10,551,456,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "13,212,173,668"
+    ],
+    [
+     "매출액 대비(%)",
+     "79.8"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)문화방송"
+    ],
+    [
+     "-최근 매출액(원)",
+     "681,908,865,507"
+    ],
+    [
+     "종료일",
+     "2020-04-30"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2019-11-28"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "1.공급물품 - MBC에서 2019년 11월부터 2020년 3월까지 주 2회 방영하는 주말특별기획 드라마 2.계약금액 및 제작횟수 - 293,096,000원/회 X 36회 3.최근 매출액은 2018년 연결 기준임"
+    ]
+   ]
+  },
+  "20190715900049": {
+   "grp": "orig",
+   "dt": "20190715",
+   "corp": "로아앤코홀딩스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    8940754272.0,
+    27311088490.0,
+    32.74,
+    "스튜디오드래곤(주)",
+    "2019-07-12",
+    "2019-10-21",
+    "2019-12-10"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "8,940,754,272"
+    ],
+    [
+     "조건부 계약금액",
+     "0"
+    ],
+    [
+     "계약금액 총액(원)",
+     "8,940,754,272"
+    ],
+    [
+     "최근 매출액(원)",
+     "27,311,088,490"
+    ],
+    [
+     "매출액 대비(%)",
+     "32.74"
+    ],
+    [
+     "3. 계약상대방",
+     "스튜디오드래곤(주)"
+    ],
+    [
+     "-최근 매출액(원)",
+     "379,606,273,010"
+    ],
+    [
+     "종료일",
+     "2019-12-10"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2019-07-12"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "-상기의 최근 매출액은 2018년12월31일 연결 재무제표 매출액 기준입니다."
+    ]
+   ]
+  },
+  "20210415800342": {
+   "grp": "orig",
+   "dt": "20210415",
+   "corp": "현대건설",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    901493000000.0,
+    16970859431638.0,
+    5.31,
+    "주식회사 엠티브이반달섬씨원개발피에프브이",
+    "2021-04-15",
+    "-",
+    "-"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "16,970,859,431,638"
+    ],
+    [
+     "매출액대비(%)",
+     "5.31"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "주식회사 엠티브이반달섬씨원개발피에프브이"
+    ],
+    [
+     "종료일",
+     "-"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2021-04-15"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 사업개요: 경기도 안산시 단원구 성곡동 837번지 일대에 지하 2층 / 지상 41~49층, 8개동 생활숙박시설 2,554실 및 부대시설을 건설하는 공사 - 상기 2.계약금액은 VAT 제외된 금액임. - 상기 2.최근 매출액은 2020년말 연결 재무제표 기준임. - 상기 5.계약기간은 실착공일 이후 46개월임. - 상기 계약은 사전청약률 조건 미충족시, 계약 취소될 수 있음. - 공사계약서에서 규정하는 조건 등에 따라 공사기간 및 계약금액 등은 변동될 수 있음."
+    ]
+   ]
+  },
+  "20210203900527": {
+   "grp": "orig",
+   "dt": "20210203",
+   "corp": "성도이엔지",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    46289000000.0,
+    695685232873.0,
+    6.65,
+    "주식회사 코스모스로지스",
+    "2021-02-03",
+    "2021-02-04",
+    "2023-02-03"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "46,289,000,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "46,289,000,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "695,685,232,873"
+    ],
+    [
+     "매출액 대비(%)",
+     "6.65"
+    ],
+    [
+     "3. 계약상대방",
+     "주식회사 코스모스로지스"
+    ],
+    [
+     "-최근 매출액(원)",
+     "-"
+    ],
+    [
+     "종료일",
+     "2023-02-03"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2021-02-03"
+    ],
+    [
+     "(1) 상기 2. 최근 매출액은 2019년말 제32기 연결손익계산서상 매출 금액입니다. (2) 상기 2. 계약금액 총액은 부가세(VAT) 제외 금액입니다. (3) 상기 5. 계약기간의 시작일은 PF 최초인출일로부터 24개월이며, PF 최초인출은 2021년 02월 04일 예정입니다."
+    ]
+   ]
+  },
+  "20210928900287": {
+   "grp": "orig",
+   "dt": "20210928",
+   "corp": "비디아이",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    23000000000.0,
+    196498598791.0,
+    11.7,
+    "주식회사 한국해양기술",
+    "2021-09-28",
+    "2021-09-28",
+    "2023-12-31"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "23,000,000,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "23,000,000,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "196,498,598,791"
+    ],
+    [
+     "매출액 대비(%)",
+     "11.70"
+    ],
+    [
+     "3. 계약상대방",
+     "주식회사 한국해양기술"
+    ],
+    [
+     "-최근 매출액(원)",
+     "17,957,235,000"
+    ],
+    [
+     "종료일",
+     "2023-12-31"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2021-09-28"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "1) 상기 \"2.계약내역\"의 \"계약금액 총액(원)\"은 부가가치세 제외 금액 입니다. 2) 상기 \"2.계약내역\"의 \"최근 매출액(원)\"은 2020년말 연결 재무제표 기준 금액입니다. 3) 상기의 계약 내용은 사업 진행 상황에 따라 계약 상대방과의 협의 내용에 따라 변경될 수 있으며, 주요 계약 조건 변경시 정정공시할 예정입니다."
+    ]
+   ]
+  },
+  "20231215801872": {
+   "grp": "orig",
+   "dt": "20231215",
+   "corp": "한신공영",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    56920743000.0,
+    1221553531537.0,
+    4.7,
+    "서울특별시 도시기반시설본부",
+    "2023-12-15",
+    "2018-08-08",
+    "2024-12-31"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "1,221,553,531,537"
+    ],
+    [
+     "매출액대비(%)",
+     "4.7"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "서울특별시 도시기반시설본부"
+    ],
+    [
+     "종료일",
+     "2024-12-31"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2023-12-15"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1. 사업개요 : 국회대로 지하차도 및 상부공원화 건설공사 입니다. 2. 상기 계약건은 변경계약 체결에 따라 공시 기준금액을 초과하여 최초 공시하는 건입니다. 3. 총 공사금액은 111,609,300,000원이며, 당사 지분은 51%(56,920,743,000원)입니다. 4. 상기 2. 계약내역의 계약금액은 부가가치세 포함 금액입니다. 5. 상기 2. 계약내역의 최근 매출액은 2022년 연결재무제표 금액입니다. 6. 상기 계약금액 및 계약기간은 공사진행과정 등에 따라 추후 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20230711900156": {
+   "grp": "orig",
+   "dt": "20230711",
+   "corp": "다보링크",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    10322400000.0,
+    64859341705.0,
+    15.92,
+    "(주)케이티",
+    "2023-07-11",
+    "2023-07-11",
+    "2024-06-30"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "10,322,400,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "10,322,400,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "64,859,341,705"
+    ],
+    [
+     "매출액 대비(%)",
+     "15.92"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)케이티"
+    ],
+    [
+     "-최근 매출액(원)",
+     "25,650,010,718,229"
+    ],
+    [
+     "종료일",
+     "2024-06-30"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2023-07-11"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 매출액은 2022년말 기준임 - 상기 계약상대방 최근매출액은 2022년말 연결기준임 - 계약금액은 부가가치세 제외금액임"
+    ]
+   ]
+  },
+  "20231229800306": {
+   "grp": "orig",
+   "dt": "20231229",
+   "corp": "디엘건설",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    128700000000.0,
+    1962419334798.0,
+    6.56,
+    "㈜전북은행, ㈜광주은행, 제이비우리캐피탈㈜",
+    "2023-12-28",
+    "2023-12-28",
+    "2027-05-28"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "1,962,419,334,798"
+    ],
+    [
+     "매출액대비(%)",
+     "6.56"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "㈜전북은행, ㈜광주은행, 제이비우리캐피탈㈜"
+    ],
+    [
+     "종료일",
+     "2027-05-28"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2023-12-28"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 상기2. 계약내역 중 최근매출액은 2022년 말 기준 매출액입니다. - 상기5. 계약기간은 착공일로부터 41개월입니다. -상기2. 계약금액은 별도의 소방공사계약, 전기공사계약, 통신공사계약, 그외계약금액을 전부 합산한 금액이며, 부가가치세 포함 금액입니다. ※ 상기 계약금액, 계약기간 등은 공사 진행상황에 따라 변동될 수 있습니다."
+    ]
+   ]
+  },
+  "20250619800589": {
+   "grp": "orig",
+   "dt": "20250619",
+   "corp": "LIG디펜스앤에어로스페이스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    83228000000.0,
+    3276339508425.0,
+    2.54,
+    "방위사업청",
+    "2025-06-19",
+    "2025-06-19",
+    "2030-06-30"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "3,276,339,508,425"
+    ],
+    [
+     "매출액대비(%)",
+     "2.54"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "방위사업청"
+    ],
+    [
+     "종료일",
+     "2030-06-30"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2025-06-19"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1) 본 계약은 대포병탐지레이더-II에 대한 군수지원(PBL) 사업임 2) 본 계약은 영세율 적용대상이며, 상기 2항의 계약금액은 부가세가 부여되지 않음 3) 상기 2항의 최근매출액은 2024년 연결재무제표 기준임 4) 본 계약의 계약금액 및 계약기간 등은 진행과정에서 변동될 수 있음"
+    ]
+   ]
+  },
+  "20250415900305": {
+   "grp": "orig",
+   "dt": "20250415",
+   "corp": "유바이오로직스",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    8357982750.0,
+    96035297831.0,
+    8.7,
+    "UNICEF",
+    "2025-04-14",
+    "2025-04-14",
+    "2025-06-13"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "8,357,982,750"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "8,357,982,750"
+    ],
+    [
+     "최근 매출액(원)",
+     "96,035,297,831"
+    ],
+    [
+     "매출액 대비(%)",
+     "8.70"
+    ],
+    [
+     "3. 계약상대방",
+     "UNICEF"
+    ],
+    [
+     "- 최근 매출액(원)",
+     "-"
+    ],
+    [
+     "종료일",
+     "2025-06-13"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2025-04-14"
+    ],
+    [
+     "1. 상기 계약금액 8,357,982,750원(USD 5,877,625)은 2025.04.14 하나은행 기준환율 1USD=1,422.00원 기준입니다. 2. 상기 계약금액은 부가가치세 별도 금액입니다. 3. 최근 매출액은 2024년도 별도재무제표를 기준으로 작성되었습니다. 4. 상기 계약일자는 계약 상대방으로부터 발주서(PO)를 수령한 일자입니다."
+    ]
+   ]
+  },
+  "20250731900094": {
+   "grp": "orig",
+   "dt": "20250731",
+   "corp": "씨메스로보틱스",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    990000000.0,
+    6888405852.0,
+    14.4,
+    "주식회사 파스토",
+    "2025-07-30",
+    "2025-07-30",
+    "2026-07-29"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "990,000,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "990,000,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "6,888,405,852"
+    ],
+    [
+     "매출액 대비(%)",
+     "14.4"
+    ],
+    [
+     "3. 계약상대방",
+     "주식회사 파스토"
+    ],
+    [
+     "- 최근 매출액(원)",
+     "76,361,358,197"
+    ],
+    [
+     "종료일",
+     "2026-07-29"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2025-07-30"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 계약내역의 '확정 계약금액'은 부가가치세 별도 금액입니다. - 상기 계약내역의 '최근 매출액'은 당사의 2024년도말 연결재무제표 기준입니다. - 상기 계약상대방의 '최근 매출액'은 계약상대방의 2024년도말 별도재무제표 기준입니다. - 상기 계약(수주)일자는 공급계약 체결일입니다. - 상기 계약금액 및 계약기간 등 계약조건은 향후 진행과정에 따라 변동될 수 있습니다."
+    ]
+   ]
+  },
+  "20170316900895": {
+   "grp": "orig_q1",
+   "dt": "20170316",
+   "corp": "현대에버다임",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    23094817636.0,
+    327817238937.0,
+    7.05,
+    "FIRE AND RESCUE POLICE DEPARTMENT, MINISTRY OF PUBLIC SECURITY, VIETNAM",
+    "2017-03-15",
+    "2017-03-15",
+    "2018-02-07"
+   ],
+   "rows": [
+    [
+     "최근 매출액 (원)",
+     "327,817,238,937"
+    ],
+    [
+     "매출액 대비 (%)",
+     "7.05"
+    ],
+    [
+     "3. 계약상대방",
+     "FIRE AND RESCUE POLICE DEPARTMENT, MINISTRY OF PUBLIC SECURITY, VIETNAM"
+    ],
+    [
+     "종료일",
+     "2018-02-07"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2017-03-15"
+    ],
+    [
+     "- 상기 매출액은 2015년도말 연결기준 매출액입니다. - 계약서에서 규정하는 조건 등에 따라 계약기간, 계약금액 등은 계약진행 과정에서 변동될 수 있습니다."
+    ]
+   ]
+  },
+  "20190131900591": {
+   "grp": "orig_q1",
+   "dt": "20190131",
+   "corp": "케이엠더블유",
+   "nm": "단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    14481392184.0,
+    203720734864.0,
+    7.11,
+    "KMW Communications",
+    "2019-01-31",
+    "2019-01-31",
+    "2019-07-31"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "14,481,392,184"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "14,481,392,184"
+    ],
+    [
+     "최근 매출액(원)",
+     "203,720,734,864"
+    ],
+    [
+     "매출액 대비(%)",
+     "7.11"
+    ],
+    [
+     "3. 계약상대방",
+     "KMW Communications"
+    ],
+    [
+     "-최근 매출액(원)",
+     "81,477,696,410"
+    ],
+    [
+     "종료일",
+     "2019-07-31"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2019-01-31"
+    ],
+    [
+     "1) 본 제품은 KMW Communications를 통해 NOKIA로 공급되며, NOKIA는 국내 5G 망구축에 사용할 예정입니다. 2) 상기 계약금액은 $12,962,220.00 입니다. (적용 환율은 1,117.20원/$, 19-01-31 기준) 3) 최근매출액은 2017년 연결기준 매출액입니다."
+    ]
+   ]
+  },
+  "20210121900148": {
+   "grp": "orig_q1",
+   "dt": "20210121",
+   "corp": "엔젠바이오",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    196480000.0,
+    1477558594.0,
+    13.3,
+    "㈜파로스아이바이오",
+    "2021-01-21",
+    "2021-01-21",
+    "2022-06-30"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "196,480,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "196,480,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "1,477,558,594"
+    ],
+    [
+     "매출액 대비(%)",
+     "13.30"
+    ],
+    [
+     "3. 계약상대방",
+     "㈜파로스아이바이오"
+    ],
+    [
+     "-최근 매출액(원)",
+     "411,439,726"
+    ],
+    [
+     "종료일",
+     "2022-06-30"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2021-01-21"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 2의 계약금액은 부가세 (VAT) 제외 금액입니다. - 상기 2의 최근 매출액은 2019년도말 매출액입니다. - 상기 3의 거래상대방의 최근매출액은 2019년도말 매출액입니다. - 상기 5의 계약기간 종료일은 계약상대방(㈜파로스아이바이오)의 임상시험 종료일에 따라 양자 협의 하에 계약기간을 연장할 수 있습니다."
+    ]
+   ]
+  },
+  "20230117900479": {
+   "grp": "orig_q1",
+   "dt": "20230117",
+   "corp": "에치에프알",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    23328864000.0,
+    206357125229.0,
+    11.3,
+    "SK브로드밴드(주)",
+    "2023-01-16",
+    "2023-01-16",
+    "2023-12-31"
+   ],
+   "rows": [
+    [
+     "확정 계약금액",
+     "23,328,864,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "23,328,864,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "206,357,125,229"
+    ],
+    [
+     "매출액 대비(%)",
+     "11.30"
+    ],
+    [
+     "3. 계약상대방",
+     "SK브로드밴드(주)"
+    ],
+    [
+     "-최근 매출액(원)",
+     "4,049,155,677,549"
+    ],
+    [
+     "종료일",
+     "2023-12-31"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2023-01-16"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 당사 최근 매출액은 2021년 연결재무제표기준입니다 - 또한 상기 계약금액은 부가세를 제외한 금액입니다."
+    ]
+   ]
+  },
+  "20250227800067": {
+   "grp": "orig_q1",
+   "dt": "20250227",
+   "corp": "삼호개발",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    95745100000.0,
+    361917141434.0,
+    26.45,
+    "(주)케이씨씨건설",
+    "2025-02-27",
+    "2025-02-27",
+    "2029-12-30"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "361,917,141,434"
+    ],
+    [
+     "매출액대비(%)",
+     "26.45"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "(주)케이씨씨건설"
+    ],
+    [
+     "종료일",
+     "2029-12-30"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2025-02-27"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 상기 금액은 부가가치세 포함금액이며 최근 매출액은 2023년도 K-IFRS연결재무제표 기준 매출액입니다. - 계약금액 및 공사기간 등은 공사진행과정에서 변경 될 수 있습니다."
+    ]
+   ]
+  },
+  "20170308900131": {
+   "grp": "orig_q1",
+   "dt": "20170308",
+   "corp": "인베니아",
+   "nm": "단일판매ㆍ공급계약체결",
+   "parsed": [
+    11617891981.0,
+    89512778924.0,
+    12.98,
+    "Shenzhen China Star Optoelectronics Technology Co.,Ltd.",
+    "2017-03-08",
+    "2017-03-08",
+    "2017-06-07"
+   ],
+   "rows": [
+    [
+     "최근 매출액(원)",
+     "89,512,778,924"
+    ],
+    [
+     "매출액 대비(%)",
+     "12.98"
+    ],
+    [
+     "3. 계약상대방",
+     "Shenzhen China Star Optoelectronics Technology Co.,Ltd."
+    ],
+    [
+     "종료일",
+     "2017-06-07"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2017-03-08"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "1)최근 매출액은 '15년 연결기준 매출액입니다. 2)상기 계약기간종료일은 납기일 기준이며,양사간 협의에 따라 변경될 수 있습니다. 3)계약금액은 USD 10,091,984으로서 2017년03월08일 매매기준환율 1,151.20원을 적용하였습니다."
+    ]
+   ]
+  },
+  "20160226900685": {
+   "grp": "corr",
+   "dt": "20160226",
+   "corp": "우림피티에스",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    4980000000.0,
+    57006664507.0,
+    8.7,
+    "주식회사포스코",
+    "2015-02-26",
+    "2015-02-26",
+    "2016-05-30"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2016-02-26"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매.공급계약 체결(자율공시)"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2015-02-27"
+    ],
+    [
+     "1. 변경사유 : 조립 및 검사일정을 고려하여 시험가동 완료일로 계약종료일 변경 2. 진행상황 - 전로경동장치는 용광로 고로의 쇳물을 굳지 않게 조절해 주는 장치입니다. - 2대의 전로경동장치중 1전로 경동장치는 1월중 납품 되었습니다. - 2전로 경동장치는 감속기 조립이 진행중입니다. - 상기 2대의 전로경동장치는 최종 시험가동을 완료후 종료될 예정입니다."
+    ],
+    [
+     "최근 매출액 (원)",
+     "57,006,664,507"
+    ],
+    [
+     "매출액 대비 (%)",
+     "8.7"
+    ],
+    [
+     "3. 계약상대방",
+     "주식회사포스코"
+    ],
+    [
+     "종료일",
+     "2016-05-30"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2015-02-26"
+    ],
+    [
+     "- 상기 매출액은 최근사업연도(2013년) 기준의 매출금액입니다. - 상기 계약금액은 부가세(vat) 별도 금액입니다."
+    ]
+   ]
+  },
+  "20160610800186": {
+   "grp": "corr",
+   "dt": "20160610",
+   "corp": "고려개발",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    379112566690.0,
+    749059625327.0,
+    50.61,
+    "수도권서부고속도로(주)",
+    "2006-12-21",
+    "2006-12-21",
+    "-"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2016-06-10"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "[정정] 단일판매·공급계약체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2015.12.30"
+    ],
+    [
+     "2. 계약내역 - 계약금액(원)",
+     "374,074,896,580",
+     "379,112,566,690"
+    ],
+    [
+     "2. 계약내역 - 매출액대비(%)",
+     "49.94",
+     "50.61"
+    ],
+    [
+     "최근매출액(원)",
+     "749,059,625,327"
+    ],
+    [
+     "매출액대비(%)",
+     "50.61"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "수도권서부고속도로(주)"
+    ],
+    [
+     "종료일",
+     "-"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2006-12-21"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "가. 상기 '계약금액(원)'은 부가가치세 포함 금액이며, 공사도급계약의 당사분 368,432,323,160원과 운영설비도급계약의 당사분 10,680,243,530원의 합계입니다. 나. 상기 '최근 매출액(원)'은 최초계약(수주)일 직전 사업연도인 2005년말 기준입니다. 다. 상기 '7.계약(수주)일자'는 최초계약(수주)일입니다."
+    ]
+   ]
+  },
+  "20171221800700": {
+   "grp": "corr",
+   "dt": "20171221",
+   "corp": "범양건영",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    25176702375.0,
+    65525474946.0,
+    38.42,
+    "대법원",
+    "2016-11-01",
+    "2016-11-10",
+    "2019-10-25"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2017-12-21"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매ㆍ공급계약체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2016-11-01"
+    ],
+    [
+     "2. 계약내역 계약금액(원)",
+     "25,159,685,991",
+     "25,176,702,375"
+    ],
+    [
+     "4. 계약내역 매출액대비(%)",
+     "38.40",
+     "38.42"
+    ],
+    [
+     "최근매출액(원)",
+     "65,525,474,946"
+    ],
+    [
+     "매출액대비(%)",
+     "38.42"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "대법원"
+    ],
+    [
+     "종료일",
+     "2019-10-25"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2016-11-01"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 상기 2. 계약내역의 계약금액은 당사지분 60%에 해당하는 금액(부가세포함)임. - 상기 2. 계약내역의 최근 매출액은 2015년말 연결재무제표 기준임. - 상기 5. 계약기간은 공사기간이며, 총 공사기간은 1,080일임. - 상기 계약금액 및 계약기간은 향후 공사진행과정에서 변경될 수 있음."
+    ]
+   ]
+  },
+  "20170601900329": {
+   "grp": "corr",
+   "dt": "20170601",
+   "corp": "APS",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    null,
+    null,
+    35.08,
+    "삼성디스플레이베트남",
+    "2016-12-13",
+    "2016-12-13",
+    "2017-05-31"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2017-06-01"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매공급계약"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2016년 12월 14일"
+    ],
+    [
+     "3. 계약상대방",
+     "-",
+     "삼성디스플레이베트남"
+    ],
+    [
+     "9. 공시유보 관련 내용",
+     "유보기한 : 2017-05-31 유보사유 : 계약상대방의 영업비밀보호요청",
+     "-"
+    ],
+    [
+     "최근 매출액(원)",
+     "293,175,235,015"
+    ],
+    [
+     "매출액 대비(%)",
+     "35.08"
+    ],
+    [
+     "3. 계약상대방",
+     "삼성디스플레이베트남"
+    ],
+    [
+     "종료일",
+     "2017-05-31"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2016-12-13"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 최근 매출액은 2015년도 연결기준 매출액입니다. - 상기 계약금액은 USD 87,884,375 이며, 2016년 12월 13일 최초매매기준율 1,170.2원을 적용하여 산출한 금액입니다."
+    ]
+   ]
+  },
+  "20170524800251": {
+   "grp": "corr",
+   "dt": "20170524",
+   "corp": "삼호개발",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    37724500000.0,
+    266875785478.0,
+    14.13,
+    "한신공영(주)",
+    "2016-07-11",
+    "2016-07-11",
+    "2019-11-09"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2017-05-24"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "중앙선 도담~영천 복선전철 제 7공구 노반신설 기타공사"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2016-07-11"
+    ],
+    [
+     "2.계약내역-계약금액(원)",
+     "19,569,000,000",
+     "37,724,500,000"
+    ],
+    [
+     "2.계약내역-매출액대비(%)",
+     "7.33",
+     "14.13"
+    ],
+    [
+     "최근매출액(원)",
+     "266,875,785,478"
+    ],
+    [
+     "매출액대비(%)",
+     "14.13"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "한신공영(주)"
+    ],
+    [
+     "종료일",
+     "2019-11-09"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2016-07-11"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "-상기 계약은 최초 계약금액과는 별도로 추가계약을 체결한 것이나, 계약서상 증액처리 하였기에 정정공시로 작성하였습니다. -상기 계약금액은 부가가치세 포함금액이며, 최근 매출액은 2015년 K-IFRS 연결재무제표 기준 매출액임. -계약금액 및 공사기간등은 공사진행과정에서 변경될 수 있음."
+    ]
+   ]
+  },
+  "20190906900321": {
+   "grp": "corr",
+   "dt": "20190906",
+   "corp": "테크윙",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    6782411100.0,
+    222772282250.0,
+    3.04,
+    "Micron Semiconductor Co., Ltd.",
+    "2018-08-16",
+    "2018-08-16",
+    "2019-10-12"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2019-09-06"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매．공급계약 체결(자율공시)"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2018.08.16"
+    ],
+    [
+     "계약기간-종료일",
+     "2019.09.15",
+     "2019.10.12"
+    ],
+    [
+     "확정 계약금액",
+     "6,782,411,100"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "6,782,411,100"
+    ],
+    [
+     "최근 매출액(원)",
+     "222,772,282,250"
+    ],
+    [
+     "매출액 대비(%)",
+     "3.04"
+    ],
+    [
+     "3. 계약상대방",
+     "Micron Semiconductor Co., Ltd."
+    ],
+    [
+     "-최근 매출액(원)",
+     "23,004,272,000,000"
+    ],
+    [
+     "종료일",
+     "2019-10-12"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2018-08-16"
+    ],
+    [
+     "- 상기 공급가액 및 계약상대방의 최근 매출액은 2018.08.16일 외환은행 최초 고시환율 1132.10 기준 입니다. - 상기 최근 매출액은 2017년 연결기준 매출액 입니다. - 추후 고객사의 요청에 의해 공급기간 및 공급가액은 변동될 수 있습니다. - 상기 계약 일자는 계약 상대방으로부터 주문서를 수령한 날짜 입니다."
+    ]
+   ]
+  },
+  "20191112900488": {
+   "grp": "corr",
+   "dt": "20191112",
+   "corp": "에이디테크놀로지",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    23016016584.0,
+    110264722595.0,
+    20.8,
+    "에스케이하이닉스 주식회사",
+    "2019-04-02",
+    "2019-04-02",
+    "2019-11-29"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2019-11-12"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매공급계약 체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2019-08-07"
+    ],
+    [
+     "계약기간 종료일",
+     "2019-11-15",
+     "2019-11-29"
+    ],
+    [
+     "확정 계약금액",
+     "23,016,016,584"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "23,016,016,584"
+    ],
+    [
+     "최근 매출액(원)",
+     "110,264,722,595"
+    ],
+    [
+     "매출액 대비(%)",
+     "20.8"
+    ],
+    [
+     "3. 계약상대방",
+     "에스케이하이닉스 주식회사"
+    ],
+    [
+     "-최근 매출액(원)",
+     "40,445,066,000,000"
+    ],
+    [
+     "종료일",
+     "2019-11-29"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2019-04-02"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기 최근 매출액은 2018년말 기준입니다. - 상기 공급 계약은 구매주문서(P/O) 기준으로 작성되었습니다. - 상기 계약금액은 USD 20,319,605으로, 2019년 4월 2일의 최초 매매기준 환율 1,132.70을 적용한 금액입니다. - 상기 계약금액은 부가세 별도 기준입니다. - 상기 계약기간 시작일은 구매주문서 수령일이며, 종료일은 납기일 입니다. - 납기일은 외주생산업체의 생산일정 지연 또는 계약상대방의 요청에 의해 연기될 수 있습니다."
+    ]
+   ]
+  },
+  "20210916900178": {
+   "grp": "corr",
+   "dt": "20210916",
+   "corp": "대원",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    39452000000.0,
+    333043729040.0,
+    11.84,
+    "(주)에이치디홀딩스",
+    "2019-11-25",
+    "2019-12-20",
+    "2024-09-15"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2021-09-16"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매·공급계약 체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2019-11-25"
+    ],
+    [
+     "최초 계약(공사)기간은 실착공일로부터 21개월 이내로 공시하였으나 실착공이 늦어지는 관계로 계약종료일을 변경계약일로부터 36개월로 정정함."
+    ],
+    [
+     "확정 계약금액",
+     "39,452,000,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "39,452,000,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "333,043,729,040"
+    ],
+    [
+     "매출액 대비(%)",
+     "11.84"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)에이치디홀딩스"
+    ],
+    [
+     "-최근 매출액(원)",
+     "0"
+    ],
+    [
+     "종료일",
+     "2024-09-15"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2019-11-25"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "-해당 사업은 대지면적 약 4,611㎡ 부지에 지상 10층(연면적 26,482.97㎡) 규모의 주상복합 신축공사입니다. 오피스텔 210세대 및 근린생활시설이 들어설 예정입니다. -상기2. 계약내역 중 계약금액은 부가가치세 제외 금액입니다. -상기2. 계약내역 중 최근 매출액은 2018년도말 연결 기준입니다. - 공사도급계약서에서 규정하는 조건 등에 따라 공사기간 및 공사금액 등은 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20210928800437": {
+   "grp": "corr",
+   "dt": "20210928",
+   "corp": "금호건설",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    130944037818.0,
+    1523544063190.0,
+    8.59,
+    "한국철도시설공단",
+    "2015-11-03",
+    "-",
+    "2022-12-20"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2021-09-28"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매·공급계약 체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2020-12-21"
+    ],
+    [
+     "계약금액(원)",
+     "126,634,248,018",
+     "130,944,037,818"
+    ],
+    [
+     "매출액대비(%)",
+     "8.31",
+     "8.59"
+    ],
+    [
+     "최근매출액(원)",
+     "1,523,544,063,190"
+    ],
+    [
+     "매출액대비(%)",
+     "8.59"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "한국철도시설공단"
+    ],
+    [
+     "종료일",
+     "2022-12-20"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2015-11-03"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1) 본 건의 총 계약금액은 1,741억원 (부가세 포함)이며, 상기2의 계약금액은 당사 시공지분 75.19%에 해당하는 금액임. 2) 상기 2의 최근매출액은 2014년말 연결 재무제표 기준임. 3) 상기 5의 계약기간은 공사기간으로 착공일자로부터 2,606일임. 4) 상기 7의 계약(수주)일자는 공사도급계약서 체결일임. 5) 설계변경, 기타 사업조건의 변경 등으로 인해 상기 계약금액 및 계약기간은 공사진행 과정에서 추후 변경될 수 있음. ※사업개요:충북 의성군 금성면~군위군 일대 중앙선 복선전철 노반공사로 총 연장 13.835km(터널, 교량, 토공) 건설하는 사업임."
+    ]
+   ]
+  },
+  "20231228900868": {
+   "grp": "corr",
+   "dt": "20231228",
+   "corp": "엠엑스로보틱스",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    20066246000.0,
+    72414808384.0,
+    27.71,
+    "SAFE-RUN INTELLIGENT EQUIPMENT Co., LTD",
+    "2018-06-22",
+    "2018-06-22",
+    "2024-03-31"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2023-12-28"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매.공급계약체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2023-10-30"
+    ],
+    [
+     "5. 계약기간 - 시작일 - 종료일",
+     "2018-06-22 2023-12-31",
+     "2018-06-22 2024-03-31"
+    ],
+    [
+     "확정 계약금액",
+     "20,066,246,000"
+    ],
+    [
+     "조건부 계약금액",
+     "-"
+    ],
+    [
+     "계약금액 총액(원)",
+     "20,066,246,000"
+    ],
+    [
+     "최근 매출액(원)",
+     "72,414,808,384"
+    ],
+    [
+     "매출액 대비(%)",
+     "27.71"
+    ],
+    [
+     "3. 계약상대방",
+     "SAFE-RUN INTELLIGENT EQUIPMENT Co., LTD"
+    ],
+    [
+     "-최근 매출액(원)",
+     "156,282,088,000"
+    ],
+    [
+     "종료일",
+     "2024-03-31"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2018-06-22"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 상기계약금액은 원화로 환산한 금액이며 계약서상 금액은 USD 18,094,000 임 ※ 적용환율 : 2018.6.22일자 최초 매매기준환율(1USD = 1,109.00원) - 최근 매출액은 2017년도 연결재무제표 기준 매출액 임 - 공사계약서에서 규정하는 조건 등에 따라 공사기간은 변동될 수 있음"
+    ]
+   ]
+  },
+  "20231122800450": {
+   "grp": "corr",
+   "dt": "20231122",
+   "corp": "동아지질",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+   "parsed": [
+    15761900000.0,
+    380903410441.0,
+    4.1,
+    "극동건설(주)",
+    "2020-05-14",
+    "2020-05-14",
+    "2023-11-20"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2023-11-22"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매ㆍ공급계약 체결(자율공시)"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2023-11-22"
+    ],
+    [
+     "최근매출액(원)",
+     "380,903,410,441"
+    ],
+    [
+     "매출액대비(%)",
+     "4.1"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "극동건설(주)"
+    ],
+    [
+     "종료일",
+     "2023-11-20"
+    ],
+    [
+     "7. 계약(수주)일",
+     "2020-05-14"
+    ],
+    [
+     "-상기계약금액은 VAT 포함한 금액입니다. -최근매출액은 '19년도 연결재무제표 기준 금액입니다. -상기 계약금액은 향후 공사 진행과정에서 변경될 수도 있습니다."
+    ]
+   ]
+  },
+  "20250409800276": {
+   "grp": "corr",
+   "dt": "20250409",
+   "corp": "한신공영",
+   "nm": "[기재정정]단일판매ㆍ공급계약체결",
+   "parsed": [
+    78938084000.0,
+    1221553531537.0,
+    6.5,
+    "광주광역시 도시철도건설본부",
+    "2023-12-20",
+    "2019-10-01",
+    "2025-12-20"
+   ],
+   "rows": [
+    [
+     "정정일자",
+     "2025-04-09"
+    ],
+    [
+     "1. 정정관련 공시서류",
+     "단일판매 공급계약 체결"
+    ],
+    [
+     "2. 정정관련 공시서류제출일",
+     "2023-12-21"
+    ],
+    [
+     "5. 계약기간 종료일",
+     "2025-06-05",
+     "2025-12-20"
+    ],
+    [
+     "최근매출액(원)",
+     "1,221,553,531,537"
+    ],
+    [
+     "매출액대비(%)",
+     "6.5"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "광주광역시 도시철도건설본부"
+    ],
+    [
+     "종료일",
+     "2025-12-20"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2023-12-20"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1. 사업개요 : 광주 도시철도 2호선 1단계 2공구 건설공사 입니다. 2. 상기 계약건은 변경계약 체결에 따라 공시 기준금액을 초과하여 최초 공시하는 건입니다. 3. 총 공사금액은 111,180,400,000원이며, 당사 지분은 71%(78,938,084,000원)입니다. 4. 상기 2. 계약내역의 계약금액은 부가가치세 포함 금액입니다. 5. 상기 2. 계약내역의 최근 매출액은 2022년 연결재무제표 금액입니다. 6. 상기 계약금액 및 계약기간은 공사진행과정 등에 따라 추후 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20160719900283": {
+   "grp": "cancel",
+   "dt": "20160719",
+   "corp": "CNT85",
+   "nm": "단일판매ㆍ공급계약해지",
+   "parsed": [
+    null,
+    15285107701.0,
+    19.6,
+    "(주)키트국제무역",
+    null,
+    "2014-11-24",
+    "2016-11-23"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지내용",
+     "M-Tag(K-plaza :위변조방지 제품)"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액(원)",
+     "3,000,000,000"
+    ],
+    [
+     "최근매출액(원)",
+     "15,285,107,701"
+    ],
+    [
+     "매출액대비(%)",
+     "19.6"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)키트국제무역"
+    ],
+    [
+     "종료일",
+     "2016-11-23"
+    ],
+    [
+     "5. 주요 해지사유",
+     "■ 단일판매 공급계약 해지 관련 진행내역 - 당사는 2014.11.24. 계약 상대방과 \"M_Tag(K-plaza)\" 공급계약을 체결하였고, 2015.11.23. 계약 상대방과 2016.11.23.까지 1년간 계약기간을 연장하였습니다. 그러나, 계약상대방의 계약이행을 촉구하는 과정에서 당사는 계약상대방이 폐업(폐업일자: 2016.03.31)된 사실을 확인하여 계약조항 제8조에 의거하여 계약해지를 통보 하였습니다."
+    ],
+    [
+     "6. 해지일자",
+     "2016-07-19"
+    ],
+    [
+     "7. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ]
+   ]
+  },
+  "20160629900273": {
+   "grp": "cancel",
+   "dt": "20160629",
+   "corp": "에스아이리소스",
+   "nm": "단일판매ㆍ공급계약해지(자율공시)",
+   "parsed": [
+    null,
+    28232845559.0,
+    8.97,
+    "(주)지에치엠",
+    null,
+    "2016-06-02",
+    "2017-03-31"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지내용",
+     "상품공급계약 해지 : 한국 화장품 및 헬스케어제품, 건강관련 식품"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액 (원)",
+     "2,531,743,200"
+    ],
+    [
+     "최근 매출액 (원)",
+     "28,232,845,559"
+    ],
+    [
+     "매출액 대비 (%)",
+     "8.97"
+    ],
+    [
+     "3. 계약상대방",
+     "(주)지에치엠"
+    ],
+    [
+     "종료일",
+     "2017-03-31"
+    ],
+    [
+     "5. 주요 해지사유",
+     "계약상대방과의 협의결렬에 따른 해지"
+    ],
+    [
+     "6. 해지일자",
+     "2016-06-28"
+    ]
+   ]
+  },
+  "20170124900421": {
+   "grp": "cancel",
+   "dt": "20170124",
+   "corp": "비츠로시스",
+   "nm": "단일판매ㆍ공급계약해지",
+   "parsed": [
+    null,
+    63540760471.0,
+    17.47,
+    "AL OJAIMI CONTRACTING",
+    null,
+    "2017-01-01",
+    "2017-11-30"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지내용",
+     "사우디아라비아 송전선 및 통신선 공사 (Integration of Jubail Residential 380/230/115KV BSP to Existing 115KV Network Integration of Al-Khafji BSP to Existing 115KV Network)"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액(원)",
+     "11,101,846,400"
+    ],
+    [
+     "최근매출액(원)",
+     "63,540,760,471"
+    ],
+    [
+     "매출액대비(%)",
+     "17.47"
+    ],
+    [
+     "3. 계약상대방",
+     "AL OJAIMI CONTRACTING"
+    ],
+    [
+     "종료일",
+     "2017-11-30"
+    ],
+    [
+     "5. 주요 해지사유",
+     "계약 상대방의 계약해지통보"
+    ],
+    [
+     "6. 해지일자",
+     "2017-01-24"
+    ],
+    [
+     "7. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ]
+   ]
+  },
+  "20250318800725": {
+   "grp": "cancel",
+   "dt": "20250318",
+   "corp": "SK디스커버리",
+   "nm": "단일판매ㆍ공급계약해지(자회사의 주요경영사항)",
+   "parsed": [
+    null,
+    148118296123.0,
+    17.63,
+    "Asia Pharma Co., Ltd.",
+    null,
+    "2023-06-30",
+    "2028-06-29"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지 구분",
+     "상품공급"
+    ],
+    [
+     "- 해지계약명",
+     "혈액제제 공급 계약"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액(원)",
+     "26,109,630,900"
+    ],
+    [
+     "최근매출액(원)",
+     "148,118,296,123"
+    ],
+    [
+     "매출액대비(%)",
+     "17.63"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "Asia Pharma Co., Ltd."
+    ],
+    [
+     "종료일",
+     "2028-06-29"
+    ],
+    [
+     "5. 해지 주요사유",
+     "계약상대방의 해지통보에 따른 계약해지"
+    ],
+    [
+     "6. 해지일자",
+     "2025-03-18"
+    ],
+    [
+     "7. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ]
+   ]
+  },
+  "20251128800786": {
+   "grp": "cancel",
+   "dt": "20251128",
+   "corp": "동양",
+   "nm": "단일판매ㆍ공급계약해지",
+   "parsed": [
+    null,
+    603129522484.0,
+    7.6,
+    "(주)유진디랩",
+    null,
+    "-",
+    "-"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지 구분",
+     "공사수주"
+    ],
+    [
+     "- 해지계약명",
+     "인천 구월동 오피스텔 신축공사"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액(원)",
+     "45,857,460,000"
+    ],
+    [
+     "최근매출액(원)",
+     "603,129,522,484"
+    ],
+    [
+     "매출액대비(%)",
+     "7.6"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "(주)유진디랩"
+    ],
+    [
+     "종료일",
+     "-"
+    ],
+    [
+     "5. 해지 주요사유",
+     "계약상대 (주)유진디랩의 공사도급계약 해지 요청에 따른 합의해지"
+    ],
+    [
+     "6. 해지일자",
+     "2025-11-28"
+    ],
+    [
+     "7. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ]
+   ]
+  },
+  "20250723800401": {
+   "grp": "cancel",
+   "dt": "20250723",
+   "corp": "범양건영",
+   "nm": "단일판매ㆍ공급계약해지",
+   "parsed": [
+    null,
+    120763371366.0,
+    5.33,
+    "해양수산부 동해지방해양수산청",
+    null,
+    "2022-10-24",
+    "2025-10-07"
+   ],
+   "rows": [
+    [
+     "1. 판매ㆍ공급계약 해지 구분",
+     "공사수주"
+    ],
+    [
+     "- 해지계약명",
+     "동해신항 진입도로 건설공사"
+    ],
+    [
+     "2. 해지내역",
+     "해지금액(원)",
+     "6,435,540,171"
+    ],
+    [
+     "최근매출액(원)",
+     "120,763,371,366"
+    ],
+    [
+     "매출액대비(%)",
+     "5.33"
+    ],
+    [
+     "대규모법인여부",
+     "미해당"
+    ],
+    [
+     "3. 계약상대",
+     "해양수산부 동해지방해양수산청"
+    ],
+    [
+     "종료일",
+     "2025-10-07"
+    ],
+    [
+     "5. 해지 주요사유",
+     "계약일로터 현재까지 발주처 사정에 의한 장기간 공사정지"
+    ],
+    [
+     "6. 해지일자",
+     "2025-07-23"
+    ],
+    [
+     "7. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ]
+   ]
+  },
+  "20180116900107": {
+   "grp": "subsid",
+   "dt": "20180116",
+   "corp": "APS",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "parsed": [
+    141551865000.0,
+    512046195060.0,
+    27.64,
+    "Mianyang BOE Optoelectronics Technology Co.,Ltd",
+    "2018-01-15",
+    "2018-01-15",
+    "2019-04-30"
+   ],
+   "rows": [
+    [
+     "최근 매출액(원)",
+     "512,046,195,060"
+    ],
+    [
+     "매출액 대비(%)",
+     "27.64"
+    ],
+    [
+     "3. 계약상대방",
+     "Mianyang BOE Optoelectronics Technology Co.,Ltd"
+    ],
+    [
+     "종료일",
+     "2019-04-30"
+    ],
+    [
+     "8. 계약(수주)일자",
+     "2018-01-15"
+    ],
+    [
+     "9. 공시유보 관련내용",
+     "유보기한",
+     "-"
+    ],
+    [
+     "유보사유",
+     "-"
+    ],
+    [
+     "- 분할전 구, AP시스템 주식회사의 주사업인 장비제조업은 분할후 신설법인인 AP시스템 주식회사에서 영위하고 있어,상기 최근 매출액은 분할후 존속회사인 APS홀딩스 (구,AP시스템)주식회사의 2016년말 별도기준 매출액을 기재하였습니다. - 상기 계약금액은 USD 132,950,000 이며, 2018년 01월 15일 최초매매기준율 1,064.7원을 적용하여 산출한 금액입니다. - 상기 계약기간 종료일은 계약서상 장비 납기일로 양사간의 협의에 따라 변동될 수 있습니다."
+    ]
+   ]
+  },
+  "20210412800171": {
+   "grp": "subsid",
+   "dt": "20210412",
+   "corp": "HD현대",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "parsed": [
+    176700000000.0,
+    3918000000000.0,
+    4.51,
+    "아시아 소재 선사",
+    "2021-04-09",
+    "2021-04-09",
+    "2023-03-03"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "3,918,000,000,000"
+    ],
+    [
+     "매출액대비(%)",
+     "4.51"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "아시아 소재 선사"
+    ],
+    [
+     "종료일",
+     "2023-03-03"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2021-04-09"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1) 상기 최근매출액은 2020년말 재무제표 기준임. 2) 상기 계약금액 및 최근 매출액은 억원 미만에서 반올림함. 3) 상기 계약금액은 계약일 최초 고시환율인 USD 1 = 1,118.50원을 적용하여 계산한 금액임. ※ 자회사 주요경영사항에 관한 공시 - 자회사명 : 현대삼호중공업(주) - 자산총액비중 : 11.01% - 자산총액비중은 한국조선해양(주)의 2020년말 재무상태표 기준임."
+    ]
+   ]
+  },
+  "20241129800761": {
+   "grp": "subsid",
+   "dt": "20241129",
+   "corp": "HD현대",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "parsed": [
+    1099700000000.0,
+    5958700000000.0,
+    18.46,
+    "아시아 지역 선사",
+    "2024-11-29",
+    "2024-11-29",
+    "2028-11-06"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "5,958,700,000,000"
+    ],
+    [
+     "매출액대비(%)",
+     "18.46"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "아시아 지역 선사"
+    ],
+    [
+     "종료일",
+     "2028-11-06"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2024-11-29"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "1) 상기 최근매출액은 에이치디현대삼호(주)의 2023년 개별재무제표 기준임 2) 상기 계약금액 및 최근매출액은 억원 미만에서 반올림함 3) 상기 계약금액은 계약일 최초 고시환율인 1 USD = 1,394.70원을 적용하여 계산한 금액임 ※ 자회사 주요경영사항에 관한 공시 - 자회사명 : 에이치디현대삼호(주) - 자산총액비중 : 13.86% - 자산총액비중은 에이치디한국조선해양(주)의 2023년말 재무상태표 기준임."
+    ]
+   ]
+  },
+  "20180928800965": {
+   "grp": "subsid",
+   "dt": "20180928",
+   "corp": "HL홀딩스",
+   "nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "parsed": [
+    115827800000.0,
+    1920605104866.0,
+    6.03,
+    "(주)케이에코로지스",
+    "2018-09-28",
+    "2018-10-01",
+    "2020-09-30"
+   ],
+   "rows": [
+    [
+     "최근매출액(원)",
+     "1,920,605,104,866"
+    ],
+    [
+     "매출액대비(%)",
+     "6.03"
+    ],
+    [
+     "대규모법인여부",
+     "해당"
+    ],
+    [
+     "3. 계약상대",
+     "(주)케이에코로지스"
+    ],
+    [
+     "종료일",
+     "2020-09-30"
+    ],
+    [
+     "7. 계약(수주)일자",
+     "2018-09-28"
+    ],
+    [
+     "8. 공시유보 관련내용",
+     "유보사유",
+     "-"
+    ],
+    [
+     "유보기한",
+     "-"
+    ],
+    [
+     "- 상기 2. 계약내역의 최근매출액은 2017년 연결 재무제표 기준금액입니다. - 상기 2. 계약내역의 계약금액은 부가가치세 포함 금액입니다. - 공사도급계약서에 규정하는 조건 등에 의거 공사기간, 계약금액 등은 변경될 수 있습니다."
+    ]
+   ]
+  },
+  "20200217900179": {
+   "grp": "odd_title",
+   "dt": "20200217",
+   "corp": "스포츠서울",
+   "nm": "기타주요경영사항(단일판매공급계약체결 미이행)",
+   "parsed": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "rows": []
+  },
+  "20190919900339": {
+   "grp": "odd_title",
+   "dt": "20190919",
+   "corp": "SK오션플랜트",
+   "nm": "기타경영사항(자율공시)(단일판매공급계약체결 미이행에 따른 공시)",
+   "parsed": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "rows": []
+  },
+  "20161202800094": {
+   "grp": "odd_title",
+   "dt": "20161202",
+   "corp": "한화에어로스페이스",
+   "nm": "기타경영사항(자율공시)(단일판매 공급계약 체결 진행사항)",
+   "parsed": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "rows": []
+  },
+  "20160331800736": {
+   "grp": "odd_title",
+   "dt": "20160331",
+   "corp": "한화오션",
+   "nm": "기타경영사항(자율공시)(단일판매·공급계약 체결 건의 진행사항 공시)",
+   "parsed": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "rows": []
+  }
+ }
+}

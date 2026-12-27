@@ -1,0 +1,28 @@
+[
+ {
+  "at": "2026-12-27T11:40:00Z",
+  "sec": 480.3,
+  "fetched": 1328,
+  "reused_from_probe": 151,
+  "already": 0,
+  "retry": 0,
+  "stopped": "time",
+  "have": 1479,
+  "need": 1952,
+  "tag_used": 1328,
+  "day_total": 13572
+ },
+ {
+  "at": "2026-12-27T11:41:42Z",
+  "sec": 96.1,
+  "fetched": 460,
+  "reused_from_probe": 13,
+  "already": 1479,
+  "retry": 0,
+  "stopped": null,
+  "have": 1952,
+  "need": 1952,
+  "tag_used": 1788,
+  "day_total": 14067
+ }
+]

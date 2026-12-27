@@ -1,0 +1,3966 @@
+{
+ "windows_total": {
+  "20160118": 251,
+  "20160620": 216,
+  "20170320": 316,
+  "20170918": 179,
+  "20180716": 208,
+  "20190415": 197,
+  "20200921": 225,
+  "20210118": 214,
+  "20220620": 268,
+  "20230320": 228,
+  "20240819": 240,
+  "20250915": 188,
+  "20260316": 267
+ },
+ "windows_titles": {
+  "임원ㆍ주요주주특정증권등소유상황보고서": 1271,
+  "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서": 29
+ },
+ "windows_cls": {
+  "Y": 501,
+  "K": 634,
+  "E": 132,
+  "N": 33
+ },
+ "A_summary_api": [
+  {
+   "corp": "NAVER",
+   "kind": "live",
+   "elestock": {
+    "status": "000",
+    "n": 310,
+    "min": "20250114",
+    "max": "20261217",
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 5,
+    "min": "20250110",
+    "max": "20261002",
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ]
+   },
+   "index_2016_20241229": {
+    "status": "000",
+    "total": 763
+   }
+  },
+  {
+   "corp": "셀트리온",
+   "kind": "live",
+   "elestock": {
+    "status": "000",
+    "n": 269,
+    "min": "20241230",
+    "max": "20261218",
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "index_2016_20241229": {
+    "status": "000",
+    "total": 514
+   }
+  },
+  {
+   "corp": "LG화학",
+   "kind": "live",
+   "elestock": {
+    "status": "000",
+    "n": 14,
+    "min": "20250107",
+    "max": "20260929",
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "index_2016_20241229": {
+    "status": "000",
+    "total": 176
+   }
+  },
+  {
+   "corp": "이엠네트웍스",
+   "kind": "E",
+   "elestock": {
+    "status": "013",
+    "n": 0,
+    "min": null,
+    "max": null,
+    "keys": []
+   },
+   "majorstock": {
+    "status": "013",
+    "n": 0,
+    "min": null,
+    "max": null,
+    "keys": []
+   },
+   "index_2016_20241229": {
+    "status": "000",
+    "total": 20
+   }
+  },
+  {
+   "corp": "선샤인푸드",
+   "kind": "E",
+   "elestock": {
+    "status": "013",
+    "n": 0,
+    "min": null,
+    "max": null,
+    "keys": []
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 4,
+    "min": "20250421",
+    "max": "20260428",
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ]
+   },
+   "index_2016_20241229": {
+    "status": "000",
+    "total": 63
+   }
+  }
+ ],
+ "counts": {
+  "2016Q1": {
+   "month_sum": 4331,
+   "probe_quarter": 4331
+  },
+  "2026Q2": {
+   "month_sum": 5888,
+   "probe_quarter": 5888
+  },
+  "2016_01_page99_status": "000",
+  "2016_first_week": {
+   "total": 1227,
+   "min_dt": "20160108"
+  },
+  "D005_20240601_0723": {
+   "status": "013",
+   "total": 0
+  }
+ },
+ "docs": [
+  {
+   "rcept_no": "20160121000006",
+   "rcept_dt": "20160121",
+   "cls": "K",
+   "corp": "그래디언트",
+   "nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 30773,
+   "n_detail": 3,
+   "n_rows": 3,
+   "head": {
+    "duty_date": "2016-01-15",
+    "stock_code": "035080",
+    "issued": 59500000,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "부사장",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 14500,
+   "total_row_nums": [
+    36500,
+    14500,
+    51000,
+    6762
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 6,
+   "n_buy_rows": 2,
+   "n_sell_rows": 0,
+   "clean_buy": 2,
+   "buy_amt": 44551500.0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 6,
+   "lag_duty": 6,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "주식매수선택권(+)",
+     "reason": "스톡옵션·전환 행사",
+     "chg_date": "2016-01-15",
+     "kind": "보통주",
+     "before": 36500,
+     "delta": 10000,
+     "after": 46500,
+     "price_raw": "5,350",
+     "price": 5350.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2016-01-18",
+     "kind": "보통주",
+     "before": 46500,
+     "delta": 3000,
+     "after": 49500,
+     "price_raw": "9,923",
+     "price": 9923.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2016-01-19",
+     "kind": "보통주",
+     "before": 49500,
+     "delta": 1500,
+     "after": 51000,
+     "price_raw": "9,855",
+     "price": 9855.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "주식매수선택권(+)",
+     "2016년 01월 15일",
+     "보통주",
+     "36,500",
+     "10,000",
+     "46,500",
+     "5,350",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2016년 01월 18일",
+     "보통주",
+     "46,500",
+     "3,000",
+     "49,500",
+     "9,923",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2016년 01월 19일",
+     "보통주",
+     "49,500",
+     "1,500",
+     "51,000",
+     "9,855",
+     "-"
+    ],
+    [
+     "합 계",
+     "36,500",
+     "14,500",
+     "51,000",
+     "6,762",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20160122000078",
+   "rcept_dt": "20160122",
+   "cls": "E",
+   "corp": "우리은행",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20916,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2016-01-18",
+    "stock_code": "000030",
+    "issued": 676000000,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "집행부행장",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 10000,
+   "total_row_nums": [
+    37967,
+    10000,
+    47967,
+    8390
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 83900000.0,
+   "price_free": 0,
+   "lag_last": 4,
+   "lag_first": 4,
+   "lag_duty": 4,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2016-01-18",
+     "kind": "보통주",
+     "before": 37967,
+     "delta": 10000,
+     "after": 47967,
+     "price_raw": "8,390",
+     "price": 8390.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2016년 01월 18일",
+     "보통주",
+     "37,967",
+     "10,000",
+     "47,967",
+     "8,390",
+     "-"
+    ],
+    [
+     "합 계",
+     "37,967",
+     "10,000",
+     "47,967",
+     "8,390",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20160122000056",
+   "rcept_dt": "20160122",
+   "cls": "Y",
+   "corp": "LG전자",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20812,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2016-01-01",
+    "stock_code": "066570",
+    "issued": 180833806,
+    "report_kind": "신규",
+    "exec_reg": "비등기임원",
+    "position": "상무",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 231,
+   "total_row_nums": [
+    231,
+    231
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 21,
+   "lag_first": 21,
+   "lag_duty": 21,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규선임(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2016-01-01",
+     "kind": "보통주",
+     "before": null,
+     "delta": 231,
+     "after": 231,
+     "price_raw": "( - )",
+     "price": null,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규선임(+)",
+     "2016년 01월 01일",
+     "보통주",
+     "-",
+     "231",
+     "231",
+     "( - )",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "231",
+     "231",
+     "( - )",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20160624000289",
+   "rcept_dt": "20160624",
+   "cls": "Y",
+   "corp": "GS글로벌",
+   "nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 21903,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2016-06-13",
+    "stock_code": "001250",
+    "issued": 82533764,
+    "report_kind": "신규",
+    "exec_reg": "비등기임원",
+    "position": "부사장",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 119900,
+   "total_row_nums": [
+    119900,
+    119900
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 11,
+   "lag_first": 11,
+   "lag_duty": 11,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "유상신주취득(+)",
+     "reason": "유상신주",
+     "chg_date": "2016-06-13",
+     "kind": "보통주",
+     "before": null,
+     "delta": 119900,
+     "after": 119900,
+     "price_raw": "2,500",
+     "price": 2500.0,
+     "price_plain": true,
+     "note": "우리사주청약분",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "유상신주취득(+)",
+     "2016년 06월 13일",
+     "보통주",
+     "-",
+     "119,900",
+     "119,900",
+     "2,500",
+     "우리사주청약분"
+    ],
+    [
+     "합 계",
+     "-",
+     "119,900",
+     "119,900",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20160624000963",
+   "rcept_dt": "20160624",
+   "cls": "E",
+   "corp": "비에프랩스",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 22172,
+   "n_detail": 1,
+   "n_rows": 2,
+   "head": {
+    "duty_date": "2016-06-10",
+    "stock_code": "139050",
+    "issued": 17936322,
+    "report_kind": "변동",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "사실상지배주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 0,
+   "total_row_nums": [
+    2212389
+   ],
+   "total_match": false,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 14,
+   "lag_first": 14,
+   "lag_duty": 14,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "전환등(-)",
+     "reason": "스톡옵션·전환 행사",
+     "chg_date": "2016-06-10",
+     "kind": "전환사채권",
+     "before": 2212389,
+     "delta": -2212389,
+     "after": 0,
+     "price_raw": "2.260",
+     "price": 2.26,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "전환사채의권리행사(+)",
+     "reason": "스톡옵션·전환 행사",
+     "chg_date": "2016-06-10",
+     "kind": "보통주",
+     "before": 0,
+     "delta": 2212389,
+     "after": 2212389,
+     "price_raw": "2,260",
+     "price": 2260.0,
+     "price_plain": true,
+     "note": "주)",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "전환등(-)",
+     "2016년 06월 10일",
+     "전환사채권",
+     "2,212,389",
+     "-2,212,389",
+     "0",
+     "2.260",
+     "-"
+    ],
+    [
+     "전환사채의권리행사(+)",
+     "2016년 06월 10일",
+     "보통주",
+     "0",
+     "2,212,389",
+     "2,212,389",
+     "2,260",
+     "주)"
+    ],
+    [
+     "합 계",
+     "-",
+     "-",
+     "2,212,389",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20160624000210",
+   "rcept_dt": "20160624",
+   "cls": "N",
+   "corp": "엄지하우스",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20909,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2016-06-22",
+    "stock_code": "224810",
+    "issued": 3000000,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "대표이사",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 80000,
+   "total_row_nums": [
+    262200,
+    80000,
+    342200,
+    6390
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 2,
+   "lag_duty": 2,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "제3자배정유상증자(+)",
+     "reason": "유상신주",
+     "chg_date": "2016-06-22",
+     "kind": "보통주",
+     "before": 262200,
+     "delta": 80000,
+     "after": 342200,
+     "price_raw": "6.390",
+     "price": 6.39,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "제3자배정유상증자(+)",
+     "2016.06.22",
+     "보통주",
+     "262,200",
+     "80,000",
+     "342,200",
+     "6.390",
+     "-"
+    ],
+    [
+     "합 계",
+     "262,200",
+     "80,000",
+     "342,200",
+     "6,390",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170323000582",
+   "rcept_dt": "20170323",
+   "cls": "K",
+   "corp": "엘오티베큠",
+   "nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 45295,
+   "n_detail": 3,
+   "n_rows": 2,
+   "head": {
+    "duty_date": "2016-12-23",
+    "stock_code": "083310",
+    "issued": 12011889,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "대표이사 사장",
+    "major_holder": "사실상지배주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 1488,
+   "total_row_nums": [
+    3354678,
+    1488,
+    3356166
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 1,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 90,
+   "lag_first": 336,
+   "lag_duty": 90,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2016-04-21",
+     "kind": "보통주",
+     "before": 3354678,
+     "delta": -1,
+     "after": 3354677,
+     "price_raw": "13,350",
+     "price": 13350.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "자사주상여금(+)",
+     "reason": "자사주상여·우리사주",
+     "chg_date": "2016-12-23",
+     "kind": "보통주",
+     "before": 3354677,
+     "delta": 1489,
+     "after": 3356166,
+     "price_raw": "15,150",
+     "price": 15150.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매도(-)",
+     "2016년 04월 21일",
+     "보통주",
+     "3,354,678",
+     "-1",
+     "3,354,677",
+     "13,350",
+     "-"
+    ],
+    [
+     "자사주상여금(+)",
+     "2016년 12월 23일",
+     "보통주",
+     "3,354,677",
+     "1,489",
+     "3,356,166",
+     "15,150",
+     "-"
+    ],
+    [
+     "합 계",
+     "3,354,678",
+     "1,488",
+     "3,356,166",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170324001100",
+   "rcept_dt": "20170324",
+   "cls": "E",
+   "corp": "에스엠로보틱스",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20899,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2017-03-21",
+    "stock_code": "252940",
+    "issued": 2175000,
+    "report_kind": "변동",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": -3000,
+   "total_row_nums": [
+    283967,
+    -3000,
+    280967,
+    2200
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 3,
+   "lag_first": 3,
+   "lag_duty": 3,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장외매도(-)",
+     "reason": "장외매도",
+     "chg_date": "2017-03-21",
+     "kind": "보통주",
+     "before": 283967,
+     "delta": -3000,
+     "after": 280967,
+     "price_raw": "2,200",
+     "price": 2200.0,
+     "price_plain": true,
+     "note": "유명자",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장외매도(-)",
+     "2017.03.21",
+     "보통주",
+     "283,967",
+     "-3,000",
+     "280,967",
+     "2,200",
+     "유명자"
+    ],
+    [
+     "합 계",
+     "283,967",
+     "-3,000",
+     "280,967",
+     "2,200",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170324001517",
+   "rcept_dt": "20170324",
+   "cls": "Y",
+   "corp": "디아이동일",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20851,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2017-03-17",
+    "stock_code": "001530",
+    "issued": 2335786,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "상무보대우",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 10,
+   "total_row_nums": [
+    426,
+    10,
+    436
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 0,
+   "lag_duty": 7,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "주식배당(+)",
+     "reason": "무상신주",
+     "chg_date": "2017-03-24",
+     "kind": "보통주",
+     "before": 426,
+     "delta": 10,
+     "after": 436,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "주식배당(+)",
+     "2017년 03월 24일",
+     "보통주",
+     "426",
+     "10",
+     "436",
+     "-",
+     "-"
+    ],
+    [
+     "합 계",
+     "426",
+     "10",
+     "436",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170920000307",
+   "rcept_dt": "20170920",
+   "cls": "K",
+   "corp": "버킷스튜디오",
+   "nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 24448,
+   "n_detail": 1,
+   "n_rows": 4,
+   "head": {
+    "duty_date": "2017-09-13",
+    "stock_code": "066410",
+    "issued": 61670933,
+    "report_kind": "신규",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 24962237,
+   "total_row_nums": [
+    24962237
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 380,
+   "lag_duty": 7,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장외매수(+)",
+     "reason": "장외매수",
+     "chg_date": "2016-09-05",
+     "kind": "보통주",
+     "before": null,
+     "delta": 3169781,
+     "after": 3169781,
+     "price_raw": "1,030",
+     "price": 1030.0,
+     "price_plain": true,
+     "note": "거래상대방: 화이텍포커스투자조합2호외3",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장외매수(+)",
+     "reason": "장외매수",
+     "chg_date": "2017-09-13",
+     "kind": "보통주",
+     "before": 3169781,
+     "delta": 21565613,
+     "after": 24735394,
+     "price_raw": "1,030",
+     "price": 1030.0,
+     "price_plain": true,
+     "note": "특수관계자 양수도거래 상대방TO-WIN INVESTMENT HOLDING LIMITED (도온(홍콩)투자지주유한회사)",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장외매수(+)",
+     "reason": "장외매수",
+     "chg_date": "2017-09-13",
+     "kind": "보통주",
+     "before": 24735394,
+     "delta": 6179223,
+     "after": 30914617,
+     "price_raw": "1,030",
+     "price": 1030.0,
+     "price_plain": true,
+     "note": "특수관계자 양수도거래 상대방투윈(북경)영상투자관리유한회사",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장외매도(-)",
+     "reason": "장외매도",
+     "chg_date": "2017-09-18",
+     "kind": "보통주",
+     "before": 30914617,
+     "delta": -5952380,
+     "after": 24962237,
+     "price_raw": "840",
+     "price": 840.0,
+     "price_plain": true,
+     "note": "거래상대방주식회사 펠리칸캐비어",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장외매수(+)",
+     "2016년 09월 05일",
+     "보통주",
+     "-",
+     "3,169,781",
+     "3,169,781",
+     "1,030",
+     "거래상대방: 화이텍포커스투자조합2호외3"
+    ],
+    [
+     "장외매수(+)",
+     "2017년 09월 13일",
+     "보통주",
+     "3,169,781",
+     "21,565,613",
+     "24,735,394",
+     "1,030",
+     "특수관계자 양수도거래 상대방TO-WIN INVESTMENT HOLDING LIMITED (도온(홍콩)투자지주유한회사)"
+    ],
+    [
+     "장외매수(+)",
+     "2017년 09월 13일",
+     "보통주",
+     "24,735,394",
+     "6,179,223",
+     "30,914,617",
+     "1,030",
+     "특수관계자 양수도거래 상대방투윈(북경)영상투자관리유한회사"
+    ],
+    [
+     "장외매도(-)",
+     "2017년 09월 18일",
+     "보통주",
+     "30,914,617",
+     "-5,952,380",
+     "24,962,237",
+     "840",
+     "거래상대방주식회사 펠리칸캐비어"
+    ],
+    [
+     "합 계",
+     "-",
+     "24,962,237",
+     "-",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170922000265",
+   "rcept_dt": "20170922",
+   "cls": "E",
+   "corp": "코오롱머티리얼",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20919,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2017-09-19",
+    "stock_code": "144620",
+    "issued": 45000000,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "상무보",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": -7500,
+   "total_row_nums": [
+    8875,
+    -7500,
+    1375,
+    3130
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 1,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 3,
+   "lag_first": 3,
+   "lag_duty": 3,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2017-09-19",
+     "kind": "보통주",
+     "before": 8875,
+     "delta": -7500,
+     "after": 1375,
+     "price_raw": "3,130",
+     "price": 3130.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매도(-)",
+     "2017년 09월 19일",
+     "보통주",
+     "8,875",
+     "-7,500",
+     "1,375",
+     "3,130",
+     "-"
+    ],
+    [
+     "합 계",
+     "8,875",
+     "-7,500",
+     "1,375",
+     "3,130",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20170922000360",
+   "rcept_dt": "20170922",
+   "cls": "K",
+   "corp": "인베니아",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 21683,
+   "n_detail": 1,
+   "n_rows": 2,
+   "head": {
+    "duty_date": "2017-09-20",
+    "stock_code": "079950",
+    "issued": 23200000,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "부사장",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 36500,
+   "total_row_nums": [
+    311500,
+    36500,
+    348000,
+    4958
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 2,
+   "n_buy_rows": 2,
+   "n_sell_rows": 0,
+   "clean_buy": 2,
+   "buy_amt": 180942500.0,
+   "price_free": 0,
+   "lag_last": 1,
+   "lag_first": 2,
+   "lag_duty": 2,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2017-09-20",
+     "kind": "보통주",
+     "before": 311500,
+     "delta": 2000,
+     "after": 313500,
+     "price_raw": "4,963",
+     "price": 4963.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2017-09-21",
+     "kind": "보통주",
+     "before": 313500,
+     "delta": 34500,
+     "after": 348000,
+     "price_raw": "4,957",
+     "price": 4957.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2017년 09월 20일",
+     "보통주",
+     "311,500",
+     "2,000",
+     "313,500",
+     "4,963",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2017년 09월 21일",
+     "보통주",
+     "313,500",
+     "34,500",
+     "348,000",
+     "4,957",
+     "-"
+    ],
+    [
+     "합 계",
+     "311,500",
+     "36,500",
+     "348,000",
+     "4,958",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20180720000084",
+   "rcept_dt": "20180720",
+   "cls": "Y",
+   "corp": "POSCO홀딩스",
+   "nm": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 41824,
+   "n_detail": 3,
+   "n_rows": 1,
+   "head": {
+    "issued": null,
+    "duty_date": "2018-01-15",
+    "stock_code": "005490",
+    "report_kind": "신규",
+    "exec_reg": "비등기임원",
+    "position": "상무",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 214,
+   "total_row_nums": [
+    214,
+    214
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 186,
+   "lag_first": 186,
+   "lag_duty": 186,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규선임(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2018-01-15",
+     "kind": "보통주",
+     "before": null,
+     "delta": 214,
+     "after": 214,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규선임(+)",
+     "2018.01.15",
+     "보통주",
+     "-",
+     "214",
+     "214",
+     "-",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "214",
+     "214",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20180720000557",
+   "rcept_dt": "20180720",
+   "cls": "E",
+   "corp": "제이시스메디칼",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20889,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2018-06-08",
+    "stock_code": "287410",
+    "issued": 4235000,
+    "report_kind": "신규",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 700000,
+   "total_row_nums": [
+    700000,
+    700000,
+    1000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 347,
+   "lag_first": 347,
+   "lag_duty": 42,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규상장(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2017-08-07",
+     "kind": "보통주",
+     "before": null,
+     "delta": 700000,
+     "after": 700000,
+     "price_raw": "1,000",
+     "price": 1000.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규상장(+)",
+     "2017년 08월 07일",
+     "보통주",
+     "-",
+     "700,000",
+     "700,000",
+     "1,000",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "700,000",
+     "700,000",
+     "1,000",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20190418000469",
+   "rcept_dt": "20190418",
+   "cls": "Y",
+   "corp": "NAVER",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20805,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2019-04-12",
+    "stock_code": "035420",
+    "issued": 164813395,
+    "report_kind": "신규",
+    "exec_reg": "비등기임원",
+    "position": "책임리더",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 555,
+   "total_row_nums": [
+    555,
+    555
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 67710000.0,
+   "price_free": 0,
+   "lag_last": 6,
+   "lag_first": 6,
+   "lag_duty": 6,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2019-04-12",
+     "kind": "보통주",
+     "before": null,
+     "delta": 555,
+     "after": 555,
+     "price_raw": "122,000",
+     "price": 122000.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2019년 04월 12일",
+     "보통주",
+     "-",
+     "555",
+     "555",
+     "122,000",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "555",
+     "555",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20190418000028",
+   "rcept_dt": "20190418",
+   "cls": "K",
+   "corp": "코미팜",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20950,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2019-04-18",
+    "stock_code": "041960",
+    "issued": 58070833,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "대표이사 회장",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 10000,
+   "total_row_nums": [
+    17508504,
+    10000,
+    17518504
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 225930000.0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 0,
+   "lag_duty": 0,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2019-04-18",
+     "kind": "보통주",
+     "before": 17508504,
+     "delta": 10000,
+     "after": 17518504,
+     "price_raw": "22,593 ( - )",
+     "price": 22593.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2019년 04월 18일",
+     "보통주",
+     "17,508,504",
+     "10,000",
+     "17,518,504",
+     "22,593 ( - )",
+     "-"
+    ],
+    [
+     "합 계",
+     "17,508,504",
+     "10,000",
+     "17,518,504",
+     "22,593 ( - )",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20200924000281",
+   "rcept_dt": "20200924",
+   "cls": "Y",
+   "corp": "삼부토건",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 23882,
+   "n_detail": 1,
+   "n_rows": 4,
+   "head": {
+    "duty_date": "2020-09-22",
+    "stock_code": "001470",
+    "issued": 137546368,
+    "report_kind": "신규",
+    "exec_reg": "등기임원",
+    "position": "대표이사",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 77949,
+   "total_row_nums": [
+    77949,
+    77949
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 4,
+   "n_buy_rows": 4,
+   "n_sell_rows": 0,
+   "clean_buy": 4,
+   "buy_amt": 120005205.0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 2,
+   "lag_duty": 2,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2020-09-22",
+     "kind": "보통주",
+     "before": null,
+     "delta": 10000,
+     "after": 10000,
+     "price_raw": "1,560",
+     "price": 1560.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2020-09-22",
+     "kind": "보통주",
+     "before": 10000,
+     "delta": 15000,
+     "after": 25000,
+     "price_raw": "1,565",
+     "price": 1565.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2020-09-22",
+     "kind": "보통주",
+     "before": 25000,
+     "delta": 29794,
+     "after": 54794,
+     "price_raw": "1,570",
+     "price": 1570.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2020-09-24",
+     "kind": "보통주",
+     "before": 54794,
+     "delta": 23155,
+     "after": 77949,
+     "price_raw": "1,475",
+     "price": 1475.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2020.09.22",
+     "보통주",
+     "-",
+     "10,000",
+     "10,000",
+     "1,560",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2020.09.22",
+     "보통주",
+     "10,000",
+     "15,000",
+     "25,000",
+     "1,565",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2020.09.22",
+     "보통주",
+     "25,000",
+     "29,794",
+     "54,794",
+     "1,570",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2020.09.24",
+     "보통주",
+     "54,794",
+     "23,155",
+     "77,949",
+     "1,475",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "77,949",
+     "77,949",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20200925000551",
+   "rcept_dt": "20200925",
+   "cls": "E",
+   "corp": "씨엠에스에듀",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 23160,
+   "n_detail": 1,
+   "n_rows": 3,
+   "head": {
+    "duty_date": "2020-09-21",
+    "stock_code": "225330",
+    "issued": 18634628,
+    "report_kind": "신규",
+    "exec_reg": "비등기임원",
+    "position": "상무이사",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 35000,
+   "total_row_nums": [
+    35000,
+    35000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 2,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 4,
+   "lag_duty": 4,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규선임(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2020-09-21",
+     "kind": "보통주",
+     "before": null,
+     "delta": 50000,
+     "after": 50000,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2020-09-22",
+     "kind": "보통주",
+     "before": 50000,
+     "delta": -5000,
+     "after": 45000,
+     "price_raw": "6,000(원)",
+     "price": 6000.0,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2020-09-23",
+     "kind": "보통주",
+     "before": 45000,
+     "delta": -10000,
+     "after": 35000,
+     "price_raw": "6,190(원)",
+     "price": 6190.0,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규선임(+)",
+     "2020년 09월 21일",
+     "보통주",
+     "-",
+     "50,000",
+     "50,000",
+     "-",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2020년 09월 22일",
+     "보통주",
+     "50,000",
+     "-5,000",
+     "45,000",
+     "6,000(원)",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2020년 09월 23일",
+     "보통주",
+     "45,000",
+     "-10,000",
+     "35,000",
+     "6,190(원)",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "35,000",
+     "35,000",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20210120000573",
+   "rcept_dt": "20210120",
+   "cls": "K",
+   "corp": "리가켐바이오",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 21618,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2021-01-20",
+    "stock_code": "141080",
+    "issued": 24106342,
+    "report_kind": "신규",
+    "exec_reg": "등기임원",
+    "position": "부사장",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 10700,
+   "total_row_nums": [
+    10700,
+    10700
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 0,
+   "lag_duty": 0,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "콜옵션권리행사에따른주식취득(+)",
+     "reason": "기타",
+     "chg_date": "2021-01-20",
+     "kind": "우선주",
+     "before": null,
+     "delta": 10700,
+     "after": 10700,
+     "price_raw": "22,705",
+     "price": 22705.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "콜옵션권리행사에따른주식취득(+)",
+     "2021.01.20",
+     "우선주",
+     "-",
+     "10,700",
+     "10,700",
+     "22,705",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "10,700",
+     "10,700",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20210121000446",
+   "rcept_dt": "20210121",
+   "cls": "Y",
+   "corp": "씨에스윈드",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 24667,
+   "n_detail": 1,
+   "n_rows": 5,
+   "head": {
+    "duty_date": "2021-01-15",
+    "stock_code": "112610",
+    "issued": 17285715,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "상무",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 0,
+   "total_row_nums": [
+    0,
+    0,
+    0
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 4,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 1,
+   "lag_first": 15,
+   "lag_duty": 6,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "기타(+)",
+     "reason": "기타",
+     "chg_date": "2021-01-06",
+     "kind": "신주인수권이표시된것",
+     "before": 0,
+     "delta": 1417,
+     "after": 1417,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "신주인수권 입고",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2021-01-15",
+     "kind": "신주인수권이표시된것",
+     "before": 1417,
+     "delta": -200,
+     "after": 1217,
+     "price_raw": "28,900",
+     "price": 28900.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2021-01-18",
+     "kind": "신주인수권이표시된것",
+     "before": 1217,
+     "delta": -400,
+     "after": 817,
+     "price_raw": "28,150",
+     "price": 28150.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2021-01-19",
+     "kind": "신주인수권이표시된것",
+     "before": 817,
+     "delta": -500,
+     "after": 317,
+     "price_raw": "26,000",
+     "price": 26000.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2021-01-20",
+     "kind": "신주인수권이표시된것",
+     "before": 317,
+     "delta": -317,
+     "after": 0,
+     "price_raw": "22,406",
+     "price": 22406.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "기타(+)",
+     "2021.01.06",
+     "신주인수권이표시된것",
+     "0",
+     "1,417",
+     "1,417",
+     "-",
+     "신주인수권 입고"
+    ],
+    [
+     "장내매도(-)",
+     "2021.01.15",
+     "신주인수권이표시된것",
+     "1,417",
+     "-200",
+     "1,217",
+     "28,900",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2021.01.18",
+     "신주인수권이표시된것",
+     "1,217",
+     "-400",
+     "817",
+     "28,150",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2021.01.19",
+     "신주인수권이표시된것",
+     "817",
+     "-500",
+     "317",
+     "26,000",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2021.01.20",
+     "신주인수권이표시된것",
+     "317",
+     "-317",
+     "0",
+     "22,406",
+     "-"
+    ],
+    [
+     "합 계",
+     "0",
+     "0",
+     "0",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20220623000330",
+   "rcept_dt": "20220623",
+   "cls": "Y",
+   "corp": "한화시스템",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20355,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2022-06-23",
+    "stock_code": "272210",
+    "issued": 188919389,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "상무",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 1275,
+   "total_row_nums": [
+    2683,
+    1275,
+    3958,
+    14349
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 18294975.0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 0,
+   "lag_duty": 0,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2022-06-23",
+     "kind": "보통주",
+     "before": 2683,
+     "delta": 1275,
+     "after": 3958,
+     "price_raw": "14,349",
+     "price": 14349.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2022.06.23",
+     "보통주",
+     "2,683",
+     "1,275",
+     "3,958",
+     "14,349",
+     "-"
+    ],
+    [
+     "합 계",
+     "2,683",
+     "1,275",
+     "3,958",
+     "14,349",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20220624000493",
+   "rcept_dt": "20220624",
+   "cls": "K",
+   "corp": "범한퓨얼셀",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20520,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2022-06-17",
+    "stock_code": "382900",
+    "issued": 8761000,
+    "report_kind": "신규",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 4500000,
+   "total_row_nums": [
+    4500000,
+    4500000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 7,
+   "lag_first": 7,
+   "lag_duty": 7,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규상장(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2022-06-17",
+     "kind": "보통주",
+     "before": null,
+     "delta": 4500000,
+     "after": 4500000,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의 종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분 단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규상장(+)",
+     "2022년 06월 17일",
+     "보통주",
+     "-",
+     "4,500,000",
+     "4,500,000",
+     "-",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "4,500,000",
+     "4,500,000",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20230323000323",
+   "rcept_dt": "20230323",
+   "cls": "E",
+   "corp": "제이시스메디칼",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 21857,
+   "n_detail": 1,
+   "n_rows": 3,
+   "head": {
+    "duty_date": "2023-03-20",
+    "stock_code": "287410",
+    "issued": 74139554,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "상무이사",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": -97619,
+   "total_row_nums": [
+    -97619
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 3,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 0,
+   "lag_first": 3,
+   "lag_duty": 3,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2023-03-20",
+     "kind": "보통주",
+     "before": 218170,
+     "delta": -85119,
+     "after": 133051,
+     "price_raw": "8,904",
+     "price": 8904.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2023-03-21",
+     "kind": "보통주",
+     "before": 133051,
+     "delta": -1400,
+     "after": 131651,
+     "price_raw": "8,794",
+     "price": 8794.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2023-03-23",
+     "kind": "보통주",
+     "before": 131651,
+     "delta": -11100,
+     "after": 120551,
+     "price_raw": "8,736",
+     "price": 8736.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매도(-)",
+     "2023년 03월 20일",
+     "보통주",
+     "218,170",
+     "-85,119",
+     "133,051",
+     "8,904",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2023년 03월 21일",
+     "보통주",
+     "133,051",
+     "-1,400",
+     "131,651",
+     "8,794",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2023년 03월 23일",
+     "보통주",
+     "131,651",
+     "-11,100",
+     "120,551",
+     "8,736",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "-97,619",
+     "-",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20230324001024",
+   "rcept_dt": "20230324",
+   "cls": "K",
+   "corp": "케이알엠",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 21907,
+   "n_detail": 1,
+   "n_rows": 3,
+   "head": {
+    "duty_date": "2023-03-21",
+    "stock_code": "093640",
+    "issued": 29213382,
+    "report_kind": "변동",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": -2901455,
+   "total_row_nums": [
+    3081455,
+    -2901455,
+    180000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 2,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 3,
+   "lag_duty": 3,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장외매도(-)",
+     "reason": "장외매도",
+     "chg_date": "2023-03-21",
+     "kind": "보통주",
+     "before": 3081455,
+     "delta": -2800000,
+     "after": 281455,
+     "price_raw": "10,000",
+     "price": 10000.0,
+     "price_plain": true,
+     "note": "(주)고스트테크놀로지외 2",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2023-03-21",
+     "kind": "보통주",
+     "before": 281455,
+     "delta": -96187,
+     "after": 185268,
+     "price_raw": "9,015",
+     "price": 9015.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매도(-)",
+     "reason": "장내매도",
+     "chg_date": "2023-03-22",
+     "kind": "보통주",
+     "before": 185268,
+     "delta": -5268,
+     "after": 180000,
+     "price_raw": "9,010",
+     "price": 9010.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장외매도(-)",
+     "2023.03.21",
+     "보통주",
+     "3,081,455",
+     "-2,800,000",
+     "281,455",
+     "10,000",
+     "(주)고스트테크놀로지외 2"
+    ],
+    [
+     "장내매도(-)",
+     "2023.03.21",
+     "보통주",
+     "281,455",
+     "-96,187",
+     "185,268",
+     "9,015",
+     "-"
+    ],
+    [
+     "장내매도(-)",
+     "2023.03.22",
+     "보통주",
+     "185,268",
+     "-5,268",
+     "180,000",
+     "9,010",
+     "-"
+    ],
+    [
+     "합 계",
+     "3,081,455",
+     "-2,901,455",
+     "180,000",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20240823000174",
+   "rcept_dt": "20240823",
+   "cls": "K",
+   "corp": "셀바이오휴먼텍",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 20074,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2024-08-20",
+    "stock_code": "318160",
+    "issued": 9260901,
+    "report_kind": "변동",
+    "exec_reg": "등기임원",
+    "position": "대표이사",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 20500,
+   "total_row_nums": [
+    3085304,
+    20500,
+    3105804
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 67240000.0,
+   "price_free": 0,
+   "lag_last": 3,
+   "lag_first": 3,
+   "lag_duty": 3,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2024-08-20",
+     "kind": "보통주",
+     "before": 3085304,
+     "delta": 20500,
+     "after": 3105804,
+     "price_raw": "3,280",
+     "price": 3280.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2024년 08월 20일",
+     "보통주",
+     "3,085,304",
+     "20,500",
+     "3,105,804",
+     "3,280",
+     "-"
+    ],
+    [
+     "합 계",
+     "3,085,304",
+     "20,500",
+     "3,105,804",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20240822000165",
+   "rcept_dt": "20240822",
+   "cls": "K",
+   "corp": "유라클",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 19877,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2024-08-16",
+    "stock_code": "088340",
+    "issued": 4330068,
+    "report_kind": "신규",
+    "exec_reg": "등기임원",
+    "position": "사외이사",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 3700,
+   "total_row_nums": [
+    3700,
+    3700
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 6,
+   "lag_first": 6,
+   "lag_duty": 6,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "신규상장(+)",
+     "reason": "신규선임·상장",
+     "chg_date": "2024-08-16",
+     "kind": "보통주",
+     "before": null,
+     "delta": 3700,
+     "after": 3700,
+     "price_raw": "( )",
+     "price": null,
+     "price_plain": false,
+     "note": "코스닥시장 상장에 따른 기존주식 신규보고이므로 취득단가 미기재",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "신규상장(+)",
+     "2024년 08월 16일",
+     "보통주",
+     "-",
+     "3,700",
+     "3,700",
+     "( )",
+     "코스닥시장 상장에 따른 기존주식 신규보고이므로 취득단가 미기재"
+    ],
+    [
+     "합 계",
+     "-",
+     "3,700",
+     "3,700",
+     "( )",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20250918000289",
+   "rcept_dt": "20250918",
+   "cls": "K",
+   "corp": "ES큐브",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 24975,
+   "n_detail": 1,
+   "n_rows": 3,
+   "head": {
+    "duty_date": "2025-09-12",
+    "stock_code": "050120",
+    "issued": 13564086,
+    "report_kind": "변동",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "사실상지배주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 142596,
+   "total_row_nums": [
+    1216400,
+    142596,
+    1358996
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 3,
+   "n_buy_rows": 3,
+   "n_sell_rows": 0,
+   "clean_buy": 3,
+   "buy_amt": 392788672.0,
+   "price_free": 3,
+   "lag_last": 0,
+   "lag_first": 6,
+   "lag_duty": 6,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2025-09-12",
+     "kind": "보통주",
+     "before": 1216400,
+     "delta": 108741,
+     "after": 1325141,
+     "price_raw": "취득(2,747)",
+     "price": 2747.0,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2025-09-16",
+     "kind": "보통주",
+     "before": 1325141,
+     "delta": 21410,
+     "after": 1346551,
+     "price_raw": "취득(2,795)",
+     "price": 2795.0,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    },
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2025-09-18",
+     "kind": "보통주",
+     "before": 1346551,
+     "delta": 12445,
+     "after": 1358996,
+     "price_raw": "취득(2,751)",
+     "price": 2751.0,
+     "price_plain": false,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2025년 09월 12일",
+     "보통주",
+     "1,216,400",
+     "108,741",
+     "1,325,141",
+     "취득(2,747)",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2025년 09월 16일",
+     "보통주",
+     "1,325,141",
+     "21,410",
+     "1,346,551",
+     "취득(2,795)",
+     "-"
+    ],
+    [
+     "장내매수(+)",
+     "2025년 09월 18일",
+     "보통주",
+     "1,346,551",
+     "12,445",
+     "1,358,996",
+     "취득(2,751)",
+     "-"
+    ],
+    [
+     "합 계",
+     "1,216,400",
+     "142,596",
+     "1,358,996",
+     "취득(2,754)",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20250919000348",
+   "rcept_dt": "20250919",
+   "cls": "K",
+   "corp": "에스와이스틸텍",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 23313,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2025-09-12",
+    "stock_code": "365330",
+    "issued": 50171000,
+    "report_kind": "변동",
+    "exec_reg": "-",
+    "position": "회장",
+    "major_holder": "사실상지배주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 404000,
+   "total_row_nums": [
+    4040000,
+    404000,
+    4444000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 4,
+   "lag_first": 4,
+   "lag_duty": 7,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "무상신주취득(+)",
+     "reason": "무상신주",
+     "chg_date": "2025-09-15",
+     "kind": "보통주",
+     "before": 4040000,
+     "delta": 404000,
+     "after": 4444000,
+     "price_raw": "-",
+     "price": null,
+     "price_plain": false,
+     "note": "무상증자 신주 배정(1주당 0.1주)",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "무상신주취득(+)",
+     "2025년 09월 15일",
+     "보통주",
+     "4,040,000",
+     "404,000",
+     "4,444,000",
+     "-",
+     "무상증자 신주 배정(1주당 0.1주)"
+    ],
+    [
+     "합 계",
+     "4,040,000",
+     "404,000",
+     "4,444,000",
+     "-",
+     "-"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20260319001185",
+   "rcept_dt": "20260319",
+   "cls": "K",
+   "corp": "아이오케이이엔엠",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 23626,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2025-12-26",
+    "stock_code": "078860",
+    "issued": 59362257,
+    "report_kind": "신규",
+    "exec_reg": "-",
+    "position": "-",
+    "major_holder": "10%이상주주"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 6950000,
+   "total_row_nums": [
+    6950000,
+    6950000
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 0,
+   "n_buy_rows": 0,
+   "n_sell_rows": 0,
+   "clean_buy": 0,
+   "buy_amt": 0,
+   "price_free": 0,
+   "lag_last": 83,
+   "lag_first": 83,
+   "lag_duty": 83,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "기타(+)",
+     "reason": "기타",
+     "chg_date": "2025-12-26",
+     "kind": "보통주",
+     "before": null,
+     "delta": 6950000,
+     "after": 6950000,
+     "price_raw": "876( )",
+     "price": 876.0,
+     "price_plain": false,
+     "note": "양도담보로 단순보유",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고",
+     "거래계획보고일자"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "기타(+)",
+     "2025.12.26",
+     "보통주",
+     "-",
+     "6,950,000",
+     "6,950,000",
+     "876( )",
+     "양도담보로 단순보유",
+     "-"
+    ],
+    [
+     "합 계",
+     "-",
+     "6,950,000",
+     "6,950,000",
+     "876( )",
+     "-",
+     ""
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20260319000773",
+   "rcept_dt": "20260319",
+   "cls": "K",
+   "corp": "한주라이트메탈",
+   "nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "doc_ok": true,
+   "bytes": 23713,
+   "n_detail": 1,
+   "n_rows": 1,
+   "head": {
+    "duty_date": "2026-03-17",
+    "stock_code": "198940",
+    "issued": 40128019,
+    "report_kind": "변동",
+    "exec_reg": "비등기임원",
+    "position": "전무이사",
+    "major_holder": "-"
+   },
+   "head_ok": true,
+   "all_fields": true,
+   "arith": true,
+   "sum_delta": 10400,
+   "total_row_nums": [
+    10830,
+    10400,
+    21230,
+    688
+   ],
+   "total_match": true,
+   "short_rows": [
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ]
+   ],
+   "n_txt_buy": 1,
+   "n_buy_rows": 1,
+   "n_sell_rows": 0,
+   "clean_buy": 1,
+   "buy_amt": 7155200.0,
+   "price_free": 0,
+   "lag_last": 2,
+   "lag_first": 2,
+   "lag_duty": 2,
+   "settle_note": true,
+   "law_cls": true,
+   "rows": [
+    {
+     "reason_raw": "장내매수(+)",
+     "reason": "장내매수",
+     "chg_date": "2026-03-17",
+     "kind": "보통주",
+     "before": 10830,
+     "delta": 10400,
+     "after": 21230,
+     "price_raw": "688",
+     "price": 688.0,
+     "price_plain": true,
+     "note": "-",
+     "arith_ok": true
+    }
+   ],
+   "raw_rows": [
+    [
+     "보고사유",
+     "변동일*",
+     "특정증권등의종류",
+     "소 유 주 식 수 (주)",
+     "취득/처분단가(원)**",
+     "비 고",
+     "거래계획보고일자"
+    ],
+    [
+     "변동전",
+     "증감",
+     "변동후"
+    ],
+    [
+     "장내매수(+)",
+     "2026년 03월 17일",
+     "보통주",
+     "10,830",
+     "10,400",
+     "21,230",
+     "688",
+     "-",
+     "-"
+    ],
+    [
+     "합 계",
+     "10,830",
+     "10,400",
+     "21,230",
+     "688",
+     "-",
+     ""
+    ]
+   ]
+  }
+ ],
+ "summary": {
+  "n": 30,
+  "by_year": {
+   "2016": 6,
+   "2017": 6,
+   "2018": 2,
+   "2019": 2,
+   "2020": 2,
+   "2021": 2,
+   "2022": 2,
+   "2023": 2,
+   "2024": 2,
+   "2025": 2,
+   "2026": 2
+  },
+  "cls": {
+   "K": 14,
+   "E": 7,
+   "Y": 8,
+   "N": 1
+  },
+  "corr": 5,
+  "doc_ok": 30,
+  "table": 30,
+  "rows_ge1": 30,
+  "all_fields": 30,
+  "arith": 30,
+  "head_ok": 30,
+  "total_match": 29,
+  "total_row_found": 30,
+  "multi_detail": 3,
+  "any_buy": 10,
+  "clean_buy": 10,
+  "buy_lt10m": 1,
+  "buy_ge100m": 4,
+  "buy_rows": 17,
+  "price_free": 3,
+  "neg_lag": 0,
+  "duty_gt7": 7,
+  "duty_gt30": 4,
+  "settle_note": 30,
+  "law_cls": 30,
+  "reasons_raw": {
+   "장내매수(+)": 17,
+   "장내매도(-)": 13,
+   "신규선임(+)": 3,
+   "장외매도(-)": 3,
+   "장외매수(+)": 3,
+   "신규상장(+)": 3,
+   "기타(+)": 2,
+   "주식매수선택권(+)": 1,
+   "유상신주취득(+)": 1,
+   "전환등(-)": 1,
+   "전환사채의권리행사(+)": 1,
+   "제3자배정유상증자(+)": 1,
+   "자사주상여금(+)": 1,
+   "주식배당(+)": 1,
+   "콜옵션권리행사에따른주식취득(+)": 1,
+   "무상신주취득(+)": 1
+  },
+  "row_len": {
+   "6": 56,
+   "3": 30,
+   "8": 51,
+   "7": 4,
+   "9": 2
+  }
+ },
+ "calls_used": 65
+}

@@ -1,0 +1,9 @@
+# 로컬 전용 — 올리지 않는다(재현 가능 · 용량)
+*.db
+*.db-journal
+calls.log
+rate.lock
+STOP_020
+raw/
+__pycache__/
+*.stdout.log

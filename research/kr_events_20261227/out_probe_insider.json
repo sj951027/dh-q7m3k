@@ -1,0 +1,1620 @@
+{
+ "A_summary_api": [
+  {
+   "corp": "삼성전자",
+   "size": "대형",
+   "elestock": {
+    "status": "000",
+    "n": 3403,
+    "min_dt": "20250106",
+    "max_dt": "20261215",
+    "by_year": {
+     "2025": 685,
+     "2026": 2718
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 40,
+    "min_dt": "20250124",
+    "max_dt": "20261218",
+    "by_year": {
+     "2025": 21,
+     "2026": 19
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 40,
+    "report_resn_examples": [
+     "- 특별관계자 및 보유주식수 변동\n- 보유주식등에 관한 계약의 변경",
+     "- 보유주식수 변동\n- 보유주식등에 관한 계약의 변경",
+     "- 보유주식수 변동\n- 보유주식등에 관한 계약의 변경"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 894,
+    "max_dt_page1": "20241223"
+   }
+  },
+  {
+   "corp": "SK하이닉스",
+   "size": "대형",
+   "elestock": {
+    "status": "000",
+    "n": 572,
+    "min_dt": "20250107",
+    "max_dt": "20261217",
+    "by_year": {
+     "2025": 287,
+     "2026": 285
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 8,
+    "min_dt": "20250211",
+    "max_dt": "20260805",
+    "by_year": {
+     "2025": 4,
+     "2026": 4
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 8,
+    "report_resn_examples": [
+     " 특별관계자 및 보유비율 변동",
+     " 특별관계자 변동",
+     "- 대표보고자 변동으로 인한 변동보고 (폐지보고)"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 471,
+    "max_dt_page1": "20241023"
+   }
+  },
+  {
+   "corp": "현대자동차",
+   "size": "대형",
+   "elestock": {
+    "status": "000",
+    "n": 550,
+    "min_dt": "20250108",
+    "max_dt": "20261116",
+    "by_year": {
+     "2025": 51,
+     "2026": 499
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 8,
+    "min_dt": "20250103",
+    "max_dt": "20261130",
+    "by_year": {
+     "2025": 4,
+     "2026": 4
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 8,
+    "report_resn_examples": [
+     "특별관계자 제외",
+     "장내매수",
+     "특별관계자 변동"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 795,
+    "max_dt_page1": "20240822"
+   }
+  },
+  {
+   "corp": "한솔케미칼",
+   "size": "중형",
+   "elestock": {
+    "status": "000",
+    "n": 25,
+    "min_dt": "20250108",
+    "max_dt": "20261006",
+    "by_year": {
+     "2025": 14,
+     "2026": 11
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 26,
+    "min_dt": "20250203",
+    "max_dt": "20261007",
+    "by_year": {
+     "2025": 12,
+     "2026": 14
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 26,
+    "report_resn_examples": [
+     "투자자금 회수목적으로 장내에서 \n발행회사의 주식 매도",
+     "1%이상 변동에 따른 공시의무 발생",
+     "담보계약의 변경"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 111,
+    "max_dt_page1": "20241021"
+   }
+  },
+  {
+   "corp": "메디톡스",
+   "size": "중형",
+   "elestock": {
+    "status": "000",
+    "n": 11,
+    "min_dt": "20250409",
+    "max_dt": "20261124",
+    "by_year": {
+     "2025": 3,
+     "2026": 8
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 10,
+    "min_dt": "20250702",
+    "max_dt": "20260828",
+    "by_year": {
+     "2025": 4,
+     "2026": 6
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 10,
+    "report_resn_examples": [
+     "단순추가취득/처분",
+     "단순추가취득/처분",
+     "- 주요계약 체결에 따른 변경보고\n- 보고자 및 특별관계자 변동보고"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 140,
+    "max_dt_page1": "20240819"
+   }
+  },
+  {
+   "corp": "고영",
+   "size": "중형",
+   "elestock": {
+    "status": "000",
+    "n": 56,
+    "min_dt": "20241230",
+    "max_dt": "20261029",
+    "by_year": {
+     "2024": 1,
+     "2025": 10,
+     "2026": 45
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 46,
+    "min_dt": "20250205",
+    "max_dt": "20261224",
+    "by_year": {
+     "2025": 11,
+     "2026": 35
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 46,
+    "report_resn_examples": [
+     "- 투자자금 회수 목적으로 장내에서 주식 매도",
+     "- 투자자금 회수 목적으로 장내에서 주식 매도",
+     "장내 매매로 인한 1% 이상 변동"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 136,
+    "max_dt_page1": "20241206"
+   }
+  },
+  {
+   "corp": "리노공업",
+   "size": "중형",
+   "elestock": {
+    "status": "000",
+    "n": 3,
+    "min_dt": "20250507",
+    "max_dt": "20260616",
+    "by_year": {
+     "2025": 2,
+     "2026": 1
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 21,
+    "min_dt": "20250103",
+    "max_dt": "20261007",
+    "by_year": {
+     "2025": 7,
+     "2026": 14
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 21,
+    "report_resn_examples": [
+     "단순추가취득/처분",
+     "일반투자목적에서 단순투자목적으로 보유목적 변경",
+     "투자자금 회수목적으로 장내에서 발행회사 주식 매도"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 14,
+    "max_dt_page1": "20240205"
+   }
+  },
+  {
+   "corp": "대한약품",
+   "size": "소형",
+   "elestock": {
+    "status": "000",
+    "n": 46,
+    "min_dt": "20250108",
+    "max_dt": "20261204",
+    "by_year": {
+     "2025": 22,
+     "2026": 24
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 5,
+    "min_dt": "20250219",
+    "max_dt": "20260806",
+    "by_year": {
+     "2025": 3,
+     "2026": 2
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 5,
+    "report_resn_examples": [
+     "운용펀드 추가에 의한 변동보고\n운용펀드 해소에 의한 변동보고",
+     "단순 주식 처분에 의한 변동 보고",
+     "운용펀드 추가에 의한 변동보고"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 176,
+    "max_dt_page1": "20241218"
+   }
+  },
+  {
+   "corp": "국보디자인",
+   "size": "소형",
+   "elestock": {
+    "status": "000",
+    "n": 4,
+    "min_dt": "20251226",
+    "max_dt": "20260623",
+    "by_year": {
+     "2025": 2,
+     "2026": 2
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "isu_exctv_ofcps",
+     "isu_exctv_rgist_at",
+     "isu_main_shrholdr",
+     "rcept_dt",
+     "rcept_no",
+     "repror",
+     "sp_stock_lmp_cnt",
+     "sp_stock_lmp_irds_cnt",
+     "sp_stock_lmp_irds_rate",
+     "sp_stock_lmp_rate"
+    ]
+   },
+   "majorstock": {
+    "status": "000",
+    "n": 5,
+    "min_dt": "20260102",
+    "max_dt": "20260730",
+    "by_year": {
+     "2026": 5
+    },
+    "keys": [
+     "corp_code",
+     "corp_name",
+     "ctr_stkqy",
+     "ctr_stkrt",
+     "rcept_dt",
+     "rcept_no",
+     "report_resn",
+     "report_tp",
+     "repror",
+     "stkqy",
+     "stkqy_irds",
+     "stkrt",
+     "stkrt_irds"
+    ],
+    "report_resn_filled": 5,
+    "report_resn_examples": [
+     "매매로 인한 지분변동",
+     "매매로 인한 지분변동",
+     "특별관계자 변경 및 보유주식 변동 건 보고"
+    ]
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "013",
+    "total": 0,
+    "max_dt_page1": null
+   }
+  },
+  {
+   "corp": "제넨바이오",
+   "size": "소형·상폐",
+   "elestock": {
+    "status": "013",
+    "n": 0,
+    "min_dt": null,
+    "max_dt": null,
+    "by_year": {},
+    "keys": []
+   },
+   "majorstock": {
+    "status": "013",
+    "n": 0,
+    "min_dt": null,
+    "max_dt": null,
+    "by_year": {},
+    "keys": []
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 56,
+    "max_dt_page1": "20240109"
+   }
+  },
+  {
+   "corp": "한진해운",
+   "size": "상폐(덤)",
+   "elestock": {
+    "status": "013",
+    "n": 0,
+    "min_dt": null,
+    "max_dt": null,
+    "by_year": {},
+    "keys": []
+   },
+   "majorstock": {
+    "status": "013",
+    "n": 0,
+    "min_dt": null,
+    "max_dt": null,
+    "by_year": {},
+    "keys": []
+   },
+   "index_D002_2016_to_20241229": {
+    "status": "000",
+    "total": 27,
+    "max_dt_page1": "20161202"
+   }
+  }
+ ],
+ "B_index": {
+  "D002_year": {
+   "2016": 13320,
+   "2017": 14712,
+   "2018": 12834,
+   "2019": 10649,
+   "2020": 14131,
+   "2021": 12237,
+   "2022": 11162,
+   "2023": 11630,
+   "2024": 12127,
+   "2025": 13269,
+   "2026": 21377
+  },
+  "D002_total": 147448,
+  "D002_quarter": {
+   "2016Q1": 4331,
+   "2016Q2": 3212,
+   "2016Q3": 2580,
+   "2016Q4": 3197,
+   "2017Q1": 4195,
+   "2017Q2": 3069,
+   "2017Q3": 2759,
+   "2017Q4": 4689,
+   "2018Q1": 3774,
+   "2018Q2": 3429,
+   "2018Q3": 2550,
+   "2018Q4": 3081,
+   "2019Q1": 3080,
+   "2019Q2": 2667,
+   "2019Q3": 2372,
+   "2019Q4": 2530,
+   "2020Q1": 5111,
+   "2020Q2": 3233,
+   "2020Q3": 2763,
+   "2020Q4": 3024,
+   "2021Q1": 3773,
+   "2021Q2": 3002,
+   "2021Q3": 2397,
+   "2021Q4": 3065,
+   "2022Q1": 3331,
+   "2022Q2": 3044,
+   "2022Q3": 2085,
+   "2022Q4": 2702,
+   "2023Q1": 3275,
+   "2023Q2": 2834,
+   "2023Q3": 2663,
+   "2023Q4": 2858,
+   "2024Q1": 3262,
+   "2024Q2": 3216,
+   "2024Q3": 2708,
+   "2024Q4": 2941,
+   "2025Q1": 3340,
+   "2025Q2": 3448,
+   "2025Q3": 3251,
+   "2025Q4": 3230,
+   "2026Q1": 6409,
+   "2026Q2": 5888,
+   "2026Q3": 5393,
+   "2026Q4": 3687
+  },
+  "D002_page1_corr": "136/4400",
+  "D002_page1_cls": {
+   "K": 1968,
+   "E": 361,
+   "Y": 2019,
+   "N": 52
+  },
+  "D002_page1_titles": {
+   "임원ㆍ주요주주특정증권등소유상황보고서": 4264,
+   "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서": 136
+  },
+  "D002_page1_dt_range_example": {
+   "2016Q1": [
+    "20160331",
+    "20160331"
+   ],
+   "2021Q2": [
+    "20210628",
+    "20210630"
+   ],
+   "2026Q3": [
+    "20260929",
+    "20260930"
+   ]
+  },
+  "D001_Q2": {
+   "2016Q2": 2192,
+   "2017Q2": 2335,
+   "2018Q2": 2626,
+   "2019Q2": 2532,
+   "2020Q2": 2981,
+   "2021Q2": 2853,
+   "2022Q2": 2554,
+   "2023Q2": 2696,
+   "2024Q2": 2768,
+   "2025Q2": 2606,
+   "2026Q2": 3604
+  },
+  "D001_Q2_sum": 29747,
+  "mid_windows": {
+   "20160210": {
+    "total": 145,
+    "page1": 100,
+    "corr_in_page1": 0
+   },
+   "20170510": {
+    "total": 179,
+    "page1": 100,
+    "corr_in_page1": 1
+   },
+   "20180810": {
+    "total": 110,
+    "page1": 100,
+    "corr_in_page1": 0
+   },
+   "20191110": {
+    "total": 132,
+    "page1": 100,
+    "corr_in_page1": 2
+   },
+   "20200210": {
+    "total": 254,
+    "page1": 100,
+    "corr_in_page1": 2
+   },
+   "20210510": {
+    "total": 214,
+    "page1": 100,
+    "corr_in_page1": 2
+   },
+   "20220810": {
+    "total": 81,
+    "page1": 81,
+    "corr_in_page1": 0
+   },
+   "20231110": {
+    "total": 108,
+    "page1": 100,
+    "corr_in_page1": 1
+   },
+   "20240210": {
+    "total": 54,
+    "page1": 54,
+    "corr_in_page1": 0
+   },
+   "20250510": {
+    "total": 147,
+    "page1": 100,
+    "corr_in_page1": 0
+   },
+   "20260810": {
+    "total": 388,
+    "page1": 100,
+    "corr_in_page1": 7
+   }
+  },
+  "D005_trade_plan": {
+   "20240701": {
+    "status": "000",
+    "total": 46,
+    "titles": {
+     "임원ㆍ주요주주특정증권등거래계획보고서": 40,
+     "임원ㆍ주요주주특정증권등거래계획철회보고서": 2,
+     "[기재정정]임원ㆍ주요주주특정증권등거래계획보고서": 3,
+     "[기재정정]임원ㆍ주요주주특정증권등거래계획철회보고서": 1
+    },
+    "first_dt": "20240724"
+   },
+   "20250401": {
+    "status": "000",
+    "total": 138,
+    "titles": {
+     "임원ㆍ주요주주특정증권등거래계획보고서": 87,
+     "임원ㆍ주요주주특정증권등거래계획철회보고서": 12,
+     "[기재정정]임원ㆍ주요주주특정증권등거래계획보고서": 1
+    },
+    "first_dt": "20250418"
+   },
+   "20260401": {
+    "status": "000",
+    "total": 237,
+    "titles": {
+     "임원ㆍ주요주주특정증권등거래계획보고서": 84,
+     "임원ㆍ주요주주특정증권등거래계획철회보고서": 11,
+     "[기재정정]임원ㆍ주요주주특정증권등거래계획보고서": 5
+    },
+    "first_dt": "20260604"
+   }
+  }
+ },
+ "C_parser": {
+  "all": {
+   "n_docs": 110,
+   "doc_ok": 110,
+   "table_found": 110,
+   "multi_detail_tables": 1,
+   "rows_ge1": 110,
+   "head_ok": 110,
+   "all_fields": 110,
+   "arith_all_ok": 110,
+   "corr_docs": 3,
+   "cls": {
+    "K": 50,
+    "N": 4,
+    "Y": 51,
+    "E": 5
+   },
+   "avg_bytes": 23228,
+   "max_bytes": 117683,
+   "total_rows": 314,
+   "rows_per_doc": {
+    "p50": 1,
+    "max": 112
+   },
+   "reason_rows": {
+    "장내매수": 168,
+    "장내매도": 84,
+    "신규선임·상장": 17,
+    "기타": 9,
+    "임원퇴임": 7,
+    "자사주상여·우리사주": 7,
+    "스톡옵션·전환 행사": 6,
+    "무상신주": 4,
+    "유상신주": 3,
+    "증여·상속": 3,
+    "시간외매매": 2,
+    "장외매수": 2,
+    "장외매도": 1,
+    "계약·담보·실명": 1
+   },
+   "reason_docs": {
+    "장내매수": 44,
+    "장내매도": 18,
+    "신규선임·상장": 17,
+    "기타": 9,
+    "자사주상여·우리사주": 7,
+    "임원퇴임": 6,
+    "스톡옵션·전환 행사": 6,
+    "무상신주": 4,
+    "유상신주": 3,
+    "증여·상속": 2,
+    "시간외매매": 2,
+    "장외매수": 2,
+    "장외매도": 1,
+    "계약·담보·실명": 1
+   },
+   "security_kind_rows": {
+    "보통주": 307,
+    "전환사채권": 4,
+    "신주인수권이표시된것": 2,
+    "신주인수권부사채권": 1
+   },
+   "price_filled_by_reason": {
+    "장내매도": "84/84",
+    "임원퇴임": "0/7",
+    "무상신주": "1/4",
+    "신규선임·상장": "2/17",
+    "장내매수": "168/168",
+    "기타": "5/9",
+    "자사주상여·우리사주": "5/7",
+    "스톡옵션·전환 행사": "4/6",
+    "유상신주": "3/3",
+    "장외매도": "1/1",
+    "증여·상속": "1/3",
+    "시간외매매": "2/2",
+    "장외매수": "2/2",
+    "계약·담보·실명": "1/1"
+   },
+   "buy_rows_price": {
+    "rows": 168,
+    "plain_number": 161,
+    "free_text_with_number": 7,
+    "no_number": 0,
+    "free_text_examples": [
+     "410,000( )",
+     "800( 10,051 )",
+     "보통주 193,914 (원 )우선주 188,305(원)",
+     "취득(1,497)",
+     "취득(4,268원)",
+     "취득24.362(원)"
+    ]
+   },
+   "other_raw": [
+    "기타(+)",
+    "기타(-)",
+    "자본감소",
+    "콜옵션권리행사배정에따른주식처분(-)"
+   ],
+   "raw_reason_vocab": {
+    "장내매수(+)": 168,
+    "장내매도(-)": 84,
+    "신규상장(+)": 10,
+    "임원퇴임(-)": 7,
+    "자사주상여금(+)": 7,
+    "신규선임(+)": 5,
+    "기타(+)": 4,
+    "기타(-)": 3,
+    "제3자배정유상증자(+)": 3,
+    "무상신주취득(+)": 3,
+    "증여(-)": 3,
+    "주식매수선택권(+)": 3,
+    "장외매수(+)": 2,
+    "신규보고(+)": 2,
+    "주식배당(+)": 1,
+    "CB인수(+)": 1,
+    "장외매도(-)": 1,
+    "시간외매매(-)": 1,
+    "시간외매매(+)": 1,
+    "교환(-)": 1,
+    "전환권등소멸(-)": 1,
+    "자본감소": 1,
+    "공개매수(+)": 1,
+    "콜옵션권리행사배정에따른주식처분(-)": 1
+   },
+   "docs_any_mkt_buy": 44,
+   "docs_only_mkt_buy": 38,
+   "docs_buy_and_sell": 5,
+   "docs_clean_buy": 44,
+   "docs_clean_buy_net_positive": 42,
+   "docs_any_mkt_sell": 18,
+   "clean_buy_amount_won": {
+    "n": 44,
+    "min": 108410.9,
+    "p50": 19079920.0,
+    "max": 65405083148.0,
+    "lt_10m": 18,
+    "ge_100m": 9
+   },
+   "buy_docs_reporter": {
+    "주요주주-": 10,
+    "비등기임원": 16,
+    "등기임원": 11,
+    "주요주주등기임원": 7
+   },
+   "buy_docs_report_kind": {
+    "변동": 41,
+    "신규": 3
+   },
+   "lag_last_days": {
+    "n": 110,
+    "min": -7,
+    "p50": 4,
+    "p90": 9,
+    "max": 196,
+    "neg": 4,
+    "gt7": 15,
+    "gt30": 3
+   },
+   "lag_first_days": {
+    "n": 110,
+    "min": -1,
+    "p50": 5,
+    "p90": 39,
+    "max": 826,
+    "neg": 1,
+    "gt7": 24,
+    "gt30": 11
+   },
+   "lag_duty_days": {
+    "n": 110,
+    "min": 0,
+    "p50": 5,
+    "p90": 14,
+    "max": 272,
+    "neg": 0,
+    "gt7": 19,
+    "gt30": 6
+   },
+   "lag_last_days_buy_docs": {
+    "n": 44,
+    "min": -7,
+    "p50": 1,
+    "p90": 7,
+    "max": 196,
+    "neg": 3,
+    "gt7": 4
+   },
+   "by_year": {
+    "2016": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2017": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2018": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2019": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2020": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2021": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2022": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2023": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 5,
+     "clean_buy": 5
+    },
+    "2024": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 3,
+     "clean_buy": 3
+    },
+    "2025": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 5,
+     "clean_buy": 5
+    },
+    "2026": {
+     "docs": 10,
+     "rows_ge1": 10,
+     "all_fields": 10,
+     "arith_all_ok": 10,
+     "any_mkt_buy": 8,
+     "clean_buy": 8
+    }
+   },
+   "fails": []
+  },
+  "batch1_quarter_end": {
+   "n_docs": 66,
+   "doc_ok": 66,
+   "table_found": 66,
+   "multi_detail_tables": 1,
+   "rows_ge1": 66,
+   "head_ok": 66,
+   "all_fields": 66,
+   "arith_all_ok": 66,
+   "corr_docs": 2,
+   "cls": {
+    "K": 33,
+    "N": 3,
+    "Y": 28,
+    "E": 2
+   },
+   "avg_bytes": 23687,
+   "max_bytes": 117683,
+   "total_rows": 214,
+   "rows_per_doc": {
+    "p50": 1,
+    "max": 112
+   },
+   "reason_rows": {
+    "장내매수": 101,
+    "장내매도": 74,
+    "신규선임·상장": 11,
+    "임원퇴임": 6,
+    "자사주상여·우리사주": 5,
+    "무상신주": 4,
+    "기타": 4,
+    "스톡옵션·전환 행사": 3,
+    "유상신주": 2,
+    "시간외매매": 2,
+    "장외매도": 1,
+    "증여·상속": 1
+   },
+   "reason_docs": {
+    "장내매수": 25,
+    "신규선임·상장": 11,
+    "장내매도": 9,
+    "임원퇴임": 5,
+    "자사주상여·우리사주": 5,
+    "무상신주": 4,
+    "기타": 4,
+    "스톡옵션·전환 행사": 3,
+    "유상신주": 2,
+    "시간외매매": 2,
+    "장외매도": 1,
+    "증여·상속": 1
+   },
+   "security_kind_rows": {
+    "보통주": 209,
+    "전환사채권": 3,
+    "신주인수권이표시된것": 1,
+    "신주인수권부사채권": 1
+   },
+   "price_filled_by_reason": {
+    "장내매도": "74/74",
+    "임원퇴임": "0/6",
+    "무상신주": "1/4",
+    "신규선임·상장": "1/11",
+    "장내매수": "101/101",
+    "기타": "2/4",
+    "자사주상여·우리사주": "3/5",
+    "스톡옵션·전환 행사": "3/3",
+    "유상신주": "2/2",
+    "장외매도": "1/1",
+    "증여·상속": "1/1",
+    "시간외매매": "2/2"
+   },
+   "buy_rows_price": {
+    "rows": 101,
+    "plain_number": 97,
+    "free_text_with_number": 4,
+    "no_number": 0,
+    "free_text_examples": [
+     "410,000( )",
+     "취득(1,497)",
+     "취득24.362(원)"
+    ]
+   },
+   "other_raw": [
+    "기타(+)",
+    "기타(-)"
+   ],
+   "raw_reason_vocab": {
+    "장내매수(+)": 101,
+    "장내매도(-)": 74,
+    "신규상장(+)": 8,
+    "임원퇴임(-)": 6,
+    "자사주상여금(+)": 5,
+    "무상신주취득(+)": 3,
+    "신규선임(+)": 3,
+    "기타(-)": 2,
+    "기타(+)": 2,
+    "제3자배정유상증자(+)": 2,
+    "주식배당(+)": 1,
+    "CB인수(+)": 1,
+    "장외매도(-)": 1,
+    "증여(-)": 1,
+    "시간외매매(-)": 1,
+    "주식매수선택권(+)": 1,
+    "시간외매매(+)": 1,
+    "교환(-)": 1
+   },
+   "docs_any_mkt_buy": 25,
+   "docs_only_mkt_buy": 21,
+   "docs_buy_and_sell": 3,
+   "docs_clean_buy": 25,
+   "docs_clean_buy_net_positive": 24,
+   "docs_any_mkt_sell": 9,
+   "clean_buy_amount_won": {
+    "n": 25,
+    "min": 108410.9,
+    "p50": 8500000.0,
+    "max": 65405083148.0,
+    "lt_10m": 14,
+    "ge_100m": 4
+   },
+   "buy_docs_reporter": {
+    "주요주주-": 4,
+    "비등기임원": 10,
+    "등기임원": 7,
+    "주요주주등기임원": 4
+   },
+   "buy_docs_report_kind": {
+    "변동": 22,
+    "신규": 3
+   },
+   "lag_last_days": {
+    "n": 66,
+    "min": -7,
+    "p50": 3,
+    "p90": 7,
+    "max": 39,
+    "neg": 3,
+    "gt7": 6,
+    "gt30": 1
+   },
+   "lag_first_days": {
+    "n": 66,
+    "min": -1,
+    "p50": 4,
+    "p90": 26,
+    "max": 826,
+    "neg": 1,
+    "gt7": 10,
+    "gt30": 5
+   },
+   "lag_duty_days": {
+    "n": 66,
+    "min": 0,
+    "p50": 4,
+    "p90": 21,
+    "max": 272,
+    "neg": 0,
+    "gt7": 9,
+    "gt30": 4
+   },
+   "lag_last_days_buy_docs": {
+    "n": 25,
+    "min": -7,
+    "p50": 1,
+    "p90": 6,
+    "max": 20,
+    "neg": 2,
+    "gt7": 1
+   },
+   "by_year": {
+    "2016": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 0,
+     "clean_buy": 0
+    },
+    "2017": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 3,
+     "clean_buy": 3
+    },
+    "2018": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2019": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 3,
+     "clean_buy": 3
+    },
+    "2020": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2021": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2022": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2023": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 3,
+     "clean_buy": 3
+    },
+    "2024": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2025": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2026": {
+     "docs": 6,
+     "rows_ge1": 6,
+     "all_fields": 6,
+     "arith_all_ok": 6,
+     "any_mkt_buy": 5,
+     "clean_buy": 5
+    }
+   },
+   "fails": []
+  },
+  "batch2_mid_quarter": {
+   "n_docs": 44,
+   "doc_ok": 44,
+   "table_found": 44,
+   "multi_detail_tables": 0,
+   "rows_ge1": 44,
+   "head_ok": 44,
+   "all_fields": 44,
+   "arith_all_ok": 44,
+   "corr_docs": 1,
+   "cls": {
+    "Y": 23,
+    "K": 17,
+    "E": 3,
+    "N": 1
+   },
+   "avg_bytes": 22540,
+   "max_bytes": 49660,
+   "total_rows": 100,
+   "rows_per_doc": {
+    "p50": 1,
+    "max": 29
+   },
+   "reason_rows": {
+    "장내매수": 67,
+    "장내매도": 10,
+    "신규선임·상장": 6,
+    "기타": 5,
+    "스톡옵션·전환 행사": 3,
+    "장외매수": 2,
+    "자사주상여·우리사주": 2,
+    "증여·상속": 2,
+    "임원퇴임": 1,
+    "계약·담보·실명": 1,
+    "유상신주": 1
+   },
+   "reason_docs": {
+    "장내매수": 19,
+    "장내매도": 9,
+    "신규선임·상장": 6,
+    "기타": 5,
+    "스톡옵션·전환 행사": 3,
+    "장외매수": 2,
+    "자사주상여·우리사주": 2,
+    "임원퇴임": 1,
+    "증여·상속": 1,
+    "계약·담보·실명": 1,
+    "유상신주": 1
+   },
+   "security_kind_rows": {
+    "보통주": 98,
+    "전환사채권": 1,
+    "신주인수권이표시된것": 1
+   },
+   "price_filled_by_reason": {
+    "장내매수": "67/67",
+    "장내매도": "10/10",
+    "임원퇴임": "0/1",
+    "신규선임·상장": "1/6",
+    "스톡옵션·전환 행사": "1/3",
+    "장외매수": "2/2",
+    "기타": "3/5",
+    "자사주상여·우리사주": "2/2",
+    "증여·상속": "0/2",
+    "계약·담보·실명": "1/1",
+    "유상신주": "1/1"
+   },
+   "buy_rows_price": {
+    "rows": 67,
+    "plain_number": 64,
+    "free_text_with_number": 3,
+    "no_number": 0,
+    "free_text_examples": [
+     "800( 10,051 )",
+     "보통주 193,914 (원 )우선주 188,305(원)",
+     "취득(4,268원)"
+    ]
+   },
+   "other_raw": [
+    "기타(+)",
+    "기타(-)",
+    "자본감소",
+    "콜옵션권리행사배정에따른주식처분(-)"
+   ],
+   "raw_reason_vocab": {
+    "장내매수(+)": 67,
+    "장내매도(-)": 10,
+    "신규상장(+)": 2,
+    "장외매수(+)": 2,
+    "기타(+)": 2,
+    "자사주상여금(+)": 2,
+    "증여(-)": 2,
+    "주식매수선택권(+)": 2,
+    "신규보고(+)": 2,
+    "신규선임(+)": 2,
+    "임원퇴임(-)": 1,
+    "전환권등소멸(-)": 1,
+    "기타(-)": 1,
+    "자본감소": 1,
+    "공개매수(+)": 1,
+    "제3자배정유상증자(+)": 1,
+    "콜옵션권리행사배정에따른주식처분(-)": 1
+   },
+   "docs_any_mkt_buy": 19,
+   "docs_only_mkt_buy": 17,
+   "docs_buy_and_sell": 2,
+   "docs_clean_buy": 19,
+   "docs_clean_buy_net_positive": 18,
+   "docs_any_mkt_sell": 9,
+   "clean_buy_amount_won": {
+    "n": 19,
+    "min": 640000.0,
+    "p50": 37740000.0,
+    "max": 2074800900.0,
+    "lt_10m": 4,
+    "ge_100m": 5
+   },
+   "buy_docs_reporter": {
+    "비등기임원": 6,
+    "주요주주-": 6,
+    "주요주주등기임원": 3,
+    "등기임원": 4
+   },
+   "buy_docs_report_kind": {
+    "변동": 19
+   },
+   "lag_last_days": {
+    "n": 44,
+    "min": -3,
+    "p50": 6,
+    "p90": 14,
+    "max": 196,
+    "neg": 1,
+    "gt7": 9,
+    "gt30": 2
+   },
+   "lag_first_days": {
+    "n": 44,
+    "min": 0,
+    "p50": 7,
+    "p90": 49,
+    "max": 635,
+    "neg": 0,
+    "gt7": 14,
+    "gt30": 6
+   },
+   "lag_duty_days": {
+    "n": 44,
+    "min": 0,
+    "p50": 7,
+    "p90": 11,
+    "max": 133,
+    "neg": 0,
+    "gt7": 10,
+    "gt30": 2
+   },
+   "lag_last_days_buy_docs": {
+    "n": 19,
+    "min": -3,
+    "p50": 1,
+    "p90": 8,
+    "max": 196,
+    "neg": 1,
+    "gt7": 3
+   },
+   "by_year": {
+    "2016": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 4,
+     "clean_buy": 4
+    },
+    "2017": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2018": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2019": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2020": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2021": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 0,
+     "clean_buy": 0
+    },
+    "2022": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2023": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2024": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 2,
+     "clean_buy": 2
+    },
+    "2025": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 1,
+     "clean_buy": 1
+    },
+    "2026": {
+     "docs": 4,
+     "rows_ge1": 4,
+     "all_fields": 4,
+     "arith_all_ok": 4,
+     "any_mkt_buy": 3,
+     "clean_buy": 3
+    }
+   },
+   "fails": []
+  }
+ },
+ "calls_used": 212
+}
