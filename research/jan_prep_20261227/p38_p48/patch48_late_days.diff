@@ -1,0 +1,85 @@
+diff --git a/research/lib/verdict_util.py b/research/lib/verdict_util.py
+index 5f2ed6a..727f5bb 100644
+--- a/research/lib/verdict_util.py
++++ b/research/lib/verdict_util.py
+@@ -42,9 +42,14 @@ def first_cap(sh, start_date):
+ # 날짜를 손으로 적는 까닭: 11/26 배치가 11/23 의 ROE 칸을 뒤늦게 채워 '빈 칸'으로는 못 찾는다. v3 쪽은 시험이 보관 파일과 맞춰 본다
+ # (`tests/test_verdict_util.py` — v3_archive 의 value_source 가 전부 UNAVAILABLE_OFFLINE 인 날이 이 표에 다 있는지).
+ # 트랙마다 사정이 다르다 — large(ls_t1)의 8/24 행은 그날 밤 정상 적재라 결손일이 아니다(`research/VERDICT_PREP_20261129.md` §2-1).
++# 11/18 은 가치 자료가 아니라 **수급**이 빠진 날이라 위 보관 파일 대조에 안 잡힌다(시험은 사유에 '가치 점수'가 든 날만 맞춰 본다). 사정은 세 트랙이 다 다르다:
++#   수급이 점수에 드는 것은 v3 뿐이다. lowvol 은 점수식(realized_vol·roe·to20)에 없고 2단계 문턱(composite_score)으로 후보군에만, large 는 관측 칸에만 닿는다.
+ MISSING_DAYS = {
+     "20260824": {"v3": "가치 점수 0 으로 채점(KRX 로그인 실패) — D55",
+                  "lowvol": "ROE 중립값으로 채점(KRX 로그인 실패) — D55"},
++    "20261118": {"v3": "수집 대량 실패(수급 483/2,760 · 공매도·신용·대차 1,143/2,515종목) — 그 종목의 수급 입력이 하루 묵은 값으로 채점 — D84",
++                 "lowvol": "수집 대량 실패(수급 483/2,760 · 공매도·신용·대차 1,143/2,515종목) — 점수식에 수급은 없고 후보를 거르는 데만 하루 묵은 값이 들어감 — D84",
++                 "large": "수집 대량 실패(수급 483/2,760 · 공매도·신용·대차 1,143/2,515종목) — ls_t1 점수식에 수급은 없고 관측용 수급 칸만 해당 — D84·D114"},
+     "20261123": {"v3": "가치 점수 없이 채점(KRX 로그인 실패) — D48",
+                  "lowvol": "ROE 없이(중립값) 채점(KRX 로그인 실패) — D50",
+                  "large": "뒤늦게 적재(11/25 23:00) — D48"},
+@@ -94,7 +99,12 @@ def _is_date(x):
+ #   v3 20261204: 그날 빠진 수급을 넣어 12/05 12:17 에 다시 얼림(D58 · P28) → 넣은 값/뺀 값 + '고치기 전 사본 점수'로 낸 참고값.
+ #   large 20261204: 12/05 에 적재(P27) → 일간 값에 포함/제외 병기(주간 앵커는 그 주의 첫 run 이라 영향 없음).
+ #   lowvol 20261202: 본 표가 섞인 날의 점수를 다시 적재(D56) → 판정문에 **사실만** 적는다(뺀 값·사본 값을 요구하지 않는다).
++#   large 20260907·20260911·20260923(D97·D111 ②): 9/11 만 일간 값에 포함/제외 병기 · 9/07(주간 앵커)·9/23 은 사실만. 적재 시각은 `large_final.run_timestamp`.
++#   뒤늦게 적재된 large 20261123·20261224 는 결손일 표에 이미 있다 — 두 표에 같이 넣지 않는다.
+ LATE_DAYS = {
++    "20260907": {"large": "9/07 저녁 적재 → 9/08 20:18 같은 값으로 다시 쓰기(D97·D111 ②) — 판정문에 사실만 적는다"},
++    "20260911": {"large": "9/12 11:55 적재(D97) — 일간 값에 포함/제외 병기"},
++    "20260923": {"large": "9/24 00:06 적재 — 자정을 넘김(D97) — 판정문에 사실만 적는다"},
+     "20261202": {"lowvol": "다시 적재한 값(D56) — 판정문에 사실만 적는다"},
+     "20261204": {"v3": "12/05 에 수급을 넣어 다시 얼림(D58 · P28) — 넣은 값/뺀 값 + 고치기 전 사본 값",
+                  "large": "12/05 적재(P27) — 일간 값에 포함/제외 병기"},
+diff --git a/tests/test_verdict_util.py b/tests/test_verdict_util.py
+index 9fb46a0..e75eaba 100644
+--- a/tests/test_verdict_util.py
++++ b/tests/test_verdict_util.py
+@@ -4,12 +4,13 @@
+   B. missing_in / missing_note — 트랙마다 다른 결손일(large 의 8/24 는 결손일이 아니다) · 창 안에 없으면 알림 없음
+   C. v3 보관 파일과 맞춰 보기 — v3_archive 에서 value_source 가 (있는 시장 모두) 전부 UNAVAILABLE_OFFLINE 인 날이
+      MISSING_DAYS 의 'v3' 에 다 있어야 한다. 새 결손일이 생겼는데 표에 안 적으면 여기서 걸린다. 보관 폴더가 없으면 건너뛴다.
++     거꾸로(표 → 보관 파일)는 사유가 '가치 점수'인 날만 본다 — 11/18 은 수급이 빠진 날이라 value_source 로는 안 보인다(D84).
+ `python tests/test_verdict_util.py`"""
+ import csv, sys
+ from pathlib import Path
+ 
+ REPO = Path(__file__).resolve().parents[1]
+-sys.path.insert(0, str(REPO / "research"))
++sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "research"))
+ from lib.verdict_util import MISSING_DAYS, missing_in, missing_note, parse_drop
+ from lib.verdict_util import LATE_DAYS, BEFORE_FIX, late_in, late_note, swap_scores   # [2026-12-12 P32]
+ 
+@@ -44,12 +45,24 @@ note = missing_note("lowvol", runs)
+ ok(note is not None and "20261123" in note and "--drop 20260824,20261123" in note and "3-1" in note and "ROE" in note, "알림 문구")
+ ok("가치 점수" in missing_note("v3", ["20261123"]) and "ROE" not in missing_note("v3", ["20261123"]), "v3 각주는 가치 점수 — ROE 로 옮겨 적지 않는다")
+ ok(all(len(d) == 8 and d.isdigit() for d in MISSING_DAYS), "표의 날짜 형식")
++# [P48 ② · D84] 11/18 수급 대량 실패일 — 세 트랙 다 결손일로 알리되 사정은 트랙대로 적는다
++_w = {t: dict(missing_in(t, ["20261117", "20261118", "20261119"])) for t in ("v3", "lowvol", "large")}
++ok(all(list(w) == ["20261118"] and "수급" in w["20261118"] and "D84" in w["20261118"] for w in _w.values()), "11/18 은 세 트랙 모두")
++ok(all("483/2,760" in w["20261118"] and "1,143/2,515" in w["20261118"] for w in _w.values()), "D84 원문의 실패 건수 둘")
++ok("채점" in _w["v3"]["20261118"] and all("점수식에 수급은 없고" in _w[t]["20261118"] for t in ("lowvol", "large")), "점수에 수급이 드는 것은 v3 뿐")
++import lowvol_score as _lv
++ok(not {f for m in ("lv_b", "lv_e") for f in _lv.MODELS[m]["factors"]} - {"realized_vol", "roe", "to20"}, "lv_b·lv_e 점수식에 수급이 없다(문구의 근거)")
++ok("--drop 20261118,20261123" in missing_note("lowvol", ["20261118", "20261123"]), "뺀 값 인자 안내에도 11/18")
+ 
+ # B-2 [2026-12-12 P32] 사후 적재일(결손일과 다른 표) · 고치기 전 사본으로 바꿔 끼우기
+ import pandas as pd
+ ok([d for d, _ in late_in("v3", runs + ["20261204"])] == ["20261204"], "v3 사후 적재일은 12/04")
+ ok([d for d, _ in late_in("large", ["20261204", "20261123"])] == ["20261204"], "large 사후 적재일은 12/04(11/23 은 결손일 표)")
+ ok([d for d, _ in late_in("lowvol", ["20261202", "20261204"])] == ["20261202"], "lowvol 은 12/02 만(D56 — D58 과 무관)")
++_l = dict(late_in("large", ["20260907", "20260908", "20260911", "20260923", "20261204"]))   # [P48 ② · D97·D111 ②]
++ok(sorted(_l) == ["20260907", "20260911", "20260923", "20261204"], "large 사후 적재일 넷")
++ok("같은 값으로 다시 쓰기" in _l["20260907"] and "포함/제외 병기" in _l["20260911"] and "포함/제외" not in _l["20260907"] + _l["20260923"], "9/07 은 다시 쓰기 · 병기는 9/11 만")
++ok(not [r for t in ("v3", "lowvol") for r in late_in(t, ["20260907", "20260911", "20260923"])], "D97 은 대형만 정했다")
+ ok(late_note("v3", ["20261203"]) is None and "3-2" in late_note("v3", ["20261204"]), "알림은 창 안에 있을 때만 · 절차서 3-2 를 가리킨다")
+ ok(not (set(LATE_DAYS) & set(MISSING_DAYS)), "한 날짜가 두 표에 같이 있지 않다(결손일 ≠ 사후 적재일)")
+ ok(all((REPO / p).exists() for t in BEFORE_FIX.values() for p in t.values()), "고치기 전 사본 파일이 저장소에 있다")
+@@ -86,7 +99,7 @@ else:
+         if vals:
+             by_run.setdefault(parts[2], []).append(all(v == "UNAVAILABLE_OFFLINE" for v in vals))
+     found = sorted(r for r, flags in by_run.items() if flags and all(flags))
+-    table = sorted(d for d, why in MISSING_DAYS.items() if "v3" in why)
++    table = sorted(d for d, why in MISSING_DAYS.items() if "가치 점수" in why.get("v3", ""))
+     ok(set(found) <= set(table), f"보관 파일에서 찾은 결손일이 표에 없다: {sorted(set(found) - set(table))} — MISSING_DAYS 에 적고 절차서 3-1 을 본다")
+     ok(set(table) <= set(found) or not by_run, f"표에 있는데 보관 파일로는 결손이 아닌 날: {sorted(set(table) - set(found))}")
+     print(f"  C: 보관 파일 {len(by_run)} run · 결손일 {found}")
