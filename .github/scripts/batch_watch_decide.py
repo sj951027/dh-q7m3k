@@ -11,8 +11,12 @@ GitHub 예약이 늦게 도는 만큼 틀어졌다(실측: 최근 12번 모두 6
   2. 그날이 skip_dates.txt 에 있으면 건너뜀.
   3. 마지막 자동 push('Auto update …' 커밋, docs/)가 **그날 20:00 뒤**면 정상, 아니면 미실행.
      (다음 날 아침 다시 돌린 것도 '그날 20:00 뒤'라 정상으로 친다.)
+  4. [이슈 #17-3] push 는 있는데 끝 표식(docs/batch_done.json — 배치가 마지막 올리기 직전에 쓴다)이 그날 20:00 앞이면
+     '끝까지 못 감'(unfinished). 배치는 하루 두 번 올려서, 첫 올리기 뒤에 멈춰도 3번만으로는 정상으로 보였다.
+     표식 파일이 아직 없거나 못 읽으면 3번 결과를 그대로 쓴다.
 스크리너를 돌리지 않는다. 날짜·커밋 시각만 본다.
 """
+import json
 import os
 import subprocess
 import sys
@@ -46,8 +50,8 @@ def read_skip_dates(text):
     return out
 
 
-def decide(now_epoch, last_epoch, skip_dates=()):
-    """판단 결과(dict): verdict(ok · missed · skip_listed · skip_none) · today(YYYYMMDD) · label('11/30(월)') · last."""
+def decide(now_epoch, last_epoch, skip_dates=(), done_epoch=None):
+    """판단 결과(dict): verdict(ok · missed · unfinished · skip_listed · skip_none) · today(YYYYMMDD) · label('11/30(월)') · last."""
     now = datetime.fromtimestamp(now_epoch, KST)
     last = (datetime.fromtimestamp(last_epoch, KST).strftime("%Y%m%d %H:%M")
             if last_epoch is not None else "none")
@@ -61,6 +65,8 @@ def decide(now_epoch, last_epoch, skip_dates=()):
         return out
     start = datetime.combine(d, START, KST).timestamp()
     out["verdict"] = "ok" if (last_epoch is not None and last_epoch >= start) else "missed"
+    if out["verdict"] == "ok" and done_epoch is not None and done_epoch < start:
+        out["verdict"] = "unfinished"
     return out
 
 
@@ -75,12 +81,21 @@ def _last_auto_push_epoch():
         return None
 
 
+def _done_epoch(path="docs/batch_done.json"):
+    """끝 표식의 시각(epoch). 없거나 못 읽으면 None."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return int(json.load(f)["epoch"])
+    except Exception:
+        return None
+
+
 def main():
     skip = set()
     if os.path.exists("skip_dates.txt"):
         with open("skip_dates.txt", encoding="utf-8", errors="replace") as f:
             skip = read_skip_dates(f.read())
-    res = decide(_time.time(), _last_auto_push_epoch(), skip)
+    res = decide(_time.time(), _last_auto_push_epoch(), skip, _done_epoch())
     print(f"batch day {res['today'] or '-'} {res['label']} · last auto push (KST): {res['last']} · verdict: {res['verdict']}")
     out_path = os.environ.get("GITHUB_OUTPUT")
     if out_path:

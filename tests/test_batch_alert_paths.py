@@ -4,7 +4,8 @@
 계약:
   A. run_and_diversify.git_push: 반환 True(올림)/None(올릴 것 없음)/False(못 올림) · 커밋에는 docs/ 만 —
      사용자가 미리 올려 둔(staged) 다른 파일은 커밋하지 않고 그대로 남긴다 · 새 파일·지운 파일도 docs/ 안이면 올라간다.
-  B. notify_telegram.send: 접속 오류·429·5xx 는 10초·30초 뒤 두 번 더 · 400·401 과 응답 시간 초과(보냈을 수 있음)는 다시 보내지 않는다.
+  B. notify_telegram.send: 접속 오류·429·5xx 는 10초·30초 뒤 두 번 더 · 401 과 응답 시간 초과(보냈을 수 있음)는 다시 보내지 않는다 ·
+     400 은 태그를 뺀 글로 한 번만 더(이슈 #17-2 — 상세 시험은 test_alert_exit_codes.py).
      notify_telegram.main: 토큰이 있는데 못 보냈으면 1 · 보냈거나 토큰이 없어 건너뛰면 0.
   C. 스크리너가 실패하면 run_and_diversify 가 실패 알림을 한 번 보내고 종료코드를 그대로 돌려준다.
 실행: python tests/test_batch_alert_paths.py
@@ -153,8 +154,8 @@ try:
     check("성공 → True · 한 번 · 기다림 없음", r is True and n == 1 and sl == [])
     r, n, sl, o = run([Resp(401)])
     check("401 → False · 한 번(다시 보내지 않음)", r is False and n == 1 and sl == [] and "전송 실패: 401" in o)
-    r, n, sl, o = run([Resp(400)])
-    check("400 → False · 한 번", r is False and n == 1)
+    r, n, sl, o = run([Resp(400), Resp(400)])
+    check("400 → 일반 글자로 한 번 더 → 그래도 400 이면 False · 두 번 · 기다림 없음", r is False and n == 2 and sl == [])
     r, n, sl, o = run([Resp(502), requests.exceptions.ConnectionError("c"), Resp(200, True)])
     check("502 → 접속 오류 → 성공: True · 세 번 · 10초·30초", r is True and n == 3 and sl == [10, 30])
     r, n, sl, o = run([Resp(500), Resp(429), Resp(503)])

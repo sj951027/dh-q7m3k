@@ -28,6 +28,7 @@ run_and_diversify.py — 스크리너 + 분산 추천을 한 번에 실행
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -37,6 +38,11 @@ import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# [이슈 #13] 이 스크립트 안쪽 단계 가운데 0 아닌 코드로 끝난 것. 텔레그램이 읽는다(notify_telegram._failed_steps).
+#   batch_failed.flag 에 쓰지 않는 까닭: 그 파일은 .bat 이 배치 끝에서 지우거나 덮어쓴다. 표시 전용 — 배포 게이트(deploy_ok)와 무관.
+INNER_FAILED_FLAG = HERE / "inner_failed.flag"
+FAILED_STEPS = []
 
 
 def load_dotenv(path=None):
@@ -96,6 +102,57 @@ def check_dart_key():
     return False
 
 
+def _step_name(args_list):
+    """실패 표시에 쓸 단계 이름(빈칸 없음): 'lowvol_score' · 'build_lowvol_filter:lv_e'."""
+    name = Path(args_list[0]).stem
+    if "--model" in args_list[:-1]:
+        name += ":" + args_list[args_list.index("--model") + 1]
+    return name
+
+
+def clear_failed_steps():
+    """지난 실행이 남긴 실패 목록을 지운다. 못 지워도 배치를 멈추지 않는다."""
+    FAILED_STEPS.clear()
+    try:
+        INNER_FAILED_FLAG.unlink(missing_ok=True)
+    except Exception as e:
+        print(f"   ⚠️  지난 실패 목록을 못 지움(비치명): {type(e).__name__}")
+
+
+def note_failed_step(name):
+    """실패한 단계를 파일에 남긴다(실패할 때마다 바로). 못 써도 배치를 멈추지 않는다."""
+    if name not in FAILED_STEPS:
+        FAILED_STEPS.append(name)
+    try:
+        INNER_FAILED_FLAG.write_text(" ".join(FAILED_STEPS), encoding="utf-8")
+    except Exception as e:
+        print(f"   ⚠️  실패 목록을 못 씀(비치명): {type(e).__name__}")
+
+
+def abort(why, code=1):
+    """[이슈 #17-3 나] 배포 전에 멈추는 길 — .bat 이 바로 끝나 평소 알림이 안 나가므로 여기서 한 줄 보내고 끝낸다.
+    알림이 죽어도 종료코드는 그대로. 오류 글은 싣지 않는다(경로·키가 섞일 수 있음 — 종류 이름만)."""
+    try:
+        import notify_telegram
+        notify_telegram.send(message=("⚠️ 배치 중단 — 뒤 단계를 돌리지 않음\n\n"
+                                      f"까닭: {why}\n"
+                                      "대시보드는 직전 정상 회차일 수 있음. 로그 확인 후 재실행 권장."))
+    except Exception as e:
+        print(f"   ⚠️  중단 알림 단계 오류: {type(e).__name__}")
+    sys.exit(code)
+
+
+def mark_batch_done():
+    """[이슈 #17-3 가] 배치가 마지막 올리기까지 왔다는 표식(docs/batch_done.json) — PC 밖 감시가 읽는다. .bat 이 마지막 올리기 직전에 부른다.
+    첫 올리기만 하고 멈춘 날엔 이 표식이 옛 날짜로 남는다. 못 써도 배치를 멈추지 않는다."""
+    try:
+        t = time.time()
+        (HERE / "docs" / "batch_done.json").write_text(
+            json.dumps({"epoch": int(t), "finished_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t))}), encoding="utf-8")
+    except Exception as e:
+        print(f"   ⚠️  끝 표식을 못 씀(비치명): {type(e).__name__}")
+
+
 def run_script(args_list, label):
     print(f"\n{'━'*64}\n▶  {label}\n{'━'*64}")
     _t0 = time.time()
@@ -105,6 +162,7 @@ def run_script(args_list, label):
     _ts = f"{_m}분 {_s}초" if _m else f"{_s}초"
     if rc != 0:
         print(f"   ⚠️  {label} 종료 코드 {rc}  (소요 {_ts})")
+        note_failed_step(_step_name(args_list))
     else:
         print(f"   ⏱  {label} 소요 {_ts}")
     return rc
@@ -250,13 +308,15 @@ def main():
     print("  🚀 스크리너 + 섹터 분산 추천  통합 실행")
     print("=" * 64)
 
+    clear_failed_steps()
+
     if not check_dart_key():
-        sys.exit(1)
+        abort("DART 키 확인 실패(.env)")
 
     # 1) 스크리너
     if not args.skip_screener:
         if not (HERE / "run_all_v2_6.py").exists():
-            print("❌ run_all_v2_6.py 를 찾을 수 없습니다 (같은 폴더에 있어야 함)."); sys.exit(1)
+            print("❌ run_all_v2_6.py 를 찾을 수 없습니다 (같은 폴더에 있어야 함)."); abort("run_all_v2_6.py 없음")
         rc = run_script(["run_all_v2_6.py"], "1단계: 스크리너 (KOSPI + KOSDAQ)")
         if rc != 0:
             print("\n❌ 스크리너가 실패해 분산 단계를 건너뜁니다. 위 로그를 확인하세요.")
@@ -296,7 +356,7 @@ def main():
 
     # 2) 분산 추천 — v3 점수 기준(파일에 v3 있으면 자동 사용, 없으면 v2.6 폴백)
     if not (HERE / "diversify_picks.py").exists():
-        print("❌ diversify_picks.py 를 찾을 수 없습니다."); sys.exit(1)
+        print("❌ diversify_picks.py 를 찾을 수 없습니다."); abort("diversify_picks.py 없음")
     rc = run_script(["diversify_picks.py",
                 "--max-per-sector", str(args.max_per_sector),
                 "--top", str(args.top)],
@@ -514,6 +574,10 @@ def main():
             else:
                 _reasons = ([f"• 단계 실패: {cf}" for cf in critical_fail]
                             + [f"• {it}" for it in gate_issues])
+                # [이슈 #13] 위 세 치명 단계 말고도 실패한 안쪽 단계가 있으면 같이 적는다(보류인 날은 끝 알림이 없다)
+                _inner = [s for s in FAILED_STEPS if s not in ("v3_daily", "diversify_picks", "build_dashboard")]
+                if _inner:
+                    _reasons.append(f"• 그 밖의 실패 단계: {' '.join(_inner)}")
                 alert = ("⚠️ 스크리너 — 배포 보류(데이터 불완전/단계 실패)\n\n"
                          + "\n".join(_reasons)
                          + "\n\n대시보드는 직전 정상 회차 유지. 원인 확인 후 재실행 권장.")
@@ -532,4 +596,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:          # SystemExit·Ctrl+C 는 여기 안 걸린다(종료코드 그대로)
+        import traceback
+        traceback.print_exc()
+        abort(f"잡히지 않은 오류({type(e).__name__})")

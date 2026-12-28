@@ -25,6 +25,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+
+def _esc(s):
+    """[이슈 #17-2] 경고 글의 < > & 를 텔레그램 HTML 용으로 바꾼다 — 낱개 '<' 하나로 알림 전체가 400 으로 거절될 수 있다."""
+    return html.escape(str(s), quote=False)
+
+
+_TAG = re.compile(r"</?(?:b|i|u|s|a|pre|code|strong|em)(?:\s[^<>]*)?>")
+
+
+def _plain(msg):
+    """HTML 글 → 일반 글자(우리가 쓰는 태그만 떼고 &lt; 등을 되돌림). 텔레그램 길이 한도(4096) 안쪽으로 자른다."""
+    return html.unescape(_TAG.sub("", str(msg)))[:4000]
+
+
 # 대시보드/필터 주소 (네 GitHub Pages)
 DASHBOARD_URL = "https://sj951027.github.io/dh-q7m3k/"
 FILTER_URL = "https://sj951027.github.io/dh-q7m3k/filter.html"
@@ -455,7 +469,7 @@ def _freshness_warnings():
             if src.startswith("seed:") and len(src) >= 13:
                 at = src[5:13]                      # 시드는 저장 시각이 아니라 시드 기준일(ohlcv 최신일)
             if src.startswith("seed") or (px_last and at and at < px_last):
-                out.append(f"⚠️ 상장목록 예비 캐시 사용 중(기준 {at[4:6]}/{at[6:]}{', DB 시드' if src.startswith('seed') else ''}) — FDR 목록 서버 복구 대기")
+                out.append(f"⚠️ 상장목록 예비 캐시 사용 중(기준 {at[4:6]}/{at[6:]}{', DB 시드' if src.startswith('seed') else ''}) — 목록을 새로 못 받음(까닭은 배치 로그)")
     except Exception:
         pass
     return out
@@ -607,7 +621,7 @@ def _status_lines_v3():
             # [2026-12-25 D104 · 이슈 #17-1] 여기서 바로 끝나면 아래 ④의 경고(자료 뒤처짐·배치 단계 실패·가치 자료 없음)가 통째로 빠지고
             #   제목이 '이상 없음'이 됐다 → ⚠️ 를 달고 경고 줄을 그대로 싣는다. 모델 목록이 없어도 나오는 줄만 나온다. 표시 전용.
             ev = _change_events_v3([], 40, lambda m: 40)
-            return ["⚠️ 📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"] + (["", "🔔 " + " · ".join(ev)] if ev else [])
+            return ["⚠️ 📊 모델 현황: 리더보드 갱신 대기중(leaderboard.py)"] + (["", "🔔 " + _esc(" · ".join(ev))] if ev else [])
         min_oos = d.get("min_oos", 40)
         need = lambda m: 60 if m.get("track") == "large" else min_oos
         act = [m for m in d["models"]
@@ -706,7 +720,7 @@ def _status_lines_v3():
         ev = _change_events_v3(act, min_oos, need)
         if ev:
             out.append("")
-            out.append("🔔 " + " · ".join(ev))
+            out.append("🔔 " + _esc(" · ".join(ev)))
         return out
     except Exception:
         # [2026-11-07 Codex 4-2] 이 경로는 ⚠️ 가 없어 제목이 "✅ 이상 없음" 이 됐다 → 확인 필요로 표시(표시 전용, 임계값·게이트 무변경).
@@ -840,16 +854,59 @@ def _input_coverage_warnings():
 V3_ARCHIVE = HERE / "v3_archive"   # v3_rescore.py 가 그날 점수와 함께 남기는 보관 파일(value_source 칸)
 
 
+VALUE_STATUS = "logs/valuation_status.json"              # (HERE 기준) fetch_valuation.py 가 남기는 시장별 결과(까닭·실제 자료 날짜). 없으면 까닭 없이 알린다
+BACKUP_STATUS = "logs/backup_status.json"                # (HERE 기준) cleanup.py 가 남기는 지난 백업 결과. 없으면 줄 없음
+MKT_KO = {"kospi": "코스피", "kosdaq": "코스닥"}
+
+
+def _value_status(run_id):
+    """그 run 의 시장별 수집 결과 {시장: {"used", "why"}}. 파일이 없거나 다른 run 것이면 {}."""
+    try:
+        d = json.loads((HERE / VALUE_STATUS).read_text(encoding="utf-8"))
+        return d["markets"] if str(d.get("run_id")) == str(run_id) else {}
+    except Exception:
+        return {}
+
+
+def _value_stale_warning(run_id=None):
+    """[이슈 #17-4 나] 그날 값을 못 받아 앞 날짜 값으로 채점된 시장을 알린다. 휴장일 번호의 run 은 앞 날짜가 정상이라 뺀다."""
+    try:
+        rid = str(run_id or _run_id_v3())
+        if rid in _skip_dates():
+            return []
+        by = {}
+        for mkt, v in _value_status(rid).items():
+            used = str(v.get("used") or "")
+            if len(used) == 8 and used < rid:
+                by.setdefault(used, []).append(MKT_KO.get(mkt, mkt))
+        return [f"⚠️ 가치 자료가 {d[4:6]}/{d[6:]} 값({'·'.join(ms)})" for d, ms in sorted(by.items())]
+    except Exception:
+        return []
+
+
+def _backup_warning():
+    """[이슈 #18-3] 지난 배치의 DB 백업이 실패했으면 한 줄. 백업은 알림 뒤에 돌아 다음 배치에서 알린다."""
+    try:
+        d = json.loads((HERE / BACKUP_STATUS).read_text(encoding="utf-8"))
+        if d.get("ok") is False:
+            at = str(d.get("at", ""))
+            return [f"⚠️ 지난 DB 백업 실패({at[4:6]}/{at[6:8]}) — 앞 백업은 그대로"]
+    except Exception:
+        pass
+    return []
+
+
 def _value_missing_warning(run_id=None):
     """[2026-11-29 D55 ③] 그날 v3 가 가치 자료 없이 채점됐으면 경고 한 줄(없으면 빈 목록). 표시 전용 — 점수·판정·보류 무관.
     왜: 2026-08-24 · 2026-11-23 두 날 KRX 로그인 실패로 가치 점수 0(v3)·ROE 중립값(lowvol)으로 채점됐는데 알림은 "이상 없음"이었다
     (8/24 는 석 달 뒤에야 알았다 — research/RESEARCH_frozen_repro_cause_20261129.md §4).
-    기준: 그날 보관 파일 v3_{시장}_{run}.csv 의 value_source 가 **있는 시장 모두** 전부 'UNAVAILABLE_OFFLINE'(v3_rescore.attach_valuation 이 가치 파일이 없을 때 찍는 값).
+    기준: 그날 보관 파일 v3_{시장}_{run}.csv 의 value_source 가 전부 'UNAVAILABLE_OFFLINE'(v3_rescore.attach_valuation 이 가치 파일이 없을 때 찍는 값).
+    [이슈 #17-4 가] 시장별로 본다 — 전에는 두 시장이 모두 비어야 떠서, 한 시장만 빠지면 까닭이 안 나왔다.
     보관 파일이 없거나 칸이 없으면 판단하지 않는다(경고 없음). 문구는 휴대폰에서 꺾이지 않게 짧게."""
     try:
         import csv
         rid = run_id or _run_id_v3()
-        seen = miss = 0
+        miss = []
         for mkt in ("kospi", "kosdaq"):
             p = V3_ARCHIVE / f"v3_{mkt}_{rid}.csv"
             if not p.exists():
@@ -859,11 +916,13 @@ def _value_missing_warning(run_id=None):
                 if "value_source" not in (rd.fieldnames or []):
                     continue
                 vals = [r.get("value_source") for r in rd]
-            if vals:
-                seen += 1
-                miss += all(v == "UNAVAILABLE_OFFLINE" for v in vals)
-        if seen and miss == seen:
-            return ["⚠️ 가치 자료 없음(KRX 응답)"]   # [2026-12-24 P50] 로그인을 안 쓰므로 문구를 바꿈
+            if vals and all(v == "UNAVAILABLE_OFFLINE" for v in vals):
+                miss.append(mkt)
+        if miss:
+            st = _value_status(rid)
+            why = sorted({str((st.get(m) or {}).get("why") or "") for m in miss} - {""})
+            who = "두 시장" if len(miss) == 2 else MKT_KO[miss[0]]
+            return [f"⚠️ 가치 자료 없음({' · '.join([who] + why)})"]
     except Exception:
         pass
     return []
@@ -907,6 +966,23 @@ def _krx_password_reminder(today=None, path=None):
         return []
 
 
+OBS_ONLY = {"fetch_consensus", "dart_events", "dart_backfill",
+            "build_daily_lists", "build_scoreboard"}   # [2026-09-21] 표시 전용 산출물(날짜 탭·성적표)
+
+
+def _failed_steps(files=("batch_failed.flag", "inner_failed.flag")):
+    """실패한 단계 이름(중복 없이). batch_failed.flag = .bat 의 단계 · inner_failed.flag = run_and_diversify.py 안쪽 단계(이슈 #13)."""
+    out = []
+    for f in files:
+        try:
+            for n in (HERE / f).read_text(encoding="utf-8", errors="ignore").replace(",", " ").split():
+                if n not in out:
+                    out.append(n)
+        except OSError:
+            pass
+    return out
+
+
 def _change_events_v3(act, min_oos, need):
     """어제와 달라진 것 + 데이터 신선도 경고. v2 의 ④ 블록과 같은 규칙(표시 전용)."""
     by = {m["model"]: m for m in act}
@@ -940,23 +1016,19 @@ def _change_events_v3(act, min_oos, need):
     except Exception:
         pass
     ev += _value_missing_warning()           # [2026-11-29 D55 ③] 가치 자료 없이 채점된 날(안에서 예외를 삼킨다)
+    ev += _value_stale_warning()             # [이슈 #17-4 나] 앞 날짜 값으로 채운 시장
+    ev += _backup_warning()                  # [이슈 #18-3] 지난 백업 실패
     ev += _krx_password_reminder()           # [2026-11-29] KRX 비밀번호 기한 알림(파일 없으면 아무것도 안 함)
     # [2026-09-13] 배치 단계 실패(run_all_and_diversify.bat 이 종료코드를 모아 batch_failed.flag 에 씀)
     try:
-        bf = HERE / "batch_failed.flag"
-        if bf.exists():
-            names = bf.read_text(encoding="utf-8", errors="ignore").strip()
-            if names:
-                # [2026-09-16] 관측 전용 수집기(점수·추천·판정에 안 들어감)의 실패는 🔔 로만 알리고 첫 줄을 '확인 필요'로 바꾸지 않는다.
-                #   09-16 첫 사례: fetch_consensus(네이버 구조 변경) 실패 감지가 작동해 첫 줄이 ⚠️ 가 됐는데, 스크리너 결과와는 무관.
-                OBS_ONLY = {"fetch_consensus", "dart_events", "dart_backfill",
-                            "build_daily_lists", "build_scoreboard"}   # [2026-09-21] 표시 전용 산출물(날짜 탭·성적표)
-                parts = [n for n in names.replace(",", " ").split() if n]
-                crit = [n for n in parts if n not in OBS_ONLY]; obs = [n for n in parts if n in OBS_ONLY]
-                if crit:
-                    ev.append(f"⚠️ 배치 단계 실패: {' '.join(crit)} — 로그 확인")
-                if obs:
-                    ev.append(f"관측 수집 실패(점수·추천 무관): {' '.join(obs)} — 다음 실행 때 재시도")
+        # [2026-09-16] 관측 전용 수집기(점수·추천·판정에 안 들어감)의 실패는 🔔 로만 알리고 첫 줄을 '확인 필요'로 바꾸지 않는다.
+        #   09-16 첫 사례: fetch_consensus(네이버 구조 변경) 실패 감지가 작동해 첫 줄이 ⚠️ 가 됐는데, 스크리너 결과와는 무관.
+        parts = _failed_steps()
+        crit = [n for n in parts if n not in OBS_ONLY]; obs = [n for n in parts if n in OBS_ONLY]
+        if crit:
+            ev.append(f"⚠️ 배치 단계 실패: {' '.join(crit)} — 로그 확인")
+        if obs:
+            ev.append(f"관측 수집 실패(점수·추천 무관): {' '.join(obs)} — 다음 실행 때 재시도")
     except Exception:
         pass
     return ev
@@ -1047,8 +1119,10 @@ def send(message=None):
 
     msg = message or build_message()
     # [2026-12-09] 잠깐 끊긴 것(접속 오류·429·5xx)은 두 번 더 해 본다(10초·30초 뒤). 400·401 같은 것은 다시 해도 같아 바로 끝낸다.
+    # [이슈 #17-2] 400(글 모양 거절)이면 태그를 뺀 글로 딱 한 번 더 보낸다 — 알림이 통째로 사라지지 않게.
     import time as _time
     last = ""
+    plain_tried = False
     for _wait in (0, 10, 30):
         if _wait:
             print(f"   ↻ 텔레그램 재시도({_wait}초 뒤) — 직전: {last}")
@@ -1065,12 +1139,27 @@ def send(message=None):
                 print("   ✅ 텔레그램 알림 전송 완료")
                 return True
             last = f"{r.status_code} {r.text[:200]}"
+            if r.status_code == 400:
+                print(f"   ↻ 글 모양이 거절돼 태그를 뺀 글로 한 번 더 — 직전: {last}")
+                plain_tried = True
+                r = requests.post(
+                    f"https://api.telegram.org/bot{token}/sendMessage",
+                    data={"chat_id": chat_id, "text": _plain(msg),
+                          "disable_web_page_preview": "true"},
+                    timeout=15)
+                if r.status_code == 200 and r.json().get("ok"):
+                    print("   ✅ 텔레그램 알림 전송 완료(일반 글자)")
+                    return True
+                last = f"{r.status_code} {r.text[:200]}"
+                break
             if r.status_code not in (429, 500, 502, 503, 504):
                 break
         except Exception as e:
             last = f"오류: {e}"
             if type(e).__name__ == "ReadTimeout":     # 요청은 갔는데 답이 늦은 것 — 이미 전송됐을 수 있어 같은 알림이 두 번 가지 않게 멈춘다
                 last += " (보냈을 수 있어 다시 보내지 않음)"
+                break
+            if plain_tried:                           # 일반 글자는 한 번만
                 break
     print(f"   ⚠️  텔레그램 전송 실패: {last}")
     return False
@@ -1103,8 +1192,25 @@ MONEY_HOLD = False   # 2026-09-16 밤 정정 완료(build_cross_sim.simulate) �
 MONEY_DAILY_V3 = False   # [2026-10-02] 매일 알림의 '💰 최근 1개월' 블록 — 끔(성적표 줄로 대체)
 MONEY_HOLD_LINE = "💰 최근 1개월 따라사기: 계산 오류 확인(매수 전 하루 수익 포함) — 정정 전까지 표시 보류"
 
+def failed_only_message():
+    """[이슈 #17-3 다] 배포 보류인 날 끝에 보내는 글 — .bat 의 실패 단계만(관측 전용 수집기는 뺀다). 없으면 None."""
+    names = [n for n in _failed_steps(("batch_failed.flag",)) if n not in OBS_ONLY]
+    if not names:
+        return None
+    return ("⚠️ <b>배포 보류한 날의 배치 단계 실패</b>\n\n"
+            + "\n".join(f"• {_esc(n)}" for n in names) + "\n\n로그 확인")
+
+
 def main():
     _load_dotenv()
+    if "--failed-only" in sys.argv[1:]:
+        msg = failed_only_message()
+        if msg is None:
+            return 0
+        print("   " + _plain(msg).replace("\n", "\n   "))
+        ok = send(message=msg)
+        has = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+        return 1 if (has and not ok) else 0
     print(f"\n{'━'*64}\n▶  텔레그램 알림\n{'━'*64}")
     print("   메시지 미리보기:\n")
     preview = re.sub(r"<[^>]+>", "", build_message())   # 콘솔엔 태그 빼고

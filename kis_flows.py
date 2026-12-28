@@ -537,8 +537,20 @@ def upsert_short(con, ticker, by_date, fetched_at):
     return new, len(by_date) - new
 
 
+FAIL_RATE_MAX = 0.05     # [이슈 #11] 종목별 실패가 이 비율 이상이면 종료코드 2 → .bat 이 실패 단계로 모아 텔레그램 ⚠️.
+                         #   남은 배치 로그 실측(종목 2,000개 이상 단계): 11/18 의 483(17.5%)·1,143(45.5%) 말고는 최대 18(0.7%).
+
+
+def fail_rc(n_fail, n_total, what):
+    """실패 비율 → 종료코드(0 또는 2). 적재한 값은 건드리지 않는다."""
+    if n_total and n_fail / n_total >= FAIL_RATE_MAX:
+        print(f"   ⚠️  {what} 실패 {n_fail}/{n_total}종목({n_fail / n_total:.1%}) — 기준 {FAIL_RATE_MAX:.0%} 이상, 종료코드 2 로 끝냄(적재분은 그대로)")
+        return 2
+    return 0
+
+
 def run_short_phase(con, tickers, token, ak, sk, sleep, days, with_credit, with_loan):
-    """공매도(+옵션) 적재 단계. main 의 연기금 적재 뒤에 이어서 호출."""
+    """공매도(+옵션) 적재 단계. main 의 연기금 적재 뒤에 이어서 호출. 반환 종료코드(0 또는 2)."""
     from datetime import timedelta
     today = datetime.now()
     d2 = today.strftime("%Y%m%d")
@@ -571,6 +583,7 @@ def run_short_phase(con, tickers, token, ak, sk, sleep, days, with_credit, with_
         "SELECT COUNT(*), COUNT(DISTINCT date) FROM short_flows").fetchone()
     print(f"💾 short_flows 누적: {total:,}행 · 거래일 {days_n}일"
           + (f" · 실패 {n_fail}(다음 실행 보충)" if n_fail else ""))
+    return fail_rc(n_fail, len(tickers), apis)
 
 
 def run_verify(con, tickers, token, app_key, app_secret, date, limit):
@@ -743,6 +756,7 @@ def main():
         print("   15:40 이후 재실행하면 자동 백필됩니다(윈도 ~30거래일). 공매도 단계는 계속 진행.")
         print("   (강제 시도: --force-daily)")
 
+    rc = 0
     if not skip_daily:
         fetched_at = datetime.now().strftime("%Y%m%d_%H%M")
         n_new = n_rep = n_fail = 0
@@ -767,20 +781,22 @@ def main():
         if n_fail:
             print(f"   (실패 {n_fail}종목은 저장 안 함 — 내일 윈도 재기록이 자동 보충)")
         print("✅ 연기금 등 세부 수급 적재 완료.")
+        rc = fail_rc(n_fail, len(tickers), "일별 수급")
 
     # 공매도(+옵션 신용·대차) 단계 — 같은 토큰·유니버스 재사용. 기본 ON.
     if not args.no_short:
         print()
-        run_short_phase(con, tickers, token, app_key, app_secret,
-                        args.sleep, args.short_days, args.with_credit, args.with_loan)
+        rc = max(rc, run_short_phase(con, tickers, token, app_key, app_secret,
+                                     args.sleep, args.short_days, args.with_credit, args.with_loan) or 0)
 
     con.close()
     print("\n✅ 전체 완료. 수급·공매도는 관측 적재 — 검증 후에만 활용(점수 미투입).")
+    return rc
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main() or 0)
     except Exception as e:
         print(f"\n❌ 실패: {e}")
         sys.exit(1)

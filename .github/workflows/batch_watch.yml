@@ -64,3 +64,21 @@ jobs:
           curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
             "https://api.telegram.org/bot${TOKEN}/sendMessage"
+
+      - name: Telegram alert (first push seen, no end marker)
+        if: steps.decide.outputs.verdict == 'unfinished'
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LABEL: ${{ steps.decide.outputs.label }}
+          LAST: ${{ steps.decide.outputs.last }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TOKEN:-}" ] || [ -z "${CHAT:-}" ]; then
+            echo "::error::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 이 없어 알림을 못 보냄 (감지 결과: UNFINISHED)"; exit 1
+          fi
+          MSG="⚠️ 스크리너 끝 표식 없음(PC 밖 확인): ${LABEL} 배치의 첫 올리기는 있는데 끝 표식이 GitHub 에 없어요. 마지막 자동 push: ${LAST}. 대형 단계에서 멈췄거나, 배치는 끝났는데 마지막 올리기만 실패했을 수 있어요(그날 밤 알림에 git_push 가 있었으면 뒤쪽). 아침에 다시 돌리는 중이면 무시해도 돼요."
+          curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
+            "https://api.telegram.org/bot${TOKEN}/sendMessage"

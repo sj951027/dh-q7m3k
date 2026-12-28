@@ -144,7 +144,8 @@ rem [2026-09-13] push only when the completeness gate passed (deploy_ok.flag wri
 rem   Before this, a gate hold was bypassed by this unconditional push (seen 2026-09-08).
 if exist deploy_ok.flag (
   rem [2026-12-09] a failed final push becomes a failed step - telegram warning line - instead of a silent print
-  python -c "import sys, run_and_diversify as r; sys.exit(1 if r.git_push() is False else 0)"
+  rem [issue 17-3] mark_batch_done writes docs/batch_done.json so the outside watch can tell a finished batch from a stopped one
+  python -c "import sys, run_and_diversify as r; r.mark_batch_done(); sys.exit(1 if r.git_push() is False else 0)"
   if errorlevel 1 set "FAILED=%FAILED% git_push"
 ) else (
   echo [Large] push skipped - deploy gate held ^(deploy_ok.flag absent^)
@@ -168,6 +169,8 @@ if exist telegram_pending.flag (
   del telegram_pending.flag
 ) else (
   echo [Notify] skipped - no pending flag ^(gate hold alert already sent, or not deferred^)
+  rem [issue 17-3] gate hold day: steps that failed after the hold alert are reported here
+  if exist batch_failed.flag python notify_telegram.py --failed-only
 )
 
 echo.
