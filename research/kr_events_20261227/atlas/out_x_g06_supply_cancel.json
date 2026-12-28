@@ -1,0 +1,962 @@
+{
+ "note": "색인만 · DART 0 · 시세 0 · 수익률 없음",
+ "counts": {
+  "cancel_rows": 818,
+  "cancel_orig": 790,
+  "cancel_clean": 715,
+  "cancel_clean_corps": 332,
+  "cancel_clean_event_days": 652,
+  "supply_new_rows": 42088,
+  "supply_new_orig": 19494,
+  "supply_new_amend": 22594,
+  "supply_new_clean": 17768,
+  "supply_new_clean_corps": 1249,
+  "corps_loaded": 1535,
+  "rows_loaded": 505569,
+  "cancel_clean_mkt": {
+   "K": 420,
+   "Y": 295
+  },
+  "cancel_clean_auto": 118,
+  "cancel_orig_sub_line": 69,
+  "cancel_amend": 28,
+  "cancel_clean_rm_has_정": 25
+ },
+ "A_link": {
+  "basis": "깨끗한 해지 원공시(자회사 줄·코넥스 뺌) · 같은 회사 · 자회사 줄이 아닌 체결 원공시 · 접수일이 해지보다 앞(같은 날은 따로)",
+  "n_cancel": 715,
+  "has_prior_new_orig": 669,
+  "has_prior_share": 0.936,
+  "no_prior_but_prior_new_amend": 28,
+  "no_prior_new_at_all": 18,
+  "n_candidates": {
+   "0": 46,
+   "1": 58,
+   "2~5": 159,
+   "6~20": 212,
+   "21+": 240
+  },
+  "gap_days_to_nearest_prior": {
+   "n": 669,
+   "min": 1,
+   "p10": 13.0,
+   "p25": 43.0,
+   "median": 134.0,
+   "p75": 364.0,
+   "p90": 728.2,
+   "max": 2758
+  },
+  "gap_buckets": {
+   "~30": 126,
+   "31~90": 144,
+   "91~180": 109,
+   "181~365": 124,
+   "366~730": 101,
+   "731~1095": 34,
+   "1096+": 31
+  },
+  "within_share_of_all_cancel": {
+   "30": 0.176,
+   "90": 0.378,
+   "180": 0.53,
+   "365": 0.703,
+   "730": 0.845,
+   "1095": 0.892
+  },
+  "by_year_has_prior": {
+   "2016": {
+    "cancel": 62,
+    "has_prior": 34,
+    "share": 0.548
+   },
+   "2017": {
+    "cancel": 58,
+    "has_prior": 50,
+    "share": 0.862
+   },
+   "2018": {
+    "cancel": 52,
+    "has_prior": 47,
+    "share": 0.904
+   },
+   "2019": {
+    "cancel": 93,
+    "has_prior": 92,
+    "share": 0.989
+   },
+   "2020": {
+    "cancel": 47,
+    "has_prior": 45,
+    "share": 0.957
+   },
+   "2021": {
+    "cancel": 68,
+    "has_prior": 68,
+    "share": 1.0
+   },
+   "2022": {
+    "cancel": 70,
+    "has_prior": 69,
+    "share": 0.986
+   },
+   "2023": {
+    "cancel": 58,
+    "has_prior": 58,
+    "share": 1.0
+   },
+   "2024": {
+    "cancel": 65,
+    "has_prior": 64,
+    "share": 0.985
+   },
+   "2025": {
+    "cancel": 69,
+    "has_prior": 69,
+    "share": 1.0
+   },
+   "2026": {
+    "cancel": 73,
+    "has_prior": 73,
+    "share": 1.0
+   }
+  },
+  "cancel_with_same_day_new_orig": 38
+ },
+ "A_reverse": {
+  "n_new_clean": 17768,
+  "followed_by_cancel_same_corp": {
+   "365": {
+    "n": 1934,
+    "share": 0.109
+   },
+   "730": {
+    "n": 3149,
+    "share": 0.177
+   },
+   "1095": {
+    "n": 4034,
+    "share": 0.227
+   },
+   "ever": {
+    "n": 5845,
+    "share": 0.329
+   }
+  },
+  "corps_new": 1249,
+  "corps_new_with_any_cancel": 317,
+  "corps_share": 0.254,
+  "cancel_corps_without_any_new_orig": 15,
+  "ratio_cancel_per_new_by_year": {
+   "2016": {
+    "new": 1458,
+    "cancel": 62,
+    "ratio": 0.043
+   },
+   "2017": {
+    "new": 1494,
+    "cancel": 58,
+    "ratio": 0.039
+   },
+   "2018": {
+    "new": 1528,
+    "cancel": 52,
+    "ratio": 0.034
+   },
+   "2019": {
+    "new": 1438,
+    "cancel": 93,
+    "ratio": 0.065
+   },
+   "2020": {
+    "new": 1705,
+    "cancel": 47,
+    "ratio": 0.028
+   },
+   "2021": {
+    "new": 1908,
+    "cancel": 68,
+    "ratio": 0.036
+   },
+   "2022": {
+    "new": 1760,
+    "cancel": 70,
+    "ratio": 0.04
+   },
+   "2023": {
+    "new": 1497,
+    "cancel": 58,
+    "ratio": 0.039
+   },
+   "2024": {
+    "new": 1409,
+    "cancel": 65,
+    "ratio": 0.046
+   },
+   "2025": {
+    "new": 1540,
+    "cancel": 69,
+    "ratio": 0.045
+   },
+   "2026": {
+    "new": 2031,
+    "cancel": 73,
+    "ratio": 0.036
+   }
+  },
+  "ratio_total": 0.04,
+  "note": "회사 단위라 '그 계약'이 해지됐다는 뜻이 아니다 — 위쪽 어림"
+ },
+ "B_cooccur": {
+  "n_event_days": 652,
+  "same_day": {
+   "supply_new_orig_own": 35,
+   "supply_new_amend_own": 57,
+   "halt_supply": 0,
+   "unfaithful_any": 19,
+   "bad_halt": 0,
+   "customer_stop": 0,
+   "prod_stop": 0,
+   "ops_classify_any_B_orig": 3,
+   "k41_6types_B_orig": 3,
+   "known_trust_new": 0,
+   "known_retire": 0,
+   "known_supply_new": 35,
+   "known_cb_issue": 0,
+   "known_capex": 0
+  },
+  "within_pm5_days": {
+   "k41_6types_B_orig": 18,
+   "ops_classify_any_B_orig": 18,
+   "known_trust_new": 1,
+   "known_retire": 1,
+   "known_supply_new": 80,
+   "known_cb_issue": 4,
+   "known_capex": 0
+  },
+  "same_day_share": {
+   "supply_new_orig_own": 0.054,
+   "supply_new_amend_own": 0.087,
+   "halt_supply": 0.0,
+   "unfaithful_any": 0.029,
+   "bad_halt": 0.0,
+   "customer_stop": 0.0,
+   "prod_stop": 0.0,
+   "ops_classify_any_B_orig": 0.005,
+   "k41_6types_B_orig": 0.005,
+   "known_trust_new": 0.0,
+   "known_retire": 0.0,
+   "known_supply_new": 0.054,
+   "known_cb_issue": 0.0,
+   "known_capex": 0.0
+  }
+ },
+ "C_halt_supply": {
+  "n_orig": 179,
+  "same_day_with": {
+   "체결원공시": 153,
+   "체결원공시+체결정정": 18,
+   "체결정정": 8
+  },
+  "by_year": {
+   "2018": 11,
+   "2019": 18,
+   "2020": 29,
+   "2021": 22,
+   "2022": 22,
+   "2023": 26,
+   "2024": 6,
+   "2025": 16,
+   "2026": 29
+  },
+  "mkt": {
+   "K": 179
+  },
+  "cancel_days_kosdaq_2018on": 313,
+  "cancel_days_kosdaq_2018on_with_halt": 0
+ },
+ "D_followups": {
+  "n_cancel_days": 652,
+  "n_new_days(base)": 16786,
+  "unfaithful_pre_notice": {
+   "same_day": {
+    "cancel": 15,
+    "cancel_share": 0.023,
+    "new_base": 15,
+    "new_base_share": 0.001
+   },
+   "d1_30": {
+    "cancel": 88,
+    "cancel_share": 0.135,
+    "new_base": 96,
+    "new_base_share": 0.006
+   },
+   "d0_90": {
+    "cancel": 136,
+    "cancel_share": 0.209,
+    "new_base": 273,
+    "new_base_share": 0.016
+   },
+   "before_90": {
+    "cancel": 32,
+    "cancel_share": 0.049,
+    "new_base": 261,
+    "new_base_share": 0.016
+   }
+  },
+  "unfaithful_pre_notice_flip_or_change": {
+   "same_day": {
+    "cancel": 8,
+    "cancel_share": 0.012,
+    "new_base": 2,
+    "new_base_share": 0.0
+   },
+   "d1_30": {
+    "cancel": 73,
+    "cancel_share": 0.112,
+    "new_base": 31,
+    "new_base_share": 0.002
+   },
+   "d0_90": {
+    "cancel": 107,
+    "cancel_share": 0.164,
+    "new_base": 88,
+    "new_base_share": 0.005
+   },
+   "before_90": {
+    "cancel": 18,
+    "cancel_share": 0.028,
+    "new_base": 99,
+    "new_base_share": 0.006
+   }
+  },
+  "unfaithful_designated": {
+   "same_day": {
+    "cancel": 2,
+    "cancel_share": 0.003,
+    "new_base": 7,
+    "new_base_share": 0.0
+   },
+   "d1_30": {
+    "cancel": 50,
+    "cancel_share": 0.077,
+    "new_base": 83,
+    "new_base_share": 0.005
+   },
+   "d0_90": {
+    "cancel": 116,
+    "cancel_share": 0.178,
+    "new_base": 203,
+    "new_base_share": 0.012
+   },
+   "before_90": {
+    "cancel": 30,
+    "cancel_share": 0.046,
+    "new_base": 169,
+    "new_base_share": 0.01
+   }
+  },
+  "bad_halt": {
+   "same_day": {
+    "cancel": 0,
+    "cancel_share": 0.0,
+    "new_base": 2,
+    "new_base_share": 0.0
+   },
+   "d1_30": {
+    "cancel": 11,
+    "cancel_share": 0.017,
+    "new_base": 45,
+    "new_base_share": 0.003
+   },
+   "d0_90": {
+    "cancel": 25,
+    "cancel_share": 0.038,
+    "new_base": 111,
+    "new_base_share": 0.007
+   },
+   "before_90": {
+    "cancel": 19,
+    "cancel_share": 0.029,
+    "new_base": 91,
+    "new_base_share": 0.005
+   }
+  },
+  "mgmt_or_delist_notice": {
+   "same_day": {
+    "cancel": 2,
+    "cancel_share": 0.003,
+    "new_base": 3,
+    "new_base_share": 0.0
+   },
+   "d1_30": {
+    "cancel": 16,
+    "cancel_share": 0.025,
+    "new_base": 58,
+    "new_base_share": 0.003
+   },
+   "d0_90": {
+    "cancel": 42,
+    "cancel_share": 0.064,
+    "new_base": 140,
+    "new_base_share": 0.008
+   },
+   "before_90": {
+    "cancel": 25,
+    "cancel_share": 0.038,
+    "new_base": 117,
+    "new_base_share": 0.007
+   }
+  },
+  "halted_at_cancel_proxy": {
+   "broad": {
+    "n": 78,
+    "by_mkt": {
+     "K": 78
+    },
+    "by_year": {
+     "2016": 3,
+     "2017": 2,
+     "2018": 2,
+     "2019": 17,
+     "2020": 9,
+     "2021": 9,
+     "2022": 11,
+     "2023": 5,
+     "2024": 7,
+     "2025": 2,
+     "2026": 11
+    },
+    "last_halt_reason_top": [
+     [
+      "주권매매거래정지(풍문또는보도관련)",
+      25
+     ],
+     [
+      "주권매매거래정지(투자자보호)",
+      12
+     ],
+     [
+      "주권매매거래정지(상장적격성실질심사대상(사유발생))",
+      11
+     ],
+     [
+      "주권매매거래정지(불성실공시법인지정)",
+      10
+     ],
+     [
+      "주권매매거래정지(관리종목지정사유발생)",
+      9
+     ],
+     [
+      "주권매매거래정지(중요한영업정지)",
+      6
+     ],
+     [
+      "주권매매거래정지(관리종목지정우려)",
+      2
+     ],
+     [
+      "주권매매거래정지(상장폐지사유발생)",
+      1
+     ]
+    ],
+    "share": 0.12
+   },
+   "strict_long_reasons": {
+    "n": 13,
+    "by_mkt": {
+     "K": 13
+    },
+    "by_year": {
+     "2018": 2,
+     "2019": 3,
+     "2020": 2,
+     "2021": 2,
+     "2022": 3,
+     "2024": 1
+    },
+    "last_halt_reason_top": [
+     [
+      "주권매매거래정지(상장적격성실질심사대상(사유발생))",
+      11
+     ],
+     [
+      "주권매매거래정지(상장폐지사유발생)",
+      1
+     ],
+     [
+      "주권매매거래정지(회생절차개시신청)",
+      1
+     ]
+    ],
+    "share": 0.02
+   },
+   "base_new_broad_share": 0.039,
+   "base_new_strict_share": 0.009,
+   "note": "색인의 거래정지·해제 공시 순서로 본 어림 — 실제 정지 여부는 시세로 확인해야 한다(여기서는 열지 않음)"
+  }
+ },
+ "E_repeat": {
+  "event_days": 652,
+  "days_with_2plus_cancels": 45,
+  "filings_in_those_days": 108,
+  "max_same_day": 7,
+  "event_days_within_30d_of_prev_cancel": 36,
+  "event_days_within_365d_of_prev_cancel": 184,
+  "event_days_first_in_365d": 468,
+  "corps": 332,
+  "corps_with_1_cancel_day": 211,
+  "top10_corps": [
+   [
+    "일성건설",
+    18
+   ],
+   [
+    "도화엔지니어링",
+    17
+   ],
+   [
+    "희림",
+    15
+   ],
+   [
+    "케어젠",
+    15
+   ],
+   [
+    "OCI홀딩스",
+    13
+   ],
+   [
+    "범양건영",
+    13
+   ],
+   [
+    "태영건설",
+    11
+   ],
+   [
+    "IPARK현대산업개발",
+    11
+   ],
+   [
+    "다원시스",
+    11
+   ],
+   [
+    "비디아이",
+    10
+   ]
+  ],
+  "first_in_365d_by_year": {
+   "2016": 48,
+   "2017": 40,
+   "2018": 41,
+   "2019": 52,
+   "2020": 35,
+   "2021": 44,
+   "2022": 44,
+   "2023": 41,
+   "2024": 47,
+   "2025": 31,
+   "2026": 45
+  }
+ },
+ "F_dilution": {
+  "cancel_days_with_dilutive_B_orig_in_prior_60d": 52,
+  "share": 0.08,
+  "base_new_days_share": 0.066,
+  "note": "운영 EVENT_PATTERNS 를 옮겨 적어 제목으로만 센 것(유상증자·유무상·CB·BW·EB 원공시) · 달력일 60일 — 운영 규칙의 창과 같다고 확인하지 않았다"
+ },
+ "G_neighbors": {
+  "customer_stop": {
+   "n_clean": 130,
+   "event_days": 130,
+   "amend_rows": 238,
+   "amend_top5_corp_share": 0.235,
+   "amend_corps": 49,
+   "same_day_cancel": 0,
+   "same_day_prod_stop": 2,
+   "same_day_bad_halt": 3,
+   "bad_halt_d0_30": 6,
+   "halted_proxy_before_90": 3
+  },
+  "prod_stop": {
+   "n_clean": 466,
+   "event_days": 465,
+   "resume_within_30": 99,
+   "resume_within_90": 145,
+   "resume_within_365": 190,
+   "same_day_cancel": 0,
+   "same_day_customer_stop": 2,
+   "same_day_bad_halt": 2,
+   "bad_halt_d0_30": 3,
+   "mkt": {
+    "K": 93,
+    "Y": 373
+   }
+  }
+ },
+ "H_inherited_samples": {
+  "source": "out_probe_supply.json · out_verify_supply.json 의 samples 가운데 cancel_amount 가 있는 것(원문은 12/27 에 받은 것 — 오늘 호출 0)",
+  "n_samples": 18,
+  "n_with_start_date_and_in_index": 15,
+  "start_to_cancel_days": {
+   "n": 15,
+   "min": 23,
+   "p10": 99.0,
+   "p25": 465.0,
+   "median": 697.0,
+   "p75": 1046.5,
+   "p90": 1371.4,
+   "max": 3092
+  },
+  "cancel_amount_pct_of_sales": {
+   "n": 18,
+   "min": 0.43,
+   "p10": 5.5,
+   "p25": 7.2,
+   "median": 10.0,
+   "p75": 19.1,
+   "p90": 39.0,
+   "max": 433.14
+  },
+  "new_orig_found_within_pm7_of_contract_start": 8,
+  "has_any_prior_new_orig": 13,
+  "detail": [
+   {
+    "rno": "20260803800622",
+    "dt": "20260803",
+    "start": "2022-08-23",
+    "start_to_cancel_days": 1441,
+    "new_orig_within_pm7_of_start": 2,
+    "n_prior_new_orig": 57,
+    "nearest_prior_gap": 115,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20161212800001",
+    "dt": "20161212",
+    "start": "2008-06-25",
+    "start_to_cancel_days": 3092,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 0,
+    "nearest_prior_gap": null,
+    "start_before_2016": true,
+    "sub": 0
+   },
+   {
+    "rno": "20240625800456",
+    "dt": "20240625",
+    "start": "2021-07-01",
+    "start_to_cancel_days": 1090,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 3,
+    "nearest_prior_gap": 743,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20231214801332",
+    "start": "-",
+    "in_index": true
+   },
+   {
+    "rno": "20211229900681",
+    "dt": "20211229",
+    "start": "2020-10-23",
+    "start_to_cancel_days": 432,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 8,
+    "nearest_prior_gap": 28,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20190228801585",
+    "dt": "20190228",
+    "start": "2017-10-18",
+    "start_to_cancel_days": 498,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 1,
+    "nearest_prior_gap": 497,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20220607800259",
+    "dt": "20220607",
+    "start": "2020-07-10",
+    "start_to_cancel_days": 697,
+    "new_orig_within_pm7_of_start": 2,
+    "n_prior_new_orig": 52,
+    "nearest_prior_gap": 53,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20180403900820",
+    "dt": "20180403",
+    "start": "2017-09-08",
+    "start_to_cancel_days": 207,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 1,
+    "nearest_prior_gap": 204,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20200326900911",
+    "dt": "20200326",
+    "start": "2018-02-13",
+    "start_to_cancel_days": 772,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 10,
+    "nearest_prior_gap": 514,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20250915900513",
+    "dt": "20250915",
+    "start": "2023-10-01",
+    "start_to_cancel_days": 715,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 44,
+    "nearest_prior_gap": 173,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20191101800529",
+    "dt": "20191101",
+    "start": "2016-05-13",
+    "start_to_cancel_days": 1267,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 20,
+    "nearest_prior_gap": 71,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20170224800152",
+    "start": "-",
+    "in_index": true
+   },
+   {
+    "rno": "20160719900283",
+    "dt": "20160719",
+    "start": "2014-11-24",
+    "start_to_cancel_days": 603,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 1,
+    "nearest_prior_gap": 172,
+    "start_before_2016": true,
+    "sub": 0
+   },
+   {
+    "rno": "20160629900273",
+    "dt": "20160629",
+    "start": "2016-06-02",
+    "start_to_cancel_days": 27,
+    "new_orig_within_pm7_of_start": 1,
+    "n_prior_new_orig": 1,
+    "nearest_prior_gap": 26,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20170124900421",
+    "dt": "20170124",
+    "start": "2017-01-01",
+    "start_to_cancel_days": 23,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 2,
+    "nearest_prior_gap": 53,
+    "start_before_2016": false,
+    "sub": 0
+   },
+   {
+    "rno": "20250318800725",
+    "dt": "20250318",
+    "start": "2023-06-30",
+    "start_to_cancel_days": 627,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 0,
+    "nearest_prior_gap": null,
+    "start_before_2016": false,
+    "sub": 1
+   },
+   {
+    "rno": "20251128800786",
+    "start": "-",
+    "in_index": true
+   },
+   {
+    "rno": "20250723800401",
+    "dt": "20250723",
+    "start": "2022-10-24",
+    "start_to_cancel_days": 1003,
+    "new_orig_within_pm7_of_start": 0,
+    "n_prior_new_orig": 25,
+    "nearest_prior_gap": 435,
+    "start_before_2016": false,
+    "sub": 0
+   }
+  ],
+  "note": "start 는 계약 '기간 시작일'이지 체결일이 아니다(체결일 칸은 해지 서식에서 못 읽었다) · 표본 18건이라 비율로 쓰지 않는다"
+ },
+ "I_ops_classify": {
+  "by_subtype": {
+   "cancel": {
+    "role": "core",
+    "rows": 818,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_liquidity": {
+    "role": "noise",
+    "rows": 211,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_trust_end": {
+    "role": "noise",
+    "rows": 2261,
+    "ops_classify_hit": 2261,
+    "hit_types": {
+     "buyback": 2261
+    },
+    "ty_B_rows": 2139
+   },
+   "n_advisor": {
+    "role": "noise",
+    "rows": 244,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_fund_vehicle": {
+    "role": "noise",
+    "rows": 28,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "rumor_neg": {
+    "role": "related",
+    "rows": 10,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_rumor_pos": {
+    "role": "noise",
+    "rows": 10,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "unfaithful_supply": {
+    "role": "related",
+    "rows": 2,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "halt_supply": {
+    "role": "noise",
+    "rows": 182,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "customer_stop": {
+    "role": "related",
+    "rows": 381,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "prod_stop": {
+    "role": "related",
+    "rows": 697,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "prod_resume": {
+    "role": "related",
+    "rows": 191,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "prod_free": {
+    "role": "related",
+    "rows": 1,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "supply_nonperf": {
+    "role": "related",
+    "rows": 10,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "supply_progress": {
+    "role": "related",
+    "rows": 78,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_lic_cancel": {
+    "role": "noise",
+    "rows": 49,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_mna_cancel": {
+    "role": "noise",
+    "rows": 725,
+    "ops_classify_hit": 12,
+    "hit_types": {
+     "paid_in": 6,
+     "cb": 6
+    },
+    "ty_B_rows": 4
+   },
+   "cancel_free": {
+    "role": "related",
+    "rows": 25,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   },
+   "n_other_biz_cancel": {
+    "role": "noise",
+    "rows": 25,
+    "ops_classify_hit": 1,
+    "hit_types": {
+     "buyback_sell": 1
+    },
+    "ty_B_rows": 0
+   },
+   "n_free_supply_new": {
+    "role": "noise",
+    "rows": 99,
+    "ops_classify_hit": 0,
+    "hit_types": {},
+    "ty_B_rows": 0
+   }
+  },
+  "note": "운영 수집기는 주요사항보고(B)·유가/코스닥만 받는다 — 거래소공시(I) 제목은 규칙에 걸려도 운영 표에 없다"
+ }
+}

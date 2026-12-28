@@ -1,0 +1,12 @@
+{
+ "group": "g00_known",
+ "label": "이미 캔 축(12/27 파일럿·실측) — 동시 발생을 셀 때만 쓴다",
+ "subtypes": [
+  {"key": "trust_new", "label": "자기주식 신탁계약 체결 결정(파일럿)", "role": "core", "ty": ["B"], "include": ["^자기주식취득신탁계약체결결정$"], "exclude": []},
+  {"key": "trust_end", "label": "자기주식 신탁계약 해지 결정", "role": "related", "ty": ["B"], "include": ["^자기주식취득신탁계약해지결정$"], "exclude": []},
+  {"key": "retire", "label": "주식소각 결정(파일럿)", "role": "core", "ty": ["I"], "include": ["^주식소각결정"], "exclude": []},
+  {"key": "supply_new", "label": "단일판매·공급계약 체결(실측)", "role": "core", "ty": ["I"], "include": ["^단일판매공급계약체결"], "exclude": []},
+  {"key": "cb_issue", "label": "전환사채 발행 결정(실측)", "role": "core", "ty": ["B"], "include": ["^전환사채권?발행결[정의]$"], "exclude": []},
+  {"key": "capex", "label": "신규시설투자 등(실측)", "role": "core", "ty": ["I"], "include": ["^신규시설투자등"], "exclude": []}
+ ]
+}

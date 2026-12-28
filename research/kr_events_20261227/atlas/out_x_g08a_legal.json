@@ -1,0 +1,1515 @@
+{
+ "note": "색인만 · 달력 일 · 수익률 없음",
+ "index_first": "20160104",
+ "index_last": "20261224",
+ "A_link": {
+  "mgmt_forward": {
+   "label": "경영권 제기 → (꼬리 없는 판결 + 경영권 꼬리 판결) 첫 공시까지",
+   "n_files_with_365d_followup": 1966,
+   "ruling_within_30d_pct": 68.0,
+   "ruling_within_90d_pct": 89.0,
+   "ruling_within_180d_pct": 95.2,
+   "ruling_within_365d_pct": 97.6,
+   "no_ruling_within_365d_pct": 2.4,
+   "median_gap_days_among_linked": 15,
+   "q25_q75_gap_days": [
+    6.0,
+    37.0
+   ],
+   "mkt_Y_n": 509,
+   "mkt_Y_within_365d_pct": 97.2,
+   "mkt_K_n": 1457,
+   "mkt_K_within_365d_pct": 97.7
+  },
+  "claim_forward": {
+   "label": "금액 청구 제기 → 금액 청구 판결 첫 공시까지",
+   "n_files_with_365d_followup": 717,
+   "ruling_within_30d_pct": 7.5,
+   "ruling_within_90d_pct": 17.6,
+   "ruling_within_180d_pct": 30.0,
+   "ruling_within_365d_pct": 48.3,
+   "no_ruling_within_365d_pct": 51.7,
+   "median_gap_days_among_linked": 147.5,
+   "q25_q75_gap_days": [
+    61.0,
+    240.0
+   ],
+   "mkt_Y_n": 277,
+   "mkt_Y_within_365d_pct": 46.9,
+   "mkt_K_n": 440,
+   "mkt_K_within_365d_pct": 49.1
+  },
+  "mgmt_backward_365": {
+   "label": "경영권 쪽 판결 ← 앞 365일 경영권 제기 수",
+   "lookback_days": 365,
+   "n_rulings": 2594,
+   "prior_filings_bucket_pct": {
+    "0": 10.2,
+    "1": 13.0,
+    "2-3": 21.7,
+    "4+": 55.1
+   }
+  },
+  "claim_backward_365": {
+   "label": "금액 청구 판결 ← 앞 365일 금액 청구 제기 수",
+   "lookback_days": 365,
+   "n_rulings": 826,
+   "prior_filings_bucket_pct": {
+    "0": 51.1,
+    "1": 32.1,
+    "2-3": 13.7,
+    "4+": 3.1
+   }
+  },
+  "claim_backward_1095": {
+   "label": "금액 청구 판결 ← 앞 3년 금액 청구 제기 수",
+   "lookback_days": 1095,
+   "n_rulings": 717,
+   "prior_filings_bucket_pct": {
+    "0": 22.7,
+    "1": 37.0,
+    "2-3": 28.6,
+    "4+": 11.7
+   }
+  },
+  "tail_match_kosdaq": {
+   "label": "꼬리 붙은 경영권 판결 ← 같은 회사·같은 꼬리(정규화)·앞 1~365일 제기",
+   "n_rulings_with_tail": 1118,
+   "match_bucket_pct": {
+    "0": 49.3,
+    "1": 35.2,
+    "2+": 15.5
+   },
+   "median_gap_days_to_nearest_filing": 27,
+   "q25_q75_gap_days": [
+    9.0,
+    62.0
+   ],
+   "mf_with_tail": 1027,
+   "mf_total": 2267,
+   "mf_with_tail_by_year": {
+    "2017": 6,
+    "2018": 10,
+    "2019": 11,
+    "2020": 75,
+    "2021": 122,
+    "2022": 128,
+    "2023": 159,
+    "2024": 135,
+    "2025": 181,
+    "2026": 200
+   }
+  }
+ },
+ "A_identity": {
+  "rule_bare": {
+   "label": "꼬리 없는 판결결정(2018~) ← 앞 730일 같은 회사 제기 종류",
+   "n": 1302,
+   "Y": {
+    "n": 548,
+    "mgmt_only": 80.7,
+    "claim_only": 2.9,
+    "both": 10.6,
+    "neither": 5.8
+   },
+   "K": {
+    "n": 754,
+    "mgmt_only": 79.0,
+    "claim_only": 2.7,
+    "both": 11.7,
+    "neither": 6.6
+   },
+   "all": {
+    "n": 1302,
+    "mgmt_only": 79.7,
+    "claim_only": 2.8,
+    "both": 11.2,
+    "neither": 6.3
+   }
+  },
+  "claim_rule(대조)": {
+   "label": "금액 청구 판결(2018~) ← 앞 730일 같은 회사 제기 종류",
+   "n": 769,
+   "Y": {
+    "n": 268,
+    "mgmt_only": 1.1,
+    "claim_only": 63.4,
+    "both": 7.8,
+    "neither": 27.6
+   },
+   "K": {
+    "n": 501,
+    "mgmt_only": 6.6,
+    "claim_only": 52.3,
+    "both": 16.8,
+    "neither": 24.4
+   },
+   "all": {
+    "n": 769,
+    "mgmt_only": 4.7,
+    "claim_only": 56.2,
+    "both": 13.7,
+    "neither": 25.5
+   }
+  },
+  "mgmt_rule_tail(대조)": {
+   "label": "경영권 꼬리 판결(2018~) ← 앞 730일 같은 회사 제기 종류",
+   "n": 1129,
+   "Y": {
+    "n": 1,
+    "mgmt_only": 100.0,
+    "claim_only": 0.0,
+    "both": 0.0,
+    "neither": 0.0
+   },
+   "K": {
+    "n": 1128,
+    "mgmt_only": 74.0,
+    "claim_only": 1.0,
+    "both": 19.8,
+    "neither": 5.2
+   },
+   "all": {
+    "n": 1129,
+    "mgmt_only": 74.0,
+    "claim_only": 1.0,
+    "both": 19.8,
+    "neither": 5.2
+   }
+  }
+ },
+ "B_halt_sets": {
+  "serious_halt_start_rows": 1218,
+  "serious_top_bodies": [
+   [
+    "주권매매거래정지(풍문또는보도관련)",
+    245
+   ],
+   [
+    "주권매매거래정지(투자자보호)",
+    188
+   ],
+   [
+    "주권매매거래정지(상장폐지사유발생)",
+    179
+   ],
+   [
+    "주권매매거래정지(상장적격성실질심사대상(사유발생))",
+    141
+   ],
+   [
+    "주권매매거래정지",
+    124
+   ],
+   [
+    "주권매매거래정지(관리종목지정우려)",
+    116
+   ],
+   [
+    "주권매매거래정지(관리종목지정사유발생)",
+    102
+   ],
+   [
+    "주권매매거래정지(중요한영업정지)",
+    43
+   ],
+   [
+    "주권매매거래정지(회생절차개시신청)",
+    18
+   ],
+   [
+    "주권매매거래정지(회계처리기준위반)",
+    9
+   ],
+   [
+    "주권매매거래정지(사업보고서미제출)",
+    8
+   ],
+   [
+    "주권매매거래정지(파산신청)",
+    5
+   ]
+  ],
+  "review_rows": 2877,
+  "delist_rows": 5698,
+  "manage_rows": 470,
+  "brief_rows": 657,
+  "extend_rows": 2253,
+  "release_rows": 1698,
+  "def": "serious = '주권매매거래정지(…)' 가운데 해제·기간변경이 아니고 일상 사유(무상증자|병합|분할|SPAC|자본감소|구주권|합병|영업양수도|영업양도|우회상장|주식교환|단일판매공급계약|주식배당|이익소각|감자|자진상장폐지|지정자문인|상장예비심사|불성실공시)가 아닌 것",
+  "state_markers_on_off": [
+   2654,
+   749
+  ],
+  "mkt_of_rows": {
+   "주권매매거래정지(시작·전체)": {
+    "K": 3356,
+    "N": 297
+   },
+   "serious": {
+    "K": 1060,
+    "N": 158
+   },
+   "기간변경": {
+    "K": 2009,
+    "N": 244
+   },
+   "해제": {
+    "K": 1507,
+    "N": 191
+   },
+   "매매거래정지및정지해제(짧은 정지)": {
+    "Y": 657
+   },
+   "실질심사": {
+    "K": 2672,
+    "Y": 138,
+    "N": 67
+   },
+   "상장폐지·정리매매·개선기간": {
+    "K": 4626,
+    "N": 632,
+    "Y": 440
+   },
+   "관리종목지정": {
+    "K": 469,
+    "Y": 1
+   }
+  }
+ },
+ "B_follow": {
+  "embz_new": {
+   "label": "embz_new",
+   "n": 415,
+   "within_0d": {
+    "serious_halt_pct": 11.6,
+    "review_pct": 54.7,
+    "delist_pct": 1.9,
+    "any_pct": 55.2
+   },
+   "within_1d": {
+    "serious_halt_pct": 11.6,
+    "review_pct": 56.1,
+    "delist_pct": 1.9,
+    "any_pct": 56.6
+   },
+   "within_3d": {
+    "serious_halt_pct": 11.6,
+    "review_pct": 56.9,
+    "delist_pct": 3.9,
+    "any_pct": 57.3
+   },
+   "within_7d": {
+    "serious_halt_pct": 11.8,
+    "review_pct": 57.8,
+    "delist_pct": 7.2,
+    "any_pct": 59.5
+   },
+   "within_30d": {
+    "serious_halt_pct": 14.5,
+    "review_pct": 63.6,
+    "delist_pct": 18.8,
+    "any_pct": 67.5
+   },
+   "within_90d": {
+    "serious_halt_pct": 18.1,
+    "review_pct": 66.7,
+    "delist_pct": 37.8,
+    "any_pct": 72.0
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 51.3,
+   "extend_title_prior_30d_pct": 17.6,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 72.5,
+   "not_blocked_n": 114,
+   "brief_halt_same_day_pct": 1.4,
+   "manage_within_90d_pct": 5.8,
+   "delisted_now_pct(지금 값)": 39.3
+  },
+  "embz_new_Y": {
+   "label": "embz_new · 그때 시장 Y",
+   "n": 114,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 28.1,
+    "delist_pct": 0.0,
+    "any_pct": 28.1
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 30.7,
+    "delist_pct": 0.0,
+    "any_pct": 30.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 30.7,
+    "delist_pct": 0.0,
+    "any_pct": 30.7
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 31.6,
+    "delist_pct": 4.4,
+    "any_pct": 35.1
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 36.0,
+    "delist_pct": 10.5,
+    "any_pct": 39.5
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 37.7,
+    "delist_pct": 25.4,
+    "any_pct": 41.2
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 30.7,
+   "not_blocked_n": 79,
+   "brief_halt_same_day_pct": 5.3,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 20.2
+  },
+  "embz_new_K": {
+   "label": "embz_new · 그때 시장 K",
+   "n": 301,
+   "within_0d": {
+    "serious_halt_pct": 15.9,
+    "review_pct": 64.8,
+    "delist_pct": 2.7,
+    "any_pct": 65.4
+   },
+   "within_1d": {
+    "serious_halt_pct": 15.9,
+    "review_pct": 65.8,
+    "delist_pct": 2.7,
+    "any_pct": 66.4
+   },
+   "within_3d": {
+    "serious_halt_pct": 15.9,
+    "review_pct": 66.8,
+    "delist_pct": 5.3,
+    "any_pct": 67.4
+   },
+   "within_7d": {
+    "serious_halt_pct": 16.3,
+    "review_pct": 67.8,
+    "delist_pct": 8.3,
+    "any_pct": 68.8
+   },
+   "within_30d": {
+    "serious_halt_pct": 19.9,
+    "review_pct": 74.1,
+    "delist_pct": 21.9,
+    "any_pct": 78.1
+   },
+   "within_90d": {
+    "serious_halt_pct": 24.9,
+    "review_pct": 77.7,
+    "delist_pct": 42.5,
+    "any_pct": 83.7
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 70.8,
+   "extend_title_prior_30d_pct": 24.3,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 88.4,
+   "not_blocked_n": 35,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 8.0,
+   "delisted_now_pct(지금 값)": 46.5
+  },
+  "embz_confirm": {
+   "label": "embz_confirm",
+   "n": 217,
+   "within_0d": {
+    "serious_halt_pct": 2.3,
+    "review_pct": 5.1,
+    "delist_pct": 0.0,
+    "any_pct": 5.1
+   },
+   "within_1d": {
+    "serious_halt_pct": 2.3,
+    "review_pct": 5.1,
+    "delist_pct": 0.0,
+    "any_pct": 5.1
+   },
+   "within_3d": {
+    "serious_halt_pct": 2.3,
+    "review_pct": 5.5,
+    "delist_pct": 0.0,
+    "any_pct": 5.5
+   },
+   "within_7d": {
+    "serious_halt_pct": 2.3,
+    "review_pct": 5.5,
+    "delist_pct": 1.4,
+    "any_pct": 6.5
+   },
+   "within_30d": {
+    "serious_halt_pct": 2.3,
+    "review_pct": 6.0,
+    "delist_pct": 3.2,
+    "any_pct": 7.4
+   },
+   "within_90d": {
+    "serious_halt_pct": 2.8,
+    "review_pct": 7.4,
+    "delist_pct": 6.9,
+    "any_pct": 11.5
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 6.0,
+   "extend_title_prior_30d_pct": 1.4,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 10.6,
+   "not_blocked_n": 194,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 0.9,
+   "delisted_now_pct(지금 값)": 9.2
+  },
+  "embz_confirm_Y": {
+   "label": "embz_confirm · 그때 시장 Y",
+   "n": 182,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.1,
+    "delist_pct": 0.0,
+    "any_pct": 1.1
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.1,
+    "delist_pct": 0.0,
+    "any_pct": 1.1
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.6,
+    "delist_pct": 0.0,
+    "any_pct": 1.6
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.6,
+    "delist_pct": 0.0,
+    "any_pct": 1.6
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.6,
+    "delist_pct": 0.0,
+    "any_pct": 1.6
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 2.2,
+    "delist_pct": 2.2,
+    "any_pct": 3.8
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 1.1,
+   "not_blocked_n": 180,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 5.5
+  },
+  "embz_confirm_K": {
+   "label": "embz_confirm · 그때 시장 K",
+   "n": 35,
+   "within_0d": {
+    "serious_halt_pct": 14.3,
+    "review_pct": 25.7,
+    "delist_pct": 0.0,
+    "any_pct": 25.7
+   },
+   "within_1d": {
+    "serious_halt_pct": 14.3,
+    "review_pct": 25.7,
+    "delist_pct": 0.0,
+    "any_pct": 25.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 14.3,
+    "review_pct": 25.7,
+    "delist_pct": 0.0,
+    "any_pct": 25.7
+   },
+   "within_7d": {
+    "serious_halt_pct": 14.3,
+    "review_pct": 25.7,
+    "delist_pct": 8.6,
+    "any_pct": 31.4
+   },
+   "within_30d": {
+    "serious_halt_pct": 14.3,
+    "review_pct": 28.6,
+    "delist_pct": 20.0,
+    "any_pct": 37.1
+   },
+   "within_90d": {
+    "serious_halt_pct": 17.1,
+    "review_pct": 34.3,
+    "delist_pct": 31.4,
+    "any_pct": 51.4
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 37.1,
+   "extend_title_prior_30d_pct": 8.6,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 60.0,
+   "not_blocked_n": 14,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 5.7,
+   "delisted_now_pct(지금 값)": 28.6
+  },
+  "acct_viol": {
+   "label": "acct_viol",
+   "n": 106,
+   "within_0d": {
+    "serious_halt_pct": 17.9,
+    "review_pct": 36.8,
+    "delist_pct": 0.9,
+    "any_pct": 46.2
+   },
+   "within_1d": {
+    "serious_halt_pct": 17.9,
+    "review_pct": 37.7,
+    "delist_pct": 2.8,
+    "any_pct": 49.1
+   },
+   "within_3d": {
+    "serious_halt_pct": 17.9,
+    "review_pct": 38.7,
+    "delist_pct": 3.8,
+    "any_pct": 50.9
+   },
+   "within_7d": {
+    "serious_halt_pct": 17.9,
+    "review_pct": 41.5,
+    "delist_pct": 3.8,
+    "any_pct": 53.8
+   },
+   "within_30d": {
+    "serious_halt_pct": 18.9,
+    "review_pct": 55.7,
+    "delist_pct": 8.5,
+    "any_pct": 69.8
+   },
+   "within_90d": {
+    "serious_halt_pct": 21.7,
+    "review_pct": 56.6,
+    "delist_pct": 27.4,
+    "any_pct": 70.8
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 35.8,
+   "extend_title_prior_30d_pct": 7.5,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 72.6,
+   "not_blocked_n": 29,
+   "brief_halt_same_day_pct": 6.6,
+   "manage_within_90d_pct": 0.9,
+   "delisted_now_pct(지금 값)": 30.2
+  },
+  "acct_viol_Y": {
+   "label": "acct_viol · 그때 시장 Y",
+   "n": 37,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 40.5,
+    "delist_pct": 0.0,
+    "any_pct": 40.5
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 40.5,
+    "delist_pct": 0.0,
+    "any_pct": 40.5
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 40.5,
+    "delist_pct": 0.0,
+    "any_pct": 40.5
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 40.5,
+    "delist_pct": 0.0,
+    "any_pct": 40.5
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 43.2,
+    "delist_pct": 0.0,
+    "any_pct": 43.2
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 43.2,
+    "delist_pct": 13.5,
+    "any_pct": 43.2
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 40.5,
+   "not_blocked_n": 22,
+   "brief_halt_same_day_pct": 18.9,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 10.8
+  },
+  "acct_viol_K": {
+   "label": "acct_viol · 그때 시장 K",
+   "n": 69,
+   "within_0d": {
+    "serious_halt_pct": 27.5,
+    "review_pct": 34.8,
+    "delist_pct": 1.4,
+    "any_pct": 49.3
+   },
+   "within_1d": {
+    "serious_halt_pct": 27.5,
+    "review_pct": 36.2,
+    "delist_pct": 4.3,
+    "any_pct": 53.6
+   },
+   "within_3d": {
+    "serious_halt_pct": 27.5,
+    "review_pct": 37.7,
+    "delist_pct": 5.8,
+    "any_pct": 56.5
+   },
+   "within_7d": {
+    "serious_halt_pct": 27.5,
+    "review_pct": 42.0,
+    "delist_pct": 5.8,
+    "any_pct": 60.9
+   },
+   "within_30d": {
+    "serious_halt_pct": 29.0,
+    "review_pct": 62.3,
+    "delist_pct": 13.0,
+    "any_pct": 84.1
+   },
+   "within_90d": {
+    "serious_halt_pct": 33.3,
+    "review_pct": 63.8,
+    "delist_pct": 34.8,
+    "any_pct": 85.5
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 55.1,
+   "extend_title_prior_30d_pct": 11.6,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 89.9,
+   "not_blocked_n": 7,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 1.4,
+   "delisted_now_pct(지금 값)": 40.6
+  },
+  "fine": {
+   "label": "fine",
+   "n": 144,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.7,
+    "any_pct": 0.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.7,
+    "any_pct": 0.7
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.7,
+    "review_pct": 0.7,
+    "delist_pct": 0.7,
+    "any_pct": 2.1
+   },
+   "within_30d": {
+    "serious_halt_pct": 1.4,
+    "review_pct": 2.8,
+    "delist_pct": 2.8,
+    "any_pct": 6.2
+   },
+   "within_90d": {
+    "serious_halt_pct": 1.4,
+    "review_pct": 3.5,
+    "delist_pct": 6.2,
+    "any_pct": 9.0
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 8.3,
+   "extend_title_prior_30d_pct": 2.8,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 8.3,
+   "not_blocked_n": 132,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 0.7,
+   "delisted_now_pct(지금 값)": 12.5
+  },
+  "fine_Y": {
+   "label": "fine · 그때 시장 Y",
+   "n": 78,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 1.3,
+    "any_pct": 1.3
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 1.3,
+    "any_pct": 1.3
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 1.3,
+    "any_pct": 1.3
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 3.8,
+    "any_pct": 3.8
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 6.4,
+    "any_pct": 6.4
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 0.0,
+   "not_blocked_n": 78,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 9.0
+  },
+  "fine_K": {
+   "label": "fine · 그때 시장 K",
+   "n": 66,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_7d": {
+    "serious_halt_pct": 1.5,
+    "review_pct": 1.5,
+    "delist_pct": 0.0,
+    "any_pct": 3.0
+   },
+   "within_30d": {
+    "serious_halt_pct": 3.0,
+    "review_pct": 6.1,
+    "delist_pct": 1.5,
+    "any_pct": 9.1
+   },
+   "within_90d": {
+    "serious_halt_pct": 3.0,
+    "review_pct": 7.6,
+    "delist_pct": 6.1,
+    "any_pct": 12.1
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 18.2,
+   "extend_title_prior_30d_pct": 6.1,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 18.2,
+   "not_blocked_n": 54,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 1.5,
+   "delisted_now_pct(지금 값)": 16.7
+  },
+  "mgmt_file": {
+   "label": "mgmt_file",
+   "n": 2267,
+   "within_0d": {
+    "serious_halt_pct": 0.3,
+    "review_pct": 0.7,
+    "delist_pct": 0.7,
+    "any_pct": 1.2
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.5,
+    "review_pct": 1.2,
+    "delist_pct": 1.1,
+    "any_pct": 2.2
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.6,
+    "review_pct": 1.5,
+    "delist_pct": 1.4,
+    "any_pct": 2.8
+   },
+   "within_7d": {
+    "serious_halt_pct": 1.5,
+    "review_pct": 2.9,
+    "delist_pct": 3.1,
+    "any_pct": 5.6
+   },
+   "within_30d": {
+    "serious_halt_pct": 4.1,
+    "review_pct": 9.0,
+    "delist_pct": 9.4,
+    "any_pct": 16.1
+   },
+   "within_90d": {
+    "serious_halt_pct": 10.1,
+    "review_pct": 18.7,
+    "delist_pct": 19.9,
+    "any_pct": 28.7
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 23.1,
+   "extend_title_prior_30d_pct": 7.7,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 23.7,
+   "not_blocked_n": 1730,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 3.6,
+   "delisted_now_pct(지금 값)": 28.1
+  },
+  "mgmt_file_Y": {
+   "label": "mgmt_file · 그때 시장 Y",
+   "n": 588,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.3,
+    "any_pct": 0.3
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.7,
+    "any_pct": 0.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.2,
+    "delist_pct": 1.0,
+    "any_pct": 1.2
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.7,
+    "delist_pct": 2.0,
+    "any_pct": 2.7
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 3.1,
+    "delist_pct": 7.1,
+    "any_pct": 9.2
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 5.8,
+    "delist_pct": 15.5,
+    "any_pct": 17.0
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 0.0,
+   "not_blocked_n": 588,
+   "brief_halt_same_day_pct": 0.2,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 17.5
+  },
+  "mgmt_file_K": {
+   "label": "mgmt_file · 그때 시장 K",
+   "n": 1679,
+   "within_0d": {
+    "serious_halt_pct": 0.4,
+    "review_pct": 0.9,
+    "delist_pct": 0.8,
+    "any_pct": 1.5
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.7,
+    "review_pct": 1.6,
+    "delist_pct": 1.3,
+    "any_pct": 2.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.8,
+    "review_pct": 2.0,
+    "delist_pct": 1.5,
+    "any_pct": 3.4
+   },
+   "within_7d": {
+    "serious_halt_pct": 2.0,
+    "review_pct": 3.7,
+    "delist_pct": 3.5,
+    "any_pct": 6.6
+   },
+   "within_30d": {
+    "serious_halt_pct": 5.6,
+    "review_pct": 11.1,
+    "delist_pct": 10.2,
+    "any_pct": 18.5
+   },
+   "within_90d": {
+    "serious_halt_pct": 13.6,
+    "review_pct": 23.2,
+    "delist_pct": 21.4,
+    "any_pct": 32.8
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 31.1,
+   "extend_title_prior_30d_pct": 10.4,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 32.0,
+   "not_blocked_n": 1142,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 4.8,
+   "delisted_now_pct(지금 값)": 31.7
+  },
+  "claim_file": {
+   "label": "claim_file",
+   "n": 810,
+   "within_0d": {
+    "serious_halt_pct": 0.1,
+    "review_pct": 0.5,
+    "delist_pct": 0.1,
+    "any_pct": 0.7
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.1,
+    "review_pct": 0.5,
+    "delist_pct": 0.2,
+    "any_pct": 0.9
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.4,
+    "review_pct": 1.0,
+    "delist_pct": 0.6,
+    "any_pct": 1.7
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.4,
+    "review_pct": 1.4,
+    "delist_pct": 1.2,
+    "any_pct": 2.7
+   },
+   "within_30d": {
+    "serious_halt_pct": 1.1,
+    "review_pct": 4.4,
+    "delist_pct": 4.7,
+    "any_pct": 7.8
+   },
+   "within_90d": {
+    "serious_halt_pct": 3.6,
+    "review_pct": 8.6,
+    "delist_pct": 9.5,
+    "any_pct": 14.9
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 15.7,
+   "extend_title_prior_30d_pct": 5.6,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 15.8,
+   "not_blocked_n": 682,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 1.4,
+   "delisted_now_pct(지금 값)": 19.0
+  },
+  "claim_file_Y": {
+   "label": "claim_file · 그때 시장 Y",
+   "n": 324,
+   "within_0d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.0,
+    "delist_pct": 0.0,
+    "any_pct": 0.0
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.3,
+    "delist_pct": 0.3,
+    "any_pct": 0.6
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.3,
+    "delist_pct": 0.3,
+    "any_pct": 0.6
+   },
+   "within_30d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 0.9,
+    "delist_pct": 1.5,
+    "any_pct": 2.2
+   },
+   "within_90d": {
+    "serious_halt_pct": 0.0,
+    "review_pct": 1.9,
+    "delist_pct": 3.1,
+    "any_pct": 3.7
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 0.0,
+   "extend_title_prior_30d_pct": 0.0,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 0.0,
+   "not_blocked_n": 324,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 0.0,
+   "delisted_now_pct(지금 값)": 9.6
+  },
+  "claim_file_K": {
+   "label": "claim_file · 그때 시장 K",
+   "n": 486,
+   "within_0d": {
+    "serious_halt_pct": 0.2,
+    "review_pct": 0.8,
+    "delist_pct": 0.2,
+    "any_pct": 1.2
+   },
+   "within_1d": {
+    "serious_halt_pct": 0.2,
+    "review_pct": 0.8,
+    "delist_pct": 0.4,
+    "any_pct": 1.4
+   },
+   "within_3d": {
+    "serious_halt_pct": 0.6,
+    "review_pct": 1.4,
+    "delist_pct": 0.8,
+    "any_pct": 2.5
+   },
+   "within_7d": {
+    "serious_halt_pct": 0.6,
+    "review_pct": 2.1,
+    "delist_pct": 1.9,
+    "any_pct": 4.1
+   },
+   "within_30d": {
+    "serious_halt_pct": 1.9,
+    "review_pct": 6.8,
+    "delist_pct": 6.8,
+    "any_pct": 11.5
+   },
+   "within_90d": {
+    "serious_halt_pct": 6.0,
+    "review_pct": 13.2,
+    "delist_pct": 13.8,
+    "any_pct": 22.4
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 26.1,
+   "extend_title_prior_30d_pct": 9.3,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 26.3,
+   "not_blocked_n": 358,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 2.3,
+   "delisted_now_pct(지금 값)": 25.3
+  },
+  "embz_new_first_in_365d": {
+   "label": "혐의발생 — 앞 365일에 같은 회사 혐의발생 없음",
+   "n": 271,
+   "within_0d": {
+    "serious_halt_pct": 17.0,
+    "review_pct": 54.2,
+    "delist_pct": 1.8,
+    "any_pct": 54.6
+   },
+   "within_1d": {
+    "serious_halt_pct": 17.0,
+    "review_pct": 55.0,
+    "delist_pct": 1.8,
+    "any_pct": 55.4
+   },
+   "within_3d": {
+    "serious_halt_pct": 17.0,
+    "review_pct": 55.4,
+    "delist_pct": 4.1,
+    "any_pct": 55.4
+   },
+   "within_7d": {
+    "serious_halt_pct": 17.3,
+    "review_pct": 56.1,
+    "delist_pct": 7.0,
+    "any_pct": 57.2
+   },
+   "within_30d": {
+    "serious_halt_pct": 19.9,
+    "review_pct": 61.6,
+    "delist_pct": 16.2,
+    "any_pct": 62.7
+   },
+   "within_90d": {
+    "serious_halt_pct": 22.9,
+    "review_pct": 63.5,
+    "delist_pct": 32.8,
+    "any_pct": 65.3
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 35.8,
+   "extend_title_prior_30d_pct": 11.4,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 63.8,
+   "not_blocked_n": 98,
+   "brief_halt_same_day_pct": 2.2,
+   "manage_within_90d_pct": 5.5,
+   "delisted_now_pct(지금 값)": 32.1
+  },
+  "embz_new_first_in_365d_K": {
+   "label": "위와 같음 · 코스닥",
+   "n": 178,
+   "within_0d": {
+    "serious_halt_pct": 25.8,
+    "review_pct": 69.1,
+    "delist_pct": 2.8,
+    "any_pct": 69.7
+   },
+   "within_1d": {
+    "serious_halt_pct": 25.8,
+    "review_pct": 69.1,
+    "delist_pct": 2.8,
+    "any_pct": 69.7
+   },
+   "within_3d": {
+    "serious_halt_pct": 25.8,
+    "review_pct": 69.7,
+    "delist_pct": 6.2,
+    "any_pct": 69.7
+   },
+   "within_7d": {
+    "serious_halt_pct": 26.4,
+    "review_pct": 70.2,
+    "delist_pct": 9.0,
+    "any_pct": 70.2
+   },
+   "within_30d": {
+    "serious_halt_pct": 30.3,
+    "review_pct": 77.5,
+    "delist_pct": 20.2,
+    "any_pct": 77.5
+   },
+   "within_90d": {
+    "serious_halt_pct": 34.8,
+    "review_pct": 80.3,
+    "delist_pct": 38.8,
+    "any_pct": 80.9
+   },
+   "halted_before_event_pct(제목 순서로 미룸)": 54.5,
+   "extend_title_prior_30d_pct": 17.4,
+   "blocked_at_entry_pct(정지 중 또는 당일·다음날 정지·실질심사)": 82.6,
+   "not_blocked_n": 31,
+   "brief_halt_same_day_pct": 0.0,
+   "manage_within_90d_pct": 8.4,
+   "delisted_now_pct(지금 값)": 41.0
+  }
+ },
+ "C_known5_same_day": {
+  "mgmt_file": {
+   "n": 2267,
+   "same_day_known5_n": 14,
+   "by_axis": {
+    "cb_issue": 3,
+    "supply_new": 9,
+    "trust_new": 1,
+    "retire": 1
+   }
+  },
+  "claim_file": {
+   "n": 810,
+   "same_day_known5_n": 10,
+   "by_axis": {
+    "supply_new": 8,
+    "cb_issue": 1,
+    "trust_new": 1
+   }
+  },
+  "embz_new": {
+   "n": 415,
+   "same_day_known5_n": 0,
+   "by_axis": {}
+  },
+  "acct_viol": {
+   "n": 106,
+   "same_day_known5_n": 0,
+   "by_axis": {}
+  },
+  "fine": {
+   "n": 144,
+   "same_day_known5_n": 1,
+   "by_axis": {
+    "cb_issue": 1
+   }
+  }
+ },
+ "C_ops_classify_catches_this_group": {
+  "mgmt_file|I|cb": 1,
+  "mgmt_file|I|reduction": 1,
+  "claim_file|I|cb": 1,
+  "claim_rule|I|cb": 4,
+  "mgmt_rule_tail|I|cb": 23,
+  "mgmt_rule_tail|I|bw": 4,
+  "mgmt_rule_tail|I|paid_in": 9,
+  "mgmt_rule_tail|I|reduction": 3,
+  "free_text_legal|I|bw": 2,
+  "inquiry_legal|I|cb": 2,
+  "rule_money_tail|I|cb": 3
+ },
+ "C_ops_types_same_day_and_dilution60": {
+  "mgmt_file": {
+   "n": 2267,
+   "same_day_ops_type_n": 17,
+   "same_day_by_type": {
+    "paid_in": 11,
+    "cb": 4,
+    "buyback": 2,
+    "buyback_sell": 1
+   },
+   "dilution_filing_prior_60d_n": 364,
+   "dilution_filing_prior_60d_pct": 16.1
+  },
+  "claim_file": {
+   "n": 810,
+   "same_day_ops_type_n": 2,
+   "same_day_by_type": {
+    "cb": 1,
+    "buyback_sell": 1
+   },
+   "dilution_filing_prior_60d_n": 115,
+   "dilution_filing_prior_60d_pct": 14.2
+  },
+  "embz_new": {
+   "n": 415,
+   "same_day_ops_type_n": 2,
+   "same_day_by_type": {
+    "buyback_sell": 2
+   },
+   "dilution_filing_prior_60d_n": 50,
+   "dilution_filing_prior_60d_pct": 12.0
+  },
+  "acct_viol": {
+   "n": 106,
+   "same_day_ops_type_n": 1,
+   "same_day_by_type": {
+    "paid_in": 1
+   },
+   "dilution_filing_prior_60d_n": 10,
+   "dilution_filing_prior_60d_pct": 9.4
+  },
+  "fine": {
+   "n": 144,
+   "same_day_ops_type_n": 2,
+   "same_day_by_type": {
+    "cb": 1,
+    "buyback_sell": 1
+   },
+   "dilution_filing_prior_60d_n": 12,
+   "dilution_filing_prior_60d_pct": 8.3
+  }
+ },
+ "C_k41_window": {
+  "mgmt_file": {
+   "n": 2267,
+   "in_window": 973
+  },
+  "claim_file": {
+   "n": 810,
+   "in_window": 266
+  },
+  "embz_new": {
+   "n": 415,
+   "in_window": 131
+  },
+  "acct_viol": {
+   "n": 106,
+   "in_window": 37
+  },
+  "fine": {
+   "n": 144,
+   "in_window": 43
+  }
+ },
+ "C_B_I_duplicate": {
+  "file_b_orig_n": 563,
+  "file_b_with_I_within_1d": {
+   "mgmt": 69,
+   "claim": 4,
+   "both": 0,
+   "none": 490
+  },
+  "file_b_with_I_pct": 13.0,
+  "mgmt_file_with_B_within_1d_n": 78,
+  "mgmt_file_with_B_pct": 3.4,
+  "claim_file_with_B_within_1d_n": 4,
+  "claim_file_with_B_pct": 0.5
+ },
+ "C_core_pairs_same_day": {
+  "embz_new+mgmt_file": 8,
+  "claim_file+mgmt_file": 2,
+  "claim_file+embz_new": 1,
+  "acct_viol+embz_new": 4,
+  "embz_new+fine": 1,
+  "acct_viol+fine": 1
+ },
+ "D_cluster": {
+  "mgmt_file": {
+   "n": 2267,
+   "event_days": 2025,
+   "first_in_30d": 1015,
+   "first_in_90d": 675,
+   "first_in_365d": 481,
+   "first_in_365d_by_year": {
+    "2016": 34,
+    "2017": 35,
+    "2018": 29,
+    "2019": 31,
+    "2020": 42,
+    "2021": 39,
+    "2022": 39,
+    "2023": 72,
+    "2024": 52,
+    "2025": 41,
+    "2026": 67
+   },
+   "corps": 381,
+   "corps_with_5plus": 147,
+   "rows_in_corps_with_5plus_pct": 80.5
+  },
+  "claim_file": {
+   "n": 810,
+   "event_days": 794,
+   "first_in_30d": 741,
+   "first_in_90d": 682,
+   "first_in_365d": 584,
+   "first_in_365d_by_year": {
+    "2016": 50,
+    "2017": 46,
+    "2018": 60,
+    "2019": 51,
+    "2020": 57,
+    "2021": 46,
+    "2022": 45,
+    "2023": 57,
+    "2024": 61,
+    "2025": 49,
+    "2026": 62
+   },
+   "corps": 389,
+   "corps_with_5plus": 32,
+   "rows_in_corps_with_5plus_pct": 28.6
+  },
+  "embz_new": {
+   "n": 415,
+   "event_days": 390,
+   "first_in_30d": 322,
+   "first_in_90d": 293,
+   "first_in_365d": 259,
+   "first_in_365d_by_year": {
+    "2016": 19,
+    "2017": 19,
+    "2018": 25,
+    "2019": 27,
+    "2020": 25,
+    "2021": 27,
+    "2022": 16,
+    "2023": 25,
+    "2024": 28,
+    "2025": 21,
+    "2026": 27
+   },
+   "corps": 230,
+   "corps_with_5plus": 12,
+   "rows_in_corps_with_5plus_pct": 20.7
+  },
+  "acct_viol": {
+   "n": 106,
+   "event_days": 100,
+   "first_in_30d": 99,
+   "first_in_90d": 99,
+   "first_in_365d": 95,
+   "first_in_365d_by_year": {
+    "2016": 9,
+    "2017": 3,
+    "2018": 9,
+    "2019": 9,
+    "2020": 8,
+    "2021": 9,
+    "2022": 6,
+    "2023": 8,
+    "2024": 12,
+    "2025": 11,
+    "2026": 11
+   },
+   "corps": 85,
+   "corps_with_5plus": 0,
+   "rows_in_corps_with_5plus_pct": 0.0
+  },
+  "fine": {
+   "n": 144,
+   "event_days": 144,
+   "first_in_30d": 142,
+   "first_in_90d": 139,
+   "first_in_365d": 133,
+   "first_in_365d_by_year": {
+    "2016": 21,
+    "2017": 6,
+    "2018": 8,
+    "2019": 19,
+    "2020": 6,
+    "2021": 15,
+    "2022": 14,
+    "2023": 10,
+    "2024": 14,
+    "2025": 5,
+    "2026": 15
+   },
+   "corps": 124,
+   "corps_with_5plus": 0,
+   "rows_in_corps_with_5plus_pct": 0.0
+  }
+ },
+ "E_embz_chain": {
+  "Y": {
+   "embz_new_n": 114,
+   "new_then_progress_any_later_pct": 0.9,
+   "new_then_confirm_any_later_pct": 72.8,
+   "new_with_inquiry_prior_30d_pct": 0.0,
+   "embz_confirm_n": 182,
+   "confirm_with_new_any_earlier_pct": 84.6,
+   "confirm_with_new_same_day_pct": 0.0
+  },
+  "K": {
+   "embz_new_n": 301,
+   "new_then_progress_any_later_pct": 64.1,
+   "new_then_confirm_any_later_pct": 10.6,
+   "new_with_inquiry_prior_30d_pct": 9.6,
+   "embz_confirm_n": 35,
+   "confirm_with_new_any_earlier_pct": 57.1,
+   "confirm_with_new_same_day_pct": 2.9
+  },
+  "all": {
+   "embz_new_n": 415,
+   "new_then_progress_any_later_pct": 46.7,
+   "new_then_confirm_any_later_pct": 27.7,
+   "new_with_inquiry_prior_30d_pct": 7.0,
+   "embz_confirm_n": 217,
+   "confirm_with_new_any_earlier_pct": 80.2,
+   "confirm_with_new_same_day_pct": 0.5
+  }
+ }
+}

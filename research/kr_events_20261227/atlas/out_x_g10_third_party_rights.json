@@ -1,0 +1,1007 @@
+{
+ "note": "색인만 · 수익률 없음 · 창 180일(감도 365일)",
+ "A_decisions": {
+  "orig_all": 9271,
+  "by_mkt_tool": {
+   "?": 3430,
+   "N": 697,
+   "K": 3977,
+   "Y": 1167
+  },
+  "rm_gong(공정위 소관 표시)": 2628,
+  "mktYK_but_no_I_within_400d": 224,
+  "mktYK_not_listed_by_year": {
+   "2016": 15,
+   "2017": 15,
+   "2018": 31,
+   "2019": 19,
+   "2020": 16,
+   "2021": 40,
+   "2022": 25,
+   "2023": 18,
+   "2024": 22,
+   "2025": 16,
+   "2026": 7
+  },
+  "listed_orig": 4920,
+  "listed_by_mkt": {
+   "K": 3858,
+   "Y": 1062
+  },
+  "listed_corps": 1236,
+  "listed_event_days": 4537,
+  "listed_same_day_extra_rows": 383,
+  "listed_yearly": {
+   "2016": 559,
+   "2017": 415,
+   "2018": 491,
+   "2019": 397,
+   "2020": 427,
+   "2021": 459,
+   "2022": 373,
+   "2023": 380,
+   "2024": 441,
+   "2025": 452,
+   "2026": 526
+  },
+  "listed_yearly_Y": {
+   "2016": 134,
+   "2017": 100,
+   "2018": 107,
+   "2019": 92,
+   "2020": 101,
+   "2021": 102,
+   "2022": 104,
+   "2023": 74,
+   "2024": 75,
+   "2025": 86,
+   "2026": 87
+  },
+  "listed_yearly_K": {
+   "2016": 425,
+   "2017": 315,
+   "2018": 384,
+   "2019": 305,
+   "2020": 326,
+   "2021": 357,
+   "2022": 269,
+   "2023": 306,
+   "2024": 366,
+   "2025": 366,
+   "2026": 439
+  },
+  "listed_delisted_now_share": 0.253,
+  "listed_top10_corp_share": 0.049
+ },
+ "B_expost_split": {
+  "W180_trunc": {
+   "n_events_complete_window": 4271,
+   "Y": {
+    "none": 303,
+    "pub": 283,
+    "bare": 349,
+    "tp": 2
+   },
+   "K": {
+    "bare": 823,
+    "none": 498,
+    "pub": 509,
+    "tp": 1418,
+    "withdraw_only": 37,
+    "both": 49
+   },
+   "K_share": {
+    "bare": 0.247,
+    "none": 0.149,
+    "pub": 0.153,
+    "tp": 0.425,
+    "withdraw_only": 0.011,
+    "both": 0.015
+   },
+   "Y_share": {
+    "none": 0.323,
+    "pub": 0.302,
+    "bare": 0.372,
+    "tp": 0.002
+   },
+   "bare_none_with_bond_decision_near": {
+    "K_bare_bond_near": 412,
+    "K_none_bond_near": 277,
+    "Y_none_no_bond": 243,
+    "Y_bare_bond_near": 159,
+    "Y_bare_no_bond": 190,
+    "Y_none_bond_near": 60,
+    "K_bare_no_bond": 411,
+    "K_none_no_bond": 221
+   },
+   "yearly": {
+    "2016": {
+     "K_bare": 148,
+     "K_none": 56,
+     "K_pub": 77,
+     "Y_none": 48,
+     "Y_bare": 38,
+     "Y_pub": 43,
+     "K_tp": 100,
+     "K_both": 4,
+     "K_withdraw_only": 5
+    },
+    "2017": {
+     "K_pub": 69,
+     "K_none": 34,
+     "K_tp": 147,
+     "Y_none": 36,
+     "Y_pub": 29,
+     "Y_bare": 25,
+     "K_withdraw_only": 1,
+     "K_bare": 48,
+     "K_both": 4
+    },
+    "2018": {
+     "K_bare": 51,
+     "K_pub": 49,
+     "Y_none": 40,
+     "K_tp": 188,
+     "Y_bare": 27,
+     "K_none": 54,
+     "Y_pub": 27,
+     "K_both": 8,
+     "K_withdraw_only": 3
+    },
+    "2019": {
+     "K_tp": 145,
+     "Y_pub": 22,
+     "K_bare": 32,
+     "Y_bare": 36,
+     "Y_none": 31,
+     "K_pub": 37,
+     "K_none": 53,
+     "K_withdraw_only": 6,
+     "K_both": 6
+    },
+    "2020": {
+     "Y_pub": 37,
+     "Y_bare": 35,
+     "Y_none": 26,
+     "K_tp": 158,
+     "K_pub": 38,
+     "K_bare": 58,
+     "K_none": 41,
+     "K_withdraw_only": 4,
+     "K_both": 5
+    },
+    "2021": {
+     "K_tp": 134,
+     "Y_none": 24,
+     "Y_bare": 41,
+     "Y_pub": 32,
+     "K_bare": 90,
+     "K_pub": 46,
+     "K_none": 50,
+     "K_withdraw_only": 5,
+     "K_both": 3
+    },
+    "2022": {
+     "Y_none": 35,
+     "Y_bare": 36,
+     "Y_pub": 22,
+     "K_tp": 116,
+     "K_pub": 31,
+     "K_bare": 65,
+     "K_none": 31,
+     "K_both": 4,
+     "Y_tp": 1,
+     "K_withdraw_only": 1
+    },
+    "2023": {
+     "Y_bare": 29,
+     "Y_none": 12,
+     "K_tp": 118,
+     "Y_pub": 29,
+     "K_pub": 33,
+     "K_bare": 75,
+     "K_none": 49,
+     "K_withdraw_only": 3,
+     "Y_tp": 1,
+     "K_both": 4
+    },
+    "2024": {
+     "Y_pub": 15,
+     "Y_bare": 30,
+     "Y_none": 20,
+     "K_tp": 121,
+     "K_none": 51,
+     "K_pub": 50,
+     "K_bare": 102,
+     "K_both": 8,
+     "K_withdraw_only": 1
+    },
+    "2025": {
+     "Y_bare": 33,
+     "Y_none": 19,
+     "Y_pub": 21,
+     "K_tp": 123,
+     "K_withdraw_only": 5,
+     "K_pub": 57,
+     "K_none": 48,
+     "K_bare": 95,
+     "K_both": 3
+    },
+    "2026": {
+     "Y_bare": 19,
+     "Y_pub": 6,
+     "K_tp": 68,
+     "K_pub": 22,
+     "Y_none": 12,
+     "K_withdraw_only": 3,
+     "K_none": 31,
+     "K_bare": 59
+    }
+   }
+  },
+  "W180_lenient": {
+   "n_events_complete_window": 4271,
+   "Y": {
+    "none": 246,
+    "pub": 298,
+    "bare": 391,
+    "tp": 2
+   },
+   "K": {
+    "bare": 818,
+    "pub": 494,
+    "tp": 1602,
+    "both": 166,
+    "none": 224,
+    "withdraw_only": 30
+   },
+   "K_share": {
+    "bare": 0.245,
+    "pub": 0.148,
+    "tp": 0.481,
+    "both": 0.05,
+    "none": 0.067,
+    "withdraw_only": 0.009
+   },
+   "Y_share": {
+    "none": 0.263,
+    "pub": 0.318,
+    "bare": 0.417,
+    "tp": 0.002
+   },
+   "bare_none_with_bond_decision_near": {
+    "K_bare_bond_near": 393,
+    "Y_none_no_bond": 220,
+    "Y_bare_bond_near": 186,
+    "Y_bare_no_bond": 205,
+    "K_bare_no_bond": 425,
+    "K_none_bond_near": 96,
+    "Y_none_bond_near": 26,
+    "K_none_no_bond": 128
+   }
+  },
+  "W365_trunc": {
+   "n_events_complete_window": 4048,
+   "Y": {
+    "bare": 345,
+    "pub": 279,
+    "none": 274,
+    "tp": 2
+   },
+   "K": {
+    "bare": 764,
+    "none": 354,
+    "pub": 487,
+    "tp": 1437,
+    "withdraw_only": 45,
+    "both": 61
+   },
+   "K_share": {
+    "bare": 0.243,
+    "none": 0.112,
+    "pub": 0.155,
+    "tp": 0.456,
+    "withdraw_only": 0.014,
+    "both": 0.019
+   },
+   "Y_share": {
+    "bare": 0.383,
+    "pub": 0.31,
+    "none": 0.304,
+    "tp": 0.002
+   },
+   "bare_none_with_bond_decision_near": {
+    "K_bare_bond_near": 439,
+    "K_none_bond_near": 240,
+    "Y_bare_no_bond": 157,
+    "Y_bare_bond_near": 188,
+    "Y_none_no_bond": 204,
+    "Y_none_bond_near": 70,
+    "K_bare_no_bond": 325,
+    "K_none_no_bond": 114
+   }
+  },
+  "W365_lenient": {
+   "n_events_complete_window": 4048,
+   "Y": {
+    "bare": 376,
+    "pub": 322,
+    "none": 200,
+    "tp": 2
+   },
+   "K": {
+    "bare": 648,
+    "pub": 461,
+    "tp": 1659,
+    "both": 293,
+    "withdraw_only": 32,
+    "none": 55
+   },
+   "K_share": {
+    "bare": 0.206,
+    "pub": 0.146,
+    "tp": 0.527,
+    "both": 0.093,
+    "withdraw_only": 0.01,
+    "none": 0.017
+   },
+   "Y_share": {
+    "bare": 0.418,
+    "pub": 0.358,
+    "none": 0.222,
+    "tp": 0.002
+   },
+   "bare_none_with_bond_decision_near": {
+    "K_bare_bond_near": 349,
+    "Y_bare_no_bond": 157,
+    "Y_bare_bond_near": 219,
+    "Y_none_no_bond": 181,
+    "K_bare_no_bond": 299,
+    "Y_none_bond_near": 19,
+    "K_none_no_bond": 42,
+    "K_none_bond_near": 13
+   }
+  }
+ },
+ "B_lag_days_to_first_marker": {
+  "tp": {
+   "n": 1420,
+   "p25": 8,
+   "p50": 10,
+   "p75": 31,
+   "p90": 69,
+   "max": 180
+  },
+  "pub": {
+   "n": 792,
+   "p25": 16,
+   "p50": 30,
+   "p75": 39,
+   "p90": 62,
+   "max": 179
+  },
+  "bare": {
+   "n": 1172,
+   "p25": 8,
+   "p50": 10,
+   "p75": 28,
+   "p90": 65,
+   "max": 180
+  }
+ },
+ "C_elimination_check_K": {
+  "table": {
+   "title_tp_noproc": 1360,
+   "title_pub_proc": 230,
+   "title_tp_proc": 21
+  },
+  "no_proc_marker→title_tp": 1.0,
+  "proc_marker→title_pub": 0.916
+ },
+ "C_elimination_applied": {
+  "Y": {
+   "no_pub_marker": 654,
+   "pub_marked": 283,
+   "no_pub_share": 0.698
+  },
+  "K": {
+   "no_pub_marker": 2776,
+   "pub_marked": 558,
+   "no_pub_share": 0.833
+  }
+ },
+ "C_elimination_yearly": {
+  "2016": {
+   "no_pub_marker": 395,
+   "pub_marked": 124
+  },
+  "2017": {
+   "pub_marked": 102,
+   "no_pub_marker": 291
+  },
+  "2018": {
+   "no_pub_marker": 363,
+   "pub_marked": 84
+  },
+  "2019": {
+   "no_pub_marker": 303,
+   "pub_marked": 65
+  },
+  "2020": {
+   "pub_marked": 80,
+   "no_pub_marker": 322
+  },
+  "2021": {
+   "no_pub_marker": 344,
+   "pub_marked": 81
+  },
+  "2022": {
+   "no_pub_marker": 285,
+   "pub_marked": 57
+  },
+  "2023": {
+   "no_pub_marker": 287,
+   "pub_marked": 66
+  },
+  "2024": {
+   "pub_marked": 73,
+   "no_pub_marker": 325
+  },
+  "2025": {
+   "no_pub_marker": 323,
+   "pub_marked": 81
+  },
+  "2026": {
+   "no_pub_marker": 192,
+   "pub_marked": 28
+  }
+ },
+ "D_amend": {
+  "amend_rows": 12856,
+  "amend_without_prior_orig_in_index": 96,
+  "by_group": {
+   "konex": {
+    "n_orig": 697,
+    "amend_assigned": 769,
+    "amend_per_orig": 1.103,
+    "share_orig_with_amend": 0.504,
+    "share_orig_rm_jeong(지금 값)": 0.529,
+    "n_amend_dist": {
+     "0": 346,
+     "1": 183,
+     "2": 84,
+     "3-5": 61,
+     "6-10": 18,
+     "11+": 5,
+     "max": 18
+    },
+    "gap_days_orig_to_amend": {
+     "n": 769,
+     "p25": 7,
+     "p50": 20,
+     "p75": 38,
+     "p90": 91,
+     "max": 599
+    },
+    "gap_share": {
+     "<=7d": 0.256,
+     "8-30d": 0.427,
+     "31-90d": 0.213,
+     "91-180d": 0.069,
+     ">180d": 0.035
+    }
+   },
+   "listed_K": {
+    "n_orig": 3858,
+    "amend_assigned": 8718,
+    "amend_per_orig": 2.26,
+    "share_orig_with_amend": 0.631,
+    "share_orig_rm_jeong(지금 값)": 0.698,
+    "n_amend_dist": {
+     "0": 1423,
+     "1": 683,
+     "2": 582,
+     "3-5": 754,
+     "6-10": 303,
+     "11+": 113,
+     "max": 52
+    },
+    "gap_days_orig_to_amend": {
+     "n": 8718,
+     "p25": 15,
+     "p50": 44,
+     "p75": 93,
+     "p90": 180,
+     "max": 1240
+    },
+    "gap_share": {
+     "<=7d": 0.15,
+     "8-30d": 0.245,
+     "31-90d": 0.345,
+     "91-180d": 0.161,
+     ">180d": 0.099
+    }
+   },
+   "listed_Y": {
+    "n_orig": 1062,
+    "amend_assigned": 2230,
+    "amend_per_orig": 2.1,
+    "share_orig_with_amend": 0.61,
+    "share_orig_rm_jeong(지금 값)": 0.651,
+    "n_amend_dist": {
+     "0": 414,
+     "1": 151,
+     "2": 195,
+     "3-5": 219,
+     "6-10": 56,
+     "11+": 27,
+     "max": 63
+    },
+    "gap_days_orig_to_amend": {
+     "n": 2230,
+     "p25": 20,
+     "p50": 51,
+     "p75": 112,
+     "p90": 273,
+     "max": 2093
+    },
+    "gap_share": {
+     "<=7d": 0.107,
+     "8-30d": 0.238,
+     "31-90d": 0.357,
+     "91-180d": 0.137,
+     ">180d": 0.161
+    }
+   },
+   "unlisted_or_unknown": {
+    "n_orig": 3654,
+    "amend_assigned": 1043,
+    "amend_per_orig": 0.285,
+    "share_orig_with_amend": 0.169,
+    "share_orig_rm_jeong(지금 값)": 0.182,
+    "n_amend_dist": {
+     "0": 3036,
+     "1": 418,
+     "2": 118,
+     "3-5": 66,
+     "6-10": 13,
+     "11+": 3,
+     "max": 27
+    },
+    "gap_days_orig_to_amend": {
+     "n": 1043,
+     "p25": 7,
+     "p50": 21,
+     "p75": 49,
+     "p90": 124,
+     "max": 2231
+    },
+    "gap_share": {
+     "<=7d": 0.256,
+     "8-30d": 0.352,
+     "31-90d": 0.26,
+     "91-180d": 0.058,
+     ">180d": 0.074
+    }
+   }
+  },
+  "by_expost_label": {
+   "K_bare": {
+    "n_orig": 765,
+    "amend_per_orig": 1.548,
+    "share_with_amend": 0.531,
+    "share_3plus": 0.201,
+    "gap_days": {
+     "n": 1184,
+     "p25": 13,
+     "p50": 42,
+     "p75": 94,
+     "p90": 179,
+     "max": 1094
+    }
+   },
+   "K_both": {
+    "n_orig": 38,
+    "amend_per_orig": 4.237,
+    "share_with_amend": 0.842,
+    "share_3plus": 0.5,
+    "gap_days": {
+     "n": 161,
+     "p25": 12,
+     "p50": 41,
+     "p75": 88,
+     "p90": 116,
+     "max": 220
+    }
+   },
+   "K_none": {
+    "n_orig": 468,
+    "amend_per_orig": 3.179,
+    "share_with_amend": 0.733,
+    "share_3plus": 0.438,
+    "gap_days": {
+     "n": 1488,
+     "p25": 34,
+     "p50": 88,
+     "p75": 179,
+     "p90": 236,
+     "max": 666
+    }
+   },
+   "K_pub": {
+    "n_orig": 503,
+    "amend_per_orig": 2.909,
+    "share_with_amend": 0.93,
+    "share_3plus": 0.501,
+    "gap_days": {
+     "n": 1463,
+     "p25": 22,
+     "p50": 42,
+     "p75": 69,
+     "p90": 93,
+     "max": 266
+    },
+    "amend_within_1d_of_price_or_subscription_filing": 0.576
+   },
+   "K_tp": {
+    "n_orig": 1291,
+    "amend_per_orig": 1.943,
+    "share_with_amend": 0.625,
+    "share_3plus": 0.243,
+    "gap_days": {
+     "n": 2508,
+     "p25": 10,
+     "p50": 33,
+     "p75": 78,
+     "p90": 155,
+     "max": 1240
+    }
+   },
+   "K_withdraw_only": {
+    "n_orig": 34,
+    "amend_per_orig": 4.529,
+    "share_with_amend": 1.0,
+    "share_3plus": 0.588,
+    "gap_days": {
+     "n": 154,
+     "p25": 23,
+     "p50": 49,
+     "p75": 101,
+     "p90": 129,
+     "max": 171
+    }
+   },
+   "Y_bare": {
+    "n_orig": 324,
+    "amend_per_orig": 1.827,
+    "share_with_amend": 0.568,
+    "share_3plus": 0.222,
+    "gap_days": {
+     "n": 592,
+     "p25": 15,
+     "p50": 52,
+     "p75": 135,
+     "p90": 274,
+     "max": 2093
+    }
+   },
+   "Y_none": {
+    "n_orig": 282,
+    "amend_per_orig": 1.454,
+    "share_with_amend": 0.479,
+    "share_3plus": 0.163,
+    "gap_days": {
+     "n": 410,
+     "p25": 19,
+     "p50": 74,
+     "p75": 214,
+     "p90": 350,
+     "max": 1132
+    }
+   },
+   "Y_pub": {
+    "n_orig": 275,
+    "amend_per_orig": 2.844,
+    "share_with_amend": 0.949,
+    "share_3plus": 0.527,
+    "gap_days": {
+     "n": 782,
+     "p25": 22,
+     "p50": 43,
+     "p75": 65,
+     "p90": 84,
+     "max": 291
+    },
+    "amend_within_1d_of_price_or_subscription_filing": 0.623
+   },
+   "Y_tp": {
+    "n_orig": 2,
+    "amend_per_orig": 7.5,
+    "share_with_amend": 1.0,
+    "share_3plus": 0.5,
+    "gap_days": {
+     "n": 15,
+     "p25": 13,
+     "p50": 29,
+     "p75": 36,
+     "p90": 104,
+     "max": 148
+    }
+   }
+  },
+  "K_tp_days_decision_to_result_by_n_amend": {
+   "0": {
+    "n": 484,
+    "p25": 7,
+    "p50": 8,
+    "p75": 12,
+    "p90": 25,
+    "max": 121,
+    "share_gt30": 0.083,
+    "share_gt90": 0.006
+   },
+   "1-2": {
+    "n": 470,
+    "p25": 8,
+    "p50": 10,
+    "p75": 28,
+    "p90": 55,
+    "max": 179,
+    "share_gt30": 0.228,
+    "share_gt90": 0.032
+   },
+   "3+": {
+    "n": 282,
+    "p25": 8,
+    "p50": 25,
+    "p75": 65,
+    "p90": 114,
+    "max": 179,
+    "share_gt30": 0.45,
+    "share_gt90": 0.163
+   }
+  }
+ },
+ "E_overlap": {
+  "listed_orig_from_20230601(운영 dart_events 의 paid_in 과 같은 제목)": 1654,
+  "listed_orig_K41_window_20230601_20261110": 1576,
+  "listed_event_days_K41_window(회사·날 묶음)": 1435,
+  "mktYK_orig_K41_window(상장 확인 없이 도구의 그때 시장만)": 1631,
+  "listed_orig_before_20230601(운영 표에 없는 앞 기간)": 3266,
+  "tp_result_K_orig": 1769,
+  "tp_result_no_prior_decision_in_index": 8,
+  "tp_result_lag_from_last_decision": {
+   "n": 1761,
+   "p25": 8,
+   "p50": 12,
+   "p75": 42,
+   "p90": 100,
+   "max": 820
+  },
+  "tp_result_within_88d_of_decision(희석 창 안)": 0.875,
+  "same_day_with_known_axes": {
+   "trust_new": {
+    "known_event_days": 2755,
+    "same_corp_same_day_with_decision": 0
+   },
+   "trust_end": {
+    "known_event_days": 1974,
+    "same_corp_same_day_with_decision": 0
+   },
+   "retire": {
+    "known_event_days": 1594,
+    "same_corp_same_day_with_decision": 4
+   },
+   "supply_new": {
+    "known_event_days": 16891,
+    "same_corp_same_day_with_decision": 18
+   },
+   "cb_issue": {
+    "known_event_days": 5197,
+    "same_corp_same_day_with_decision": 576
+   },
+   "capex": {
+    "known_event_days": 1200,
+    "same_corp_same_day_with_decision": 14
+   }
+  },
+  "same_day_any_known_axis": 609,
+  "same_day_neighbors": {
+   "사채 발행 결정(CB·BW·EB · B)": {
+    "neighbor_event_days": 5850,
+    "same_day_with_decision": 589
+   },
+   "무상증자 결정(B)": {
+    "neighbor_event_days": 827,
+    "same_day_with_decision": 0
+   },
+   "감자 결정(B)": {
+    "neighbor_event_days": 1111,
+    "same_day_with_decision": 103
+   },
+   "타법인 주식 취득 결정(I)": {
+    "neighbor_event_days": 5211,
+    "same_day_with_decision": 121
+   },
+   "최대주주 변경을 수반하는 주식양수도 계약(I)": {
+    "neighbor_event_days": 703,
+    "same_day_with_decision": 132
+   },
+   "최대주주 변경(I)": {
+    "neighbor_event_days": 2544,
+    "same_day_with_decision": 63,
+    "tp_result_followed_within_7d": 387,
+    "tp_result_event_days": 1722
+   }
+  }
+ },
+ "F_calls": {
+  "orig_docs_listed": 4920,
+  "amend_docs_listed": 11042,
+  "orig_plus_amend_listed": 15962,
+  "structured_api_calls(회사 수 × 1 — 상장)": 1236,
+  "orig_docs_all_incl_unlisted_konex": 9271,
+  "all_rows_incl_amend": 22128,
+  "corps_all": 2788,
+  "mix_b_orig": 106,
+  "mix_b_all": 435,
+  "listed_orig_from_20230601": 1654,
+  "listed_orig_before_20230601": 3266
+ },
+ "G_misc": {
+  "wrap_bug_bodies(괄호가 어긋난 몸통)": {
+   "kinds": 8,
+   "rows": 35,
+   "examples": [
+    "유상증자결정)(자회사의주요경영사항)(제3자배정",
+    "유상증자결정)(자회사의주요경영사항)(주주배정후실권주일반공모",
+    "유상증자결정)(자회사의주요경영사항)(제3자배정-현물출자"
+   ]
+  },
+  "K_result_title_by_year": {
+   "2016": {
+    "tp_result": 115,
+    "pub_result": 24,
+    "result_bond": 151,
+    "bare": 503,
+    "result_bare": 2,
+    "bare_share": 0.633
+   },
+   "2017": {
+    "tp_result": 174,
+    "pub_result": 51,
+    "result_bond": 314,
+    "bare": 209,
+    "result_bare": 1,
+    "bare_share": 0.279
+   },
+   "2018": {
+    "tp_result": 225,
+    "pub_result": 43,
+    "result_bond": 398,
+    "bare": 212,
+    "result_bare": 1,
+    "bare_share": 0.241
+   },
+   "2019": {
+    "tp_result": 196,
+    "pub_result": 37,
+    "result_bond": 406,
+    "bare": 111,
+    "result_bare": 1,
+    "bare_share": 0.148
+   },
+   "2020": {
+    "tp_result": 178,
+    "pub_result": 32,
+    "result_bond": 361,
+    "bare": 178,
+    "result_bare": 2,
+    "bare_share": 0.237
+   },
+   "2021": {
+    "tp_result": 159,
+    "pub_result": 20,
+    "result_bond": 285,
+    "bare": 387,
+    "result_bare": 1,
+    "bare_share": 0.454
+   },
+   "2022": {
+    "tp_result": 135,
+    "pub_result": 20,
+    "result_bond": 159,
+    "bare": 259,
+    "bare_share": 0.452
+   },
+   "2023": {
+    "tp_result": 139,
+    "pub_result": 20,
+    "result_bond": 162,
+    "bare": 276,
+    "result_bare": 2,
+    "bare_share": 0.461
+   },
+   "2024": {
+    "tp_result": 139,
+    "pub_result": 13,
+    "result_bond": 177,
+    "bare": 387,
+    "bare_share": 0.541
+   },
+   "2025": {
+    "tp_result": 134,
+    "pub_result": 24,
+    "result_bond": 168,
+    "bare": 423,
+    "result_bare": 1,
+    "bare_share": 0.564
+   },
+   "2026": {
+    "tp_result": 175,
+    "pub_result": 32,
+    "result_bond": 178,
+    "bare": 418,
+    "bare_share": 0.521
+   }
+  },
+  "Y_result_titles_with_method_tail": 0,
+  "marker_orig_rows_by_mkt": {
+   "tp_result": {
+    "K": 1769,
+    "N": 241
+   },
+   "tp_price": {
+    "K": 9,
+    "N": 1
+   },
+   "withdraw_tp": {
+    "K": 180,
+    "N": 2,
+    "Y": 2
+   },
+   "subscr_result": {
+    "Y": 471,
+    "K": 860,
+    "N": 86
+   },
+   "pub_price": {
+    "Y": 497,
+    "K": 1041,
+    "N": 67
+   },
+   "exrights": {
+    "K": 452,
+    "N": 10
+   },
+   "pub_result": {
+    "K": 316,
+    "N": 35
+   },
+   "result_bare": {
+    "K": 3374,
+    "N": 491,
+    "Y": 1526
+   },
+   "withdraw_other": {
+    "K": 92,
+    "N": 2
+   }
+  },
+  "headline_W180_trunc": {
+   "events": 4271,
+   "K": 3334,
+   "Y": 937,
+   "revealed_tp_or_pub": 2212,
+   "revealed_share": 0.518,
+   "revealed_share_K": 0.578,
+   "revealed_share_Y": 0.304,
+   "tp_confirmed": 1420,
+   "tp_confirmed_share": 0.332,
+   "tp_confirmed_share_K": 0.425,
+   "pub_confirmed": 792,
+   "both": 49,
+   "unrevealed(bare·none·withdraw_only)": 2010
+  }
+ }
+}

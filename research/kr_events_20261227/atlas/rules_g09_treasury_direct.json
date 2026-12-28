@@ -1,0 +1,48 @@
+{
+ "group": "g09_treasury_direct",
+ "label": "자기주식 처분 결정 / 직접 취득 결정 (신탁 체결·해지 본체는 이미 캔 축이라 뺀다)",
+ "subtypes": [
+  {"key": "known_trust_b", "label": "(이미 캔 축) 신탁계약 체결·해지 결정 본체 — 여기서는 세지 않는다", "role": "noise", "ty": ["B"],
+   "include": ["^자기주식취득신탁계약(체결|해지)결정$"], "exclude": []},
+
+  {"key": "dp_trust", "label": "신탁으로 산 자기주식의 처분 결정(신탁계약에 의한 처분·장외처분·신탁 종료에 따른 처분)", "role": "related", "ty": ["B", "I"],
+   "include": ["^신탁계약에의한자기주식처분결정", "^신탁계약등에의해취득한자기주식의장외처분결정", "투자신탁계약종료예정에따른자기주식처분"], "exclude": []},
+
+  {"key": "dp_decide", "label": "자기주식 처분 결정(주요사항 · 회사 본인)", "role": "core", "ty": ["B"],
+   "include": ["^자기주식처분결정$"], "exclude": []},
+  {"key": "aq_decide", "label": "자기주식 (직접) 취득 결정(주요사항 · 회사 본인)", "role": "core", "ty": ["B"],
+   "include": ["^자기주식취득결정$"], "exclude": []},
+
+  {"key": "dp_withdraw", "label": "처분 결정의 취소·철회·미이행(거래소 기타주요경영사항)", "role": "related", "ty": ["I"],
+   "include": ["자기주식처분결정(취소|철회|에대한미이행)", "자기주식처분미이행"], "exclude": []},
+  {"key": "trust_new_withdraw", "label": "신탁 체결 결정의 철회(거래소)", "role": "related", "ty": ["I"],
+   "include": ["자기주식취득신탁계약체결결정철회"], "exclude": []},
+  {"key": "trust_end_withdraw", "label": "신탁 해지 결정의 취소(거래소)", "role": "related", "ty": ["I"],
+   "include": ["자기주식취득신탁계약해지결정취소"], "exclude": []},
+
+  {"key": "sub_trust_ext", "label": "자회사 줄 — 신탁 체결의 연장결정(거래소 · 모회사가 낸 자회사 공시)", "role": "related", "ty": ["I"],
+   "include": ["^자기주식취득신탁계약체결결정\\)\\(자회사의주요경영사항\\)\\(연장결정"], "exclude": []},
+  {"key": "sub_trust_new", "label": "자회사 줄 — 신탁 체결 결정(거래소)", "role": "related", "ty": ["I"],
+   "include": ["^자기주식취득신탁계약체결결정"], "exclude": []},
+  {"key": "sub_trust_end", "label": "자회사 줄 — 신탁 해지 결정(거래소)", "role": "related", "ty": ["I"],
+   "include": ["^자기주식취득신탁계약해지결정"], "exclude": []},
+  {"key": "sub_dp", "label": "자회사 줄 — 자기주식 처분 결정(거래소)", "role": "related", "ty": ["I"],
+   "include": ["^자기주식처분결정"], "exclude": []},
+  {"key": "sub_aq", "label": "자회사 줄 — 자기주식 취득 결정(거래소)", "role": "related", "ty": ["I"],
+   "include": ["^자기주식취득결정"], "exclude": []},
+
+  {"key": "plan_buy_retire", "label": "취득·소각의 계획·예고·검토(공정공시 — 결정 아님)", "role": "related", "ty": ["I"],
+   "include": ["공정공시.*(자사주취득검토|자기주식소각|자사주소각|자기주식취득및소각계획)"], "exclude": []},
+  {"key": "plan_use", "label": "처분·교부·출연·활용의 계획·예고(공정공시·자율공시 — 결정 아님)", "role": "related", "ty": ["I"],
+   "include": ["자기주식처분예정", "자기주식교부예고", "자기주식출연계획", "자기주식활용계획"], "exclude": []},
+  {"key": "retire_done", "label": "자기주식 소각·감자의 완료·세부(소각 축의 이웃)", "role": "related", "ty": ["I"],
+   "include": ["^감자완료\\(자기주식(소각|감자)\\)", "^주식소각결정\\(기보유자기주식\\)"], "exclude": []},
+
+  {"key": "mkt_notice", "label": "거래소의 시장 전체 안내(자기주식 취득 한도 확대·종료)", "role": "noise", "ty": ["I"],
+   "include": ["^기타시장안내\\(.*자기주식취득한도"], "exclude": []},
+  {"key": "inquiry", "label": "조회공시 요구(자기주식 취득·매입 추진설)", "role": "noise", "ty": ["I"],
+   "include": ["^조회공시요구.*(자기주식|자사주)"], "exclude": []},
+  {"key": "embezzle_misc", "label": "자사주 횡령 사고·판결, 보유 현황 변동 안내", "role": "noise", "ty": ["I"],
+   "include": ["자사주횡령", "자사주보유현황변동"], "exclude": []}
+ ]
+}

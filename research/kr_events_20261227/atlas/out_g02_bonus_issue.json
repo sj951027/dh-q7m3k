@@ -1,0 +1,1370 @@
+{
+ "group": "g02_bonus_issue",
+ "label": "무상증자",
+ "subtypes": {
+  "noise_gift_or_capred": {
+   "label": "무상증여·무상감자(무상증자가 아님)",
+   "role": "noise",
+   "n_all": 9,
+   "n_orig": 9,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 1,
+   "n_auto": 1,
+   "mkt_then_own_orig": {
+    "K": 8
+   },
+   "n_clean": 8,
+   "corps_clean": 3,
+   "event_days_clean": 8,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 2,
+    "2020": 1,
+    "2021": 1,
+    "2022": 2,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 9
+   },
+   "delisted_now_share": 0.75,
+   "top_bodies": [
+    [
+     "투자판단관련주요경영사항(대주주소유지분의우리사주조합무상증여결정)",
+     6
+    ],
+    [
+     "투자판단관련주요경영사항(대주주소유지분의우리사주조합무상증여결정및회수지분의재배정)",
+     1
+    ],
+    [
+     "감자결정(종속회사의주요경영사항)(무상감자)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(대주주소유지분의우리사주조합무상증여결정)",
+     1
+    ]
+   ],
+   "n_bodies": 4,
+   "other_heads": []
+  },
+  "noise_paid_exright": {
+   "label": "유상증자 권리락·권배락·기준일(유상 쪽)",
+   "role": "noise",
+   "n_all": 471,
+   "n_orig": 467,
+   "n_attach_add": 0,
+   "n_amend": 4,
+   "n_other_head": 0,
+   "amend_ratio": 0.009,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 457,
+    "N": 10
+   },
+   "n_clean": 457,
+   "corps_clean": 355,
+   "event_days_clean": 456,
+   "yearly_clean": {
+    "2016": 51,
+    "2017": 56,
+    "2018": 44,
+    "2019": 30,
+    "2020": 34,
+    "2021": 44,
+    "2022": 30,
+    "2023": 42,
+    "2024": 40,
+    "2025": 52,
+    "2026": 34
+   },
+   "share_2026": 0.074,
+   "top10_corp_share": 0.077,
+   "by_ty": {
+    "I": 471
+   },
+   "delisted_now_share": 0.116,
+   "top_bodies": [
+    [
+     "권리락(유상증자)",
+     461
+    ],
+    [
+     "주주명부폐쇄기간또는기준일설정(유상증자)",
+     3
+    ],
+    [
+     "권배락(유상증자및배당)",
+     2
+    ],
+    [
+     "주주명부폐쇄기간또는기준일설정(주주우선공모유상증자관련)",
+     2
+    ],
+    [
+     "주주명부폐쇄기간또는기준일설정(유상증자(주주배정후실권주일반공모))",
+     2
+    ],
+    [
+     "권리락(1우유상증자)",
+     1
+    ]
+   ],
+   "n_bodies": 6,
+   "other_heads": []
+  },
+  "bonus_decide": {
+   "label": "무상증자 결정(주요사항보고서 · 본체)",
+   "role": "core",
+   "n_all": 1087,
+   "n_orig": 827,
+   "n_attach_add": 1,
+   "n_amend": 260,
+   "n_other_head": 0,
+   "amend_ratio": 0.314,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 572,
+    "Y": 152,
+    "?": 67,
+    "N": 36
+   },
+   "n_clean": 791,
+   "corps_clean": 631,
+   "event_days_clean": 791,
+   "yearly_clean": {
+    "2016": 61,
+    "2017": 75,
+    "2018": 77,
+    "2019": 56,
+    "2020": 81,
+    "2021": 130,
+    "2022": 88,
+    "2023": 71,
+    "2024": 59,
+    "2025": 47,
+    "2026": 46
+   },
+   "share_2026": 0.058,
+   "top10_corp_share": 0.087,
+   "by_ty": {
+    "B": 1087
+   },
+   "delisted_now_share": 0.153,
+   "top_bodies": [
+    [
+     "무상증자결정",
+     1087
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "combo_decide": {
+   "label": "유무상증자 결정(주요사항보고서 · 유상과 한 묶음)",
+   "role": "related",
+   "n_all": 435,
+   "n_orig": 106,
+   "n_attach_add": 3,
+   "n_amend": 329,
+   "n_other_head": 0,
+   "amend_ratio": 3.104,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 90,
+    "?": 3,
+    "Y": 12,
+    "N": 1
+   },
+   "n_clean": 105,
+   "corps_clean": 97,
+   "event_days_clean": 105,
+   "yearly_clean": {
+    "2016": 8,
+    "2017": 10,
+    "2018": 7,
+    "2019": 3,
+    "2020": 11,
+    "2021": 12,
+    "2022": 16,
+    "2023": 16,
+    "2024": 6,
+    "2025": 9,
+    "2026": 7
+   },
+   "share_2026": 0.067,
+   "top10_corp_share": 0.171,
+   "by_ty": {
+    "B": 435
+   },
+   "delisted_now_share": 0.076,
+   "top_bodies": [
+    [
+     "유무상증자결정",
+     435
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "bonus_withdraw": {
+   "label": "무상증자·유무상증자 결정 철회",
+   "role": "related",
+   "n_all": 4,
+   "n_orig": 4,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 4
+   },
+   "n_clean": 4,
+   "corps_clean": 4,
+   "event_days_clean": 4,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 4
+   },
+   "delisted_now_share": 0.5,
+   "top_bodies": [
+    [
+     "기타주요경영사항(유무상증자결정철회)",
+     2
+    ],
+    [
+     "기타주요경영사항(주요사항보고서(유무상증자발행결정)철회)",
+     1
+    ],
+    [
+     "기타주요경영사항(무상증자결정철회)",
+     1
+    ]
+   ],
+   "n_bodies": 3,
+   "other_heads": []
+  },
+  "bonus_decide_exch": {
+   "label": "무상증자 결정(거래소공시 줄 — 자회사 줄·코넥스 등)",
+   "role": "related",
+   "n_all": 60,
+   "n_orig": 56,
+   "n_attach_add": 0,
+   "n_amend": 4,
+   "n_other_head": 0,
+   "amend_ratio": 0.071,
+   "n_sub_line": 56,
+   "n_auto": 4,
+   "mkt_then_own_orig": {},
+   "n_clean": 0,
+   "corps_clean": 0,
+   "event_days_clean": 0,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": null,
+   "top10_corp_share": null,
+   "by_ty": {
+    "I": 60
+   },
+   "delisted_now_share": null,
+   "top_bodies": [
+    [
+     "무상증자결정",
+     60
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "combo_decide_exch": {
+   "label": "유무상증자 결정(거래소공시 줄 — 자회사 줄·코넥스 등)",
+   "role": "related",
+   "n_all": 27,
+   "n_orig": 12,
+   "n_attach_add": 0,
+   "n_amend": 15,
+   "n_other_head": 0,
+   "amend_ratio": 1.25,
+   "n_sub_line": 12,
+   "n_auto": 0,
+   "mkt_then_own_orig": {},
+   "n_clean": 0,
+   "corps_clean": 0,
+   "event_days_clean": 0,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": null,
+   "top10_corp_share": null,
+   "by_ty": {
+    "I": 27
+   },
+   "delisted_now_share": null,
+   "top_bodies": [
+    [
+     "유무상증자결정",
+     27
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "bonus_rumor_plan": {
+   "label": "무상증자 추진설 조회공시·검토 공정공시(결정 전)",
+   "role": "related",
+   "n_all": 8,
+   "n_orig": 8,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 8
+   },
+   "n_clean": 8,
+   "corps_clean": 8,
+   "event_days_clean": 8,
+   "yearly_clean": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 8
+   },
+   "delisted_now_share": 0.125,
+   "top_bodies": [
+    [
+     "조회공시요구(풍문또는보도)(자기주식취득및무상증자추진설)",
+     1
+    ],
+    [
+     "조회공시요구(풍문또는보도)(자사주매입무상증자추진보도)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(무상증자실시검토중)",
+     1
+    ],
+    [
+     "조회공시요구(풍문또는보도)(현금배당,주식배당및무상증자추진보도)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(자기주식처분예정및무상증자검토)",
+     1
+    ],
+    [
+     "조회공시요구(풍문또는보도)(무상증자추진설)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(무상증자검토계획)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주환원정책및무상증자안내)",
+     1
+    ]
+   ],
+   "n_bodies": 8,
+   "other_heads": []
+  },
+  "bonus_halt": {
+   "label": "주권매매거래정지(무상증자) — 결정 공시에 붙는 짧은 정지",
+   "role": "related",
+   "n_all": 623,
+   "n_orig": 613,
+   "n_attach_add": 0,
+   "n_amend": 10,
+   "n_other_head": 0,
+   "amend_ratio": 0.016,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 582,
+    "N": 30,
+    "Y": 1
+   },
+   "n_clean": 583,
+   "corps_clean": 509,
+   "event_days_clean": 583,
+   "yearly_clean": {
+    "2016": 47,
+    "2017": 51,
+    "2018": 57,
+    "2019": 33,
+    "2020": 53,
+    "2021": 99,
+    "2022": 75,
+    "2023": 54,
+    "2024": 38,
+    "2025": 42,
+    "2026": 34
+   },
+   "share_2026": 0.058,
+   "top10_corp_share": 0.045,
+   "by_ty": {
+    "I": 623
+   },
+   "delisted_now_share": 0.089,
+   "top_bodies": [
+    [
+     "주권매매거래정지(무상증자)",
+     621
+    ],
+    [
+     "매매거래정지및정지해제(중요내용공시)(무상증자10%이상)",
+     1
+    ],
+    [
+     "주권매매거래정지(무상증자결정)",
+     1
+    ]
+   ],
+   "n_bodies": 3,
+   "other_heads": []
+  },
+  "bonus_exright": {
+   "label": "권리락(무상증자)",
+   "role": "related",
+   "n_all": 630,
+   "n_orig": 629,
+   "n_attach_add": 0,
+   "n_amend": 1,
+   "n_other_head": 0,
+   "amend_ratio": 0.002,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 597,
+    "N": 32
+   },
+   "n_clean": 597,
+   "corps_clean": 504,
+   "event_days_clean": 596,
+   "yearly_clean": {
+    "2016": 40,
+    "2017": 53,
+    "2018": 55,
+    "2019": 39,
+    "2020": 47,
+    "2021": 103,
+    "2022": 75,
+    "2023": 62,
+    "2024": 38,
+    "2025": 46,
+    "2026": 39
+   },
+   "share_2026": 0.065,
+   "top10_corp_share": 0.054,
+   "by_ty": {
+    "I": 630
+   },
+   "delisted_now_share": 0.085,
+   "top_bodies": [
+    [
+     "권리락(무상증자)",
+     629
+    ],
+    [
+     "권리락(3우C무상증자)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "bonus_exright_div": {
+   "label": "권배락(무상증자 및 배당)",
+   "role": "related",
+   "n_all": 32,
+   "n_orig": 32,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 32
+   },
+   "n_clean": 32,
+   "corps_clean": 23,
+   "event_days_clean": 32,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 7,
+    "2018": 3,
+    "2019": 3,
+    "2020": 7,
+    "2021": 5,
+    "2022": 1,
+    "2023": 3,
+    "2024": 2,
+    "2025": 1,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 0.594,
+   "by_ty": {
+    "I": 32
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "권배락(무상증자및배당)",
+     31
+    ],
+    [
+     "권배락(무상증자및분기배당)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "exright_bare": {
+   "label": "권리락·권배락(꼬리 없음 — 유상인지 무상인지 제목으로 모름)",
+   "role": "related",
+   "n_all": 11,
+   "n_orig": 11,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 9,
+    "N": 2
+   },
+   "n_clean": 9,
+   "corps_clean": 9,
+   "event_days_clean": 9,
+   "yearly_clean": {
+    "2016": 9,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 11
+   },
+   "delisted_now_share": 0.111,
+   "top_bodies": [
+    [
+     "권배락",
+     8
+    ],
+    [
+     "권리락",
+     3
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "bonus_record_date": {
+   "label": "기준일 설정(무상증자)",
+   "role": "related",
+   "n_all": 4,
+   "n_orig": 2,
+   "n_attach_add": 0,
+   "n_amend": 2,
+   "n_other_head": 0,
+   "amend_ratio": 1.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2
+   },
+   "n_clean": 2,
+   "corps_clean": 2,
+   "event_days_clean": 2,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 4
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "주주명부폐쇄기간또는기준일설정(무상증자)",
+     4
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "bonus_price_adjust": {
+   "label": "무상증자에 따른 전환가액·행사가액 조정",
+   "role": "related",
+   "n_all": 2,
+   "n_orig": 2,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2
+   },
+   "n_clean": 2,
+   "corps_clean": 1,
+   "event_days_clean": 1,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 2
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "전환가액의조정(무상증자에따른전환가격의조정)",
+     1
+    ],
+    [
+     "신주인수권행사가액의조정(무상증자에따른신주인수권행사가격의조정)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "stockdiv_decide": {
+   "label": "주식배당 결정",
+   "role": "related",
+   "n_all": 446,
+   "n_orig": 361,
+   "n_attach_add": 0,
+   "n_amend": 85,
+   "n_other_head": 0,
+   "amend_ratio": 0.235,
+   "n_sub_line": 25,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 247,
+    "Y": 89
+   },
+   "n_clean": 336,
+   "corps_clean": 115,
+   "event_days_clean": 336,
+   "yearly_clean": {
+    "2016": 43,
+    "2017": 50,
+    "2018": 43,
+    "2019": 35,
+    "2020": 35,
+    "2021": 35,
+    "2022": 27,
+    "2023": 18,
+    "2024": 20,
+    "2025": 18,
+    "2026": 12
+   },
+   "share_2026": 0.036,
+   "top10_corp_share": 0.271,
+   "by_ty": {
+    "I": 446
+   },
+   "delisted_now_share": 0.042,
+   "top_bodies": [
+    [
+     "주식배당결정",
+     445
+    ],
+    [
+     "주식배당결정(주식배당결정)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "stockdiv_exdiv": {
+   "label": "배당락(주식배당)·주권매매거래정지(주식배당)",
+   "role": "related",
+   "n_all": 206,
+   "n_orig": 206,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 206
+   },
+   "n_clean": 206,
+   "corps_clean": 68,
+   "event_days_clean": 206,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 35,
+    "2018": 27,
+    "2019": 25,
+    "2020": 29,
+    "2021": 31,
+    "2022": 25,
+    "2023": 16,
+    "2024": 17,
+    "2025": 1,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 0.34,
+   "by_ty": {
+    "I": 206
+   },
+   "delisted_now_share": 0.029,
+   "top_bodies": [
+    [
+     "배당락(주식배당)",
+     200
+    ],
+    [
+     "주권매매거래정지(주식배당)",
+     6
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "stockdiv_proposal": {
+   "label": "주식배당 주주제안·철회",
+   "role": "related",
+   "n_all": 3,
+   "n_orig": 3,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 3
+   },
+   "n_clean": 3,
+   "corps_clean": 1,
+   "event_days_clean": 3,
+   "yearly_clean": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 3
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "투자판단관련주요경영사항(주식배당의건(주주제안))",
+     2
+    ],
+    [
+     "기타주요경영사항(주식배당의건(주주제안철회))",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "split_withdraw": {
+   "label": "주식분할 결정 철회",
+   "role": "related",
+   "n_all": 6,
+   "n_orig": 4,
+   "n_attach_add": 0,
+   "n_amend": 2,
+   "n_other_head": 0,
+   "amend_ratio": 0.5,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 4
+   },
+   "n_clean": 4,
+   "corps_clean": 4,
+   "event_days_clean": 4,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 6
+   },
+   "delisted_now_share": 0.75,
+   "top_bodies": [
+    [
+     "기타주요경영사항(주식분할결정철회)",
+     2
+    ],
+    [
+     "주식분할결정(철회)",
+     2
+    ],
+    [
+     "기타주요경영사항(감자결정철회,주식분할철회)",
+     1
+    ],
+    [
+     "기타주요경영사항(감자결정및주식분할결정철회)",
+     1
+    ]
+   ],
+   "n_bodies": 4,
+   "other_heads": []
+  },
+  "split_decide": {
+   "label": "주식분할 결정",
+   "role": "related",
+   "n_all": 474,
+   "n_orig": 263,
+   "n_attach_add": 1,
+   "n_amend": 211,
+   "n_other_head": 0,
+   "amend_ratio": 0.802,
+   "n_sub_line": 1,
+   "n_auto": 1,
+   "mkt_then_own_orig": {
+    "Y": 116,
+    "K": 145,
+    "N": 1
+   },
+   "n_clean": 261,
+   "corps_clean": 243,
+   "event_days_clean": 261,
+   "yearly_clean": {
+    "2016": 39,
+    "2017": 34,
+    "2018": 31,
+    "2019": 25,
+    "2020": 16,
+    "2021": 24,
+    "2022": 16,
+    "2023": 16,
+    "2024": 25,
+    "2025": 11,
+    "2026": 24
+   },
+   "share_2026": 0.092,
+   "top10_corp_share": 0.077,
+   "by_ty": {
+    "I": 474
+   },
+   "delisted_now_share": 0.169,
+   "top_bodies": [
+    [
+     "주식분할결정",
+     468
+    ],
+    [
+     "주식분할결정(주식분할결정)",
+     2
+    ],
+    [
+     "기타주요경영사항(주식분할결정)",
+     2
+    ],
+    [
+     "기타경영사항(자율공시)(종속회사의주요경영사항)((주)플레이디주식액면분할의건)",
+     1
+    ],
+    [
+     "주식분할결정((액면분할))",
+     1
+    ]
+   ],
+   "n_bodies": 5,
+   "other_heads": []
+  },
+  "split_plan": {
+   "label": "액면분할 추진 공정공시(결정 전)",
+   "role": "related",
+   "n_all": 2,
+   "n_orig": 2,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2
+   },
+   "n_clean": 2,
+   "corps_clean": 2,
+   "event_days_clean": 2,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 2
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "수시공시의무관련사항(공정공시)(액면분할추진및2022년사업연도(제16기)배당계획)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주식액면분할추진계획)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "split_halt": {
+   "label": "주식분할 매매정지·정지해제·기준일(변경상장 절차)",
+   "role": "related",
+   "n_all": 153,
+   "n_orig": 151,
+   "n_attach_add": 0,
+   "n_amend": 2,
+   "n_other_head": 0,
+   "amend_ratio": 0.013,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 140,
+    "N": 11
+   },
+   "n_clean": 140,
+   "corps_clean": 124,
+   "event_days_clean": 140,
+   "yearly_clean": {
+    "2016": 23,
+    "2017": 24,
+    "2018": 17,
+    "2019": 15,
+    "2020": 6,
+    "2021": 11,
+    "2022": 5,
+    "2023": 7,
+    "2024": 12,
+    "2025": 5,
+    "2026": 15
+   },
+   "share_2026": 0.107,
+   "top10_corp_share": 0.143,
+   "by_ty": {
+    "I": 153
+   },
+   "delisted_now_share": 0.186,
+   "top_bodies": [
+    [
+     "주권매매거래정지해제(액면분할주권변경상장)",
+     130
+    ],
+    [
+     "주권매매거래정지해제(감자주권및액면분할변경상장)",
+     12
+    ],
+    [
+     "주권매매거래정지(주식분할)",
+     3
+    ],
+    [
+     "주권매매거래정지기간변경(액면분할주권변경상장)",
+     2
+    ],
+    [
+     "주권매매거래정지해제(감자및액면분할주권변경상장)",
+     2
+    ],
+    [
+     "주권매매거래정지(주식분할에따른구주권제출)",
+     1
+    ],
+    [
+     "주주명부폐쇄기간또는기준일설정(감자및주식분할)",
+     1
+    ],
+    [
+     "주주명부폐쇄기간또는기준일설정(주식분할)",
+     1
+    ],
+    [
+     "주권매매거래정지기간변경(액면분할주권변경상장및개선기간연장)",
+     1
+    ]
+   ],
+   "n_bodies": 9,
+   "other_heads": []
+  },
+  "merge_withdraw": {
+   "label": "주식병합 결정 철회·부결",
+   "role": "related",
+   "n_all": 11,
+   "n_orig": 5,
+   "n_attach_add": 0,
+   "n_amend": 6,
+   "n_other_head": 0,
+   "amend_ratio": 1.2,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 5
+   },
+   "n_clean": 5,
+   "corps_clean": 4,
+   "event_days_clean": 5,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 2,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 2
+   },
+   "share_2026": 0.4,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 11
+   },
+   "delisted_now_share": 0.6,
+   "top_bodies": [
+    [
+     "주식병합결정(철회)",
+     5
+    ],
+    [
+     "기타주요경영사항(주식병합결정안건부결)",
+     3
+    ],
+    [
+     "기타주요경영사항(주식병합결정철회)",
+     2
+    ],
+    [
+     "주식병합결정((철회))",
+     1
+    ]
+   ],
+   "n_bodies": 4,
+   "other_heads": []
+  },
+  "merge_decide": {
+   "label": "주식병합 결정",
+   "role": "related",
+   "n_all": 746,
+   "n_orig": 452,
+   "n_attach_add": 1,
+   "n_amend": 294,
+   "n_other_head": 0,
+   "amend_ratio": 0.65,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "Y": 81,
+    "K": 369,
+    "N": 2
+   },
+   "n_clean": 450,
+   "corps_clean": 399,
+   "event_days_clean": 450,
+   "yearly_clean": {
+    "2016": 5,
+    "2017": 7,
+    "2018": 7,
+    "2019": 12,
+    "2020": 13,
+    "2021": 18,
+    "2022": 18,
+    "2023": 22,
+    "2024": 12,
+    "2025": 17,
+    "2026": 319
+   },
+   "share_2026": 0.709,
+   "top10_corp_share": 0.067,
+   "by_ty": {
+    "I": 746
+   },
+   "delisted_now_share": 0.069,
+   "top_bodies": [
+    [
+     "주식병합결정",
+     736
+    ],
+    [
+     "주식병합결정(주식병합결정(정정))",
+     4
+    ],
+    [
+     "기타주요경영사항(주식병합결정)",
+     3
+    ],
+    [
+     "주식병합결정(주식병합결정)",
+     2
+    ],
+    [
+     "주식병합결정(임시주주총회)",
+     1
+    ]
+   ],
+   "n_bodies": 5,
+   "other_heads": []
+  },
+  "merge_halt": {
+   "label": "주식병합 매매정지·정지해제(변경상장 절차)",
+   "role": "related",
+   "n_all": 330,
+   "n_orig": 330,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 327,
+    "N": 3
+   },
+   "n_clean": 327,
+   "corps_clean": 293,
+   "event_days_clean": 327,
+   "yearly_clean": {
+    "2016": 4,
+    "2017": 5,
+    "2018": 9,
+    "2019": 9,
+    "2020": 8,
+    "2021": 13,
+    "2022": 16,
+    "2023": 8,
+    "2024": 18,
+    "2025": 10,
+    "2026": 227
+   },
+   "share_2026": 0.694,
+   "top10_corp_share": 0.073,
+   "by_ty": {
+    "I": 330
+   },
+   "delisted_now_share": 0.061,
+   "top_bodies": [
+    [
+     "주권매매거래정지해제(액면병합주권변경상장)",
+     301
+    ],
+    [
+     "주권매매거래정지기간변경(액면병합주권변경상장)",
+     10
+    ],
+    [
+     "주권매매거래정지해제(주식병합(무액면주식)주권변경상장)",
+     10
+    ],
+    [
+     "주권매매거래정지(주식병합)",
+     4
+    ],
+    [
+     "주권매매거래정지해제(감자및액면병합주권변경상장)",
+     2
+    ],
+    [
+     "감자완료(출자전환신주주식병합)",
+     1
+    ],
+    [
+     "주권매매거래정지기간변경(주식병합주권변경상장)",
+     1
+    ],
+    [
+     "주권매매거래정지기간변경(감자주권및액면병합변경상장)",
+     1
+    ]
+   ],
+   "n_bodies": 8,
+   "other_heads": []
+  }
+ },
+ "core_total": {
+  "n_all": 1087,
+  "n_orig": 827,
+  "n_attach_add": 1,
+  "n_amend": 260,
+  "n_other_head": 0,
+  "amend_ratio": 0.314,
+  "n_sub_line": 0,
+  "n_auto": 0,
+  "mkt_then_own_orig": {
+   "K": 572,
+   "Y": 152,
+   "?": 67,
+   "N": 36
+  },
+  "n_clean": 791,
+  "corps_clean": 631,
+  "event_days_clean": 791,
+  "yearly_clean": {
+   "2016": 61,
+   "2017": 75,
+   "2018": 77,
+   "2019": 56,
+   "2020": 81,
+   "2021": 130,
+   "2022": 88,
+   "2023": 71,
+   "2024": 59,
+   "2025": 47,
+   "2026": 46
+  },
+  "share_2026": 0.058,
+  "top10_corp_share": 0.087,
+  "by_ty": {
+   "B": 1087
+  },
+  "delisted_now_share": 0.153,
+  "top_bodies": [
+   [
+    "무상증자결정",
+    1087
+   ]
+  ],
+  "n_bodies": 1,
+  "other_heads": []
+ }
+}

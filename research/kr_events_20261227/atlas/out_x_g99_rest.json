@@ -1,0 +1,3811 @@
+{
+ "n_rows": 909317,
+ "coverage": {
+  "residual_rows": 0,
+  "residual_share": 0.0,
+  "rows_my_families": 721363,
+  "rows_other_groups_marked": 187954,
+  "n_my_families": 36,
+  "n_other_marks": 11,
+  "by_family": {
+   "inquiry_price": {
+    "role": "related",
+    "n_all": 3897,
+    "n_clean": 3859,
+    "corps_clean": 965,
+    "share_all": 0.0043
+   },
+   "rumor": {
+    "role": "related",
+    "n_all": 5242,
+    "n_clean": 4813,
+    "corps_clean": 909,
+    "share_all": 0.0058
+   },
+   "x_g00_known": {
+    "role": "noise",
+    "n_all": 68737,
+    "n_clean": 30840,
+    "corps_clean": 2581,
+    "share_all": 0.0756
+   },
+   "reit_spac": {
+    "role": "related",
+    "n_all": 4269,
+    "n_clean": 3566,
+    "corps_clean": 377,
+    "share_all": 0.0047
+   },
+   "x_g08b_halt": {
+    "role": "noise",
+    "n_all": 22204,
+    "n_clean": 19859,
+    "corps_clean": 2296,
+    "share_all": 0.0244
+   },
+   "x_g08a_lit": {
+    "role": "noise",
+    "n_all": 10784,
+    "n_clean": 9120,
+    "corps_clean": 925,
+    "share_all": 0.0119
+   },
+   "x_g07_bio_ip": {
+    "role": "noise",
+    "n_all": 6805,
+    "n_clean": 5663,
+    "corps_clean": 535,
+    "share_all": 0.0075
+   },
+   "x_g06_supply_cancel": {
+    "role": "noise",
+    "n_all": 831,
+    "n_clean": 724,
+    "corps_clean": 336,
+    "share_all": 0.0009
+   },
+   "x_g01_earnings": {
+    "role": "noise",
+    "n_all": 29839,
+    "n_clean": 27974,
+    "corps_clean": 1279,
+    "share_all": 0.0328
+   },
+   "x_g03_maj_change": {
+    "role": "noise",
+    "n_all": 11488,
+    "n_clean": 5333,
+    "corps_clean": 1308,
+    "share_all": 0.0126
+   },
+   "x_g04_merger_split": {
+    "role": "noise",
+    "n_all": 9496,
+    "n_clean": 3892,
+    "corps_clean": 2258,
+    "share_all": 0.0104
+   },
+   "x_g05_equity_deal": {
+    "role": "noise",
+    "n_all": 18158,
+    "n_clean": 9380,
+    "corps_clean": 2322,
+    "share_all": 0.02
+   },
+   "x_g02_bonus": {
+    "role": "noise",
+    "n_all": 1824,
+    "n_clean": 1435,
+    "corps_clean": 691,
+    "share_all": 0.002
+   },
+   "x_g09_treasury": {
+    "role": "noise",
+    "n_all": 7788,
+    "n_clean": 6039,
+    "corps_clean": 1536,
+    "share_all": 0.0086
+   },
+   "d_insider": {
+    "role": "related",
+    "n_all": 147448,
+    "n_clean": 139095,
+    "corps_clean": 2997,
+    "share_all": 0.1622
+   },
+   "d_5pct": {
+    "role": "related",
+    "n_all": 116305,
+    "n_clean": 107160,
+    "corps_clean": 3131,
+    "share_all": 0.1279
+   },
+   "d_proxy": {
+    "role": "related",
+    "n_all": 23811,
+    "n_clean": 16756,
+    "corps_clean": 2467,
+    "share_all": 0.0262
+   },
+   "d_tradeplan": {
+    "role": "related",
+    "n_all": 1580,
+    "n_clean": 1499,
+    "corps_clean": 680,
+    "share_all": 0.0017
+   },
+   "d_tender": {
+    "role": "related",
+    "n_all": 799,
+    "n_clean": 574,
+    "corps_clean": 143,
+    "share_all": 0.0009
+   },
+   "maj_holder_report": {
+    "role": "related",
+    "n_all": 27406,
+    "n_clean": 27095,
+    "corps_clean": 838,
+    "share_all": 0.0301
+   },
+   "div_calendar": {
+    "role": "related",
+    "n_all": 5383,
+    "n_clean": 4747,
+    "corps_clean": 1131,
+    "share_all": 0.0059
+   },
+   "div_decision": {
+    "role": "related",
+    "n_all": 18110,
+    "n_clean": 14100,
+    "corps_clean": 1772,
+    "share_all": 0.0199
+   },
+   "record_date": {
+    "role": "related",
+    "n_all": 27283,
+    "n_clean": 24242,
+    "corps_clean": 2920,
+    "share_all": 0.03
+   },
+   "shmeet": {
+    "role": "related",
+    "n_all": 90494,
+    "n_clean": 72826,
+    "corps_clean": 3086,
+    "share_all": 0.0995
+   },
+   "audit_report": {
+    "role": "related",
+    "n_all": 32207,
+    "n_clean": 25369,
+    "corps_clean": 3072,
+    "share_all": 0.0354
+   },
+   "ir": {
+    "role": "related",
+    "n_all": 31077,
+    "n_clean": 25796,
+    "corps_clean": 1704,
+    "share_all": 0.0342
+   },
+   "cb_refix": {
+    "role": "related",
+    "n_all": 13636,
+    "n_clean": 12929,
+    "corps_clean": 1136,
+    "share_all": 0.015
+   },
+   "cb_exercise": {
+    "role": "related",
+    "n_all": 9629,
+    "n_clean": 7882,
+    "corps_clean": 1155,
+    "share_all": 0.0106
+   },
+   "cb_early": {
+    "role": "related",
+    "n_all": 8440,
+    "n_clean": 6620,
+    "corps_clean": 946,
+    "share_all": 0.0093
+   },
+   "raise_withdraw": {
+    "role": "related",
+    "n_all": 370,
+    "n_clean": 349,
+    "corps_clean": 210,
+    "share_all": 0.0004
+   },
+   "bond_issue_other": {
+    "role": "related",
+    "n_all": 3274,
+    "n_clean": 1441,
+    "corps_clean": 723,
+    "share_all": 0.0036
+   },
+   "rights_issue": {
+    "role": "related",
+    "n_all": 25625,
+    "n_clean": 8687,
+    "corps_clean": 2652,
+    "share_all": 0.0282
+   },
+   "issue_followup": {
+    "role": "related",
+    "n_all": 14647,
+    "n_clean": 13150,
+    "corps_clean": 1646,
+    "share_all": 0.0161
+   },
+   "cap_reduction": {
+    "role": "related",
+    "n_all": 2899,
+    "n_clean": 1508,
+    "corps_clean": 797,
+    "share_all": 0.0032
+   },
+   "split_merge": {
+    "role": "related",
+    "n_all": 1242,
+    "n_clean": 720,
+    "corps_clean": 563,
+    "share_all": 0.0014
+   },
+   "stock_option": {
+    "role": "related",
+    "n_all": 877,
+    "n_clean": 700,
+    "corps_clean": 434,
+    "share_all": 0.001
+   },
+   "credit": {
+    "role": "related",
+    "n_all": 20923,
+    "n_clean": 14366,
+    "corps_clean": 1901,
+    "share_all": 0.023
+   },
+   "asset_deal": {
+    "role": "related",
+    "n_all": 10127,
+    "n_clean": 5782,
+    "corps_clean": 2450,
+    "share_all": 0.0111
+   },
+   "ops_shock": {
+    "role": "related",
+    "n_all": 2103,
+    "n_clean": 1162,
+    "corps_clean": 524,
+    "share_all": 0.0023
+   },
+   "distress": {
+    "role": "related",
+    "n_all": 4651,
+    "n_clean": 3209,
+    "corps_clean": 1368,
+    "share_all": 0.0051
+   },
+   "fair_other": {
+    "role": "related",
+    "n_all": 3364,
+    "n_clean": 2769,
+    "corps_clean": 860,
+    "share_all": 0.0037
+   },
+   "sales_swing": {
+    "role": "related",
+    "n_all": 27254,
+    "n_clean": 21185,
+    "corps_clean": 2956,
+    "share_all": 0.03
+   },
+   "valueup": {
+    "role": "related",
+    "n_all": 1215,
+    "n_clean": 1164,
+    "corps_clean": 794,
+    "share_all": 0.0013
+   },
+   "gov_esg": {
+    "role": "related",
+    "n_all": 6622,
+    "n_clean": 6005,
+    "corps_clean": 950,
+    "share_all": 0.0073
+   },
+   "mgmt_change": {
+    "role": "related",
+    "n_all": 11933,
+    "n_clean": 10887,
+    "corps_clean": 2412,
+    "share_all": 0.0131
+   },
+   "mkt_notice": {
+    "role": "related",
+    "n_all": 6876,
+    "n_clean": 5933,
+    "corps_clean": 1884,
+    "share_all": 0.0076
+   },
+   "misc_mgmt": {
+    "role": "related",
+    "n_all": 10345,
+    "n_clean": 7653,
+    "corps_clean": 1432,
+    "share_all": 0.0114
+   }
+  },
+  "by_ty_mine": {
+   "B": 39718,
+   "I": 391712,
+   "D": 289933
+  },
+  "by_ty_other": {
+   "B": 42794,
+   "I": 145160
+  }
+ },
+ "season": {
+  "inquiry_price": {
+   "share_feb_mar": 0.192,
+   "top_month": "12",
+   "top_month_share": 0.108,
+   "share_dec_mar": 0.393
+  },
+  "rumor": {
+   "share_feb_mar": 0.19,
+   "top_month": "03",
+   "top_month_share": 0.117,
+   "share_dec_mar": 0.336
+  },
+  "x_g00_known": {
+   "share_feb_mar": 0.171,
+   "top_month": "12",
+   "top_month_share": 0.111,
+   "share_dec_mar": 0.349
+  },
+  "reit_spac": {
+   "share_feb_mar": 0.227,
+   "top_month": "03",
+   "top_month_share": 0.122,
+   "share_dec_mar": 0.386
+  },
+  "x_g08b_halt": {
+   "share_feb_mar": 0.219,
+   "top_month": "03",
+   "top_month_share": 0.151,
+   "share_dec_mar": 0.336
+  },
+  "x_g08a_lit": {
+   "share_feb_mar": 0.217,
+   "top_month": "03",
+   "top_month_share": 0.129,
+   "share_dec_mar": 0.384
+  },
+  "x_g07_bio_ip": {
+   "share_feb_mar": 0.157,
+   "top_month": "12",
+   "top_month_share": 0.092,
+   "share_dec_mar": 0.325
+  },
+  "x_g06_supply_cancel": {
+   "share_feb_mar": 0.12,
+   "top_month": "12",
+   "top_month_share": 0.178,
+   "share_dec_mar": 0.347
+  },
+  "x_g01_earnings": {
+   "share_feb_mar": 0.156,
+   "top_month": "02",
+   "top_month_share": 0.147,
+   "share_dec_mar": 0.237
+  },
+  "x_g03_maj_change": {
+   "share_feb_mar": 0.183,
+   "top_month": "12",
+   "top_month_share": 0.111,
+   "share_dec_mar": 0.371
+  },
+  "x_g04_merger_split": {
+   "share_feb_mar": 0.122,
+   "top_month": "10",
+   "top_month_share": 0.126,
+   "share_dec_mar": 0.246
+  },
+  "x_g05_equity_deal": {
+   "share_feb_mar": 0.147,
+   "top_month": "12",
+   "top_month_share": 0.123,
+   "share_dec_mar": 0.333
+  },
+  "x_g02_bonus": {
+   "share_feb_mar": 0.169,
+   "top_month": "12",
+   "top_month_share": 0.162,
+   "share_dec_mar": 0.383
+  },
+  "x_g09_treasury": {
+   "share_feb_mar": 0.214,
+   "top_month": "12",
+   "top_month_share": 0.124,
+   "share_dec_mar": 0.411
+  },
+  "d_insider": {
+   "share_feb_mar": 0.194,
+   "top_month": "04",
+   "top_month_share": 0.114,
+   "share_dec_mar": 0.389
+  },
+  "d_5pct": {
+   "share_feb_mar": 0.157,
+   "top_month": "04",
+   "top_month_share": 0.107,
+   "share_dec_mar": 0.336
+  },
+  "d_proxy": {
+   "share_feb_mar": 0.773,
+   "top_month": "03",
+   "top_month_share": 0.626,
+   "share_dec_mar": 0.815
+  },
+  "d_tradeplan": {
+   "share_feb_mar": 0.105,
+   "top_month": "11",
+   "top_month_share": 0.117,
+   "share_dec_mar": 0.264
+  },
+  "d_tender": {
+   "share_feb_mar": 0.155,
+   "top_month": "11",
+   "top_month_share": 0.111,
+   "share_dec_mar": 0.293
+  },
+  "maj_holder_report": {
+   "share_feb_mar": 0.198,
+   "top_month": "03",
+   "top_month_share": 0.123,
+   "share_dec_mar": 0.377
+  },
+  "div_calendar": {
+   "share_feb_mar": 0.196,
+   "top_month": "12",
+   "top_month_share": 0.537,
+   "share_dec_mar": 0.748
+  },
+  "div_decision": {
+   "share_feb_mar": 0.764,
+   "top_month": "02",
+   "top_month_share": 0.556,
+   "share_dec_mar": 0.892
+  },
+  "record_date": {
+   "share_feb_mar": 0.027,
+   "top_month": "12",
+   "top_month_share": 0.724,
+   "share_dec_mar": 0.761
+  },
+  "shmeet": {
+   "share_feb_mar": 0.813,
+   "top_month": "03",
+   "top_month_share": 0.627,
+   "share_dec_mar": 0.843
+  },
+  "audit_report": {
+   "share_feb_mar": 0.963,
+   "top_month": "03",
+   "top_month_share": 0.941,
+   "share_dec_mar": 0.967
+  },
+  "ir": {
+   "share_feb_mar": 0.143,
+   "top_month": "11",
+   "top_month_share": 0.136,
+   "share_dec_mar": 0.231
+  },
+  "cb_refix": {
+   "share_feb_mar": 0.168,
+   "top_month": "12",
+   "top_month_share": 0.098,
+   "share_dec_mar": 0.345
+  },
+  "cb_exercise": {
+   "share_feb_mar": 0.157,
+   "top_month": "04",
+   "top_month_share": 0.102,
+   "share_dec_mar": 0.336
+  },
+  "cb_early": {
+   "share_feb_mar": 0.164,
+   "top_month": "12",
+   "top_month_share": 0.119,
+   "share_dec_mar": 0.357
+  },
+  "raise_withdraw": {
+   "share_feb_mar": 0.149,
+   "top_month": "12",
+   "top_month_share": 0.112,
+   "share_dec_mar": 0.312
+  },
+  "bond_issue_other": {
+   "share_feb_mar": 0.169,
+   "top_month": "12",
+   "top_month_share": 0.109,
+   "share_dec_mar": 0.323
+  },
+  "rights_issue": {
+   "share_feb_mar": 0.153,
+   "top_month": "12",
+   "top_month_share": 0.12,
+   "share_dec_mar": 0.333
+  },
+  "issue_followup": {
+   "share_feb_mar": 0.136,
+   "top_month": "12",
+   "top_month_share": 0.115,
+   "share_dec_mar": 0.314
+  },
+  "cap_reduction": {
+   "share_feb_mar": 0.23,
+   "top_month": "03",
+   "top_month_share": 0.131,
+   "share_dec_mar": 0.361
+  },
+  "split_merge": {
+   "share_feb_mar": 0.482,
+   "top_month": "03",
+   "top_month_share": 0.343,
+   "share_dec_mar": 0.536
+  },
+  "stock_option": {
+   "share_feb_mar": 0.169,
+   "top_month": "04",
+   "top_month_share": 0.166,
+   "share_dec_mar": 0.311
+  },
+  "credit": {
+   "share_feb_mar": 0.155,
+   "top_month": "12",
+   "top_month_share": 0.105,
+   "share_dec_mar": 0.319
+  },
+  "asset_deal": {
+   "share_feb_mar": 0.157,
+   "top_month": "12",
+   "top_month_share": 0.13,
+   "share_dec_mar": 0.358
+  },
+  "ops_shock": {
+   "share_feb_mar": 0.152,
+   "top_month": "12",
+   "top_month_share": 0.11,
+   "share_dec_mar": 0.326
+  },
+  "distress": {
+   "share_feb_mar": 0.201,
+   "top_month": "08",
+   "top_month_share": 0.126,
+   "share_dec_mar": 0.342
+  },
+  "fair_other": {
+   "share_feb_mar": 0.339,
+   "top_month": "02",
+   "top_month_share": 0.256,
+   "share_dec_mar": 0.624
+  },
+  "sales_swing": {
+   "share_feb_mar": 0.866,
+   "top_month": "02",
+   "top_month_share": 0.738,
+   "share_dec_mar": 0.976
+  },
+  "valueup": {
+   "share_feb_mar": 0.468,
+   "top_month": "03",
+   "top_month_share": 0.441,
+   "share_dec_mar": 0.552
+  },
+  "gov_esg": {
+   "share_feb_mar": 0.103,
+   "top_month": "05",
+   "top_month_share": 0.381,
+   "share_dec_mar": 0.17
+  },
+  "mgmt_change": {
+   "share_feb_mar": 0.392,
+   "top_month": "03",
+   "top_month_share": 0.346,
+   "share_dec_mar": 0.538
+  },
+  "mkt_notice": {
+   "share_feb_mar": 0.132,
+   "top_month": "04",
+   "top_month_share": 0.422,
+   "share_dec_mar": 0.219
+  },
+  "misc_mgmt": {
+   "share_feb_mar": 0.19,
+   "top_month": "12",
+   "top_month_share": 0.118,
+   "share_dec_mar": 0.373
+  }
+ },
+ "overlap_same_day": {
+  "inquiry_price": {
+   "event_days": 3827,
+   "with_known5": 40,
+   "share_known5": 0.01,
+   "by_axis": {
+    "cb_issue": 32,
+    "trust_new": 1,
+    "supply_new": 7,
+    "capex": 0,
+    "retire": 0
+   },
+   "with_k41_8": 56,
+   "share_k41_8": 0.015
+  },
+  "rumor": {
+   "event_days": 4417,
+   "with_known5": 49,
+   "share_known5": 0.011,
+   "by_axis": {
+    "cb_issue": 8,
+    "trust_new": 3,
+    "supply_new": 26,
+    "capex": 2,
+    "retire": 10
+   },
+   "with_k41_8": 46,
+   "share_k41_8": 0.01
+  },
+  "reit_spac": {
+   "event_days": 2691,
+   "with_known5": 3,
+   "share_known5": 0.001,
+   "by_axis": {
+    "cb_issue": 1,
+    "trust_new": 1,
+    "supply_new": 1,
+    "capex": 0,
+    "retire": 0
+   },
+   "with_k41_8": 14,
+   "share_k41_8": 0.005
+  },
+  "d_insider": {
+   "event_days": 82968,
+   "with_known5": 457,
+   "share_known5": 0.006,
+   "by_axis": {
+    "cb_issue": 67,
+    "trust_new": 58,
+    "supply_new": 280,
+    "capex": 15,
+    "retire": 40
+   },
+   "with_k41_8": 478,
+   "share_k41_8": 0.006
+  },
+  "d_5pct": {
+   "event_days": 100809,
+   "with_known5": 577,
+   "share_known5": 0.006,
+   "by_axis": {
+    "cb_issue": 153,
+    "trust_new": 64,
+    "supply_new": 308,
+    "capex": 21,
+    "retire": 36
+   },
+   "with_k41_8": 611,
+   "share_k41_8": 0.006
+  },
+  "d_proxy": {
+   "event_days": 16614,
+   "with_known5": 154,
+   "share_known5": 0.009,
+   "by_axis": {
+    "cb_issue": 23,
+    "trust_new": 32,
+    "supply_new": 47,
+    "capex": 8,
+    "retire": 49
+   },
+   "with_k41_8": 247,
+   "share_k41_8": 0.015
+  },
+  "d_tradeplan": {
+   "event_days": 1196,
+   "with_known5": 17,
+   "share_known5": 0.014,
+   "by_axis": {
+    "cb_issue": 5,
+    "trust_new": 3,
+    "supply_new": 6,
+    "capex": 0,
+    "retire": 3
+   },
+   "with_k41_8": 44,
+   "share_k41_8": 0.037
+  },
+  "d_tender": {
+   "event_days": 380,
+   "with_known5": 3,
+   "share_known5": 0.008,
+   "by_axis": {
+    "cb_issue": 0,
+    "trust_new": 0,
+    "supply_new": 2,
+    "capex": 0,
+    "retire": 1
+   },
+   "with_k41_8": 6,
+   "share_k41_8": 0.016
+  },
+  "maj_holder_report": {
+   "event_days": 27044,
+   "with_known5": 142,
+   "share_known5": 0.005,
+   "by_axis": {
+    "cb_issue": 10,
+    "trust_new": 18,
+    "supply_new": 83,
+    "capex": 7,
+    "retire": 25
+   },
+   "with_k41_8": 141,
+   "share_k41_8": 0.005
+  },
+  "div_calendar": {
+   "event_days": 4732,
+   "with_known5": 161,
+   "share_known5": 0.034,
+   "by_axis": {
+    "cb_issue": 1,
+    "trust_new": 55,
+    "supply_new": 11,
+    "capex": 8,
+    "retire": 117
+   },
+   "with_k41_8": 200,
+   "share_k41_8": 0.042
+  },
+  "div_decision": {
+   "event_days": 13974,
+   "with_known5": 407,
+   "share_known5": 0.029,
+   "by_axis": {
+    "cb_issue": 3,
+    "trust_new": 149,
+    "supply_new": 38,
+    "capex": 40,
+    "retire": 230
+   },
+   "with_k41_8": 547,
+   "share_k41_8": 0.039
+  },
+  "record_date": {
+   "event_days": 24123,
+   "with_known5": 329,
+   "share_known5": 0.014,
+   "by_axis": {
+    "cb_issue": 150,
+    "trust_new": 34,
+    "supply_new": 62,
+    "capex": 18,
+    "retire": 72
+   },
+   "with_k41_8": 1070,
+   "share_k41_8": 0.044
+  },
+  "shmeet": {
+   "event_days": 66641,
+   "with_known5": 843,
+   "share_known5": 0.013,
+   "by_axis": {
+    "cb_issue": 230,
+    "trust_new": 159,
+    "supply_new": 175,
+    "capex": 86,
+    "retire": 217
+   },
+   "with_k41_8": 1459,
+   "share_k41_8": 0.022
+  },
+  "audit_report": {
+   "event_days": 25368,
+   "with_known5": 151,
+   "share_known5": 0.006,
+   "by_axis": {
+    "cb_issue": 29,
+    "trust_new": 34,
+    "supply_new": 77,
+    "capex": 3,
+    "retire": 11
+   },
+   "with_k41_8": 137,
+   "share_k41_8": 0.005
+  },
+  "ir": {
+   "event_days": 23920,
+   "with_known5": 169,
+   "share_known5": 0.007,
+   "by_axis": {
+    "cb_issue": 8,
+    "trust_new": 30,
+    "supply_new": 83,
+    "capex": 20,
+    "retire": 41
+   },
+   "with_k41_8": 185,
+   "share_k41_8": 0.008
+  },
+  "cb_refix": {
+   "event_days": 11584,
+   "with_known5": 75,
+   "share_known5": 0.006,
+   "by_axis": {
+    "cb_issue": 42,
+    "trust_new": 3,
+    "supply_new": 27,
+    "capex": 1,
+    "retire": 2
+   },
+   "with_k41_8": 130,
+   "share_k41_8": 0.011
+  },
+  "cb_exercise": {
+   "event_days": 7722,
+   "with_known5": 74,
+   "share_known5": 0.01,
+   "by_axis": {
+    "cb_issue": 40,
+    "trust_new": 0,
+    "supply_new": 30,
+    "capex": 0,
+    "retire": 4
+   },
+   "with_k41_8": 143,
+   "share_k41_8": 0.019
+  },
+  "cb_early": {
+   "event_days": 6095,
+   "with_known5": 102,
+   "share_known5": 0.017,
+   "by_axis": {
+    "cb_issue": 80,
+    "trust_new": 1,
+    "supply_new": 20,
+    "capex": 0,
+    "retire": 1
+   },
+   "with_k41_8": 909,
+   "share_k41_8": 0.149
+  },
+  "raise_withdraw": {
+   "event_days": 332,
+   "with_known5": 6,
+   "share_known5": 0.018,
+   "by_axis": {
+    "cb_issue": 6,
+    "trust_new": 0,
+    "supply_new": 0,
+    "capex": 0,
+    "retire": 0
+   },
+   "with_k41_8": 21,
+   "share_k41_8": 0.063
+  },
+  "bond_issue_other": {
+   "event_days": 1309,
+   "with_known5": 286,
+   "share_known5": 0.218,
+   "by_axis": {
+    "cb_issue": 251,
+    "trust_new": 13,
+    "supply_new": 2,
+    "capex": 3,
+    "retire": 26
+   },
+   "with_k41_8": 549,
+   "share_k41_8": 0.419
+  },
+  "rights_issue": {
+   "event_days": 8145,
+   "with_known5": 629,
+   "share_known5": 0.077,
+   "by_axis": {
+    "cb_issue": 595,
+    "trust_new": 0,
+    "supply_new": 18,
+    "capex": 14,
+    "retire": 5
+   },
+   "with_k41_8": 7931,
+   "share_k41_8": 0.974
+  },
+  "issue_followup": {
+   "event_days": 11981,
+   "with_known5": 554,
+   "share_known5": 0.046,
+   "by_axis": {
+    "cb_issue": 517,
+    "trust_new": 1,
+    "supply_new": 35,
+    "capex": 3,
+    "retire": 2
+   },
+   "with_k41_8": 679,
+   "share_k41_8": 0.057
+  },
+  "cap_reduction": {
+   "event_days": 1428,
+   "with_known5": 30,
+   "share_known5": 0.021,
+   "by_axis": {
+    "cb_issue": 11,
+    "trust_new": 2,
+    "supply_new": 2,
+    "capex": 1,
+    "retire": 16
+   },
+   "with_k41_8": 1083,
+   "share_k41_8": 0.758
+  },
+  "split_merge": {
+   "event_days": 720,
+   "with_known5": 23,
+   "share_known5": 0.032,
+   "by_axis": {
+    "cb_issue": 4,
+    "trust_new": 4,
+    "supply_new": 2,
+    "capex": 1,
+    "retire": 14
+   },
+   "with_k41_8": 61,
+   "share_k41_8": 0.085
+  },
+  "stock_option": {
+   "event_days": 700,
+   "with_known5": 6,
+   "share_known5": 0.009,
+   "by_axis": {
+    "cb_issue": 1,
+    "trust_new": 2,
+    "supply_new": 3,
+    "capex": 0,
+    "retire": 0
+   },
+   "with_k41_8": 41,
+   "share_k41_8": 0.059
+  },
+  "credit": {
+   "event_days": 12956,
+   "with_known5": 318,
+   "share_known5": 0.025,
+   "by_axis": {
+    "cb_issue": 60,
+    "trust_new": 15,
+    "supply_new": 192,
+    "capex": 29,
+    "retire": 23
+   },
+   "with_k41_8": 216,
+   "share_k41_8": 0.017
+  },
+  "asset_deal": {
+   "event_days": 5392,
+   "with_known5": 99,
+   "share_known5": 0.018,
+   "by_axis": {
+    "cb_issue": 66,
+    "trust_new": 4,
+    "supply_new": 15,
+    "capex": 12,
+    "retire": 4
+   },
+   "with_k41_8": 261,
+   "share_k41_8": 0.048
+  },
+  "ops_shock": {
+   "event_days": 1127,
+   "with_known5": 16,
+   "share_known5": 0.014,
+   "by_axis": {
+    "cb_issue": 0,
+    "trust_new": 3,
+    "supply_new": 12,
+    "capex": 1,
+    "retire": 0
+   },
+   "with_k41_8": 11,
+   "share_k41_8": 0.01
+  },
+  "distress": {
+   "event_days": 3081,
+   "with_known5": 21,
+   "share_known5": 0.007,
+   "by_axis": {
+    "cb_issue": 9,
+    "trust_new": 0,
+    "supply_new": 6,
+    "capex": 5,
+    "retire": 1
+   },
+   "with_k41_8": 45,
+   "share_k41_8": 0.015
+  },
+  "fair_other": {
+   "event_days": 2681,
+   "with_known5": 126,
+   "share_known5": 0.047,
+   "by_axis": {
+    "cb_issue": 3,
+    "trust_new": 44,
+    "supply_new": 24,
+    "capex": 8,
+    "retire": 64
+   },
+   "with_k41_8": 157,
+   "share_k41_8": 0.059
+  },
+  "sales_swing": {
+   "event_days": 21182,
+   "with_known5": 300,
+   "share_known5": 0.014,
+   "by_axis": {
+    "cb_issue": 17,
+    "trust_new": 70,
+    "supply_new": 69,
+    "capex": 42,
+    "retire": 117
+   },
+   "with_k41_8": 341,
+   "share_k41_8": 0.016
+  },
+  "valueup": {
+   "event_days": 1163,
+   "with_known5": 53,
+   "share_known5": 0.046,
+   "by_axis": {
+    "cb_issue": 0,
+    "trust_new": 17,
+    "supply_new": 6,
+    "capex": 5,
+    "retire": 36
+   },
+   "with_k41_8": 47,
+   "share_k41_8": 0.04
+  },
+  "gov_esg": {
+   "event_days": 5954,
+   "with_known5": 81,
+   "share_known5": 0.014,
+   "by_axis": {
+    "cb_issue": 1,
+    "trust_new": 6,
+    "supply_new": 40,
+    "capex": 14,
+    "retire": 22
+   },
+   "with_k41_8": 52,
+   "share_k41_8": 0.009
+  },
+  "mgmt_change": {
+   "event_days": 10228,
+   "with_known5": 103,
+   "share_known5": 0.01,
+   "by_axis": {
+    "cb_issue": 40,
+    "trust_new": 12,
+    "supply_new": 29,
+    "capex": 10,
+    "retire": 15
+   },
+   "with_k41_8": 199,
+   "share_k41_8": 0.019
+  },
+  "mkt_notice": {
+   "event_days": 5880,
+   "with_known5": 42,
+   "share_known5": 0.007,
+   "by_axis": {
+    "cb_issue": 16,
+    "trust_new": 2,
+    "supply_new": 20,
+    "capex": 0,
+    "retire": 4
+   },
+   "with_k41_8": 44,
+   "share_k41_8": 0.007
+  },
+  "misc_mgmt": {
+   "event_days": 7396,
+   "with_known5": 155,
+   "share_known5": 0.021,
+   "by_axis": {
+    "cb_issue": 31,
+    "trust_new": 12,
+    "supply_new": 85,
+    "capex": 4,
+    "retire": 25
+   },
+   "with_k41_8": 148,
+   "share_k41_8": 0.02
+  }
+ },
+ "ops_classify_overlap": {
+  "rumor": {
+   "n_all": 5242,
+   "title_hit_any_ty": 55,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "cb": 25,
+    "paid_in": 18,
+    "bonus": 4,
+    "bw": 8
+   }
+  },
+  "record_date": {
+   "n_all": 27283,
+   "title_hit_any_ty": 14,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "paid_in": 7,
+    "bonus": 4,
+    "reduction": 2,
+    "split": 1
+   }
+  },
+  "shmeet": {
+   "n_all": 90494,
+   "title_hit_any_ty": 6,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "reduction": 1,
+    "paid_in": 4,
+    "merge": 1
+   }
+  },
+  "cb_refix": {
+   "n_all": 13636,
+   "title_hit_any_ty": 20,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "cb": 16,
+    "bw": 1,
+    "bonus": 2,
+    "paid_in": 1
+   }
+  },
+  "cb_exercise": {
+   "n_all": 9629,
+   "title_hit_any_ty": 58,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "bw": 48,
+    "cb": 10
+   }
+  },
+  "cb_early": {
+   "n_all": 8440,
+   "title_hit_any_ty": 8269,
+   "title_hit_B": 1739,
+   "in_ops_table_est": 1696,
+   "types_B": {
+    "cb": 1699,
+    "bw": 40
+   },
+   "types_I_not_collected": {
+    "bw": 641,
+    "cb": 5672,
+    "eb": 217
+   }
+  },
+  "raise_withdraw": {
+   "n_all": 370,
+   "title_hit_any_ty": 368,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "cb": 101,
+    "paid_in": 257,
+    "bw": 6,
+    "paid_bonus_mix": 3,
+    "eb": 1
+   }
+  },
+  "bond_issue_other": {
+   "n_all": 3274,
+   "title_hit_any_ty": 1843,
+   "title_hit_B": 1792,
+   "in_ops_table_est": 629,
+   "types_B": {
+    "bw": 1173,
+    "eb": 619
+   },
+   "types_I_not_collected": {
+    "bw": 6,
+    "cb": 5,
+    "eb": 40
+   }
+  },
+  "rights_issue": {
+   "n_all": 25625,
+   "title_hit_any_ty": 25625,
+   "title_hit_B": 22563,
+   "in_ops_table_est": 7523,
+   "types_B": {
+    "paid_in": 22128,
+    "paid_bonus_mix": 435
+   },
+   "types_I_not_collected": {
+    "paid_in": 3035,
+    "paid_bonus_mix": 27
+   }
+  },
+  "issue_followup": {
+   "n_all": 14647,
+   "title_hit_any_ty": 7567,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "paid_in": 7455,
+    "cb": 96,
+    "eb": 9,
+    "bw": 7
+   }
+  },
+  "cap_reduction": {
+   "n_all": 2899,
+   "title_hit_any_ty": 2898,
+   "title_hit_B": 2151,
+   "in_ops_table_est": 904,
+   "types_B": {
+    "reduction": 2151
+   },
+   "types_I_not_collected": {
+    "reduction": 747
+   }
+  },
+  "split_merge": {
+   "n_all": 1242,
+   "title_hit_any_ty": 1233,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "split": 477,
+    "merge": 756
+   }
+  },
+  "asset_deal": {
+   "n_all": 10127,
+   "title_hit_any_ty": 4,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "cb": 4
+   }
+  },
+  "distress": {
+   "n_all": 4651,
+   "title_hit_any_ty": 16,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "bw": 15,
+    "cb": 1
+   }
+  },
+  "fair_other": {
+   "n_all": 3364,
+   "title_hit_any_ty": 1,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "cb": 1
+   }
+  },
+  "mkt_notice": {
+   "n_all": 6876,
+   "title_hit_any_ty": 18,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "bw": 1,
+    "retire": 2,
+    "buyback": 15
+   }
+  },
+  "misc_mgmt": {
+   "n_all": 10345,
+   "title_hit_any_ty": 93,
+   "title_hit_B": 0,
+   "in_ops_table_est": 0,
+   "types_B": {},
+   "types_I_not_collected": {
+    "bw": 7,
+    "cb": 85,
+    "retire": 1
+   }
+  }
+ },
+ "b_i_double": {
+  "rights_issue": {
+   "orig_B": 9377,
+   "orig_I": 2129,
+   "I_sub_line": 2121,
+   "I_same_day_as_B": 33
+  },
+  "cap_reduction": {
+   "orig_B": 1171,
+   "orig_I": 637,
+   "I_sub_line": 264,
+   "I_same_day_as_B": 4
+  },
+  "bond_issue_other": {
+   "orig_B": 1440,
+   "orig_I": 167,
+   "I_sub_line": 155,
+   "I_same_day_as_B": 9
+  },
+  "asset_deal": {
+   "orig_B": 4282,
+   "orig_I": 2349,
+   "I_sub_line": 673,
+   "I_same_day_as_B": 42
+  },
+  "credit": {
+   "orig_B": 2270,
+   "orig_I": 14011,
+   "I_sub_line": 1908,
+   "I_same_day_as_B": 0
+  }
+ },
+ "inquiry_price": {
+  "req_clean": 1660,
+  "ans_clean": 2199,
+  "req_matched_0_4d": 1602,
+  "lag_days": {
+   "0": 29,
+   "1": 1269,
+   "2": 15,
+   "3": 275,
+   "4": 14
+  },
+  "ans_kind": {
+   "미확정": 939,
+   "중요공시대상없음": 373,
+   "중요정보없음": 843,
+   "기타": 44
+  },
+  "req_tag_2016_2019": {
+   "주가급등": 458,
+   "주가급락": 61,
+   "꼬리표없음": 1141
+  },
+  "req_yearly": {
+   "2016": 355,
+   "2017": 248,
+   "2018": 144,
+   "2019": 106,
+   "2020": 252,
+   "2021": 150,
+   "2022": 41,
+   "2023": 93,
+   "2024": 116,
+   "2025": 81,
+   "2026": 74
+  },
+  "req_mkt": {
+   "Y": 473,
+   "K": 1187
+  }
+ },
+ "rumor": {
+  "clean": 4813,
+  "corps": 909,
+  "kinds": {
+   "요구에 대한 답변(미확정)": 1373,
+   "자진 해명(미확정)": 1670,
+   "거래소 요구": 1032,
+   "자진 해명(꼬리표 없음·기타)": 460,
+   "요구에 대한 답변(부인)": 244,
+   "요구에 대한 답변(기타)": 27,
+   "자진 해명(확정)": 7
+  },
+  "chains_200d": 1497,
+  "chain_len_dist(6=6이상)": {
+   "1": 546,
+   "2": 349,
+   "3": 186,
+   "4": 125,
+   "5": 87,
+   "6": 204
+  },
+  "yearly_chain_starts_note": "사슬 첫 공시 = 새 풍문 사건의 어림",
+  "mkt": {
+   "Y": 3074,
+   "K": 1737,
+   "?": 2
+  },
+  "top_corps": [
+   [
+    "한화오션",
+    51
+   ],
+   [
+    "HMM",
+    43
+   ],
+   [
+    "두산에너빌리티",
+    40
+   ],
+   [
+    "카카오",
+    38
+   ],
+   [
+    "SK하이닉스",
+    38
+   ],
+   [
+    "SK이노베이션",
+    37
+   ],
+   [
+    "롯데케미칼",
+    37
+   ],
+   [
+    "현대자동차",
+    35
+   ]
+  ],
+  "tagged_bodies(괄호에 내용이 적힌 요구)": 599
+ },
+ "ops_shock": {
+  "clean": 1162,
+  "kinds": {
+   "영업정지": {
+    "n": 265,
+    "corps": 205,
+    "ty": {
+     "B": 248,
+     "I": 17
+    },
+    "yearly": {
+     "2016": 21,
+     "2017": 11,
+     "2018": 17,
+     "2019": 18,
+     "2020": 31,
+     "2021": 34,
+     "2022": 19,
+     "2023": 38,
+     "2024": 30,
+     "2025": 30,
+     "2026": 16
+    }
+   },
+   "생산재개": {
+    "n": 167,
+    "corps": 99,
+    "ty": {
+     "I": 167
+    },
+    "yearly": {
+     "2016": 17,
+     "2017": 12,
+     "2018": 19,
+     "2019": 12,
+     "2020": 26,
+     "2021": 33,
+     "2022": 13,
+     "2023": 9,
+     "2024": 9,
+     "2025": 9,
+     "2026": 8
+    }
+   },
+   "생산중단": {
+    "n": 466,
+    "corps": 231,
+    "ty": {
+     "I": 466
+    },
+    "yearly": {
+     "2016": 35,
+     "2017": 32,
+     "2018": 42,
+     "2019": 34,
+     "2020": 79,
+     "2021": 71,
+     "2022": 34,
+     "2023": 36,
+     "2024": 32,
+     "2025": 39,
+     "2026": 32
+    }
+   },
+   "거래처와의거래중단": {
+    "n": 130,
+    "corps": 89,
+    "ty": {
+     "I": 130
+    },
+    "yearly": {
+     "2016": 14,
+     "2017": 12,
+     "2018": 15,
+     "2019": 9,
+     "2020": 16,
+     "2021": 12,
+     "2022": 6,
+     "2023": 5,
+     "2024": 11,
+     "2025": 13,
+     "2026": 17
+    }
+   },
+   "재해발생": {
+    "n": 35,
+    "corps": 34,
+    "ty": {
+     "I": 35
+    },
+    "yearly": {
+     "2016": 3,
+     "2017": 1,
+     "2019": 3,
+     "2020": 5,
+     "2021": 1,
+     "2022": 7,
+     "2023": 4,
+     "2024": 5,
+     "2025": 2,
+     "2026": 4
+    }
+   },
+   "수거파기": {
+    "n": 5,
+    "corps": 5,
+    "ty": {
+     "I": 5
+    },
+    "yearly": {
+     "2016": 1,
+     "2018": 2,
+     "2019": 1,
+     "2021": 1
+    }
+   },
+   "중대재해": {
+    "n": 94,
+    "corps": 67,
+    "ty": {
+     "I": 94
+    },
+    "yearly": {
+     "2025": 18,
+     "2026": 76
+    }
+   }
+  },
+  "stop_followed_by_resume_365d": 190
+ },
+ "div_decision": {
+  "clean": 14100,
+  "corps": 1772,
+  "kinds": {
+   "현금·현물배당(종류는 제목에 없다)": 13574,
+   "주식배당": 336,
+   "분기·중간(제목에 적힌 것만)": 190
+  },
+  "month": {
+   "01": 806,
+   "02": 7846,
+   "03": 2927,
+   "04": 98,
+   "05": 149,
+   "06": 69,
+   "07": 493,
+   "08": 345,
+   "09": 43,
+   "10": 177,
+   "11": 155,
+   "12": 992
+  },
+  "corp_years": 12412,
+  "corp_years_with_2plus": 1016,
+  "corps_with_5plus_years": 1205,
+  "corps_with_10plus_years": 705,
+  "mkt": {
+   "K": 6994,
+   "Y": 7106
+  },
+  "month_by_year_dec_mar_share": {
+   "2016": 0.937,
+   "2017": 0.928,
+   "2018": 0.924,
+   "2019": 0.916,
+   "2020": 0.925,
+   "2021": 0.917,
+   "2022": 0.897,
+   "2023": 0.881,
+   "2024": 0.875,
+   "2025": 0.839,
+   "2026": 0.808
+  },
+  "event_days": 13974,
+  "event_days_same_day_sales_swing": 5210,
+  "event_days_same_day_prelim_earnings": 1840,
+  "event_days_same_day_shmeet": 7215
+ },
+ "d_proxy": {
+  "orig": 16828,
+  "ref_docs": 16776,
+  "filer_is_company": 16058,
+  "filer_not_company": 718,
+  "filer_not_company_corps": 328,
+  "filer_not_company_yearly": {
+   "2016": 36,
+   "2017": 32,
+   "2018": 49,
+   "2019": 65,
+   "2020": 59,
+   "2021": 44,
+   "2022": 52,
+   "2023": 78,
+   "2024": 106,
+   "2025": 89,
+   "2026": 108
+  },
+  "filer_not_company_corp_years": 504,
+  "opinion_docs": 52,
+  "month_feb_mar_share_company": 0.782,
+  "sample_other_filers": [
+   [
+    "밸류파트너스자산운용",
+    13
+   ],
+   [
+    "얼라인파트너스자산운용",
+    11
+   ],
+   [
+    "차파트너스자산운용",
+    6
+   ],
+   [
+    "(그 밖 9곳 — 이름 가림)",
+    122
+   ]
+  ]
+ },
+ "d_tender": {
+  "orig_D": 578,
+  "new_filings": 185,
+  "new_corps": 145,
+  "new_yearly": {
+   "2016": 11,
+   "2017": 22,
+   "2018": 19,
+   "2019": 5,
+   "2020": 7,
+   "2021": 13,
+   "2022": 5,
+   "2023": 19,
+   "2024": 26,
+   "2025": 21,
+   "2026": 37
+  },
+  "new_filer_is_target_itself": 60,
+  "new_mkt": {
+   "K": 87,
+   "Y": 94,
+   "N": 4
+  },
+  "result_reports": 184,
+  "new_linked_to_result_120d": 183,
+  "new_amend_rows": 108
+ },
+ "d_tradeplan": {
+  "orig": 1536,
+  "plan": 1412,
+  "withdraw": 124,
+  "plan_corps": 693,
+  "first_date": "20240724",
+  "plan_half_yearly": {
+   "2024H2": 133,
+   "2025H1": 230,
+   "2025H2": 298,
+   "2026H1": 332,
+   "2026H2": 419
+  },
+  "plan_mkt": {
+   "K": 880,
+   "Y": 501,
+   "N": 31
+  },
+  "plan_event_days": 1134,
+  "plan_filer_is_company_itself": 78
+ },
+ "d_5pct": {
+  "orig": 110985,
+  "kinds": {
+   "약식": 37570,
+   "일반": 73412,
+   "기타": 3
+  },
+  "yearly": {
+   "2016": 8120,
+   "2017": 8795,
+   "2018": 9612,
+   "2019": 9607,
+   "2020": 11806,
+   "2021": 10311,
+   "2022": 9331,
+   "2023": 10194,
+   "2024": 10440,
+   "2025": 10221,
+   "2026": 12548
+  },
+  "distinct_filers": 8932,
+  "top_filers": [
+   [
+    "국민연금공단",
+    6218
+   ],
+   [
+    "한국증권금융",
+    1897
+   ],
+   [
+    "신영자산운용",
+    1120
+   ],
+   [
+    "미래에셋자산운용",
+    809
+   ],
+   [
+    "KB자산운용",
+    797
+   ],
+   [
+    "피델리티매니지먼트앤리서치컴퍼니엘엘씨",
+    747
+   ],
+   [
+    "상상인저축은행",
+    663
+   ],
+   [
+    "한국투자밸류자산운용",
+    544
+   ],
+   [
+    "수성자산운용",
+    496
+   ],
+   [
+    "(그 밖 1곳 — 이름 가림)",
+    549
+   ]
+  ],
+  "top10_filer_share": 0.125,
+  "event_days": 104139
+ },
+ "d_insider": {
+  "orig": 143158,
+  "yearly": {
+   "2016": 13068,
+   "2017": 12892,
+   "2018": 12472,
+   "2019": 10460,
+   "2020": 13927,
+   "2021": 12009,
+   "2022": 10953,
+   "2023": 11362,
+   "2024": 11902,
+   "2025": 13051,
+   "2026": 21062
+  },
+  "event_days": 85735
+ },
+ "maj_holder_report": {
+  "orig": 27095,
+  "mkt": {
+   "Y": 27095
+  },
+  "corps": 838,
+  "yearly": {
+   "2016": 2382,
+   "2017": 2669,
+   "2018": 2612,
+   "2019": 2505,
+   "2020": 3072,
+   "2021": 2236,
+   "2022": 2289,
+   "2023": 2245,
+   "2024": 2254,
+   "2025": 2120,
+   "2026": 2711
+  },
+  "top10_corp_share": 0.152
+ },
+ "sales_swing": {
+  "clean": 21185,
+  "corps": 2956,
+  "event_days": 21182,
+  "word": {
+   "변동(이상)": 13461,
+   "변경(이상)": 7410,
+   "미만": 314
+  },
+  "word_by_mkt": {
+   "이상변동": {
+    "K": 13461
+   },
+   "이상변경": {
+    "Y": 7410
+   }
+  },
+  "month": {
+   "01": 2323,
+   "02": 15639,
+   "03": 2698,
+   "04": 61,
+   "05": 144,
+   "06": 30,
+   "07": 25,
+   "08": 115,
+   "09": 41,
+   "10": 27,
+   "11": 63,
+   "12": 19
+  },
+  "corp_years": 21077,
+  "corp_years_2plus": 98,
+  "corp_years_no_prelim_earnings_that_year": 16179,
+  "event_days_same_day_prelim_earnings": 2184,
+  "event_days_same_day_div_decision": 5210
+ },
+ "fair_other": {
+  "clean": 2769,
+  "kinds": {
+   "실적 전망": {
+    "n": 1206
+   },
+   "수시공시 관련(내용은 제목에 없다)": {
+    "n": 910
+   },
+   "장래 사업·경영 계획": {
+    "n": 277
+   },
+   "수시공시 관련(괄호에 내용)": {
+    "n": 376
+   }
+  },
+  "forecast_corps": 334,
+  "forecast_month": {
+   "01": 249,
+   "02": 491,
+   "03": 91,
+   "04": 42,
+   "05": 69,
+   "06": 19,
+   "07": 33,
+   "08": 45,
+   "09": 11,
+   "10": 60,
+   "11": 50,
+   "12": 46
+  },
+  "forecast_yearly": {
+   "2016": 129,
+   "2017": 157,
+   "2018": 132,
+   "2019": 112,
+   "2020": 84,
+   "2021": 92,
+   "2022": 101,
+   "2023": 103,
+   "2024": 88,
+   "2025": 96,
+   "2026": 112
+  },
+  "forecast_top10_corp_share": 0.187,
+  "forecast_mkt": {
+   "Y": 703,
+   "K": 503
+  }
+ },
+ "raise_withdraw": {
+  "clean": 349,
+  "corps": 210,
+  "yearly": {
+   "2016": 11,
+   "2017": 12,
+   "2018": 13,
+   "2019": 25,
+   "2020": 49,
+   "2021": 36,
+   "2022": 28,
+   "2023": 44,
+   "2024": 54,
+   "2025": 28,
+   "2026": 49
+  },
+  "kind": {
+   "유상증자만": 222,
+   "사채만": 105,
+   "둘 다": 22
+  },
+  "linked_to_earlier_decision_365d": 339,
+  "mkt": {
+   "K": 349
+  }
+ },
+ "cap_reduction": {
+  "clean": 1508,
+  "decision_B": 1152,
+  "decision_I": 0,
+  "done_I": 335,
+  "decision_B_yearly": {
+   "2016": 87,
+   "2017": 95,
+   "2018": 58,
+   "2019": 86,
+   "2020": 107,
+   "2021": 114,
+   "2022": 80,
+   "2023": 99,
+   "2024": 112,
+   "2025": 128,
+   "2026": 186
+  },
+  "decision_B_corps": 795,
+  "decision_B_in_k41_window": 471
+ },
+ "split_merge": {
+  "clean": 720,
+  "split": 261,
+  "merge": 449,
+  "ty": {
+   "I": 720
+  },
+  "merge_yearly": {
+   "2016": 5,
+   "2017": 7,
+   "2018": 7,
+   "2019": 12,
+   "2020": 13,
+   "2021": 18,
+   "2022": 18,
+   "2023": 22,
+   "2024": 12,
+   "2025": 17,
+   "2026": 318
+  },
+  "split_yearly": {
+   "2016": 39,
+   "2017": 34,
+   "2018": 31,
+   "2019": 25,
+   "2020": 16,
+   "2021": 24,
+   "2022": 16,
+   "2023": 16,
+   "2024": 25,
+   "2025": 11,
+   "2026": 24
+  }
+ },
+ "bond_issue_other": {
+  "clean": 1441,
+  "kinds": {
+   "조건부자본증권": {
+    "n": 191,
+    "corps": 21,
+    "ty": {
+     "B": 189,
+     "I": 2
+    }
+   },
+   "기타": {
+    "n": 3,
+    "corps": 2,
+    "ty": {
+     "I": 3
+    }
+   },
+   "EB": {
+    "n": 430,
+    "corps": 298,
+    "ty": {
+     "B": 430
+    }
+   },
+   "영구채(자본 인정 채무증권)": {
+    "n": 342,
+    "corps": 161,
+    "ty": {
+     "B": 342
+    }
+   },
+   "BW": {
+    "n": 454,
+    "corps": 314,
+    "ty": {
+     "B": 454
+    }
+   },
+   "해외 상장": {
+    "n": 14,
+    "corps": 8,
+    "ty": {
+     "B": 14
+    }
+   },
+   "DR": {
+    "n": 7,
+    "corps": 6,
+    "ty": {
+     "I": 7
+    }
+   }
+  }
+ },
+ "rights_issue": {
+  "clean": 8687,
+  "B_decision": 8574,
+  "B_mixed": 105,
+  "I_rows": 8,
+  "title_names_method": 4,
+  "B_decision_yearly": {
+   "2016": 855,
+   "2017": 655,
+   "2018": 795,
+   "2019": 715,
+   "2020": 766,
+   "2021": 973,
+   "2022": 760,
+   "2023": 711,
+   "2024": 754,
+   "2025": 764,
+   "2026": 826
+  },
+  "B_decision_corps": 2621
+ },
+ "stock_option": {
+  "clean": 700,
+  "corps": 434,
+  "mkt": {
+   "K": 700
+  },
+  "yearly": {
+   "2016": 56,
+   "2017": 46,
+   "2018": 56,
+   "2019": 49,
+   "2020": 63,
+   "2021": 114,
+   "2022": 66,
+   "2023": 68,
+   "2024": 65,
+   "2025": 63,
+   "2026": 54
+  },
+  "any_grant_title_in_index": 0
+ },
+ "misc_mgmt": {
+  "rows": 10345,
+  "bare_title_rows": 8648,
+  "bare_share": 0.836,
+  "bare_by_body": {
+   "기타경영사항": 4432,
+   "기타주요경영사항": 296,
+   "투자판단관련주요경영사항": 3920
+  },
+  "bare_auto": 4579,
+  "bare_yearly": {
+   "2016": 811,
+   "2017": 689,
+   "2018": 742,
+   "2019": 753,
+   "2020": 696,
+   "2021": 811,
+   "2022": 817,
+   "2023": 720,
+   "2024": 850,
+   "2025": 785,
+   "2026": 974
+  },
+  "paren_rows": 1697,
+  "paren_distinct_bodies": 1229,
+  "paren_keyword_rows(겹쳐 셈)": {
+   "계약·수주·공급": 484,
+   "국책과제·정부사업": 299,
+   "투자·출자·인수": 852,
+   "신사업·제품·개발": 229,
+   "주주환원·주주가치": 41,
+   "철회·취소·해제": 93
+  },
+  "bare_mkt": {
+   "Y": 7819,
+   "K": 618,
+   "N": 211
+  },
+  "paren_mkt": {
+   "K": 1407,
+   "Y": 233,
+   "N": 57
+  }
+ },
+ "free_title_by_mkt": {
+  "기타경영사항": {
+   "K·괄호 있음": 7949,
+   "K·맨 제목": 378,
+   "Y·괄호 있음": 905,
+   "Y·맨 제목": 4054
+  },
+  "기타주요경영사항": {
+   "K·괄호 있음": 1196,
+   "K·맨 제목": 85,
+   "N·괄호 있음": 719,
+   "N·맨 제목": 211,
+   "Y·괄호 있음": 2
+  },
+  "투자판단관련주요경영사항": {
+   "K·괄호 있음": 3079,
+   "K·맨 제목": 155,
+   "Y·괄호 있음": 1172,
+   "Y·맨 제목": 3765
+  }
+ },
+ "free_title_family_split": {
+  "기타경영사항": {
+   "misc_mgmt": 5195,
+   "x_g07_bio_ip": 3293,
+   "cb_early": 1094,
+   "x_g08b_halt": 972,
+   "div_calendar": 541,
+   "cb_exercise": 437,
+   "distress": 407,
+   "x_g04_merger_split": 334,
+   "x_g08a_lit": 253,
+   "cb_refix": 158,
+   "reit_spac": 120,
+   "mkt_notice": 113
+  },
+  "투자판단관련주요경영사항": {
+   "misc_mgmt": 4665,
+   "x_g07_bio_ip": 2818,
+   "mgmt_change": 250,
+   "x_g08a_lit": 154,
+   "distress": 124,
+   "x_g03_maj_change": 107,
+   "credit": 13,
+   "cb_exercise": 9,
+   "asset_deal": 8,
+   "cb_early": 6,
+   "mkt_notice": 4,
+   "issue_followup": 3
+  },
+  "기타주요경영사항": {
+   "misc_mgmt": 482,
+   "raise_withdraw": 359,
+   "x_g08b_halt": 196,
+   "mkt_notice": 190,
+   "x_g05_equity_deal": 177,
+   "cb_exercise": 148,
+   "x_g04_merger_split": 110,
+   "asset_deal": 89,
+   "shmeet": 69,
+   "x_g07_bio_ip": 58,
+   "distress": 47,
+   "inquiry_price": 44
+  }
+ },
+ "listed_only": {
+  "inquiry_price": {
+   "clean": 3859,
+   "clean_listed_YK": 3859,
+   "mkt_unknown": 0,
+   "corps_listed": 965,
+   "event_days_listed": 3827,
+   "listed_2016_2025": 3646
+  },
+  "rumor": {
+   "clean": 4813,
+   "clean_listed_YK": 4811,
+   "mkt_unknown": 2,
+   "corps_listed": 908,
+   "event_days_listed": 4416,
+   "listed_2016_2025": 4301
+  },
+  "reit_spac": {
+   "clean": 3566,
+   "clean_listed_YK": 3566,
+   "mkt_unknown": 0,
+   "corps_listed": 377,
+   "event_days_listed": 2691,
+   "listed_2016_2025": 3181
+  },
+  "d_insider": {
+   "clean": 139095,
+   "clean_listed_YK": 139080,
+   "mkt_unknown": 15,
+   "corps_listed": 2990,
+   "event_days_listed": 82957,
+   "listed_2016_2025": 118239
+  },
+  "d_5pct": {
+   "clean": 107160,
+   "clean_listed_YK": 107138,
+   "mkt_unknown": 22,
+   "corps_listed": 3121,
+   "event_days_listed": 100789,
+   "listed_2016_2025": 94804
+  },
+  "d_proxy": {
+   "clean": 16756,
+   "clean_listed_YK": 16742,
+   "mkt_unknown": 14,
+   "corps_listed": 2456,
+   "event_days_listed": 16600,
+   "listed_2016_2025": 14541
+  },
+  "d_tradeplan": {
+   "clean": 1499,
+   "clean_listed_YK": 1499,
+   "mkt_unknown": 0,
+   "corps_listed": 680,
+   "event_days_listed": 1196,
+   "listed_2016_2025": 696
+  },
+  "d_tender": {
+   "clean": 574,
+   "clean_listed_YK": 574,
+   "mkt_unknown": 0,
+   "corps_listed": 143,
+   "event_days_listed": 380,
+   "listed_2016_2025": 459
+  },
+  "maj_holder_report": {
+   "clean": 27095,
+   "clean_listed_YK": 27095,
+   "mkt_unknown": 0,
+   "corps_listed": 838,
+   "event_days_listed": 27044,
+   "listed_2016_2025": 24384
+  },
+  "div_calendar": {
+   "clean": 4747,
+   "clean_listed_YK": 4747,
+   "mkt_unknown": 0,
+   "corps_listed": 1131,
+   "event_days_listed": 4732,
+   "listed_2016_2025": 3518
+  },
+  "div_decision": {
+   "clean": 14100,
+   "clean_listed_YK": 14100,
+   "mkt_unknown": 0,
+   "corps_listed": 1772,
+   "event_days_listed": 13974,
+   "listed_2016_2025": 12544
+  },
+  "record_date": {
+   "clean": 24242,
+   "clean_listed_YK": 24242,
+   "mkt_unknown": 0,
+   "corps_listed": 2920,
+   "event_days_listed": 24123,
+   "listed_2016_2025": 20641
+  },
+  "shmeet": {
+   "clean": 72826,
+   "clean_listed_YK": 72826,
+   "mkt_unknown": 0,
+   "corps_listed": 3086,
+   "event_days_listed": 66641,
+   "listed_2016_2025": 64748
+  },
+  "audit_report": {
+   "clean": 25369,
+   "clean_listed_YK": 25369,
+   "mkt_unknown": 0,
+   "corps_listed": 3072,
+   "event_days_listed": 25368,
+   "listed_2016_2025": 22689
+  },
+  "ir": {
+   "clean": 25796,
+   "clean_listed_YK": 25796,
+   "mkt_unknown": 0,
+   "corps_listed": 1704,
+   "event_days_listed": 23920,
+   "listed_2016_2025": 22095
+  },
+  "cb_refix": {
+   "clean": 12929,
+   "clean_listed_YK": 12929,
+   "mkt_unknown": 0,
+   "corps_listed": 1136,
+   "event_days_listed": 11584,
+   "listed_2016_2025": 12163
+  },
+  "cb_exercise": {
+   "clean": 7882,
+   "clean_listed_YK": 7882,
+   "mkt_unknown": 0,
+   "corps_listed": 1155,
+   "event_days_listed": 7722,
+   "listed_2016_2025": 7310
+  },
+  "cb_early": {
+   "clean": 6620,
+   "clean_listed_YK": 6618,
+   "mkt_unknown": 2,
+   "corps_listed": 945,
+   "event_days_listed": 6094,
+   "listed_2016_2025": 5689
+  },
+  "raise_withdraw": {
+   "clean": 349,
+   "clean_listed_YK": 349,
+   "mkt_unknown": 0,
+   "corps_listed": 210,
+   "event_days_listed": 332,
+   "listed_2016_2025": 300
+  },
+  "bond_issue_other": {
+   "clean": 1441,
+   "clean_listed_YK": 1215,
+   "mkt_unknown": 226,
+   "corps_listed": 634,
+   "event_days_listed": 1098,
+   "listed_2016_2025": 1058
+  },
+  "rights_issue": {
+   "clean": 8687,
+   "clean_listed_YK": 5254,
+   "mkt_unknown": 3433,
+   "corps_listed": 1318,
+   "event_days_listed": 4847,
+   "listed_2016_2025": 4713
+  },
+  "issue_followup": {
+   "clean": 13150,
+   "clean_listed_YK": 13150,
+   "mkt_unknown": 0,
+   "corps_listed": 1646,
+   "event_days_listed": 11981,
+   "listed_2016_2025": 11933
+  },
+  "cap_reduction": {
+   "clean": 1508,
+   "clean_listed_YK": 1013,
+   "mkt_unknown": 495,
+   "corps_listed": 434,
+   "event_days_listed": 950,
+   "listed_2016_2025": 811
+  },
+  "split_merge": {
+   "clean": 720,
+   "clean_listed_YK": 720,
+   "mkt_unknown": 0,
+   "corps_listed": 563,
+   "event_days_listed": 720,
+   "listed_2016_2025": 376
+  },
+  "stock_option": {
+   "clean": 700,
+   "clean_listed_YK": 700,
+   "mkt_unknown": 0,
+   "corps_listed": 434,
+   "event_days_listed": 700,
+   "listed_2016_2025": 646
+  },
+  "credit": {
+   "clean": 14366,
+   "clean_listed_YK": 12136,
+   "mkt_unknown": 2230,
+   "corps_listed": 1478,
+   "event_days_listed": 11001,
+   "listed_2016_2025": 10901
+  },
+  "asset_deal": {
+   "clean": 5782,
+   "clean_listed_YK": 3170,
+   "mkt_unknown": 2612,
+   "corps_listed": 1343,
+   "event_days_listed": 3086,
+   "listed_2016_2025": 2898
+  },
+  "ops_shock": {
+   "clean": 1162,
+   "clean_listed_YK": 1128,
+   "mkt_unknown": 34,
+   "corps_listed": 498,
+   "event_days_listed": 1093,
+   "listed_2016_2025": 979
+  },
+  "distress": {
+   "clean": 3209,
+   "clean_listed_YK": 2664,
+   "mkt_unknown": 545,
+   "corps_listed": 873,
+   "event_days_listed": 2548,
+   "listed_2016_2025": 2351
+  },
+  "fair_other": {
+   "clean": 2769,
+   "clean_listed_YK": 2769,
+   "mkt_unknown": 0,
+   "corps_listed": 860,
+   "event_days_listed": 2681,
+   "listed_2016_2025": 2446
+  },
+  "sales_swing": {
+   "clean": 21185,
+   "clean_listed_YK": 21185,
+   "mkt_unknown": 0,
+   "corps_listed": 2956,
+   "event_days_listed": 21182,
+   "listed_2016_2025": 18934
+  },
+  "valueup": {
+   "clean": 1164,
+   "clean_listed_YK": 1164,
+   "mkt_unknown": 0,
+   "corps_listed": 794,
+   "event_days_listed": 1163,
+   "listed_2016_2025": 304
+  },
+  "gov_esg": {
+   "clean": 6005,
+   "clean_listed_YK": 6005,
+   "mkt_unknown": 0,
+   "corps_listed": 950,
+   "event_days_listed": 5954,
+   "listed_2016_2025": 4735
+  },
+  "mgmt_change": {
+   "clean": 10887,
+   "clean_listed_YK": 10887,
+   "mkt_unknown": 0,
+   "corps_listed": 2412,
+   "event_days_listed": 10228,
+   "listed_2016_2025": 9802
+  },
+  "mkt_notice": {
+   "clean": 5933,
+   "clean_listed_YK": 5896,
+   "mkt_unknown": 37,
+   "corps_listed": 1864,
+   "event_days_listed": 5852,
+   "listed_2016_2025": 5002
+  },
+  "misc_mgmt": {
+   "clean": 7653,
+   "clean_listed_YK": 7653,
+   "mkt_unknown": 0,
+   "corps_listed": 1432,
+   "event_days_listed": 7396,
+   "listed_2016_2025": 6807
+  }
+ },
+ "listed_yearly": {
+  "rights_issue_B_decision": {
+   "2016": 574,
+   "2017": 430,
+   "2018": 522,
+   "2019": 416,
+   "2020": 443,
+   "2021": 499,
+   "2022": 398,
+   "2023": 398,
+   "2024": 463,
+   "2025": 468,
+   "2026": 533
+  },
+  "cap_reduction_B_decision": {
+   "2016": 36,
+   "2017": 41,
+   "2018": 24,
+   "2019": 50,
+   "2020": 61,
+   "2021": 58,
+   "2022": 43,
+   "2023": 61,
+   "2024": 75,
+   "2025": 78,
+   "2026": 130
+  },
+  "bw_issue": {
+   "2016": 30,
+   "2017": 31,
+   "2018": 44,
+   "2019": 40,
+   "2020": 39,
+   "2021": 60,
+   "2022": 33,
+   "2023": 37,
+   "2024": 41,
+   "2025": 18,
+   "2026": 18
+  },
+  "eb_issue": {
+   "2016": 10,
+   "2017": 22,
+   "2018": 15,
+   "2019": 16,
+   "2020": 28,
+   "2021": 41,
+   "2022": 31,
+   "2023": 36,
+   "2024": 48,
+   "2025": 132,
+   "2026": 41
+  },
+  "perp_issue": {
+   "2022": 21,
+   "2023": 16,
+   "2024": 59,
+   "2025": 55,
+   "2026": 79
+  },
+  "biz_halt": {
+   "2016": 19,
+   "2017": 10,
+   "2018": 16,
+   "2019": 17,
+   "2020": 25,
+   "2021": 28,
+   "2022": 15,
+   "2023": 35,
+   "2024": 28,
+   "2025": 26,
+   "2026": 12
+  }
+ },
+ "other_groups": {
+  "files_read": [
+   "g01_earnings",
+   "g02_bonus_issue",
+   "g03_control_change",
+   "g04_merger_split",
+   "g05_equity_deal",
+   "g06_supply_cancel",
+   "g07_bio_ip",
+   "g08a_legal",
+   "g08b_distress",
+   "g09_treasury_direct",
+   "g10_third_party_rights"
+  ],
+  "by_group": {
+   "g01_earnings": {
+    "rows_matched_any_role": 92356,
+    "from_my_related_families": {
+     "ir|related": 31077,
+     "sales_swing|related": 27254,
+     "fair_other|related": 3362,
+     "mgmt_change|noise": 38,
+     "mkt_notice|noise": 13,
+     "issue_followup|related": 6,
+     "asset_deal|related": 3,
+     "misc_mgmt|related": 3,
+     "split_merge|related": 2,
+     "distress|related": 2,
+     "shmeet|related": 1,
+     "raise_withdraw|related": 1,
+     "misc_mgmt|noise": 1,
+     "cb_early|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g01_earnings|core": 23901,
+     "x_g01_earnings|related": 5938,
+     "x_g08b_halt|noise": 697,
+     "x_g05_equity_deal|related": 18,
+     "x_g09_treasury|related": 15,
+     "x_g07_bio_ip|related": 7,
+     "x_g04_merger_split|related": 5,
+     "x_g02_bonus|related": 4,
+     "x_g03_maj_change|related": 3,
+     "x_g06_supply_cancel|related": 2,
+     "x_g08a_lit|related": 1,
+     "x_g07_bio_ip|noise": 1
+    }
+   },
+   "g02_bonus_issue": {
+    "rows_matched_any_role": 5780,
+    "from_my_related_families": {
+     "split_merge|related": 1236,
+     "issue_followup|noise": 462,
+     "rights_issue|related": 462,
+     "div_decision|related": 446,
+     "div_calendar|related": 200,
+     "credit|noise": 8,
+     "record_date|noise": 7,
+     "record_date|related": 6,
+     "rumor|related": 4,
+     "issue_followup|related": 3,
+     "misc_mgmt|related": 3,
+     "raise_withdraw|related": 3,
+     "cap_reduction|related": 3,
+     "cb_refix|related": 2,
+     "cap_reduction|noise": 1,
+     "shmeet|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g08b_halt|related": 1109,
+     "x_g02_bonus|core": 1087,
+     "x_g02_bonus|related": 735,
+     "x_g02_bonus|noise": 2
+    }
+   },
+   "g03_control_change": {
+    "rows_matched_any_role": 48625,
+    "from_my_related_families": {
+     "maj_holder_report|noise": 27406,
+     "mgmt_change|related": 8058,
+     "mkt_notice|noise": 607,
+     "d_tender|related": 515,
+     "d_tender|noise": 284,
+     "rumor|noise": 110,
+     "fair_other|related": 34,
+     "misc_mgmt|related": 26,
+     "misc_mgmt|noise": 23,
+     "mgmt_change|noise": 4,
+     "credit|noise": 1,
+     "distress|noise": 1
+    },
+    "from_my_other_marks": {
+     "x_g03_maj_change|related": 8461,
+     "x_g03_maj_change|core": 2991,
+     "x_g08a_lit|noise": 56,
+     "x_g03_maj_change|noise": 35,
+     "x_g08b_halt|noise": 6,
+     "x_g08a_lit|related": 4,
+     "x_g08b_halt|related": 2,
+     "x_g04_merger_split|noise": 1
+    }
+   },
+   "g04_merger_split": {
+    "rows_matched_any_role": 14552,
+    "from_my_related_families": {
+     "reit_spac|noise": 1755,
+     "asset_deal|related": 1056,
+     "split_merge|noise": 480,
+     "reit_spac|related": 80,
+     "distress|noise": 63,
+     "rumor|related": 23,
+     "mkt_notice|related": 16,
+     "misc_mgmt|noise": 6,
+     "misc_mgmt|related": 5,
+     "cap_reduction|noise": 2,
+     "record_date|noise": 2,
+     "asset_deal|noise": 1,
+     "fair_other|noise": 1,
+     "shmeet|related": 1,
+     "shmeet|noise": 1,
+     "cb_early|noise": 1,
+     "raise_withdraw|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g04_merger_split|core": 7582,
+     "x_g04_merger_split|related": 1913,
+     "x_g08b_halt|noise": 801,
+     "x_g08b_halt|related": 696,
+     "x_g08a_lit|noise": 42,
+     "x_g07_bio_ip|noise": 18,
+     "x_g03_maj_change|related": 3,
+     "x_g03_maj_change|noise": 1,
+     "x_g08a_lit|related": 1,
+     "x_g04_merger_split|noise": 1
+    }
+   },
+   "g05_equity_deal": {
+    "rows_matched_any_role": 25526,
+    "from_my_related_families": {
+     "asset_deal|related": 6168,
+     "mgmt_change|related": 1184,
+     "rumor|related": 9,
+     "misc_mgmt|related": 3,
+     "raise_withdraw|related": 1,
+     "cb_exercise|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g05_equity_deal|core": 16739,
+     "x_g05_equity_deal|noise": 1182,
+     "x_g05_equity_deal|related": 237,
+     "x_g08b_halt|noise": 2
+    }
+   },
+   "g06_supply_cancel": {
+    "rows_matched_any_role": 6047,
+    "from_my_related_families": {
+     "ops_shock|related": 1268,
+     "mkt_notice|noise": 398,
+     "misc_mgmt|noise": 109,
+     "misc_mgmt|related": 95,
+     "fair_other|noise": 32,
+     "reit_spac|noise": 22,
+     "asset_deal|noise": 14,
+     "rumor|related": 10,
+     "rumor|noise": 7,
+     "distress|noise": 7,
+     "fair_other|related": 4,
+     "cb_early|noise": 2,
+     "issue_followup|noise": 1
+    },
+    "from_my_other_marks": {
+     "x_g00_known|noise": 2259,
+     "x_g06_supply_cancel|core": 817,
+     "x_g03_maj_change|noise": 641,
+     "x_g08b_halt|noise": 245,
+     "x_g07_bio_ip|noise": 47,
+     "x_g05_equity_deal|noise": 26,
+     "x_g04_merger_split|noise": 19,
+     "x_g06_supply_cancel|related": 14,
+     "x_g09_treasury|noise": 3,
+     "x_g07_bio_ip|related": 2,
+     "x_g08b_halt|related": 2,
+     "x_g08a_lit|noise": 2,
+     "x_g07_bio_ip|core": 1
+    }
+   },
+   "g07_bio_ip": {
+    "rows_matched_any_role": 8069,
+    "from_my_related_families": {
+     "misc_mgmt|noise": 271,
+     "mkt_notice|noise": 171,
+     "gov_esg|noise": 113,
+     "misc_mgmt|related": 103,
+     "distress|noise": 45,
+     "misc_mgmt|core": 28,
+     "shmeet|noise": 6,
+     "mgmt_change|noise": 2,
+     "fair_other|noise": 1,
+     "shmeet|related": 1,
+     "fair_other|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g07_bio_ip|core": 5940,
+     "x_g07_bio_ip|related": 788,
+     "x_g04_merger_split|noise": 325,
+     "x_g08b_halt|noise": 179,
+     "x_g07_bio_ip|noise": 50,
+     "x_g08a_lit|related": 40,
+     "x_g08a_lit|noise": 3,
+     "x_g08a_lit|core": 2
+    }
+   },
+   "g08a_legal": {
+    "rows_matched_any_role": 11696,
+    "from_my_related_families": {
+     "distress|core": 403,
+     "rumor|related": 100,
+     "misc_mgmt|related": 16,
+     "issue_followup|related": 12,
+     "mgmt_change|related": 3,
+     "mkt_notice|related": 1,
+     "distress|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g08a_lit|related": 6235,
+     "x_g08a_lit|core": 4519,
+     "x_g08b_halt|noise": 398,
+     "x_g08b_halt|related": 6,
+     "x_g08a_lit|noise": 1,
+     "x_g07_bio_ip|related": 1
+    }
+   },
+   "g08b_distress": {
+    "rows_matched_any_role": 59908,
+    "from_my_related_families": {
+     "audit_report|related": 32200,
+     "mkt_notice|noise": 2141,
+     "distress|core": 1073,
+     "distress|related": 964,
+     "distress|noise": 936,
+     "rumor|core": 174,
+     "reit_spac|noise": 115,
+     "rumor|related": 104,
+     "mkt_notice|related": 38,
+     "credit|noise": 36,
+     "misc_mgmt|related": 8,
+     "audit_report|core": 6,
+     "mgmt_change|noise": 3,
+     "shmeet|noise": 3,
+     "cb_early|related": 2,
+     "issue_followup|noise": 1,
+     "cap_reduction|noise": 1,
+     "ops_shock|related": 1
+    },
+    "from_my_other_marks": {
+     "x_g08b_halt|related": 9231,
+     "x_g08b_halt|core": 8081,
+     "x_g08b_halt|noise": 4511,
+     "x_g08a_lit|related": 209,
+     "x_g08a_lit|noise": 52,
+     "x_g03_maj_change|noise": 8,
+     "x_g04_merger_split|noise": 6,
+     "x_g03_maj_change|related": 3,
+     "x_g04_merger_split|related": 1
+    }
+   },
+   "g09_treasury_direct": {
+    "rows_matched_any_role": 15242,
+    "from_my_related_families": {
+     "mkt_notice|noise": 15,
+     "cap_reduction|related": 6,
+     "rumor|noise": 2
+    },
+    "from_my_other_marks": {
+     "x_g09_treasury|core": 7300,
+     "x_g00_known|noise": 7128,
+     "x_g09_treasury|related": 487,
+     "x_g00_known|related": 298,
+     "x_g08a_lit|noise": 4,
+     "x_g02_bonus|related": 1,
+     "x_g09_treasury|noise": 1
+    }
+   },
+   "g10_third_party_rights": {
+    "rows_matched_any_role": 41363,
+    "from_my_related_families": {
+     "rights_issue|core": 22128,
+     "issue_followup|related": 11630,
+     "rights_issue|related": 3493,
+     "issue_followup|noise": 3001,
+     "raise_withdraw|related": 258,
+     "rumor|noise": 23,
+     "record_date|noise": 7,
+     "raise_withdraw|noise": 5,
+     "rights_issue|noise": 4,
+     "shmeet|related": 3,
+     "cb_refix|noise": 2,
+     "rumor|related": 1,
+     "shmeet|noise": 1
+    },
+    "from_my_other_marks": {
+     "x_g02_bonus|noise": 632,
+     "x_g08a_lit|noise": 161,
+     "x_g03_maj_change|related": 5,
+     "x_g05_equity_deal|related": 5,
+     "x_g08b_halt|noise": 3,
+     "x_g05_equity_deal|noise": 1
+    }
+   }
+  },
+  "net_by_my_family": {
+   "inquiry_price": {
+    "role": "related",
+    "rows": 3897,
+    "taken_by_others": 0,
+    "net_rows": 3897,
+    "taken_by": {}
+   },
+   "rumor": {
+    "role": "related",
+    "rows": 5242,
+    "taken_by_others": 536,
+    "net_rows": 4706,
+    "taken_by": {
+     "g10_third_party_rights": 15,
+     "g03_control_change": 110,
+     "g06_supply_cancel": 17,
+     "g08a_legal": 98,
+     "g08b_distress": 262,
+     "g04_merger_split": 22,
+     "g02_bonus_issue": 4,
+     "g05_equity_deal": 8
+    }
+   },
+   "x_g00_known": {
+    "role": "noise",
+    "rows": 68737,
+    "taken_by_others": 7426,
+    "net_rows": 61311,
+    "taken_by": {
+     "g09_treasury_direct": 5167,
+     "g06_supply_cancel": 2259
+    }
+   },
+   "reit_spac": {
+    "role": "related",
+    "rows": 4269,
+    "taken_by_others": 1950,
+    "net_rows": 2319,
+    "taken_by": {
+     "g04_merger_split": 1835,
+     "g08b_distress": 93,
+     "g06_supply_cancel": 22
+    }
+   },
+   "x_g08b_halt": {
+    "role": "noise",
+    "rows": 22204,
+    "taken_by_others": 22070,
+    "net_rows": 134,
+    "taken_by": {
+     "g08b_distress": 18079,
+     "g01_earnings": 697,
+     "g02_bonus_issue": 1109,
+     "g04_merger_split": 1346,
+     "g08a_legal": 404,
+     "g06_supply_cancel": 247,
+     "g03_control_change": 8,
+     "g05_equity_deal": 1,
+     "g07_bio_ip": 179
+    }
+   },
+   "x_g08a_lit": {
+    "role": "noise",
+    "rows": 10784,
+    "taken_by_others": 10769,
+    "net_rows": 15,
+    "taken_by": {
+     "g08a_legal": 10612,
+     "g07_bio_ip": 45,
+     "g04_merger_split": 42,
+     "g08b_distress": 7,
+     "g03_control_change": 60,
+     "g01_earnings": 1,
+     "g06_supply_cancel": 2
+    }
+   },
+   "x_g07_bio_ip": {
+    "role": "noise",
+    "rows": 6805,
+    "taken_by_others": 6781,
+    "net_rows": 24,
+    "taken_by": {
+     "g07_bio_ip": 6708,
+     "g04_merger_split": 18,
+     "g01_earnings": 8,
+     "g06_supply_cancel": 47
+    }
+   },
+   "x_g06_supply_cancel": {
+    "role": "noise",
+    "rows": 831,
+    "taken_by_others": 831,
+    "net_rows": 0,
+    "taken_by": {
+     "g06_supply_cancel": 829,
+     "g01_earnings": 2
+    }
+   },
+   "x_g01_earnings": {
+    "role": "noise",
+    "rows": 29839,
+    "taken_by_others": 29839,
+    "net_rows": 0,
+    "taken_by": {
+     "g01_earnings": 29839
+    }
+   },
+   "x_g03_maj_change": {
+    "role": "noise",
+    "rows": 11488,
+    "taken_by_others": 11487,
+    "net_rows": 1,
+    "taken_by": {
+     "g03_control_change": 11484,
+     "g01_earnings": 3
+    }
+   },
+   "x_g04_merger_split": {
+    "role": "noise",
+    "rows": 9496,
+    "taken_by_others": 9496,
+    "net_rows": 0,
+    "taken_by": {
+     "g04_merger_split": 9490,
+     "g03_control_change": 1,
+     "g01_earnings": 5
+    }
+   },
+   "x_g05_equity_deal": {
+    "role": "noise",
+    "rows": 18158,
+    "taken_by_others": 18158,
+    "net_rows": 0,
+    "taken_by": {
+     "g05_equity_deal": 18140,
+     "g01_earnings": 18
+    }
+   },
+   "x_g02_bonus": {
+    "role": "noise",
+    "rows": 1824,
+    "taken_by_others": 1824,
+    "net_rows": 0,
+    "taken_by": {
+     "g02_bonus_issue": 1820,
+     "g01_earnings": 4
+    }
+   },
+   "x_g09_treasury": {
+    "role": "noise",
+    "rows": 7788,
+    "taken_by_others": 7788,
+    "net_rows": 0,
+    "taken_by": {
+     "g09_treasury_direct": 7770,
+     "g06_supply_cancel": 3,
+     "g01_earnings": 15
+    }
+   },
+   "d_insider": {
+    "role": "related",
+    "rows": 147448,
+    "taken_by_others": 0,
+    "net_rows": 147448,
+    "taken_by": {}
+   },
+   "d_5pct": {
+    "role": "related",
+    "rows": 116305,
+    "taken_by_others": 0,
+    "net_rows": 116305,
+    "taken_by": {}
+   },
+   "d_proxy": {
+    "role": "related",
+    "rows": 23811,
+    "taken_by_others": 0,
+    "net_rows": 23811,
+    "taken_by": {}
+   },
+   "d_tradeplan": {
+    "role": "related",
+    "rows": 1580,
+    "taken_by_others": 0,
+    "net_rows": 1580,
+    "taken_by": {}
+   },
+   "d_tender": {
+    "role": "related",
+    "rows": 799,
+    "taken_by_others": 799,
+    "net_rows": 0,
+    "taken_by": {
+     "g03_control_change": 799
+    }
+   },
+   "maj_holder_report": {
+    "role": "related",
+    "rows": 27406,
+    "taken_by_others": 27406,
+    "net_rows": 0,
+    "taken_by": {
+     "g03_control_change": 27406
+    }
+   },
+   "div_calendar": {
+    "role": "related",
+    "rows": 5383,
+    "taken_by_others": 200,
+    "net_rows": 5183,
+    "taken_by": {
+     "g02_bonus_issue": 200
+    }
+   },
+   "div_decision": {
+    "role": "related",
+    "rows": 18110,
+    "taken_by_others": 446,
+    "net_rows": 17664,
+    "taken_by": {
+     "g02_bonus_issue": 446
+    }
+   },
+   "record_date": {
+    "role": "related",
+    "rows": 27283,
+    "taken_by_others": 13,
+    "net_rows": 27270,
+    "taken_by": {
+     "g02_bonus_issue": 13
+    }
+   },
+   "shmeet": {
+    "role": "related",
+    "rows": 90494,
+    "taken_by_others": 18,
+    "net_rows": 90476,
+    "taken_by": {
+     "g01_earnings": 1,
+     "g08b_distress": 3,
+     "g10_third_party_rights": 4,
+     "g07_bio_ip": 7,
+     "g04_merger_split": 2,
+     "g02_bonus_issue": 1
+    }
+   },
+   "audit_report": {
+    "role": "related",
+    "rows": 32207,
+    "taken_by_others": 32206,
+    "net_rows": 1,
+    "taken_by": {
+     "g08b_distress": 32206
+    }
+   },
+   "ir": {
+    "role": "related",
+    "rows": 31077,
+    "taken_by_others": 31077,
+    "net_rows": 0,
+    "taken_by": {
+     "g01_earnings": 31077
+    }
+   },
+   "cb_refix": {
+    "role": "related",
+    "rows": 13636,
+    "taken_by_others": 4,
+    "net_rows": 13632,
+    "taken_by": {
+     "g10_third_party_rights": 2,
+     "g02_bonus_issue": 2
+    }
+   },
+   "cb_exercise": {
+    "role": "related",
+    "rows": 9629,
+    "taken_by_others": 1,
+    "net_rows": 9628,
+    "taken_by": {
+     "g05_equity_deal": 1
+    }
+   },
+   "cb_early": {
+    "role": "related",
+    "rows": 8440,
+    "taken_by_others": 6,
+    "net_rows": 8434,
+    "taken_by": {
+     "g04_merger_split": 1,
+     "g06_supply_cancel": 2,
+     "g08b_distress": 2,
+     "g01_earnings": 1
+    }
+   },
+   "raise_withdraw": {
+    "role": "related",
+    "rows": 370,
+    "taken_by_others": 265,
+    "net_rows": 105,
+    "taken_by": {
+     "g10_third_party_rights": 259,
+     "g05_equity_deal": 1,
+     "g01_earnings": 1,
+     "g02_bonus_issue": 3,
+     "g04_merger_split": 1
+    }
+   },
+   "bond_issue_other": {
+    "role": "related",
+    "rows": 3274,
+    "taken_by_others": 0,
+    "net_rows": 3274,
+    "taken_by": {}
+   },
+   "rights_issue": {
+    "role": "related",
+    "rows": 25625,
+    "taken_by_others": 25625,
+    "net_rows": 0,
+    "taken_by": {
+     "g10_third_party_rights": 25163,
+     "g02_bonus_issue": 462
+    }
+   },
+   "issue_followup": {
+    "role": "related",
+    "rows": 14647,
+    "taken_by_others": 14643,
+    "net_rows": 4,
+    "taken_by": {
+     "g10_third_party_rights": 14159,
+     "g02_bonus_issue": 465,
+     "g08a_legal": 12,
+     "g01_earnings": 6,
+     "g06_supply_cancel": 1
+    }
+   },
+   "cap_reduction": {
+    "role": "related",
+    "rows": 2899,
+    "taken_by_others": 11,
+    "net_rows": 2888,
+    "taken_by": {
+     "g09_treasury_direct": 6,
+     "g02_bonus_issue": 4,
+     "g08b_distress": 1
+    }
+   },
+   "split_merge": {
+    "role": "related",
+    "rows": 1242,
+    "taken_by_others": 1236,
+    "net_rows": 6,
+    "taken_by": {
+     "g02_bonus_issue": 1234,
+     "g01_earnings": 2
+    }
+   },
+   "stock_option": {
+    "role": "related",
+    "rows": 877,
+    "taken_by_others": 0,
+    "net_rows": 877,
+    "taken_by": {}
+   },
+   "credit": {
+    "role": "related",
+    "rows": 20923,
+    "taken_by_others": 45,
+    "net_rows": 20878,
+    "taken_by": {
+     "g08b_distress": 36,
+     "g02_bonus_issue": 8,
+     "g03_control_change": 1
+    }
+   },
+   "asset_deal": {
+    "role": "related",
+    "rows": 10127,
+    "taken_by_others": 7230,
+    "net_rows": 2897,
+    "taken_by": {
+     "g05_equity_deal": 6168,
+     "g04_merger_split": 1057,
+     "g01_earnings": 3,
+     "g06_supply_cancel": 2
+    }
+   },
+   "ops_shock": {
+    "role": "related",
+    "rows": 2103,
+    "taken_by_others": 1269,
+    "net_rows": 834,
+    "taken_by": {
+     "g06_supply_cancel": 1268,
+     "g08b_distress": 1
+    }
+   },
+   "distress": {
+    "role": "related",
+    "rows": 4651,
+    "taken_by_others": 3480,
+    "net_rows": 1171,
+    "taken_by": {
+     "g08b_distress": 2958,
+     "g08a_legal": 404,
+     "g06_supply_cancel": 7,
+     "g07_bio_ip": 45,
+     "g04_merger_split": 63,
+     "g03_control_change": 1,
+     "g01_earnings": 2
+    }
+   },
+   "fair_other": {
+    "role": "related",
+    "rows": 3364,
+    "taken_by_others": 3362,
+    "net_rows": 2,
+    "taken_by": {
+     "g01_earnings": 3362
+    }
+   },
+   "sales_swing": {
+    "role": "related",
+    "rows": 27254,
+    "taken_by_others": 27254,
+    "net_rows": 0,
+    "taken_by": {
+     "g01_earnings": 27254
+    }
+   },
+   "valueup": {
+    "role": "related",
+    "rows": 1215,
+    "taken_by_others": 0,
+    "net_rows": 1215,
+    "taken_by": {}
+   },
+   "gov_esg": {
+    "role": "related",
+    "rows": 6622,
+    "taken_by_others": 113,
+    "net_rows": 6509,
+    "taken_by": {
+     "g07_bio_ip": 113
+    }
+   },
+   "mgmt_change": {
+    "role": "related",
+    "rows": 11933,
+    "taken_by_others": 9292,
+    "net_rows": 2641,
+    "taken_by": {
+     "g03_control_change": 8062,
+     "g05_equity_deal": 1184,
+     "g01_earnings": 38,
+     "g08b_distress": 3,
+     "g08a_legal": 3,
+     "g07_bio_ip": 2
+    }
+   },
+   "mkt_notice": {
+    "role": "related",
+    "rows": 6876,
+    "taken_by_others": 2819,
+    "net_rows": 4057,
+    "taken_by": {
+     "g06_supply_cancel": 398,
+     "g08b_distress": 1619,
+     "g07_bio_ip": 165,
+     "g03_control_change": 607,
+     "g01_earnings": 13,
+     "g04_merger_split": 16,
+     "g08a_legal": 1
+    }
+   },
+   "misc_mgmt": {
+    "role": "related",
+    "rows": 10345,
+    "taken_by_others": 685,
+    "net_rows": 9660,
+    "taken_by": {
+     "g06_supply_cancel": 198,
+     "g07_bio_ip": 393,
+     "g03_control_change": 49,
+     "g02_bonus_issue": 3,
+     "g04_merger_split": 11,
+     "g08a_legal": 16,
+     "g08b_distress": 8,
+     "g05_equity_deal": 3,
+     "g01_earnings": 4
+    }
+   }
+  },
+  "rows_claimed_by_any_other_group_or_known": 379688,
+  "rows_only_g99_holds": 529629,
+  "x_mark_rows_not_claimed_by_any_other": {
+   "x_g08b_halt": 134,
+   "x_g08a_lit": 15,
+   "x_g07_bio_ip": 24,
+   "x_g06_supply_cancel": 0,
+   "x_g01_earnings": 0,
+   "x_g03_maj_change": 1,
+   "x_g04_merger_split": 0,
+   "x_g05_equity_deal": 0,
+   "x_g02_bonus": 0,
+   "x_g09_treasury": 0
+  }
+ },
+ "same_day_pairs": {
+  "div_decision": {
+   "event_days": 13974,
+   "top_same_day": [
+    [
+     "shmeet",
+     7215,
+     0.516
+    ],
+    [
+     "sales_swing",
+     5210,
+     0.373
+    ],
+    [
+     "x_g01_earnings",
+     1771,
+     0.127
+    ],
+    [
+     "div_calendar",
+     1281,
+     0.092
+    ],
+    [
+     "d_proxy",
+     1020,
+     0.073
+    ]
+   ]
+  },
+  "sales_swing": {
+   "event_days": 21182,
+   "top_same_day": [
+    [
+     "shmeet",
+     5531,
+     0.261
+    ],
+    [
+     "div_decision",
+     5210,
+     0.246
+    ],
+    [
+     "x_g01_earnings",
+     2145,
+     0.101
+    ],
+    [
+     "d_proxy",
+     701,
+     0.033
+    ],
+    [
+     "fair_other",
+     505,
+     0.024
+    ]
+   ]
+  },
+  "fair_other": {
+   "event_days": 2681,
+   "top_same_day": [
+    [
+     "x_g01_earnings",
+     695,
+     0.259
+    ],
+    [
+     "sales_swing",
+     505,
+     0.188
+    ],
+    [
+     "div_decision",
+     417,
+     0.156
+    ],
+    [
+     "ir",
+     217,
+     0.081
+    ],
+    [
+     "shmeet",
+     213,
+     0.079
+    ]
+   ]
+  },
+  "rumor": {
+   "event_days": 4417,
+   "top_same_day": [
+    [
+     "x_g08b_halt",
+     443,
+     0.1
+    ],
+    [
+     "d_insider",
+     132,
+     0.03
+    ],
+    [
+     "audit_report",
+     130,
+     0.029
+    ],
+    [
+     "d_5pct",
+     110,
+     0.025
+    ],
+    [
+     "x_g08a_lit",
+     83,
+     0.019
+    ]
+   ]
+  },
+  "inquiry_price": {
+   "event_days": 3827,
+   "top_same_day": [
+    [
+     "d_5pct",
+     122,
+     0.032
+    ],
+    [
+     "d_insider",
+     83,
+     0.022
+    ],
+    [
+     "shmeet",
+     60,
+     0.016
+    ],
+    [
+     "x_g00_known",
+     40,
+     0.01
+    ],
+    [
+     "x_g08b_halt",
+     36,
+     0.009
+    ]
+   ]
+  },
+  "ops_shock": {
+   "event_days": 1127,
+   "top_same_day": [
+    [
+     "x_g08b_halt",
+     137,
+     0.122
+    ],
+    [
+     "shmeet",
+     24,
+     0.021
+    ],
+    [
+     "x_g01_earnings",
+     20,
+     0.018
+    ],
+    [
+     "x_g00_known",
+     17,
+     0.015
+    ],
+    [
+     "d_5pct",
+     17,
+     0.015
+    ]
+   ]
+  },
+  "cap_reduction": {
+   "event_days": 1428,
+   "top_same_day": [
+    [
+     "shmeet",
+     338,
+     0.237
+    ],
+    [
+     "x_g08b_halt",
+     287,
+     0.201
+    ],
+    [
+     "rights_issue",
+     178,
+     0.125
+    ],
+    [
+     "record_date",
+     140,
+     0.098
+    ],
+    [
+     "d_proxy",
+     93,
+     0.065
+    ]
+   ]
+  },
+  "raise_withdraw": {
+   "event_days": 332,
+   "top_same_day": [
+    [
+     "x_g08b_halt",
+     24,
+     0.072
+    ],
+    [
+     "shmeet",
+     18,
+     0.054
+    ],
+    [
+     "d_5pct",
+     16,
+     0.048
+    ],
+    [
+     "issue_followup",
+     15,
+     0.045
+    ],
+    [
+     "x_g08a_lit",
+     14,
+     0.042
+    ]
+   ]
+  },
+  "rights_issue": {
+   "event_days": 8145,
+   "top_same_day": [
+    [
+     "x_g00_known",
+     629,
+     0.077
+    ],
+    [
+     "shmeet",
+     414,
+     0.051
+    ],
+    [
+     "record_date",
+     373,
+     0.046
+    ],
+    [
+     "x_g05_equity_deal",
+     278,
+     0.034
+    ],
+    [
+     "x_g03_maj_change",
+     263,
+     0.032
+    ]
+   ]
+  },
+  "bond_issue_other": {
+   "event_days": 1309,
+   "top_same_day": [
+    [
+     "x_g09_treasury",
+     294,
+     0.225
+    ],
+    [
+     "x_g00_known",
+     291,
+     0.222
+    ],
+    [
+     "rights_issue",
+     83,
+     0.063
+    ],
+    [
+     "x_g05_equity_deal",
+     61,
+     0.047
+    ],
+    [
+     "shmeet",
+     61,
+     0.047
+    ]
+   ]
+  },
+  "split_merge": {
+   "event_days": 720,
+   "top_same_day": [
+    [
+     "shmeet",
+     562,
+     0.781
+    ],
+    [
+     "record_date",
+     226,
+     0.314
+    ],
+    [
+     "d_proxy",
+     122,
+     0.169
+    ],
+    [
+     "div_decision",
+     69,
+     0.096
+    ],
+    [
+     "sales_swing",
+     62,
+     0.086
+    ]
+   ]
+  },
+  "valueup": {
+   "event_days": 1163,
+   "top_same_day": [
+    [
+     "shmeet",
+     284,
+     0.244
+    ],
+    [
+     "x_g01_earnings",
+     80,
+     0.069
+    ],
+    [
+     "x_g00_known",
+     55,
+     0.047
+    ],
+    [
+     "div_decision",
+     41,
+     0.035
+    ],
+    [
+     "ir",
+     38,
+     0.033
+    ]
+   ]
+  },
+  "stock_option": {
+   "event_days": 700,
+   "top_same_day": [
+    [
+     "d_insider",
+     76,
+     0.109
+    ],
+    [
+     "d_5pct",
+     53,
+     0.076
+    ],
+    [
+     "x_g09_treasury",
+     37,
+     0.053
+    ],
+    [
+     "shmeet",
+     10,
+     0.014
+    ],
+    [
+     "cb_exercise",
+     8,
+     0.011
+    ]
+   ]
+  }
+ }
+}

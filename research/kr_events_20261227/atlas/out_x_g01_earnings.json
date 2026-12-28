@@ -1,0 +1,1057 @@
+{
+ "core_clean_rows": 22148,
+ "core_event_days": 20036,
+ "same_day_consol_and_sep": 2076,
+ "core_corps": 1250,
+ "corp_quarters": 18429,
+ "corp_quarter_by_n_event_days(4=4+)": {
+  "1": 17717,
+  "2": 168,
+  "3": 219,
+  "4": 325
+ },
+ "first_filing_lag_days_from_quarter_end": {
+  "Q4(12월 말)": {
+   "n": 3776,
+   "quantiles": {
+    "0.1": 25,
+    "0.25": 31,
+    "0.5": 38,
+    "0.75": 44,
+    "0.9": 54
+   },
+   "mean": 37.9
+  },
+  "Q1~Q3": {
+   "n": 14653,
+   "quantiles": {
+    "0.1": 23,
+    "0.25": 27,
+    "0.5": 33,
+    "0.75": 39,
+    "0.9": 42
+   },
+   "mean": 32.3
+  }
+ },
+ "days_before_statutory_deadline(approx)": {
+  "Q4(12월 말)": {
+   "n": 3776,
+   "quantiles": {
+    "0.1": 36,
+    "0.25": 46,
+    "0.5": 52,
+    "0.75": 59,
+    "0.9": 65
+   },
+   "share_ge_7d": 100.0,
+   "share_ge_14d": 99.9,
+   "after_deadline": 0,
+   "lag_le_4d(귀속 애매)": 43
+  },
+  "Q1~Q3": {
+   "n": 14653,
+   "quantiles": {
+    "0.1": 3,
+    "0.25": 6,
+    "0.5": 12,
+    "0.75": 18,
+    "0.9": 22
+   },
+   "share_ge_7d": 72.1,
+   "share_ge_14d": 45.1,
+   "after_deadline": 103,
+   "lag_le_4d(귀속 애매)": 146
+  }
+ },
+ "monthly_like_corps(분기당 사건일 중앙 3 이상)": {
+  "corps": 14,
+  "clean_rows": 1920,
+  "share_of_core_clean": 8.7,
+  "names": [
+   "GKL",
+   "HD현대중공업",
+   "KB손해보험",
+   "KG모빌리티",
+   "광주신세계",
+   "기아",
+   "롯데관광개발",
+   "신세계",
+   "에이치디현대미포",
+   "오리온",
+   "이마트",
+   "지역난방공사",
+   "한국가스공사",
+   "현대자동차"
+  ]
+ },
+ "event_days_beyond_first_in_quarter": 1607,
+ "coverage_by_quarter_window": {
+  "2015-12": {
+   "active_Y": 759,
+   "filed_Y": 184,
+   "pct_Y": 24.2,
+   "active_K": 1158,
+   "filed_K": 98,
+   "pct_K": 8.5,
+   "filed_all": 282
+  },
+  "2016-03": {
+   "active_Y": 762,
+   "filed_Y": 224,
+   "pct_Y": 29.4,
+   "active_K": 1166,
+   "filed_K": 181,
+   "pct_K": 15.5,
+   "filed_all": 405
+  },
+  "2016-06": {
+   "active_Y": 768,
+   "filed_Y": 228,
+   "pct_Y": 29.7,
+   "active_K": 1174,
+   "filed_K": 178,
+   "pct_K": 15.2,
+   "filed_all": 407
+  },
+  "2016-09": {
+   "active_Y": 775,
+   "filed_Y": 229,
+   "pct_Y": 29.5,
+   "active_K": 1203,
+   "filed_K": 180,
+   "pct_K": 15.0,
+   "filed_all": 409
+  },
+  "2016-12": {
+   "active_Y": 770,
+   "filed_Y": 197,
+   "pct_Y": 25.6,
+   "active_K": 1222,
+   "filed_K": 131,
+   "pct_K": 10.7,
+   "filed_all": 328
+  },
+  "2017-03": {
+   "active_Y": 776,
+   "filed_Y": 231,
+   "pct_Y": 29.8,
+   "active_K": 1225,
+   "filed_K": 183,
+   "pct_K": 14.9,
+   "filed_all": 414
+  },
+  "2017-06": {
+   "active_Y": 765,
+   "filed_Y": 245,
+   "pct_Y": 32.0,
+   "active_K": 1239,
+   "filed_K": 207,
+   "pct_K": 16.7,
+   "filed_all": 452
+  },
+  "2017-09": {
+   "active_Y": 768,
+   "filed_Y": 243,
+   "pct_Y": 31.6,
+   "active_K": 1264,
+   "filed_K": 195,
+   "pct_K": 15.4,
+   "filed_all": 438
+  },
+  "2017-12": {
+   "active_Y": 771,
+   "filed_Y": 200,
+   "pct_Y": 25.9,
+   "active_K": 1276,
+   "filed_K": 127,
+   "pct_K": 10.0,
+   "filed_all": 327
+  },
+  "2018-03": {
+   "active_Y": 774,
+   "filed_Y": 243,
+   "pct_Y": 31.4,
+   "active_K": 1273,
+   "filed_K": 184,
+   "pct_K": 14.5,
+   "filed_all": 427
+  },
+  "2018-06": {
+   "active_Y": 784,
+   "filed_Y": 246,
+   "pct_Y": 31.4,
+   "active_K": 1275,
+   "filed_K": 182,
+   "pct_K": 14.3,
+   "filed_all": 428
+  },
+  "2018-09": {
+   "active_Y": 785,
+   "filed_Y": 241,
+   "pct_Y": 30.7,
+   "active_K": 1317,
+   "filed_K": 183,
+   "pct_K": 13.9,
+   "filed_all": 424
+  },
+  "2018-12": {
+   "active_Y": 785,
+   "filed_Y": 207,
+   "pct_Y": 26.4,
+   "active_K": 1333,
+   "filed_K": 126,
+   "pct_K": 9.5,
+   "filed_all": 333
+  },
+  "2019-03": {
+   "active_Y": 788,
+   "filed_Y": 247,
+   "pct_Y": 31.3,
+   "active_K": 1333,
+   "filed_K": 166,
+   "pct_K": 12.5,
+   "filed_all": 413
+  },
+  "2019-06": {
+   "active_Y": 782,
+   "filed_Y": 247,
+   "pct_Y": 31.6,
+   "active_K": 1350,
+   "filed_K": 190,
+   "pct_K": 14.1,
+   "filed_all": 438
+  },
+  "2019-09": {
+   "active_Y": 790,
+   "filed_Y": 250,
+   "pct_Y": 31.6,
+   "active_K": 1396,
+   "filed_K": 167,
+   "pct_K": 12.0,
+   "filed_all": 417
+  },
+  "2019-12": {
+   "active_Y": 794,
+   "filed_Y": 212,
+   "pct_Y": 26.7,
+   "active_K": 1415,
+   "filed_K": 120,
+   "pct_K": 8.5,
+   "filed_all": 333
+  },
+  "2020-03": {
+   "active_Y": 799,
+   "filed_Y": 251,
+   "pct_Y": 31.4,
+   "active_K": 1415,
+   "filed_K": 173,
+   "pct_K": 12.2,
+   "filed_all": 424
+  },
+  "2020-06": {
+   "active_Y": 792,
+   "filed_Y": 259,
+   "pct_Y": 32.7,
+   "active_K": 1418,
+   "filed_K": 172,
+   "pct_K": 12.1,
+   "filed_all": 434
+  },
+  "2020-09": {
+   "active_Y": 799,
+   "filed_Y": 256,
+   "pct_Y": 32.0,
+   "active_K": 1460,
+   "filed_K": 162,
+   "pct_K": 11.1,
+   "filed_all": 419
+  },
+  "2020-12": {
+   "active_Y": 803,
+   "filed_Y": 206,
+   "pct_Y": 25.7,
+   "active_K": 1494,
+   "filed_K": 124,
+   "pct_K": 8.3,
+   "filed_all": 330
+  },
+  "2021-03": {
+   "active_Y": 808,
+   "filed_Y": 266,
+   "pct_Y": 32.9,
+   "active_K": 1506,
+   "filed_K": 170,
+   "pct_K": 11.3,
+   "filed_all": 436
+  },
+  "2021-06": {
+   "active_Y": 816,
+   "filed_Y": 270,
+   "pct_Y": 33.1,
+   "active_K": 1505,
+   "filed_K": 178,
+   "pct_K": 11.8,
+   "filed_all": 448
+  },
+  "2021-09": {
+   "active_Y": 820,
+   "filed_Y": 270,
+   "pct_Y": 32.9,
+   "active_K": 1530,
+   "filed_K": 177,
+   "pct_K": 11.6,
+   "filed_all": 447
+  },
+  "2021-12": {
+   "active_Y": 820,
+   "filed_Y": 225,
+   "pct_Y": 27.4,
+   "active_K": 1554,
+   "filed_K": 128,
+   "pct_K": 8.2,
+   "filed_all": 353
+  },
+  "2022-03": {
+   "active_Y": 821,
+   "filed_Y": 273,
+   "pct_Y": 33.3,
+   "active_K": 1553,
+   "filed_K": 184,
+   "pct_K": 11.8,
+   "filed_all": 457
+  },
+  "2022-06": {
+   "active_Y": 822,
+   "filed_Y": 283,
+   "pct_Y": 34.4,
+   "active_K": 1559,
+   "filed_K": 177,
+   "pct_K": 11.4,
+   "filed_all": 460
+  },
+  "2022-09": {
+   "active_Y": 826,
+   "filed_Y": 272,
+   "pct_Y": 32.9,
+   "active_K": 1618,
+   "filed_K": 167,
+   "pct_K": 10.3,
+   "filed_all": 439
+  },
+  "2022-12": {
+   "active_Y": 827,
+   "filed_Y": 227,
+   "pct_Y": 27.4,
+   "active_K": 1637,
+   "filed_K": 135,
+   "pct_K": 8.2,
+   "filed_all": 362
+  },
+  "2023-03": {
+   "active_Y": 834,
+   "filed_Y": 278,
+   "pct_Y": 33.3,
+   "active_K": 1637,
+   "filed_K": 165,
+   "pct_K": 10.1,
+   "filed_all": 443
+  },
+  "2023-06": {
+   "active_Y": 848,
+   "filed_Y": 287,
+   "pct_Y": 33.8,
+   "active_K": 1651,
+   "filed_K": 174,
+   "pct_K": 10.5,
+   "filed_all": 461
+  },
+  "2023-09": {
+   "active_Y": 844,
+   "filed_Y": 283,
+   "pct_Y": 33.5,
+   "active_K": 1699,
+   "filed_K": 158,
+   "pct_K": 9.3,
+   "filed_all": 441
+  },
+  "2023-12": {
+   "active_Y": 844,
+   "filed_Y": 239,
+   "pct_Y": 28.3,
+   "active_K": 1729,
+   "filed_K": 123,
+   "pct_K": 7.1,
+   "filed_all": 362
+  },
+  "2024-03": {
+   "active_Y": 842,
+   "filed_Y": 290,
+   "pct_Y": 34.4,
+   "active_K": 1724,
+   "filed_K": 159,
+   "pct_K": 9.2,
+   "filed_all": 449
+  },
+  "2024-06": {
+   "active_Y": 869,
+   "filed_Y": 292,
+   "pct_Y": 33.6,
+   "active_K": 1723,
+   "filed_K": 155,
+   "pct_K": 9.0,
+   "filed_all": 447
+  },
+  "2024-09": {
+   "active_Y": 851,
+   "filed_Y": 296,
+   "pct_Y": 34.8,
+   "active_K": 1778,
+   "filed_K": 151,
+   "pct_K": 8.5,
+   "filed_all": 447
+  },
+  "2024-12": {
+   "active_Y": 853,
+   "filed_Y": 255,
+   "pct_Y": 29.9,
+   "active_K": 1803,
+   "filed_K": 108,
+   "pct_K": 6.0,
+   "filed_all": 363
+  },
+  "2025-03": {
+   "active_Y": 856,
+   "filed_Y": 294,
+   "pct_Y": 34.3,
+   "active_K": 1797,
+   "filed_K": 156,
+   "pct_K": 8.7,
+   "filed_all": 450
+  },
+  "2025-06": {
+   "active_Y": 852,
+   "filed_Y": 301,
+   "pct_Y": 35.3,
+   "active_K": 1792,
+   "filed_K": 179,
+   "pct_K": 10.0,
+   "filed_all": 480
+  },
+  "2025-09": {
+   "active_Y": 851,
+   "filed_Y": 305,
+   "pct_Y": 35.8,
+   "active_K": 1820,
+   "filed_K": 165,
+   "pct_K": 9.1,
+   "filed_all": 470
+  },
+  "2025-12": {
+   "active_Y": 848,
+   "filed_Y": 269,
+   "pct_Y": 31.7,
+   "active_K": 1834,
+   "filed_K": 134,
+   "pct_K": 7.3,
+   "filed_all": 403
+  },
+  "2026-03": {
+   "active_Y": 843,
+   "filed_Y": 310,
+   "pct_Y": 36.8,
+   "active_K": 1813,
+   "filed_K": 185,
+   "pct_K": 10.2,
+   "filed_all": 495
+  },
+  "2026-06": {
+   "active_Y": 827,
+   "filed_Y": 321,
+   "pct_Y": 38.8,
+   "active_K": 1795,
+   "filed_K": 218,
+   "pct_K": 12.1,
+   "filed_all": 539
+  },
+  "2026-09": {
+   "active_Y": 806,
+   "filed_Y": 313,
+   "pct_Y": 38.8,
+   "active_K": 1799,
+   "filed_K": 182,
+   "pct_K": 10.1,
+   "filed_all": 495
+  }
+ },
+ "coverage_by_report_year(mean of 4 windows)": {
+  "2016": {
+   "pct_Y_mean": 28.2,
+   "pct_K_mean": 13.6,
+   "filed_mean": 376
+  },
+  "2017": {
+   "pct_Y_mean": 29.8,
+   "pct_K_mean": 14.4,
+   "filed_mean": 408
+  },
+  "2018": {
+   "pct_Y_mean": 29.8,
+   "pct_K_mean": 13.2,
+   "filed_mean": 402
+  },
+  "2019": {
+   "pct_Y_mean": 30.2,
+   "pct_K_mean": 12.0,
+   "filed_mean": 400
+  },
+  "2020": {
+   "pct_Y_mean": 30.7,
+   "pct_K_mean": 11.0,
+   "filed_mean": 402
+  },
+  "2021": {
+   "pct_Y_mean": 31.1,
+   "pct_K_mean": 10.8,
+   "filed_mean": 415
+  },
+  "2022": {
+   "pct_Y_mean": 32.0,
+   "pct_K_mean": 10.4,
+   "filed_mean": 427
+  },
+  "2023": {
+   "pct_Y_mean": 32.0,
+   "pct_K_mean": 9.5,
+   "filed_mean": 427
+  },
+  "2024": {
+   "pct_Y_mean": 32.8,
+   "pct_K_mean": 8.4,
+   "filed_mean": 426
+  },
+  "2025": {
+   "pct_Y_mean": 33.8,
+   "pct_K_mean": 8.4,
+   "filed_mean": 441
+  },
+  "2026": {
+   "pct_Y_mean": 36.5,
+   "pct_K_mean": 9.9,
+   "filed_mean": 483
+  }
+ },
+ "regularity": {
+  "corps": 1250,
+  "ratio_all_quantiles": {
+   "0.1": 0.02,
+   "0.25": 0.05,
+   "0.5": 0.21,
+   "0.75": 0.77,
+   "0.9": 1.0
+  },
+  "corps_with_8plus_windows_after_first": 1113,
+  "ratio_after_first_quantiles": {
+   "0.1": 0.04,
+   "0.25": 0.08,
+   "0.5": 0.31,
+   "0.75": 0.88,
+   "0.9": 1.0
+  },
+  "ratio_after_first_bins": {
+   "0.9 이상": 269,
+   "0.25 미만": 514,
+   "0.75~0.9": 101,
+   "0.25~0.5": 123,
+   "0.5~0.75": 106
+  }
+ },
+ "corps_by_n_quarters_filed(44 창 가운데)": {
+  "1": 269,
+  "2~3": 222,
+  "4~11": 241,
+  "12~27": 202,
+  "28~39": 151,
+  "40~44": 165
+ },
+ "corps_filing_all_4_windows_in_year": {
+  "2016": 195,
+  "2017": 232,
+  "2018": 247,
+  "2019": 257,
+  "2020": 249,
+  "2021": 260,
+  "2022": 269,
+  "2023": 283,
+  "2024": 303,
+  "2025": 308,
+  "2026": 330
+ },
+ "corps_only_q4_window": 133,
+ "corp_quarters_by_quarter_type": {
+  "Q4(1~3월 발표)": 3776,
+  "Q1": 4813,
+  "Q2": 4994,
+  "Q3": 4846
+ },
+ "weekday_first_filing": {
+  "월": 2864,
+  "화": 3329,
+  "수": 3700,
+  "목": 4588,
+  "금": 3948,
+  "토": 0,
+  "일": 0
+ },
+ "month_first_filing": {
+  "01": 992,
+  "02": 2682,
+  "03": 102,
+  "04": 2246,
+  "05": 2565,
+  "06": 2,
+  "07": 2310,
+  "08": 2679,
+  "09": 5,
+  "10": 2055,
+  "11": 2790,
+  "12": 1
+ },
+ "date_concentration": {
+  "distinct_dates": 1452,
+  "max_corps_one_day": 71,
+  "top5_dates": [
+   [
+    "20250508",
+    71
+   ],
+   [
+    "20241107",
+    60
+   ],
+   [
+    "20260430",
+    59
+   ],
+   [
+    "20260507",
+    59
+   ],
+   [
+    "20240509",
+    58
+   ]
+  ],
+  "share_on_days_ge_30_corps": 41.5,
+  "share_on_days_ge_10_corps": 85.7,
+  "share_on_days_lt_5_corps": 7.4
+ },
+ "notice_link": {
+  "first_filings": 18429,
+  "preceded_by_notice_1_45d": 5138,
+  "pct": 27.9,
+  "notice_same_day": 7,
+  "preceded_by_ir_notice_1_30d": 5183,
+  "pct_ir": 28.1,
+  "preceded_by_either": 8003,
+  "pct_either": 43.4,
+  "notices_orig": 5748,
+  "notices_followed_by_core_within_45d": 5142,
+  "pct_followed": 89.5,
+  "gap_days_quantiles": {
+   "0.1": 3,
+   "0.25": 5,
+   "0.5": 7,
+   "0.75": 13,
+   "0.9": 21
+  }
+ },
+ "chg30_title_by_market": {
+  "변동/K": 13461,
+  "변경/Y": 7410
+ },
+ "chg30_month": {
+  "01": 2283,
+  "02": 15398,
+  "03": 2673,
+  "04": 60,
+  "05": 143,
+  "06": 30,
+  "07": 24,
+  "08": 112,
+  "09": 40,
+  "10": 27,
+  "11": 62,
+  "12": 19
+ },
+ "chg30_vs_core_in_q4_window": {
+  "잠정실적 없음(손익구조만)": 17602,
+  "1~3월 밖(다른 창)": 517,
+  "잠정실적이 먼저": 476,
+  "같은 날": 2014,
+  "손익구조가 먼저": 248
+ },
+ "chg30_lag_days_from_dec31": {
+  "n": 20340,
+  "quantiles": {
+   "0.1": 31,
+   "0.25": 38,
+   "0.5": 44,
+   "0.75": 56,
+   "0.9": 65
+  },
+  "share_lead_ge_14d_before_90d_deadline": 99.7
+ },
+ "chg30_corps": {
+  "chg30": 2956,
+  "core": 1250,
+  "both": 1234,
+  "chg30_only": 1722,
+  "core_only": 16
+ },
+ "q4_window_core_or_chg30_coverage": {
+  "2016": {
+   "active": 1917,
+   "core_or_chg30": 1571,
+   "pct": 82.0,
+   "core_filed": 282
+  },
+  "2017": {
+   "active": 1992,
+   "core_or_chg30": 1646,
+   "pct": 82.6,
+   "core_filed": 328
+  },
+  "2018": {
+   "active": 2047,
+   "core_or_chg30": 1758,
+   "pct": 85.9,
+   "core_filed": 327
+  },
+  "2019": {
+   "active": 2118,
+   "core_or_chg30": 1789,
+   "pct": 84.5,
+   "core_filed": 333
+  },
+  "2020": {
+   "active": 2209,
+   "core_or_chg30": 1856,
+   "pct": 84.0,
+   "core_filed": 332
+  },
+  "2021": {
+   "active": 2297,
+   "core_or_chg30": 1954,
+   "pct": 85.1,
+   "core_filed": 330
+  },
+  "2022": {
+   "active": 2374,
+   "core_or_chg30": 2075,
+   "pct": 87.4,
+   "core_filed": 353
+  },
+  "2023": {
+   "active": 2464,
+   "core_or_chg30": 2096,
+   "pct": 85.1,
+   "core_filed": 362
+  },
+  "2024": {
+   "active": 2573,
+   "core_or_chg30": 2163,
+   "pct": 84.1,
+   "core_filed": 362
+  },
+  "2025": {
+   "active": 2656,
+   "core_or_chg30": 2210,
+   "pct": 83.2,
+   "core_filed": 363
+  },
+  "2026": {
+   "active": 2682,
+   "core_or_chg30": 2252,
+   "pct": 84.0,
+   "core_filed": 403
+  }
+ },
+ "same_day_overlap": {
+  "g00.trust_new": {
+   "days": 2755,
+   "same_day_with_core": 105
+  },
+  "g00.retire": {
+   "days": 1679,
+   "same_day_with_core": 216
+  },
+  "g00.supply_new": {
+   "days": 18328,
+   "same_day_with_core": 106
+  },
+  "g00.cb_issue": {
+   "days": 5197,
+   "same_day_with_core": 10
+  },
+  "g00.capex": {
+   "days": 1353,
+   "same_day_with_core": 52
+  },
+  "g00.trust_end": {
+   "days": 1974,
+   "same_day_with_core": 20
+  },
+  "k41.paid_in(유상증자결정)": {
+   "days": 8712,
+   "same_day_with_core": 26
+  },
+  "k41.bonus(무상증자결정)": {
+   "days": 827,
+   "same_day_with_core": 16
+  },
+  "k41.reduction(감자결정)": {
+   "days": 1111,
+   "same_day_with_core": 11
+  },
+  "k41.bb_direct(자기주식취득결정)": {
+   "days": 2153,
+   "same_day_with_core": 152
+  },
+  "k41.bb_sell(자기주식처분결정)": {
+   "days": 3976,
+   "same_day_with_core": 161
+  },
+  "k41.8종 합": {
+   "days": 25617,
+   "same_day_with_core": 474,
+   "pct_of_core_days": 2.4
+  },
+  "기타.현금현물배당결정": {
+   "days": 15087,
+   "same_day_with_core": 1775,
+   "pct_of_core_days": 8.9
+  },
+  "기타.주주총회소집결의": {
+   "days": 33860,
+   "same_day_with_core": 557,
+   "pct_of_core_days": 2.8
+  },
+  "기타.감사보고서제출": {
+   "days": 27794,
+   "same_day_with_core": 10,
+   "pct_of_core_days": 0.0
+  },
+  "이웃.chg30_over": {
+   "days": 21872,
+   "same_day_with_core": 2138,
+   "pct_of_core_days": 10.7
+  },
+  "이웃.guidance": {
+   "days": 1184,
+   "same_day_with_core": 506,
+   "pct_of_core_days": 2.5
+  },
+  "이웃.plan": {
+   "days": 279,
+   "same_day_with_core": 45,
+   "pct_of_core_days": 0.2
+  },
+  "이웃.notice": {
+   "days": 5746,
+   "same_day_with_core": 25,
+   "pct_of_core_days": 0.1
+  },
+  "이웃.ir_notice": {
+   "days": 26061,
+   "same_day_with_core": 1792,
+   "pct_of_core_days": 8.9
+  },
+  "이웃.fair_misc": {
+   "days": 1061,
+   "same_day_with_core": 150,
+   "pct_of_core_days": 0.7
+  },
+  "이웃.fair_misc_shret": {
+   "days": 283,
+   "same_day_with_core": 21,
+   "pct_of_core_days": 0.1
+  },
+  "g00.다섯 축 합": {
+   "days": 29116,
+   "same_day_with_core": 444,
+   "pct_of_core_days": 2.2
+  }
+ },
+ "ops_classify_title_hits(운영 수집은 B 종류만 — 이 갈래는 전부 I)": {
+  "prelim_monthly": 0,
+  "prelim_consol": 0,
+  "prelim_sep": 0,
+  "internal_settle": 0,
+  "notice": 0,
+  "chg30_over": 0,
+  "chg30_under": 0,
+  "guidance": 0,
+  "plan": 0,
+  "fair_misc_shret": 5,
+  "fair_misc": 10,
+  "ir_notice": 0,
+  "ir_result": 0,
+  "noise_delist": 0,
+  "noise_calendar": 0
+ },
+ "core_clean_by_period": {
+  "2016-01~2022-12": 13720,
+  "2016-01~2023-03": 14159,
+  "2023-04-03~2026-10-02": 7419,
+  "2023-06-26~": 7466
+ },
+ "chg30_clean_by_period": {
+  "2016-01~2022-12": 12237,
+  "2023-04-03~2026-10-02": 6597
+ },
+ "crosscheck_3y_window(2023-04-03~2026-10-02 · 유가·코스닥 · 정정·자회사 줄 포함 전 행)": {
+  "prelim_rows": 8022,
+  "prelim_corps": 757,
+  "handed_over_prelim": "8,022건(757종목) — DESIGN_right_tail_20261225 §표",
+  "chg30_rows": 8260,
+  "handed_over_chg30": "8,260건"
+ },
+ "amend_gap_days_to_prev_orig": {
+  "n_amend": 872,
+  "linked": 872,
+  "quantiles": {
+   "0.1": 0,
+   "0.25": 1,
+   "0.5": 17,
+   "0.75": 28,
+   "0.9": 34
+  },
+  "same_day": 193,
+  "within_7d": 290
+ },
+ "sub_lines": {
+  "rows": 881,
+  "corps": 17,
+  "corp_days": 508,
+  "same_day_as_own_core": 407,
+  "top_corps": [
+   [
+    "HD한국조선해양",
+    172
+   ],
+   [
+    "JB금융지주",
+    111
+   ],
+   [
+    "신한지주",
+    107
+   ],
+   [
+    "BNK금융지주",
+    91
+   ],
+   [
+    "KB금융",
+    85
+   ],
+   [
+    "하나금융지주",
+    75
+   ],
+   [
+    "HD현대",
+    67
+   ],
+   [
+    "iM금융지주",
+    62
+   ]
+  ],
+  "by_year": {
+   "2016": 37,
+   "2017": 48,
+   "2018": 48,
+   "2019": 71,
+   "2020": 97,
+   "2021": 96,
+   "2022": 94,
+   "2023": 95,
+   "2024": 99,
+   "2025": 95,
+   "2026": 101
+  }
+ },
+ "konex_own_orig": 0,
+ "fair_misc_breakdown(clean)": {
+  "total": 1341,
+  "bare_title(꼬리 없음)": 910,
+  "tail_keywords": {
+   "계약·수주·공급·MOU": 71,
+   "대표이사·임원": 37,
+   "그 밖": 15,
+   "증자·사채·자금": 8,
+   "타법인·양수도·합병·분할": 15,
+   "임상·허가·특허·기술": 1,
+   "배당·주주환원·자기주식": 284
+  }
+ },
+ "strict(월별형 회사 뺌)": {
+  "corp_quarters": 17930,
+  "corps": 1236,
+  "event_days": 18275,
+  "clean_rows": 20228,
+  "corp_quarters_with_2plus_days": 232
+ },
+ "corp_quarters_by_first_filing_year": {
+  "2016": 1503,
+  "2017": 1632,
+  "2018": 1606,
+  "2019": 1601,
+  "2020": 1610,
+  "2021": 1661,
+  "2022": 1709,
+  "2023": 1707,
+  "2024": 1705,
+  "2025": 1763,
+  "2026": 1932
+ },
+ "strict_q1_q3_days_before_45d_deadline_by_market": {
+  "Y": {
+   "n": 8475,
+   "quantiles": {
+    "0.1": 3,
+    "0.25": 7,
+    "0.5": 14,
+    "0.75": 18,
+    "0.9": 21
+   },
+   "share_ge_7d": 75.4,
+   "share_ge_14d": 50.8
+  },
+  "K": {
+   "n": 5803,
+   "quantiles": {
+    "0.1": 3,
+    "0.25": 5,
+    "0.5": 9,
+    "0.75": 16,
+    "0.9": 21
+   },
+   "share_ge_7d": 65.7,
+   "share_ge_14d": 33.6
+  }
+ },
+ "core_amend_own(자회사 줄·코넥스 뺀 정정)": 856,
+ "core_rows_all_for_calls": {
+  "clean_orig": 22148,
+  "clean_amend": 856,
+  "sub_line_orig": 881,
+  "all_rows": 23901
+ },
+ "core_corps_by_market_at_first_filing": {
+  "Y": 495,
+  "K": 755
+ }
+}

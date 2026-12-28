@@ -1,0 +1,1306 @@
+{
+ "A_forms": {
+  "특허: 유가 서식 '특허권취득'(괄호 글 없음)": {
+   "n_orig": 450,
+   "yearly": {
+    "2016": 125,
+    "2017": 45,
+    "2018": 32,
+    "2019": 44,
+    "2020": 43,
+    "2021": 56,
+    "2022": 40,
+    "2023": 34,
+    "2024": 21,
+    "2025": 6,
+    "2026": 4
+   }
+  },
+  "특허: '특허권취득(자율공시)(발명 이름)'": {
+   "n_orig": 61,
+   "yearly": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 7,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 13,
+    "2025": 28,
+    "2026": 11
+   }
+  },
+  "특허: '기타경영사항(특허권취득)'(코스닥 · 괄호 글 없음)": {
+   "n_orig": 1591,
+   "yearly": {
+    "2016": 446,
+    "2017": 462,
+    "2018": 324,
+    "2019": 196,
+    "2020": 86,
+    "2021": 77,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   }
+  },
+  "특허: '기타경영사항(특허권취득)(자율공시)(발명 이름)'": {
+   "n_orig": 1199,
+   "yearly": {
+    "2016": 24,
+    "2017": 54,
+    "2018": 89,
+    "2019": 244,
+    "2020": 405,
+    "2021": 383,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   }
+  },
+  "특허: '투자판단관련주요경영사항(…특허권취득)'": {
+   "n_orig": 543,
+   "yearly": {
+    "2016": 0,
+    "2017": 48,
+    "2018": 32,
+    "2019": 102,
+    "2020": 157,
+    "2021": 73,
+    "2022": 33,
+    "2023": 77,
+    "2024": 15,
+    "2025": 2,
+    "2026": 4
+   }
+  },
+  "특허: '기타(주요)경영사항(자율공시)(…특허…)' 자유 글": {
+   "n_orig": 156,
+   "yearly": {
+    "2016": 1,
+    "2017": 4,
+    "2018": 6,
+    "2019": 5,
+    "2020": 2,
+    "2021": 4,
+    "2022": 80,
+    "2023": 46,
+    "2024": 5,
+    "2025": 1,
+    "2026": 2
+   }
+  },
+  "임상: 표준 서식 6종(임상시험계획승인신청·등결정·변경승인신청·변경승인·자진취하등·임상시험결과)": {
+   "n_orig": 578,
+   "yearly": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 129,
+    "2024": 136,
+    "2025": 161,
+    "2026": 152
+   }
+  },
+  "임상: 코넥스 서식 '임상시험단계진입종료'": {
+   "n_orig": 53,
+   "yearly": {
+    "2016": 16,
+    "2017": 3,
+    "2018": 6,
+    "2019": 3,
+    "2020": 2,
+    "2021": 3,
+    "2022": 6,
+    "2023": 7,
+    "2024": 2,
+    "2025": 3,
+    "2026": 2
+   }
+  },
+  "임상: 자유 글(투자판단·기타경영사항 괄호 안)": {
+   "n_orig": 796,
+   "yearly": {
+    "2016": 20,
+    "2017": 24,
+    "2018": 19,
+    "2019": 34,
+    "2020": 135,
+    "2021": 157,
+    "2022": 197,
+    "2023": 101,
+    "2024": 39,
+    "2025": 23,
+    "2026": 47
+   }
+  }
+ },
+ "B_blind": {
+  "투자판단관련주요경영사항": {
+   "n_orig": 3303,
+   "yearly": {
+    "2016": 107,
+    "2017": 222,
+    "2018": 275,
+    "2019": 274,
+    "2020": 253,
+    "2021": 312,
+    "2022": 367,
+    "2023": 338,
+    "2024": 351,
+    "2025": 370,
+    "2026": 434
+   },
+   "n_orig_bio_corps": 500,
+   "yearly_bio_corps": {
+    "2016": 4,
+    "2017": 20,
+    "2018": 18,
+    "2019": 28,
+    "2020": 30,
+    "2021": 53,
+    "2022": 91,
+    "2023": 96,
+    "2024": 59,
+    "2025": 56,
+    "2026": 45
+   },
+   "corps": 557
+  },
+  "기타경영사항": {
+   "n_orig": 4028,
+   "yearly": {
+    "2016": 620,
+    "2017": 374,
+    "2018": 319,
+    "2019": 377,
+    "2020": 327,
+    "2021": 380,
+    "2022": 328,
+    "2023": 262,
+    "2024": 330,
+    "2025": 329,
+    "2026": 382
+   },
+   "n_orig_bio_corps": 187,
+   "yearly_bio_corps": {
+    "2016": 36,
+    "2017": 12,
+    "2018": 6,
+    "2019": 19,
+    "2020": 14,
+    "2021": 25,
+    "2022": 21,
+    "2023": 7,
+    "2024": 13,
+    "2025": 15,
+    "2026": 19
+   },
+   "corps": 896
+  },
+  "기타주요경영사항": {
+   "n_orig": 266,
+   "yearly": {
+    "2016": 32,
+    "2017": 51,
+    "2018": 85,
+    "2019": 41,
+    "2020": 20,
+    "2021": 10,
+    "2022": 2,
+    "2023": 3,
+    "2024": 6,
+    "2025": 5,
+    "2026": 11
+   },
+   "n_orig_bio_corps": 78,
+   "yearly_bio_corps": {
+    "2016": 8,
+    "2017": 14,
+    "2018": 24,
+    "2019": 15,
+    "2020": 5,
+    "2021": 3,
+    "2022": 0,
+    "2023": 1,
+    "2024": 3,
+    "2025": 2,
+    "2026": 3
+   },
+   "corps": 157
+  },
+  "괄호 글 없는 비율(세 틀 합 · 원공시)": {
+   "2016": 0.429,
+   "2017": 0.375,
+   "2018": 0.411,
+   "2019": 0.356,
+   "2020": 0.241,
+   "2021": 0.305,
+   "2022": 0.359,
+   "2023": 0.327,
+   "2024": 0.401,
+   "2025": 0.412,
+   "2026": 0.446
+  },
+  "세 틀 합 원공시": {
+   "2016": 1768,
+   "2017": 1726,
+   "2018": 1653,
+   "2019": 1943,
+   "2020": 2493,
+   "2021": 2298,
+   "2022": 1941,
+   "2023": 1846,
+   "2024": 1715,
+   "2025": 1707,
+   "2026": 1855
+  },
+  "bio_corps_n": 289
+ },
+ "C_top": {
+  "patent": {
+   "n_clean": 3379,
+   "top5": [
+    [
+     "코스맥스",
+     137
+    ],
+    [
+     "탑엔지니어링",
+     113
+    ],
+    [
+     "슈프리마",
+     58
+    ],
+    [
+     "젬백스",
+     57
+    ],
+    [
+     "코스메카코리아",
+     55
+    ]
+   ],
+   "top5_share": 0.124,
+   "corps_with_1": 103,
+   "corps": 404,
+   "mkt": {
+    "K": 2923,
+    "Y": 456
+   }
+  },
+  "lic_end": {
+   "n_clean": 28,
+   "top5": [
+    [
+     "텔콘RF제약",
+     2
+    ],
+    [
+     "올릭스",
+     2
+    ],
+    [
+     "에이프릴바이오",
+     2
+    ],
+    [
+     "안국약품",
+     1
+    ],
+    [
+     "파라택시스코리아",
+     1
+    ]
+   ],
+   "top5_share": 0.286,
+   "corps_with_1": 22,
+   "corps": 25,
+   "mkt": {
+    "K": 28
+   }
+  },
+  "lic_out": {
+   "n_clean": 116,
+   "top5": [
+    [
+     "리가켐바이오",
+     14
+    ],
+    [
+     "코오롱생명과학",
+     4
+    ],
+    [
+     "제넥신",
+     3
+    ],
+    [
+     "앱클론",
+     3
+    ],
+    [
+     "퓨쳐켐",
+     3
+    ]
+   ],
+   "top5_share": 0.233,
+   "corps_with_1": 41,
+   "corps": 67,
+   "mkt": {
+    "K": 102,
+    "Y": 14
+   }
+  },
+  "pa_neg": {
+   "n_clean": 17,
+   "top5": [
+    [
+     "SK바이오사이언스",
+     3
+    ],
+    [
+     "HLB",
+     2
+    ],
+    [
+     "네이처셀",
+     1
+    ],
+    [
+     "마크로젠",
+     1
+    ],
+    [
+     "지노믹트리",
+     1
+    ]
+   ],
+   "top5_share": 0.471,
+   "corps_with_1": 12,
+   "corps": 14,
+   "mkt": {
+    "K": 13,
+    "Y": 4
+   }
+  },
+  "pa_apply": {
+   "n_clean": 99,
+   "top5": [
+    [
+     "셀트리온",
+     27
+    ],
+    [
+     "종근당",
+     7
+    ],
+    [
+     "제이엘케이",
+     4
+    ],
+    [
+     "SK바이오사이언스",
+     4
+    ],
+    [
+     "엠아이텍",
+     3
+    ]
+   ],
+   "top5_share": 0.455,
+   "corps_with_1": 29,
+   "corps": 45,
+   "mkt": {
+    "K": 49,
+    "Y": 50
+   }
+  },
+  "pa_approve": {
+   "n_clean": 318,
+   "top5": [
+    [
+     "시지메드텍",
+     34
+    ],
+    [
+     "셀트리온",
+     33
+    ],
+    [
+     "휴젤",
+     21
+    ],
+    [
+     "엘앤케이바이오",
+     16
+    ],
+    [
+     "제테마",
+     11
+    ]
+   ],
+   "top5_share": 0.362,
+   "corps_with_1": 44,
+   "corps": 94,
+   "mkt": {
+    "K": 259,
+    "Y": 59
+   }
+  },
+  "clin_reject": {
+   "n_clean": 18,
+   "top5": [
+    [
+     "네이처셀",
+     2
+    ],
+    [
+     "코미팜",
+     2
+    ],
+    [
+     "코아스템켐온",
+     2
+    ],
+    [
+     "젬백스",
+     1
+    ],
+    [
+     "큐라클",
+     1
+    ]
+   ],
+   "top5_share": 0.444,
+   "corps_with_1": 12,
+   "corps": 15,
+   "mkt": {
+    "K": 17,
+    "Y": 1
+   }
+  },
+  "clin_stop": {
+   "n_clean": 90,
+   "top5": [
+    [
+     "CG인바이츠",
+     5
+    ],
+    [
+     "네오이뮨텍",
+     5
+    ],
+    [
+     "지씨셀",
+     4
+    ],
+    [
+     "제넥신",
+     3
+    ],
+    [
+     "아이진",
+     3
+    ]
+   ],
+   "top5_share": 0.222,
+   "corps_with_1": 35,
+   "corps": 57,
+   "mkt": {
+    "K": 83,
+    "Y": 7
+   }
+  },
+  "clin_result": {
+   "n_clean": 225,
+   "top5": [
+    [
+     "셀트리온",
+     9
+    ],
+    [
+     "퓨쳐켐",
+     8
+    ],
+    [
+     "헬릭스미스",
+     7
+    ],
+    [
+     "강스템바이오텍",
+     7
+    ],
+    [
+     "젬백스",
+     6
+    ]
+   ],
+   "top5_share": 0.164,
+   "corps_with_1": 32,
+   "corps": 88,
+   "mkt": {
+    "K": 207,
+    "Y": 18
+   }
+  },
+  "clin_approve": {
+   "n_clean": 396,
+   "top5": [
+    [
+     "셀트리온",
+     32
+    ],
+    [
+     "아이진",
+     12
+    ],
+    [
+     "유바이오로직스",
+     10
+    ],
+    [
+     "압타바이오",
+     10
+    ],
+    [
+     "티움바이오",
+     10
+    ]
+   ],
+   "top5_share": 0.187,
+   "corps_with_1": 41,
+   "corps": 116,
+   "mkt": {
+    "K": 330,
+    "Y": 66
+   }
+  },
+  "clin_apply": {
+   "n_clean": 333,
+   "top5": [
+    [
+     "셀트리온",
+     32
+    ],
+    [
+     "티움바이오",
+     10
+    ],
+    [
+     "코미팜",
+     9
+    ],
+    [
+     "압타바이오",
+     9
+    ],
+    [
+     "유바이오로직스",
+     9
+    ]
+   ],
+   "top5_share": 0.207,
+   "corps_with_1": 36,
+   "corps": 104,
+   "mkt": {
+    "K": 273,
+    "Y": 60
+   }
+  }
+ },
+ "D_E_overlap_halt": {
+  "patent": {
+   "event_days": 2983,
+   "same_day_known5": {
+    "supply_new": 10,
+    "cb_issue": 2,
+    "trust_end": 1
+   },
+   "same_day_known5_any": 13,
+   "same_day_k41": {
+    "paid_in": 4,
+    "cb": 2,
+    "bonus": 3,
+    "bb_direct": 1,
+    "bb_sell": 1,
+    "bb_trust_end": 1
+   },
+   "same_day_k41_any": 12,
+   "dilution_before_60d": 244,
+   "dilution_same_day": 7,
+   "dilution_after_60d": 250,
+   "halt_0_3d": 5,
+   "halt_before_10d": 13
+  },
+  "lic_end": {
+   "event_days": 28,
+   "same_day_known5": {},
+   "same_day_known5_any": 0,
+   "same_day_k41": {},
+   "same_day_k41_any": 0,
+   "dilution_before_60d": 3,
+   "dilution_same_day": 1,
+   "dilution_after_60d": 2,
+   "halt_0_3d": 0,
+   "halt_before_10d": 1
+  },
+  "lic_out": {
+   "event_days": 115,
+   "same_day_known5": {
+    "supply_new": 1,
+    "cb_issue": 1
+   },
+   "same_day_known5_any": 2,
+   "same_day_k41": {
+    "cb": 1
+   },
+   "same_day_k41_any": 1,
+   "dilution_before_60d": 6,
+   "dilution_same_day": 1,
+   "dilution_after_60d": 10,
+   "halt_0_3d": 1,
+   "halt_before_10d": 0
+  },
+  "pa_neg": {
+   "event_days": 17,
+   "same_day_known5": {},
+   "same_day_known5_any": 0,
+   "same_day_k41": {},
+   "same_day_k41_any": 0,
+   "dilution_before_60d": 1,
+   "dilution_same_day": 0,
+   "dilution_after_60d": 2,
+   "halt_0_3d": 0,
+   "halt_before_10d": 1
+  },
+  "pa_apply": {
+   "event_days": 96,
+   "same_day_known5": {
+    "supply_new": 2
+   },
+   "same_day_known5_any": 2,
+   "same_day_k41": {},
+   "same_day_k41_any": 0,
+   "dilution_before_60d": 3,
+   "dilution_same_day": 0,
+   "dilution_after_60d": 4,
+   "halt_0_3d": 0,
+   "halt_before_10d": 0
+  },
+  "pa_approve": {
+   "event_days": 316,
+   "same_day_known5": {
+    "supply_new": 3,
+    "trust_new": 1,
+    "retire": 1
+   },
+   "same_day_known5_any": 5,
+   "same_day_k41": {
+    "bb_direct": 2,
+    "bb_trust_new": 1
+   },
+   "same_day_k41_any": 3,
+   "dilution_before_60d": 11,
+   "dilution_same_day": 0,
+   "dilution_after_60d": 19,
+   "halt_0_3d": 2,
+   "halt_before_10d": 4
+  },
+  "clin_reject": {
+   "event_days": 18,
+   "same_day_known5": {},
+   "same_day_known5_any": 0,
+   "same_day_k41": {},
+   "same_day_k41_any": 0,
+   "dilution_before_60d": 0,
+   "dilution_same_day": 0,
+   "dilution_after_60d": 0,
+   "halt_0_3d": 0,
+   "halt_before_10d": 0
+  },
+  "clin_stop": {
+   "event_days": 87,
+   "same_day_known5": {
+    "supply_new": 1,
+    "cb_issue": 1
+   },
+   "same_day_known5_any": 2,
+   "same_day_k41": {
+    "cb": 1
+   },
+   "same_day_k41_any": 1,
+   "dilution_before_60d": 7,
+   "dilution_same_day": 1,
+   "dilution_after_60d": 11,
+   "halt_0_3d": 0,
+   "halt_before_10d": 0
+  },
+  "clin_result": {
+   "event_days": 222,
+   "same_day_known5": {
+    "retire": 1
+   },
+   "same_day_known5_any": 1,
+   "same_day_k41": {
+    "bb_direct": 1
+   },
+   "same_day_k41_any": 1,
+   "dilution_before_60d": 19,
+   "dilution_same_day": 0,
+   "dilution_after_60d": 17,
+   "halt_0_3d": 0,
+   "halt_before_10d": 1
+  },
+  "clin_approve": {
+   "event_days": 391,
+   "same_day_known5": {
+    "cb_issue": 1
+   },
+   "same_day_known5_any": 1,
+   "same_day_k41": {
+    "paid_in": 1,
+    "cb": 1,
+    "bb_direct": 2
+   },
+   "same_day_k41_any": 3,
+   "dilution_before_60d": 21,
+   "dilution_same_day": 1,
+   "dilution_after_60d": 32,
+   "halt_0_3d": 0,
+   "halt_before_10d": 0
+  },
+  "clin_apply": {
+   "event_days": 326,
+   "same_day_known5": {},
+   "same_day_known5_any": 0,
+   "same_day_k41": {
+    "paid_in": 2
+   },
+   "same_day_k41_any": 2,
+   "dilution_before_60d": 22,
+   "dilution_same_day": 2,
+   "dilution_after_60d": 16,
+   "halt_0_3d": 1,
+   "halt_before_10d": 3
+  },
+  "(core 합)": {
+   "event_days": 4570,
+   "same_day_known5": {
+    "supply_new": 17,
+    "cb_issue": 5,
+    "trust_new": 1,
+    "trust_end": 1,
+    "retire": 1
+   },
+   "same_day_known5_any": 25,
+   "same_day_k41": {
+    "paid_in": 7,
+    "cb": 5,
+    "bonus": 3,
+    "bb_direct": 5,
+    "bb_sell": 1,
+    "bb_trust_new": 1,
+    "bb_trust_end": 1
+   },
+   "same_day_k41_any": 22,
+   "dilution_before_60d": 337,
+   "dilution_same_day": 13,
+   "dilution_after_60d": 362,
+   "halt_0_3d": 9,
+   "halt_before_10d": 23
+  },
+  "(임상·허가·기술이전 core)": {
+   "event_days": 1593,
+   "same_day_known5": {
+    "supply_new": 7,
+    "cb_issue": 3,
+    "trust_new": 1,
+    "retire": 1
+   },
+   "same_day_known5_any": 12,
+   "same_day_k41": {
+    "paid_in": 3,
+    "cb": 3,
+    "bb_direct": 4,
+    "bb_trust_new": 1
+   },
+   "same_day_k41_any": 10,
+   "dilution_before_60d": 93,
+   "dilution_same_day": 6,
+   "dilution_after_60d": 113,
+   "halt_0_3d": 4,
+   "halt_before_10d": 10
+  }
+ },
+ "E_halt_reason_top": [
+  [
+   "patent | 주권매매거래정지(무상증자)",
+   3
+  ],
+  [
+   "pa_approve | 주권매매거래정지기간변경(개선기간부여)",
+   2
+  ],
+  [
+   "patent | 주권매매거래정지(우회상장여부및요건충족확인)",
+   1
+  ],
+  [
+   "patent | 주권매매거래정지(영업양도)",
+   1
+  ],
+  [
+   "lic_out | 주권매매거래정지기간변경(상장적격성실질심사대상결정)",
+   1
+  ],
+  [
+   "clin_apply | 주권매매거래정지(무상증자)",
+   1
+  ]
+ ],
+ "F_links": {
+  "임상 신청→승인(365일)": {
+   "n_src": 333,
+   "n_src_with_code": 197,
+   "linked_same_corp": 296,
+   "linked_corp_and_code": 170,
+   "gap_days_median_code": 72,
+   "gap_days_p25_p75": [
+    38,
+    112
+   ],
+   "window_days": 365
+  },
+  "임상 신청→반려·취하(365일)": {
+   "n_src": 333,
+   "n_src_with_code": 197,
+   "linked_same_corp": 85,
+   "linked_corp_and_code": 23,
+   "gap_days_median_code": 205,
+   "gap_days_p25_p75": [
+    78,
+    263
+   ],
+   "window_days": 365
+  },
+  "임상 승인→결과(1500일)": {
+   "n_src": 396,
+   "n_src_with_code": 240,
+   "linked_same_corp": 221,
+   "linked_corp_and_code": 82,
+   "gap_days_median_code": 692,
+   "gap_days_p25_p75": [
+    402,
+    1045
+   ],
+   "window_days": 1500
+  },
+  "임상 승인→중단·취하(1500일)": {
+   "n_src": 396,
+   "n_src_with_code": 240,
+   "linked_same_corp": 153,
+   "linked_corp_and_code": 43,
+   "gap_days_median_code": 631,
+   "gap_days_p25_p75": [
+    316,
+    989
+   ],
+   "window_days": 1500
+  },
+  "허가 신청→승인(900일)": {
+   "n_src": 99,
+   "n_src_with_code": 24,
+   "linked_same_corp": 68,
+   "linked_corp_and_code": 10,
+   "gap_days_median_code": 290,
+   "gap_days_p25_p75": [
+    221,
+    339
+   ],
+   "window_days": 900
+  },
+  "허가 신청→반려·취하(900일)": {
+   "n_src": 99,
+   "n_src_with_code": 24,
+   "linked_same_corp": 17,
+   "linked_corp_and_code": 4,
+   "gap_days_median_code": 399,
+   "gap_days_p25_p75": [
+    396,
+    490
+   ],
+   "window_days": 900
+  },
+  "기술이전 체결→해지·반환(4000일)": {
+   "n_src": 116,
+   "n_src_with_code": 32,
+   "linked_same_corp": 21,
+   "linked_corp_and_code": 6,
+   "gap_days_median_code": 1925,
+   "gap_days_p25_p75": [
+    1356,
+    2102
+   ],
+   "window_days": 4000
+  },
+  "기술이전 체결→마일스톤 수령(4000일)": {
+   "n_src": 116,
+   "n_src_with_code": 32,
+   "linked_same_corp": 34,
+   "linked_corp_and_code": 6,
+   "gap_days_median_code": 563,
+   "gap_days_p25_p75": [
+    47,
+    730
+   ],
+   "window_days": 4000
+  }
+ },
+ "G_std_decision_tail": {
+  "승인": 102,
+  "꼬리 없음": 3,
+  "꼬리에 방향 낱말 없음": 1
+ },
+ "H_ops_classify": {
+  "core_rows_by_ty": {
+   "I": 5970
+  },
+  "hits_by_type": {},
+  "examples": [],
+  "note": "운영 수집기는 pblntf_ty=B(주요사항보고)만 받는다 → 종류 I 인 이 축은 낱말이 걸려도 운영 표에 없다"
+ },
+ "I_holdco_dup": {
+  "patent": {
+   "sub_lines": 202,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 202
+  },
+  "lic_end": {
+   "sub_lines": 0,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 0
+  },
+  "lic_out": {
+   "sub_lines": 8,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 8
+  },
+  "pa_neg": {
+   "sub_lines": 1,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 1
+  },
+  "pa_apply": {
+   "sub_lines": 15,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 13
+  },
+  "pa_approve": {
+   "sub_lines": 21,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 21
+  },
+  "clin_reject": {
+   "sub_lines": 0,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 0
+  },
+  "clin_stop": {
+   "sub_lines": 3,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 2
+  },
+  "clin_result": {
+   "sub_lines": 1,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 0
+  },
+  "clin_approve": {
+   "sub_lines": 12,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 12
+  },
+  "clin_apply": {
+   "sub_lines": 9,
+   "sub_lines_with_same_day_same_text_own_line_elsewhere": 9
+  }
+ },
+ "J_multi": {
+  "per_subtype": {
+   "patent": {
+    "n_clean": 3379,
+    "event_days": 2983,
+    "days_with_2plus": 263,
+    "max_same_day": 18
+   },
+   "lic_end": {
+    "n_clean": 28,
+    "event_days": 28,
+    "days_with_2plus": 0,
+    "max_same_day": 1
+   },
+   "lic_out": {
+    "n_clean": 116,
+    "event_days": 115,
+    "days_with_2plus": 1,
+    "max_same_day": 2
+   },
+   "pa_neg": {
+    "n_clean": 17,
+    "event_days": 17,
+    "days_with_2plus": 0,
+    "max_same_day": 1
+   },
+   "pa_apply": {
+    "n_clean": 99,
+    "event_days": 96,
+    "days_with_2plus": 3,
+    "max_same_day": 2
+   },
+   "pa_approve": {
+    "n_clean": 318,
+    "event_days": 316,
+    "days_with_2plus": 2,
+    "max_same_day": 2
+   },
+   "clin_reject": {
+    "n_clean": 18,
+    "event_days": 18,
+    "days_with_2plus": 0,
+    "max_same_day": 1
+   },
+   "clin_stop": {
+    "n_clean": 90,
+    "event_days": 87,
+    "days_with_2plus": 2,
+    "max_same_day": 3
+   },
+   "clin_result": {
+    "n_clean": 225,
+    "event_days": 222,
+    "days_with_2plus": 3,
+    "max_same_day": 2
+   },
+   "clin_approve": {
+    "n_clean": 396,
+    "event_days": 391,
+    "days_with_2plus": 5,
+    "max_same_day": 2
+   },
+   "clin_apply": {
+    "n_clean": 333,
+    "event_days": 326,
+    "days_with_2plus": 6,
+    "max_same_day": 3
+   }
+  },
+  "cross_subtype_same_day": [
+   [
+    "pa_approve + patent",
+    3
+   ],
+   [
+    "clin_apply + clin_stop",
+    3
+   ],
+   [
+    "clin_apply + clin_approve",
+    3
+   ],
+   [
+    "clin_approve + patent",
+    2
+   ],
+   [
+    "lic_end + lic_out",
+    2
+   ],
+   [
+    "clin_approve + pa_apply",
+    2
+   ],
+   [
+    "clin_apply + pa_apply",
+    2
+   ],
+   [
+    "clin_approve + pa_approve",
+    2
+   ],
+   [
+    "clin_apply + patent",
+    1
+   ],
+   [
+    "clin_result + lic_end",
+    1
+   ],
+   [
+    "clin_approve + pa_neg",
+    1
+   ],
+   [
+    "pa_apply + pa_neg",
+    1
+   ]
+  ]
+ },
+ "K_packs": {
+  "임상 core(신청·승인·결과·중단·반려)": {
+   "n_clean": 1062,
+   "corps": 139,
+   "event_days": 1035,
+   "yearly": {
+    "2016": 15,
+    "2017": 17,
+    "2018": 12,
+    "2019": 28,
+    "2020": 106,
+    "2021": 131,
+    "2022": 181,
+    "2023": 180,
+    "2024": 132,
+    "2025": 137,
+    "2026": 123
+   },
+   "mkt": {
+    "K": 910,
+    "Y": 152
+   }
+  },
+  "허가 core(신청·승인·반려취하)": {
+   "n_clean": 434,
+   "corps": 104,
+   "event_days": 427,
+   "yearly": {
+    "2016": 31,
+    "2017": 30,
+    "2018": 24,
+    "2019": 29,
+    "2020": 46,
+    "2021": 67,
+    "2022": 63,
+    "2023": 46,
+    "2024": 34,
+    "2025": 32,
+    "2026": 32
+   },
+   "mkt": {
+    "K": 321,
+    "Y": 113
+   }
+  },
+  "기술이전 core(체결·해지)": {
+   "n_clean": 144,
+   "corps": 75,
+   "event_days": 141,
+   "yearly": {
+    "2016": 7,
+    "2017": 10,
+    "2018": 11,
+    "2019": 6,
+    "2020": 12,
+    "2021": 19,
+    "2022": 14,
+    "2023": 14,
+    "2024": 17,
+    "2025": 15,
+    "2026": 19
+   },
+   "mkt": {
+    "K": 130,
+    "Y": 14
+   }
+  },
+  "특허 취득": {
+   "n_clean": 3379,
+   "corps": 404,
+   "event_days": 2983,
+   "yearly": {
+    "2016": 564,
+    "2017": 556,
+    "2018": 441,
+    "2019": 503,
+    "2020": 582,
+    "2021": 506,
+    "2022": 110,
+    "2023": 88,
+    "2024": 15,
+    "2025": 6,
+    "2026": 8
+   },
+   "mkt": {
+    "K": 2923,
+    "Y": 456
+   }
+  },
+  "임상·허가·기술이전 core 합(특허 뺌)": {
+   "n_clean": 1640,
+   "corps": 205,
+   "event_days": 1593,
+   "yearly": {
+    "2016": 53,
+    "2017": 57,
+    "2018": 47,
+    "2019": 63,
+    "2020": 164,
+    "2021": 217,
+    "2022": 258,
+    "2023": 240,
+    "2024": 183,
+    "2025": 184,
+    "2026": 174
+   },
+   "mkt": {
+    "K": 1361,
+    "Y": 279
+   }
+  },
+  "나쁜 쪽(임상 중단·반려 + 허가 반려·취하 + 기술이전 해지)": {
+   "n_clean": 153,
+   "corps": 84,
+   "event_days": 150,
+   "yearly": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 10,
+    "2021": 14,
+    "2022": 30,
+    "2023": 27,
+    "2024": 29,
+    "2025": 19,
+    "2026": 21
+   },
+   "mkt": {
+    "K": 141,
+    "Y": 12
+   }
+  },
+  "좋은 쪽 '결정'(임상 승인 + 허가 승인 + 기술이전 체결)": {
+   "n_clean": 830,
+   "corps": 189,
+   "event_days": 820,
+   "yearly": {
+    "2016": 53,
+    "2017": 55,
+    "2018": 46,
+    "2019": 56,
+    "2020": 90,
+    "2021": 118,
+    "2022": 118,
+    "2023": 85,
+    "2024": 66,
+    "2025": 77,
+    "2026": 66
+   },
+   "mkt": {
+    "K": 691,
+    "Y": 139
+   }
+  }
+ }
+}

@@ -1,0 +1,1651 @@
+{
+ "group": "g08b_distress",
+ "note": "제목 색인만 · 수익률 없음 · 이름·corp_cls 는 색인을 받은 날(2026-12-27) 값",
+ "t1_spac_fund_by_name": {
+  "by_subtype": {
+   "audit_nonclean": {
+    "n_clean": 496,
+    "spac": 1,
+    "fund": 4,
+    "rest": 491,
+    "rest_corps": 300,
+    "rest_days": 491,
+    "spac_share": 0.002,
+    "spac_top_bodies": [
+     [
+      "반기검토(감사)의견부적정등사실확인(자본잠식률100분의50이상또는자기자본10억원미만포함)",
+      1
+     ]
+    ]
+   },
+   "self_flag": {
+    "n_clean": 431,
+    "spac": 1,
+    "fund": 45,
+    "rest": 385,
+    "rest_corps": 245,
+    "rest_days": 383,
+    "spac_share": 0.002,
+    "spac_top_bodies": [
+     [
+      "내부결산시점관리종목지정형식적상장폐지상장적격성실질심사사유발생",
+      1
+     ]
+    ]
+   },
+   "audit_rumor": {
+    "n_clean": 152,
+    "spac": 0,
+    "fund": 0,
+    "rest": 152,
+    "rest_corps": 139,
+    "rest_days": 152,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "audit_delay": {
+    "n_clean": 461,
+    "spac": 0,
+    "fund": 1,
+    "rest": 460,
+    "rest_corps": 329,
+    "rest_days": 460,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "halt_unfaithful": {
+    "n_clean": 192,
+    "spac": 0,
+    "fund": 0,
+    "rest": 192,
+    "rest_corps": 144,
+    "rest_days": 192,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "halt_rumor": {
+    "n_clean": 403,
+    "spac": 0,
+    "fund": 0,
+    "rest": 403,
+    "rest_corps": 270,
+    "rest_days": 403,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "halt_delist": {
+    "n_clean": 611,
+    "spac": 117,
+    "fund": 0,
+    "rest": 494,
+    "rest_corps": 323,
+    "rest_days": 494,
+    "spac_share": 0.191,
+    "spac_top_bodies": [
+     [
+      "주권매매거래정지(상장폐지사유발생)",
+      113
+     ],
+     [
+      "주권매매거래정지(관리종목지정우려)",
+      1
+     ],
+     [
+      "주권매매거래정지(관리종목지정사유발생)",
+      1
+     ],
+     [
+      "주권매매거래정지(중요한영업정지)",
+      1
+     ],
+     [
+      "주권매매거래정지(상장페지사유발생)",
+      1
+     ]
+    ]
+   },
+   "delist_final": {
+    "n_clean": 497,
+    "spac": 0,
+    "fund": 3,
+    "rest": 494,
+    "rest_corps": 213,
+    "rest_days": 331,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "resume_good": {
+    "n_clean": 252,
+    "spac": 0,
+    "fund": 0,
+    "rest": 252,
+    "rest_corps": 199,
+    "rest_days": 240,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "unf_notice": {
+    "n_clean": 1592,
+    "spac": 2,
+    "fund": 10,
+    "rest": 1580,
+    "rest_corps": 843,
+    "rest_days": 1580,
+    "spac_share": 0.001,
+    "spac_top_bodies": [
+     [
+      "불성실공시법인지정예고(공시번복)",
+      1
+     ],
+     [
+      "불성실공시법인지정예고(공시번복2건)",
+      1
+     ]
+    ]
+   },
+   "unf_desig": {
+    "n_clean": 1247,
+    "spac": 1,
+    "fund": 8,
+    "rest": 1238,
+    "rest_corps": 633,
+    "rest_days": 1238,
+    "spac_share": 0.001,
+    "spac_top_bodies": [
+     [
+      "불성실공시법인지정(공시번복)",
+      1
+     ]
+    ]
+   },
+   "rehab_apply": {
+    "n_clean": 189,
+    "spac": 0,
+    "fund": 1,
+    "rest": 188,
+    "rest_corps": 152,
+    "rest_days": 188,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "bankr_apply": {
+    "n_clean": 141,
+    "spac": 0,
+    "fund": 0,
+    "rest": 141,
+    "rest_corps": 67,
+    "rest_days": 137,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "default": {
+    "n_clean": 284,
+    "spac": 0,
+    "fund": 1,
+    "rest": 283,
+    "rest_corps": 122,
+    "rest_days": 269,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "workout": {
+    "n_clean": 30,
+    "spac": 0,
+    "fund": 0,
+    "rest": 30,
+    "rest_corps": 18,
+    "rest_days": 30,
+    "spac_share": 0.0,
+    "spac_top_bodies": []
+   },
+   "warn": {
+    "n_clean": 891,
+    "spac": 241,
+    "fund": 5,
+    "rest": 645,
+    "rest_corps": 378,
+    "rest_days": 636,
+    "spac_share": 0.27,
+    "spac_top_bodies": [
+     [
+      "기타시장안내(관리종목지정우려종목)",
+      82
+     ],
+     [
+      "기타시장안내(주권상장폐지우려예고)",
+      74
+     ],
+     [
+      "기타시장안내(상장폐지우려예고)",
+      47
+     ],
+     [
+      "기타시장안내(관리종목지정우려예고)",
+      33
+     ],
+     [
+      "기타시장안내(유안타제4호기업인수목적(주)주권상장폐지우려예고)",
+      1
+     ]
+    ]
+   }
+  },
+  "core_total": {
+   "n_clean": 7869,
+   "spac": 363,
+   "fund": 78,
+   "rest": 7428,
+   "rest_corps": 1280,
+   "rest_days": 6468
+  },
+  "core_rest_yearly": {
+   "2016": 418,
+   "2017": 412,
+   "2018": 481,
+   "2019": 671,
+   "2020": 762,
+   "2021": 693,
+   "2022": 588,
+   "2023": 653,
+   "2024": 793,
+   "2025": 808,
+   "2026": 1149
+  }
+ },
+ "t1_warn_bodies": [
+  [
+   "기타시장안내(관리종목지정우려종목)(시가총액###억원미달)",
+   144,
+   0,
+   144
+  ],
+  [
+   "기타시장안내(관리종목지정우려종목)",
+   134,
+   82,
+   43
+  ],
+  [
+   "기타시장안내(관리종목지정우려종목)(주가#,###원미달)",
+   75,
+   1,
+   75
+  ],
+  [
+   "기타시장안내(주권상장폐지우려예고)",
+   74,
+   74,
+   33
+  ],
+  [
+   "기타시장안내(주가미달에따른상장폐지우려관련안내)",
+   60,
+   0,
+   60
+  ],
+  [
+   "기타시장안내(상장폐지우려예고)",
+   50,
+   47,
+   0
+  ],
+  [
+   "투자유의안내(관리종목지정우려예고)",
+   41,
+   0,
+   39
+  ],
+  [
+   "기타시장안내(시가총액미달에따른상장폐지우려관련안내)",
+   40,
+   0,
+   40
+  ],
+  [
+   "기타시장안내(관리종목지정우려예고)",
+   37,
+   33,
+   0
+  ],
+  [
+   "투자유의안내(상장폐지기준해당)",
+   37,
+   0,
+   6
+  ],
+  [
+   "기타시장안내(관리종목지정사유추가우려)(주가#,###원미달)",
+   14,
+   0,
+   14
+  ],
+  [
+   "기타시장안내(관리종목지정사유추가우려)(시가총액###억원미달)",
+   12,
+   0,
+   12
+  ],
+  [
+   "기타시장안내(상장폐지우려및관리종목지정사유추가우려관련안내)",
+   11,
+   0,
+   0
+  ],
+  [
+   "기타시장안내(상장적격성실질심사관련상장폐지우려)",
+   9,
+   0,
+   0
+  ]
+ ],
+ "t1_halt_delist_bodies": [
+  [
+   "주권매매거래정지(상장폐지사유발생)",
+   163,
+   113
+  ],
+  [
+   "주권매매거래정지(상장적격성실질심사대상(사유발생))",
+   141,
+   0
+  ],
+  [
+   "주권매매거래정지(관리종목지정우려)",
+   116,
+   1
+  ],
+  [
+   "주권매매거래정지(관리종목지정사유발생)",
+   102,
+   1
+  ],
+  [
+   "주권매매거래정지(중요한영업정지)",
+   43,
+   1
+  ],
+  [
+   "주권매매거래정지(회생절차개시신청)",
+   11,
+   0
+  ],
+  [
+   "주권매매거래정지(회계처리기준위반)",
+   9,
+   0
+  ],
+  [
+   "주권매매거래정지(파산신청)",
+   5,
+   0
+  ],
+  [
+   "주권매매거래정지(사업보고서미제출)",
+   5,
+   0
+  ],
+  [
+   "주권매매거래정지(파산신청(발행ELW포함))",
+   5,
+   0
+  ],
+  [
+   "주권매매거래정지(내부결산시점관리종목지정우려)",
+   2,
+   0
+  ],
+  [
+   "주권매매거래정지(상장적격성실질심사사유발생)",
+   2,
+   0
+  ]
+ ],
+ "t2_stage2_keywords": {
+  "lists": {
+   "DANGER_KEYWORDS": [
+    "감사의견거절",
+    "감사의견한정",
+    "감사의견 거절",
+    "감사의견 한정",
+    "관리종목",
+    "상장폐지",
+    "주권매매거래정지",
+    "거래정지",
+    "횡령",
+    "배임",
+    "분식회계",
+    "회생절차",
+    "법정관리",
+    "워크아웃",
+    "자본잠식"
+   ],
+   "WARNING_KEYWORDS": [
+    "유상증자",
+    "전환사채",
+    "신주인수권부사채",
+    "주식병합",
+    "감자결정",
+    "최대주주변경",
+    "대규모손실"
+   ],
+   "STRONG_EXCLUDE_PATTERNS": [
+    "사실무근",
+    "정지해제"
+   ],
+   "SOFT_EXCLUDE_PATTERNS": [
+    "해명",
+    "부인",
+    "조회공시",
+    "미확정"
+   ]
+  },
+  "by_subtype": {
+   "audit_nonclean": {
+    "role": "core",
+    "n_clean": 496,
+    "danger": 495,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 1
+   },
+   "self_flag": {
+    "role": "core",
+    "n_clean": 431,
+    "danger": 429,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 2
+   },
+   "audit_rumor": {
+    "role": "core",
+    "n_clean": 152,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 152
+   },
+   "audit_delay": {
+    "role": "core",
+    "n_clean": 461,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 461
+   },
+   "halt_unfaithful": {
+    "role": "core",
+    "n_clean": 192,
+    "danger": 185,
+    "soft_to_warning": 0,
+    "fp_avoided": 7,
+    "warning": 0,
+    "none": 0
+   },
+   "halt_rumor": {
+    "role": "core",
+    "n_clean": 403,
+    "danger": 402,
+    "soft_to_warning": 1,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 0
+   },
+   "halt_delist": {
+    "role": "core",
+    "n_clean": 611,
+    "danger": 611,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 0
+   },
+   "delist_final": {
+    "role": "core",
+    "n_clean": 497,
+    "danger": 212,
+    "soft_to_warning": 0,
+    "fp_avoided": 284,
+    "warning": 0,
+    "none": 1
+   },
+   "resume_good": {
+    "role": "core",
+    "n_clean": 252,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 252,
+    "warning": 0,
+    "none": 0
+   },
+   "unf_notice": {
+    "role": "core",
+    "n_clean": 1592,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 2,
+    "none": 1590
+   },
+   "unf_desig": {
+    "role": "core",
+    "n_clean": 1247,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 2,
+    "none": 1245
+   },
+   "rehab_apply": {
+    "role": "core",
+    "n_clean": 189,
+    "danger": 189,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 0
+   },
+   "bankr_apply": {
+    "role": "core",
+    "n_clean": 141,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 141
+   },
+   "default": {
+    "role": "core",
+    "n_clean": 284,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 284
+   },
+   "workout": {
+    "role": "core",
+    "n_clean": 30,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 30
+   },
+   "warn": {
+    "role": "core",
+    "n_clean": 891,
+    "danger": 871,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 20
+   },
+   "halt_proc": {
+    "role": "noise",
+    "n_clean": 2113,
+    "danger": 2108,
+    "soft_to_warning": 5,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 0
+   },
+   "resume_proc": {
+    "role": "noise",
+    "n_clean": 923,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 923,
+    "warning": 0,
+    "none": 0
+   },
+   "intraday_notice": {
+    "role": "noise",
+    "n_clean": 563,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 563,
+    "warning": 0,
+    "none": 0
+   },
+   "audit_report": {
+    "role": "related",
+    "n_clean": 25342,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 25342
+   },
+   "unf_not": {
+    "role": "related",
+    "n_clean": 304,
+    "danger": 0,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 304
+   },
+   "halt_ext": {
+    "role": "related",
+    "n_clean": 1833,
+    "danger": 1831,
+    "soft_to_warning": 2,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 0
+   },
+   "review": {
+    "role": "related",
+    "n_clean": 1823,
+    "danger": 23,
+    "soft_to_warning": 0,
+    "fp_avoided": 2,
+    "warning": 0,
+    "none": 1798
+   },
+   "delist_follow": {
+    "role": "related",
+    "n_clean": 3564,
+    "danger": 1475,
+    "soft_to_warning": 0,
+    "fp_avoided": 0,
+    "warning": 0,
+    "none": 2089
+   }
+  }
+ },
+ "t3_dart_events_classify": {
+  "B_rows_in_group": 1148,
+  "B_rows_caught": 0,
+  "I_rows_would_match": {
+   "unf_notice:reduction": 1,
+   "unf_notice:paid_in": 1,
+   "unf_desig:paid_in": 2
+  },
+  "B_caught_examples": []
+ },
+ "t4_same_day_known_axes": {
+  "audit_nonclean": {
+   "days": 496,
+   "any_known": 3,
+   "supply_new": 2,
+   "cb_issue": 1,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "self_flag": {
+   "days": 429,
+   "any_known": 2,
+   "supply_new": 1,
+   "cb_issue": 1,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "audit_rumor": {
+   "days": 152,
+   "any_known": 3,
+   "supply_new": 1,
+   "cb_issue": 2,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "audit_delay": {
+   "days": 461,
+   "any_known": 4,
+   "supply_new": 3,
+   "cb_issue": 0,
+   "trust_new": 1,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "halt_unfaithful": {
+   "days": 192,
+   "any_known": 2,
+   "supply_new": 1,
+   "cb_issue": 1,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "halt_rumor": {
+   "days": 403,
+   "any_known": 4,
+   "supply_new": 1,
+   "cb_issue": 3,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "halt_delist": {
+   "days": 611,
+   "any_known": 3,
+   "supply_new": 0,
+   "cb_issue": 2,
+   "trust_new": 1,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "delist_final": {
+   "days": 334,
+   "any_known": 0,
+   "supply_new": 0,
+   "cb_issue": 0,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "resume_good": {
+   "days": 240,
+   "any_known": 5,
+   "supply_new": 1,
+   "cb_issue": 3,
+   "trust_new": 1,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "unf_notice": {
+   "days": 1592,
+   "any_known": 27,
+   "supply_new": 15,
+   "cb_issue": 5,
+   "trust_new": 2,
+   "capex": 0,
+   "trust_end": 4,
+   "retire": 1
+  },
+  "unf_desig": {
+   "days": 1247,
+   "any_known": 13,
+   "supply_new": 7,
+   "cb_issue": 6,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "rehab_apply": {
+   "days": 189,
+   "any_known": 0,
+   "supply_new": 0,
+   "cb_issue": 0,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "bankr_apply": {
+   "days": 137,
+   "any_known": 1,
+   "supply_new": 0,
+   "cb_issue": 1,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "default": {
+   "days": 270,
+   "any_known": 0,
+   "supply_new": 0,
+   "cb_issue": 0,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "workout": {
+   "days": 30,
+   "any_known": 1,
+   "supply_new": 1,
+   "cb_issue": 0,
+   "trust_new": 0,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "warn": {
+   "days": 882,
+   "any_known": 2,
+   "supply_new": 1,
+   "cb_issue": 0,
+   "trust_new": 1,
+   "capex": 0,
+   "trust_end": 0,
+   "retire": 0
+  },
+  "(core)": {
+   "days": 6906,
+   "any_known": 64,
+   "supply_new": 32,
+   "cb_issue": 21,
+   "trust_new": 6,
+   "capex": 0,
+   "trust_end": 4,
+   "retire": 1
+  }
+ },
+ "t5a_tradeable_state_kosdaq": {
+  "audit_nonclean": {
+   "kosdaq_days_ex_spac": 412,
+   "in_hard_no_expiry": 286,
+   "in_hard_400d": 283,
+   "hard_mark_0_3d": 7,
+   "rumor_or_bare_halt_0_3d": 4,
+   "short_halt_0_3d": 10,
+   "no_halt_title": 108,
+   "enterable_est": 118,
+   "enterable_share": 0.286
+  },
+  "self_flag": {
+   "kosdaq_days_ex_spac": 326,
+   "in_hard_no_expiry": 126,
+   "in_hard_400d": 124,
+   "hard_mark_0_3d": 3,
+   "rumor_or_bare_halt_0_3d": 21,
+   "short_halt_0_3d": 120,
+   "no_halt_title": 58,
+   "enterable_est": 178,
+   "enterable_share": 0.546
+  },
+  "audit_rumor": {
+   "kosdaq_days_ex_spac": 123,
+   "in_hard_no_expiry": 8,
+   "in_hard_400d": 7,
+   "hard_mark_0_3d": 112,
+   "rumor_or_bare_halt_0_3d": 4,
+   "short_halt_0_3d": 0,
+   "no_halt_title": 0,
+   "enterable_est": 0,
+   "enterable_share": 0.0
+  },
+  "audit_delay": {
+   "kosdaq_days_ex_spac": 401,
+   "in_hard_no_expiry": 101,
+   "in_hard_400d": 99,
+   "hard_mark_0_3d": 11,
+   "rumor_or_bare_halt_0_3d": 2,
+   "short_halt_0_3d": 3,
+   "no_halt_title": 286,
+   "enterable_est": 289,
+   "enterable_share": 0.721
+  },
+  "unf_notice": {
+   "kosdaq_days_ex_spac": 1234,
+   "in_hard_no_expiry": 231,
+   "in_hard_400d": 225,
+   "hard_mark_0_3d": 11,
+   "rumor_or_bare_halt_0_3d": 2,
+   "short_halt_0_3d": 3,
+   "no_halt_title": 993,
+   "enterable_est": 996,
+   "enterable_share": 0.807
+  },
+  "unf_desig": {
+   "kosdaq_days_ex_spac": 984,
+   "in_hard_no_expiry": 242,
+   "in_hard_400d": 237,
+   "hard_mark_0_3d": 33,
+   "rumor_or_bare_halt_0_3d": 1,
+   "short_halt_0_3d": 184,
+   "no_halt_title": 529,
+   "enterable_est": 713,
+   "enterable_share": 0.725
+  },
+  "rehab_apply": {
+   "kosdaq_days_ex_spac": 139,
+   "in_hard_no_expiry": 109,
+   "in_hard_400d": 109,
+   "hard_mark_0_3d": 10,
+   "rumor_or_bare_halt_0_3d": 0,
+   "short_halt_0_3d": 0,
+   "no_halt_title": 20,
+   "enterable_est": 20,
+   "enterable_share": 0.144
+  },
+  "bankr_apply": {
+   "kosdaq_days_ex_spac": 130,
+   "in_hard_no_expiry": 64,
+   "in_hard_400d": 61,
+   "hard_mark_0_3d": 25,
+   "rumor_or_bare_halt_0_3d": 2,
+   "short_halt_0_3d": 1,
+   "no_halt_title": 41,
+   "enterable_est": 42,
+   "enterable_share": 0.323
+  },
+  "default": {
+   "kosdaq_days_ex_spac": 195,
+   "in_hard_no_expiry": 139,
+   "in_hard_400d": 133,
+   "hard_mark_0_3d": 3,
+   "rumor_or_bare_halt_0_3d": 2,
+   "short_halt_0_3d": 0,
+   "no_halt_title": 57,
+   "enterable_est": 57,
+   "enterable_share": 0.292
+  },
+  "warn": {
+   "kosdaq_days_ex_spac": 542,
+   "in_hard_no_expiry": 93,
+   "in_hard_400d": 89,
+   "hard_mark_0_3d": 5,
+   "rumor_or_bare_halt_0_3d": 21,
+   "short_halt_0_3d": 30,
+   "no_halt_title": 397,
+   "enterable_est": 427,
+   "enterable_share": 0.788
+  },
+  "halt_unfaithful": {
+   "kosdaq_days_ex_spac": 185,
+   "in_hard_no_expiry": 0,
+   "in_hard_400d": 0,
+   "hard_mark_0_3d": 1,
+   "rumor_or_bare_halt_0_3d": 0,
+   "short_halt_0_3d": 184,
+   "no_halt_title": 0,
+   "enterable_est": 184,
+   "enterable_share": 0.995
+  },
+  "halt_rumor": {
+   "kosdaq_days_ex_spac": 403,
+   "in_hard_no_expiry": 3,
+   "in_hard_400d": 2,
+   "hard_mark_0_3d": 200,
+   "rumor_or_bare_halt_0_3d": 201,
+   "short_halt_0_3d": 0,
+   "no_halt_title": 0,
+   "enterable_est": 0,
+   "enterable_share": 0.0
+  }
+ },
+ "t5d_hard_halt_within_1y_after_flag": {
+  "audit_nonclean": {
+   "not_in_hard_n": 110,
+   "hard_0_30d": 9,
+   "hard_31_365d": 35,
+   "p_hard_0_365d": 0.4,
+   "p_hard_31_365d_given_not_within_30d": 0.347
+  },
+  "self_flag": {
+   "not_in_hard_n": 182,
+   "hard_0_30d": 28,
+   "hard_31_365d": 45,
+   "p_hard_0_365d": 0.401,
+   "p_hard_31_365d_given_not_within_30d": 0.292
+  },
+  "audit_rumor": {
+   "not_in_hard_n": 106,
+   "hard_0_30d": 102,
+   "hard_31_365d": 2,
+   "p_hard_0_365d": 0.981,
+   "p_hard_31_365d_given_not_within_30d": 0.5
+  },
+  "audit_delay": {
+   "not_in_hard_n": 275,
+   "hard_0_30d": 71,
+   "hard_31_365d": 24,
+   "p_hard_0_365d": 0.345,
+   "p_hard_31_365d_given_not_within_30d": 0.118
+  },
+  "unf_notice": {
+   "not_in_hard_n": 908,
+   "hard_0_30d": 54,
+   "hard_31_365d": 163,
+   "p_hard_0_365d": 0.239,
+   "p_hard_31_365d_given_not_within_30d": 0.191
+  },
+  "unf_desig": {
+   "not_in_hard_n": 685,
+   "hard_0_30d": 44,
+   "hard_31_365d": 139,
+   "p_hard_0_365d": 0.267,
+   "p_hard_31_365d_given_not_within_30d": 0.217
+  },
+  "rehab_apply": {
+   "not_in_hard_n": 26,
+   "hard_0_30d": 8,
+   "hard_31_365d": 0,
+   "p_hard_0_365d": 0.308,
+   "p_hard_31_365d_given_not_within_30d": 0.0
+  },
+  "bankr_apply": {
+   "not_in_hard_n": 64,
+   "hard_0_30d": 33,
+   "hard_31_365d": 15,
+   "p_hard_0_365d": 0.75,
+   "p_hard_31_365d_given_not_within_30d": 0.484
+  },
+  "default": {
+   "not_in_hard_n": 50,
+   "hard_0_30d": 17,
+   "hard_31_365d": 21,
+   "p_hard_0_365d": 0.76,
+   "p_hard_31_365d_given_not_within_30d": 0.636
+  },
+  "warn": {
+   "not_in_hard_n": 90,
+   "hard_0_30d": 13,
+   "hard_31_365d": 26,
+   "p_hard_0_365d": 0.433,
+   "p_hard_31_365d_given_not_within_30d": 0.338
+  },
+  "halt_unfaithful": {
+   "not_in_hard_n": 183,
+   "hard_0_30d": 13,
+   "hard_31_365d": 58,
+   "p_hard_0_365d": 0.388,
+   "p_hard_31_365d_given_not_within_30d": 0.341
+  },
+  "halt_rumor": {
+   "not_in_hard_n": 361,
+   "hard_0_30d": 208,
+   "hard_31_365d": 28,
+   "p_hard_0_365d": 0.654,
+   "p_hard_31_365d_given_not_within_30d": 0.183
+  }
+ },
+ "t5b_hard_halt_episodes_kosdaq_ex_spac": {
+  "개선기간(앞 단계 제목 없음)": {
+   "episodes": 5,
+   "corps": 5,
+   "resume": 4,
+   "liq": 1,
+   "none": 0,
+   "none_started_within_last_2y": 0,
+   "median_days_to_resume": 154.0,
+   "median_days_to_liq": 157,
+   "resume_within_30d": 0,
+   "resume_over_365d": 1
+  },
+  "기타·사유 없음": {
+   "episodes": 29,
+   "corps": 28,
+   "resume": 4,
+   "liq": 15,
+   "none": 10,
+   "none_started_within_last_2y": 8,
+   "median_days_to_resume": 138.5,
+   "median_days_to_liq": 323,
+   "resume_within_30d": 2,
+   "resume_over_365d": 1
+  },
+  "사업보고서 미제출": {
+   "episodes": 6,
+   "corps": 6,
+   "resume": 5,
+   "liq": 1,
+   "none": 0,
+   "none_started_within_last_2y": 0,
+   "median_days_to_resume": 10,
+   "median_days_to_liq": 151,
+   "resume_within_30d": 3,
+   "resume_over_365d": 2
+  },
+  "상장폐지 사유": {
+   "episodes": 152,
+   "corps": 142,
+   "resume": 48,
+   "liq": 77,
+   "none": 27,
+   "none_started_within_last_2y": 25,
+   "median_days_to_resume": 365.5,
+   "median_days_to_liq": 435,
+   "resume_within_30d": 0,
+   "resume_over_365d": 24
+  },
+  "실질심사": {
+   "episodes": 212,
+   "corps": 190,
+   "resume": 124,
+   "liq": 68,
+   "none": 20,
+   "none_started_within_last_2y": 18,
+   "median_days_to_resume": 94.0,
+   "median_days_to_liq": 512.0,
+   "resume_within_30d": 30,
+   "resume_over_365d": 49
+  },
+  "풍문 미해소": {
+   "episodes": 35,
+   "corps": 33,
+   "resume": 20,
+   "liq": 13,
+   "none": 2,
+   "none_started_within_last_2y": 0,
+   "median_days_to_resume": 20.0,
+   "median_days_to_liq": 190,
+   "resume_within_30d": 11,
+   "resume_over_365d": 8
+  },
+  "회생·파산": {
+   "episodes": 55,
+   "corps": 39,
+   "resume": 46,
+   "liq": 5,
+   "none": 4,
+   "none_started_within_last_2y": 3,
+   "median_days_to_resume": 22.0,
+   "median_days_to_liq": 505,
+   "resume_within_30d": 29,
+   "resume_over_365d": 1
+  },
+  "(전체)": {
+   "episodes": 494,
+   "corps": 369,
+   "resume": 251,
+   "liq": 180,
+   "none": 63,
+   "none_started_within_last_2y": 54,
+   "median_days_to_resume": 95,
+   "median_days_to_liq": 436.0,
+   "resume_within_30d": 75,
+   "resume_over_365d": 86
+  }
+ },
+ "t5b_episode_entry_via": {
+  "rumor→ext": 221,
+  "hard": 217,
+  "ext": 39,
+  "bare→ext": 11,
+  "short→hard": 6
+ },
+ "t5b_short_halt_counts": [
+  [
+   "주권매매거래정지(관리종목지정우려)",
+   115
+  ],
+  [
+   "주권매매거래정지(관리종목지정사유발생)",
+   101
+  ],
+  [
+   "주권매매거래정지(중요한영업정지)",
+   42
+  ],
+  [
+   "주권매매거래정지(회계처리기준위반)",
+   9
+  ],
+  [
+   "주권매매거래정지(내부결산시점관리종목지정우려)",
+   2
+  ],
+  [
+   "주권매매거래정지(관리종목우려)",
+   1
+  ]
+ ],
+ "t5b_episodes_yearly": {
+  "2016": 34,
+  "2017": 45,
+  "2018": 43,
+  "2019": 52,
+  "2020": 61,
+  "2021": 42,
+  "2022": 28,
+  "2023": 39,
+  "2024": 47,
+  "2025": 40,
+  "2026": 63
+ },
+ "t5d_base_rate_yearly": {
+  "2016": {
+   "kosdaq_corps_filing": 1222,
+   "corps_hard_halt_start": 30,
+   "share": 0.0245
+  },
+  "2017": {
+   "kosdaq_corps_filing": 1281,
+   "corps_hard_halt_start": 42,
+   "share": 0.0328
+  },
+  "2018": {
+   "kosdaq_corps_filing": 1343,
+   "corps_hard_halt_start": 40,
+   "share": 0.0298
+  },
+  "2019": {
+   "kosdaq_corps_filing": 1407,
+   "corps_hard_halt_start": 50,
+   "share": 0.0355
+  },
+  "2020": {
+   "kosdaq_corps_filing": 1482,
+   "corps_hard_halt_start": 55,
+   "share": 0.0371
+  },
+  "2021": {
+   "kosdaq_corps_filing": 1563,
+   "corps_hard_halt_start": 41,
+   "share": 0.0262
+  },
+  "2022": {
+   "kosdaq_corps_filing": 1638,
+   "corps_hard_halt_start": 26,
+   "share": 0.0159
+  },
+  "2023": {
+   "kosdaq_corps_filing": 1728,
+   "corps_hard_halt_start": 35,
+   "share": 0.0203
+  },
+  "2024": {
+   "kosdaq_corps_filing": 1812,
+   "corps_hard_halt_start": 42,
+   "share": 0.0232
+  },
+  "2025": {
+   "kosdaq_corps_filing": 1872,
+   "corps_hard_halt_start": 40,
+   "share": 0.0214
+  },
+  "2026": {
+   "kosdaq_corps_filing": 1897,
+   "corps_hard_halt_start": 63,
+   "share": 0.0332
+  }
+ },
+ "t5e_rumor_halt_next_60d": {
+  "n": 403,
+  "next_ext": 240,
+  "next_none": 110,
+  "next_resume_rumor": 31,
+  "next_liq": 12,
+  "next_resume": 10
+ },
+ "t5c_first_hard_halt_prior_flags": {
+  "n": 369,
+  "any_365_1": 208,
+  "any_365_30": 158,
+  "only_same_day": 41,
+  "nothing": 120,
+  "by_subtype_365_1": {
+   "unf_notice": 119,
+   "unf_desig": 107,
+   "audit_delay": 75,
+   "halt_unfaithful": 54,
+   "self_flag": 50,
+   "warn": 41,
+   "audit_nonclean": 22,
+   "default": 14,
+   "rehab_apply": 3,
+   "audit_rumor": 1,
+   "bankr_apply": 1
+  },
+  "by_subtype_365_30": {
+   "unf_notice": 105,
+   "unf_desig": 92,
+   "halt_unfaithful": 42,
+   "warn": 36,
+   "self_flag": 35,
+   "audit_delay": 21,
+   "audit_nonclean": 21,
+   "default": 10,
+   "rehab_apply": 3,
+   "audit_rumor": 1,
+   "bankr_apply": 1
+  }
+ },
+ "t6_audit_report_link_kosdaq": {
+  "report_days_kosdaq_ex_spac": 15861,
+  "delist_reason_0_3d": 334,
+  "other_halt_mark_0_3d": 60,
+  "mgmt_reason_short_halt_0_3d": 90,
+  "audit_follow_0_7d": 60,
+  "delist_reason_via": {
+   "ext_only": 293,
+   "start": 41
+  },
+  "delist_reason_yearly": {
+   "2016": 8,
+   "2017": 14,
+   "2018": 18,
+   "2019": 33,
+   "2020": 49,
+   "2021": 46,
+   "2022": 42,
+   "2023": 30,
+   "2024": 34,
+   "2025": 32,
+   "2026": 28
+  }
+ },
+ "t6_audit_report_title_has_opinion_word": 0,
+ "t7_month_concentration": {
+  "audit_nonclean": {
+   "top3_months": [
+    [
+     "08",
+     0.962
+    ],
+    [
+     "11",
+     0.012
+    ],
+    [
+     "09",
+     0.012
+    ]
+   ]
+  },
+  "self_flag": {
+   "top3_months": [
+    [
+     "02",
+     0.589
+    ],
+    [
+     "03",
+     0.225
+    ],
+    [
+     "01",
+     0.081
+    ]
+   ]
+  },
+  "audit_rumor": {
+   "top3_months": [
+    [
+     "03",
+     0.691
+    ],
+    [
+     "04",
+     0.217
+    ],
+    [
+     "08",
+     0.053
+    ]
+   ]
+  },
+  "audit_delay": {
+   "top3_months": [
+    [
+     "03",
+     0.946
+    ],
+    [
+     "09",
+     0.02
+    ],
+    [
+     "04",
+     0.013
+    ]
+   ]
+  },
+  "halt_unfaithful": {
+   "top3_months": [
+    [
+     "01",
+     0.125
+    ],
+    [
+     "08",
+     0.12
+    ],
+    [
+     "06",
+     0.104
+    ]
+   ]
+  },
+  "halt_rumor": {
+   "top3_months": [
+    [
+     "03",
+     0.261
+    ],
+    [
+     "04",
+     0.129
+    ],
+    [
+     "06",
+     0.084
+    ]
+   ]
+  },
+  "halt_delist": {
+   "top3_months": [
+    [
+     "03",
+     0.298
+    ],
+    [
+     "02",
+     0.17
+    ],
+    [
+     "09",
+     0.075
+    ]
+   ]
+  },
+  "delist_final": {
+   "top3_months": [
+    [
+     "09",
+     0.131
+    ],
+    [
+     "06",
+     0.119
+    ],
+    [
+     "07",
+     0.109
+    ]
+   ]
+  },
+  "resume_good": {
+   "top3_months": [
+    [
+     "04",
+     0.151
+    ],
+    [
+     "09",
+     0.139
+    ],
+    [
+     "05",
+     0.099
+    ]
+   ]
+  },
+  "unf_notice": {
+   "top3_months": [
+    [
+     "07",
+     0.102
+    ],
+    [
+     "12",
+     0.102
+    ],
+    [
+     "01",
+     0.093
+    ]
+   ]
+  },
+  "unf_desig": {
+   "top3_months": [
+    [
+     "01",
+     0.115
+    ],
+    [
+     "08",
+     0.096
+    ],
+    [
+     "06",
+     0.093
+    ]
+   ]
+  },
+  "rehab_apply": {
+   "top3_months": [
+    [
+     "04",
+     0.143
+    ],
+    [
+     "03",
+     0.116
+    ],
+    [
+     "06",
+     0.111
+    ]
+   ]
+  },
+  "bankr_apply": {
+   "top3_months": [
+    [
+     "11",
+     0.121
+    ],
+    [
+     "01",
+     0.106
+    ],
+    [
+     "10",
+     0.099
+    ]
+   ]
+  },
+  "default": {
+   "top3_months": [
+    [
+     "04",
+     0.116
+    ],
+    [
+     "05",
+     0.113
+    ],
+    [
+     "12",
+     0.109
+    ]
+   ]
+  },
+  "workout": {
+   "top3_months": [
+    [
+     "09",
+     0.233
+    ],
+    [
+     "07",
+     0.133
+    ],
+    [
+     "03",
+     0.133
+    ]
+   ]
+  },
+  "warn": {
+   "top3_months": [
+    [
+     "02",
+     0.136
+    ],
+    [
+     "03",
+     0.127
+    ],
+    [
+     "08",
+     0.12
+    ]
+   ]
+  }
+ },
+ "t8_unfaithful": {
+  "notice_flow": {
+   "notice": 1552,
+   "to_desig_90d": 1247,
+   "to_not_90d": 294,
+   "neither_90d": 11,
+   "notice_too_recent": 40,
+   "desig": 1247,
+   "desig_with_notice_prior_90d": 1241
+  },
+  "desig": {
+   "K_n": 985,
+   "reason_공시불이행": 407,
+   "K_halt_0_3d": 185,
+   "Y_n": 262,
+   "reason_공시번복": 500,
+   "reason_공시변경": 154,
+   "reason_none_in_title_Y": 260,
+   "Y_halt_0_3d": 7,
+   "reason_none_in_title_K": 8
+  }
+ },
+ "t9_company_level": {
+  "corps_ex_spac_fund": 1280,
+  "corps_with_1_subtype": 433,
+  "corps_with_2_3": 448,
+  "corps_with_4plus": 399,
+  "now_delisted_E": 241
+ },
+ "t10_B_I_same_day": {
+  "rehab_apply": {
+   "days": 189,
+   "both_B_and_I_same_day": 0,
+   "unlisted_mkt_unknown_rows": 29
+  },
+  "default": {
+   "days": 270,
+   "both_B_and_I_same_day": 1,
+   "unlisted_mkt_unknown_rows": 3
+  },
+  "workout": {
+   "days": 30,
+   "both_B_and_I_same_day": 0,
+   "unlisted_mkt_unknown_rows": 5
+  },
+  "bankr_apply": {
+   "days": 137,
+   "both_B_and_I_same_day": 0,
+   "unlisted_mkt_unknown_rows": 0
+  }
+ },
+ "t11_delist_final_voluntary_link": {
+  "days": 334,
+  "corps": 215,
+  "days_voluntary_linked": 11,
+  "corps_voluntary_linked": 10,
+  "corps_with_liquidation_title": 205,
+  "corps_liq_not_voluntary": 195,
+  "by_mkt_rows": {
+   "K": 468,
+   "Y": 29
+  }
+ }
+}

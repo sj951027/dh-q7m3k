@@ -1,0 +1,1042 @@
+{
+ "group": "g09_treasury_direct",
+ "label": "자기주식 처분 결정 / 직접 취득 결정 (신탁 체결·해지 본체는 이미 캔 축이라 뺀다)",
+ "subtypes": {
+  "known_trust_b": {
+   "label": "(이미 캔 축) 신탁계약 체결·해지 결정 본체 — 여기서는 세지 않는다",
+   "role": "noise",
+   "n_all": 7128,
+   "n_orig": 4849,
+   "n_attach_add": 99,
+   "n_amend": 377,
+   "n_other_head": 1902,
+   "amend_ratio": 0.078,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "Y": 1780,
+    "K": 3040,
+    "N": 28,
+    "?": 1
+   },
+   "n_clean": 4821,
+   "corps_clean": 1021,
+   "event_days_clean": 4659,
+   "yearly_clean": {
+    "2016": 298,
+    "2017": 345,
+    "2018": 415,
+    "2019": 366,
+    "2020": 633,
+    "2021": 292,
+    "2022": 453,
+    "2023": 397,
+    "2024": 541,
+    "2025": 463,
+    "2026": 618
+   },
+   "share_2026": 0.128,
+   "top10_corp_share": 0.056,
+   "by_ty": {
+    "B": 7128
+   },
+   "delisted_now_share": 0.044,
+   "top_bodies": [
+    [
+     "자기주식취득신탁계약체결결정",
+     4989
+    ],
+    [
+     "자기주식취득신탁계약해지결정",
+     2139
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": [
+    [
+     "연장결정",
+     1902
+    ]
+   ]
+  },
+  "dp_trust": {
+   "label": "신탁으로 산 자기주식의 처분 결정(신탁계약에 의한 처분·장외처분·신탁 종료에 따른 처분)",
+   "role": "related",
+   "n_all": 4,
+   "n_orig": 4,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "Y": 1,
+    "K": 3
+   },
+   "n_clean": 4,
+   "corps_clean": 4,
+   "event_days_clean": 4,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 2,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "B": 2,
+    "I": 2
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "신탁계약에의한자기주식처분결정",
+     2
+    ],
+    [
+     "투자판단관련주요경영사항(투자신탁계약종료예정에따른자기주식처분)",
+     1
+    ],
+    [
+     "신탁계약등에의해취득한자기주식의장외처분결정",
+     1
+    ]
+   ],
+   "n_bodies": 3,
+   "other_heads": []
+  },
+  "dp_decide": {
+   "label": "자기주식 처분 결정(주요사항 · 회사 본인)",
+   "role": "core",
+   "n_all": 4718,
+   "n_orig": 4035,
+   "n_attach_add": 13,
+   "n_amend": 679,
+   "n_other_head": 4,
+   "amend_ratio": 0.168,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2475,
+    "Y": 1363,
+    "N": 92,
+    "?": 105
+   },
+   "n_clean": 3943,
+   "corps_clean": 1284,
+   "event_days_clean": 3884,
+   "yearly_clean": {
+    "2016": 285,
+    "2017": 269,
+    "2018": 267,
+    "2019": 221,
+    "2020": 304,
+    "2021": 423,
+    "2022": 334,
+    "2023": 325,
+    "2024": 367,
+    "2025": 665,
+    "2026": 483
+   },
+   "share_2026": 0.122,
+   "top10_corp_share": 0.088,
+   "by_ty": {
+    "B": 4718
+   },
+   "delisted_now_share": 0.065,
+   "top_bodies": [
+    [
+     "자기주식처분결정",
+     4718
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": [
+    [
+     "정정명령부과",
+     4
+    ]
+   ]
+  },
+  "aq_decide": {
+   "label": "자기주식 (직접) 취득 결정(주요사항 · 회사 본인)",
+   "role": "core",
+   "n_all": 2582,
+   "n_orig": 2157,
+   "n_attach_add": 3,
+   "n_amend": 425,
+   "n_other_head": 0,
+   "amend_ratio": 0.197,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "Y": 868,
+    "K": 1071,
+    "N": 99,
+    "?": 119
+   },
+   "n_clean": 2058,
+   "corps_clean": 727,
+   "event_days_clean": 2055,
+   "yearly_clean": {
+    "2016": 147,
+    "2017": 116,
+    "2018": 165,
+    "2019": 109,
+    "2020": 235,
+    "2021": 143,
+    "2022": 210,
+    "2023": 163,
+    "2024": 226,
+    "2025": 211,
+    "2026": 333
+   },
+   "share_2026": 0.162,
+   "top10_corp_share": 0.103,
+   "by_ty": {
+    "B": 2582
+   },
+   "delisted_now_share": 0.11,
+   "top_bodies": [
+    [
+     "자기주식취득결정",
+     2582
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "dp_withdraw": {
+   "label": "처분 결정의 취소·철회·미이행(거래소 기타주요경영사항)",
+   "role": "related",
+   "n_all": 11,
+   "n_orig": 10,
+   "n_attach_add": 0,
+   "n_amend": 1,
+   "n_other_head": 0,
+   "amend_ratio": 0.1,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 10
+   },
+   "n_clean": 10,
+   "corps_clean": 10,
+   "event_days_clean": 10,
+   "yearly_clean": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 3,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1,
+    "2026": 1
+   },
+   "share_2026": 0.1,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 11
+   },
+   "delisted_now_share": 0.4,
+   "top_bodies": [
+    [
+     "기타주요경영사항(자기주식처분결정취소)",
+     5
+    ],
+    [
+     "기타주요경영사항(자기주식처분결정철회)",
+     4
+    ],
+    [
+     "기타주요경영사항(자기주식처분결정에대한미이행발생)",
+     1
+    ],
+    [
+     "기타주요경영사항(자기주식처분미이행)",
+     1
+    ]
+   ],
+   "n_bodies": 4,
+   "other_heads": []
+  },
+  "trust_new_withdraw": {
+   "label": "신탁 체결 결정의 철회(거래소)",
+   "role": "related",
+   "n_all": 1,
+   "n_orig": 1,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 1
+   },
+   "n_clean": 1,
+   "corps_clean": 1,
+   "event_days_clean": 1,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 1
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "기타주요경영사항(자기주식취득신탁계약체결결정철회)",
+     1
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "trust_end_withdraw": {
+   "label": "신탁 해지 결정의 취소(거래소)",
+   "role": "related",
+   "n_all": 1,
+   "n_orig": 1,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 1
+   },
+   "n_clean": 1,
+   "corps_clean": 1,
+   "event_days_clean": 1,
+   "yearly_clean": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 1
+   },
+   "delisted_now_share": 1.0,
+   "top_bodies": [
+    [
+     "기타주요경영사항(자기주식취득신탁계약해지결정취소)",
+     1
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "sub_trust_ext": {
+   "label": "자회사 줄 — 신탁 체결의 연장결정(거래소 · 모회사가 낸 자회사 공시)",
+   "role": "related",
+   "n_all": 22,
+   "n_orig": 0,
+   "n_attach_add": 0,
+   "n_amend": 22,
+   "n_other_head": 0,
+   "amend_ratio": null,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {},
+   "n_clean": 0,
+   "corps_clean": 0,
+   "event_days_clean": 0,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": null,
+   "top10_corp_share": null,
+   "by_ty": {
+    "I": 22
+   },
+   "delisted_now_share": null,
+   "top_bodies": [
+    [
+     "자기주식취득신탁계약체결결정)(자회사의주요경영사항)(연장결정",
+     22
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "sub_trust_new": {
+   "label": "자회사 줄 — 신탁 체결 결정(거래소)",
+   "role": "related",
+   "n_all": 155,
+   "n_orig": 147,
+   "n_attach_add": 0,
+   "n_amend": 8,
+   "n_other_head": 0,
+   "amend_ratio": 0.054,
+   "n_sub_line": 143,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 4
+   },
+   "n_clean": 4,
+   "corps_clean": 4,
+   "event_days_clean": 4,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0,
+    "2026": 1
+   },
+   "share_2026": 0.25,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 155
+   },
+   "delisted_now_share": 0.25,
+   "top_bodies": [
+    [
+     "자기주식취득신탁계약체결결정",
+     155
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "sub_trust_end": {
+   "label": "자회사 줄 — 신탁 해지 결정(거래소)",
+   "role": "related",
+   "n_all": 120,
+   "n_orig": 118,
+   "n_attach_add": 1,
+   "n_amend": 2,
+   "n_other_head": 0,
+   "amend_ratio": 0.017,
+   "n_sub_line": 116,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 1,
+    "Y": 1
+   },
+   "n_clean": 2,
+   "corps_clean": 2,
+   "event_days_clean": 2,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 120
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "자기주식취득신탁계약해지결정",
+     119
+    ],
+    [
+     "자기주식취득신탁계약해지결정)(자회사의주요경영사항)(메리츠증권",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "sub_dp": {
+   "label": "자회사 줄 — 자기주식 처분 결정(거래소)",
+   "role": "related",
+   "n_all": 302,
+   "n_orig": 281,
+   "n_attach_add": 0,
+   "n_amend": 21,
+   "n_other_head": 0,
+   "amend_ratio": 0.075,
+   "n_sub_line": 278,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2,
+    "Y": 1
+   },
+   "n_clean": 3,
+   "corps_clean": 3,
+   "event_days_clean": 3,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 1
+   },
+   "share_2026": 0.333,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 302
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "자기주식처분결정",
+     298
+    ],
+    [
+     "자기주식처분결정)(자회사의주요경영사항)(SK이노베이션",
+     2
+    ],
+    [
+     "자기주식처분결정)(자회사의주요경영사항)(SK텔레콤",
+     1
+    ],
+    [
+     "자기주식처분결정)(자회사의주요경영사항)(메리츠증권",
+     1
+    ]
+   ],
+   "n_bodies": 4,
+   "other_heads": []
+  },
+  "sub_aq": {
+   "label": "자회사 줄 — 자기주식 취득 결정(거래소)",
+   "role": "related",
+   "n_all": 151,
+   "n_orig": 130,
+   "n_attach_add": 0,
+   "n_amend": 21,
+   "n_other_head": 0,
+   "amend_ratio": 0.162,
+   "n_sub_line": 129,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 1
+   },
+   "n_clean": 1,
+   "corps_clean": 1,
+   "event_days_clean": 1,
+   "yearly_clean": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 151
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "자기주식취득결정",
+     151
+    ]
+   ],
+   "n_bodies": 1,
+   "other_heads": []
+  },
+  "plan_buy_retire": {
+   "label": "취득·소각의 계획·예고·검토(공정공시 — 결정 아님)",
+   "role": "related",
+   "n_all": 12,
+   "n_orig": 12,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 12
+   },
+   "n_clean": 12,
+   "corps_clean": 12,
+   "event_days_clean": 12,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 4,
+    "2025": 2,
+    "2026": 4
+   },
+   "share_2026": 0.333,
+   "top10_corp_share": 0.833,
+   "by_ty": {
+    "I": 12
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "수시공시의무관련사항(공정공시)(자사주취득검토)",
+     2
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주가치제고를위한자기주식소각예고)",
+     2
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(배당정책및자사주소각안내)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(자기주식소각실행예고)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주가치제고를위한주주환원계획(자기주식취득및소각계획)수립)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(2024년(제26기)사업연도현금배당계획및자기주식소각계획)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(자기주식소각계획안내)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주가치제고를위한2026년결산배당확대및자기주식소각계획안내)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주가치제고를위한자기주식소각계획안내)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(2026년사업연도결산배당및자기주식소각계획)",
+     1
+    ]
+   ],
+   "n_bodies": 10,
+   "other_heads": []
+  },
+  "plan_use": {
+   "label": "처분·교부·출연·활용의 계획·예고(공정공시·자율공시 — 결정 아님)",
+   "role": "related",
+   "n_all": 6,
+   "n_orig": 6,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 2,
+   "mkt_then_own_orig": {
+    "K": 6
+   },
+   "n_clean": 6,
+   "corps_clean": 6,
+   "event_days_clean": 6,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 3,
+    "2026": 2
+   },
+   "share_2026": 0.333,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 6
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "수시공시의무관련사항(공정공시)(자기주식처분예정및무상증자검토)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(기업가치제고를위한환원정책및보유자기주식활용계획안내)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(양도제한조건부주식(RSU)도입및자기주식교부예고)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(사내근로복지기금자기주식출연계획및제37기결산배당계획)",
+     1
+    ],
+    [
+     "수시공시의무관련사항(공정공시)(주주가치제고를위한자기주식활용계획)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(주식기준성과보상제도(RSU)관련자기주식교부예고)",
+     1
+    ]
+   ],
+   "n_bodies": 6,
+   "other_heads": []
+  },
+  "retire_done": {
+   "label": "자기주식 소각·감자의 완료·세부(소각 축의 이웃)",
+   "role": "related",
+   "n_all": 7,
+   "n_orig": 7,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 6,
+    "Y": 1
+   },
+   "n_clean": 7,
+   "corps_clean": 7,
+   "event_days_clean": 7,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0,
+    "2026": 1
+   },
+   "share_2026": 0.143,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 7
+   },
+   "delisted_now_share": 0.0,
+   "top_bodies": [
+    [
+     "감자완료(자기주식소각)",
+     5
+    ],
+    [
+     "감자완료(자기주식감자)",
+     1
+    ],
+    [
+     "주식소각결정(기보유자기주식)",
+     1
+    ]
+   ],
+   "n_bodies": 3,
+   "other_heads": []
+  },
+  "mkt_notice": {
+   "label": "거래소의 시장 전체 안내(자기주식 취득 한도 확대·종료)",
+   "role": "noise",
+   "n_all": 15,
+   "n_orig": 14,
+   "n_attach_add": 0,
+   "n_amend": 1,
+   "n_other_head": 0,
+   "amend_ratio": 0.071,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "N": 6,
+    "K": 8
+   },
+   "n_clean": 8,
+   "corps_clean": 1,
+   "event_days_clean": 8,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 2,
+    "2022": 3,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 1
+   },
+   "share_2026": 0.125,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 15
+   },
+   "delisted_now_share": 1.0,
+   "top_bodies": [
+    [
+     "기타시장안내(공매도금지및자기주식취득한도확대시행연장안내)",
+     4
+    ],
+    [
+     "기타시장안내(자기주식취득한도확대시행안내)",
+     4
+    ],
+    [
+     "기타시장안내(공매도금지및자기주식취득한도확대시행안내)",
+     3
+    ],
+    [
+     "기타시장안내(자기주식취득한도확대특례종료등)",
+     1
+    ],
+    [
+     "기타시장안내(공매도부분재개및자기주식취득한도확대특례종료안내)",
+     1
+    ],
+    [
+     "기타시장안내(자기주식취득한도확대시행연장안내)",
+     1
+    ],
+    [
+     "기타시장안내(자기주식취득한도확대특례종료안내)",
+     1
+    ]
+   ],
+   "n_bodies": 7,
+   "other_heads": []
+  },
+  "inquiry": {
+   "label": "조회공시 요구(자기주식 취득·매입 추진설)",
+   "role": "noise",
+   "n_all": 2,
+   "n_orig": 2,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 0,
+   "mkt_then_own_orig": {
+    "K": 2
+   },
+   "n_clean": 2,
+   "corps_clean": 2,
+   "event_days_clean": 2,
+   "yearly_clean": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 2
+   },
+   "delisted_now_share": 0.5,
+   "top_bodies": [
+    [
+     "조회공시요구(풍문또는보도)(자기주식취득및무상증자추진설)",
+     1
+    ],
+    [
+     "조회공시요구(풍문또는보도)(자사주매입무상증자추진보도)",
+     1
+    ]
+   ],
+   "n_bodies": 2,
+   "other_heads": []
+  },
+  "embezzle_misc": {
+   "label": "자사주 횡령 사고·판결, 보유 현황 변동 안내",
+   "role": "noise",
+   "n_all": 5,
+   "n_orig": 5,
+   "n_attach_add": 0,
+   "n_amend": 0,
+   "n_other_head": 0,
+   "amend_ratio": 0.0,
+   "n_sub_line": 0,
+   "n_auto": 5,
+   "mkt_then_own_orig": {
+    "K": 5
+   },
+   "n_clean": 5,
+   "corps_clean": 2,
+   "event_days_clean": 5,
+   "yearly_clean": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 3,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+   },
+   "share_2026": 0.0,
+   "top10_corp_share": 1.0,
+   "by_ty": {
+    "I": 5
+   },
+   "delisted_now_share": 0.2,
+   "top_bodies": [
+    [
+     "기타경영사항(자율공시)(대화제약(주)의자사주횡령사고건)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(자사주횡령관련2심판결결과)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(자사주횡령관련대법원판결(상고기각))",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(자사주횡령관련1심판결결과)",
+     1
+    ],
+    [
+     "기타경영사항(자율공시)(자사주보유현황변동관련)",
+     1
+    ]
+   ],
+   "n_bodies": 5,
+   "other_heads": []
+  }
+ },
+ "core_total": {
+  "n_all": 7300,
+  "n_orig": 6192,
+  "n_attach_add": 16,
+  "n_amend": 1104,
+  "n_other_head": 4,
+  "amend_ratio": 0.178,
+  "n_sub_line": 0,
+  "n_auto": 0,
+  "mkt_then_own_orig": {
+   "K": 3546,
+   "Y": 2231,
+   "N": 191,
+   "?": 224
+  },
+  "n_clean": 6001,
+  "corps_clean": 1531,
+  "event_days_clean": 5870,
+  "yearly_clean": {
+   "2016": 432,
+   "2017": 385,
+   "2018": 432,
+   "2019": 330,
+   "2020": 539,
+   "2021": 566,
+   "2022": 544,
+   "2023": 488,
+   "2024": 593,
+   "2025": 876,
+   "2026": 816
+  },
+  "share_2026": 0.136,
+  "top10_corp_share": 0.065,
+  "by_ty": {
+   "B": 7300
+  },
+  "delisted_now_share": 0.08,
+  "top_bodies": [
+   [
+    "자기주식처분결정",
+    4718
+   ],
+   [
+    "자기주식취득결정",
+    2582
+   ]
+  ],
+  "n_bodies": 2,
+  "other_heads": [
+   [
+    "정정명령부과",
+    4
+   ]
+  ]
+ }
+}

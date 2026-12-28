@@ -1,0 +1,399 @@
+{
+ "sales_swing": {
+  "clean": 21185,
+  "over": 20871,
+  "under": 314,
+  "under_yearly": {
+   "2016": 37,
+   "2017": 39,
+   "2018": 26,
+   "2019": 35,
+   "2020": 24,
+   "2021": 18,
+   "2022": 15,
+   "2023": 21,
+   "2024": 41,
+   "2025": 32,
+   "2026": 26
+  },
+  "under_corps": 214,
+  "under_all_rows": 359,
+  "corp_years": 21077,
+  "corp_years_no_prelim_that_year": 16179,
+  "rows_no_prelim_prev60d": 18627,
+  "rows_same_day_prelim": 2138,
+  "rows_corp_never_prelim": 11279,
+  "audit_report_before_60d": 46,
+  "audit_report_same_day": 92
+ },
+ "div_decision": {
+  "clean": 14100,
+  "event_days": 13974,
+  "same_day_sales_swing": 5210,
+  "same_day_shmeet_call": 7214,
+  "feb_mar": 10773,
+  "stock_div": 336,
+  "mkt": {
+   "K": 6994,
+   "Y": 7106
+  },
+  "reit_div_clean": 282
+ },
+ "rumor": {
+  "clean": 4813,
+  "kinds": {
+   "답변·내용 없음": 1595,
+   "해명·내용 없음": 2122,
+   "요구·내용 없음": 437,
+   "요구·내용 있음": 595,
+   "답변·내용 있음": 38,
+   "해명·내용 있음": 26
+  },
+  "request_topic_by_year": {
+   "2016": [
+    95,
+    112
+   ],
+   "2017": [
+    79,
+    67
+   ],
+   "2018": [
+    82,
+    42
+   ],
+   "2019": [
+    58,
+    29
+   ],
+   "2020": [
+    66,
+    16
+   ],
+   "2021": [
+    61,
+    25
+   ],
+   "2022": [
+    34,
+    33
+   ],
+   "2023": [
+    38,
+    33
+   ],
+   "2024": [
+    32,
+    22
+   ],
+   "2025": [
+    20,
+    23
+   ],
+   "2026": [
+    30,
+    35
+   ]
+  },
+  "request_mkt": {
+   "Y": 450,
+   "K": 581,
+   "?": 1
+  },
+  "self_explain_mkt": {
+   "Y": 1761,
+   "K": 387
+  },
+  "request_topics": {
+   "내용 없음": 437,
+   "증자·사채 발행": 40,
+   "지분·경영권 매각·인수·합병": 187,
+   "그 밖": 44,
+   "횡령·배임·피소·기소": 80,
+   "파산·부도·회생·잠식·연체": 75,
+   "감사·검토의견·회계": 169
+  }
+ },
+ "distress": {
+  "clean": 3216,
+  "dissolve": 644,
+  "dissolve_fund_or_unlisted": 587,
+  "unlisted": 545
+ },
+ "inquiry_price": {
+  "clean": 3859,
+  "request": 1660,
+  "answer": 2199,
+  "answer_kind": {
+   "미확정": 939,
+   "중요공시대상없음": 373,
+   "중요정보없음": 843,
+   "기타": 44
+  },
+  "request_yearly": {
+   "2016": 355,
+   "2017": 248,
+   "2018": 144,
+   "2019": 106,
+   "2020": 252,
+   "2021": 150,
+   "2022": 41,
+   "2023": 93,
+   "2024": 116,
+   "2025": 81,
+   "2026": 74
+  }
+ },
+ "d_proxy": {
+  "ref_orig": 16776,
+  "not_company_exact": 737,
+  "not_company_substr": 718,
+  "corps": 328,
+  "corp_years": 504,
+  "yearly": {
+   "2016": 36,
+   "2017": 32,
+   "2018": 49,
+   "2019": 65,
+   "2020": 59,
+   "2021": 44,
+   "2022": 52,
+   "2023": 78,
+   "2024": 106,
+   "2025": 89,
+   "2026": 108
+  },
+  "top_filers": [
+   [
+    "밸류파트너스자산운용",
+    13
+   ],
+   [
+    "얼라인파트너스자산운용",
+    11
+   ],
+   [
+    "차파트너스자산운용",
+    6
+   ],
+   [
+    "에스씨아시안어포튜니티펀드엘피",
+    4
+   ],
+   [
+    "KB국민은행지부",
+    4
+   ],
+   [
+    "(그 밖 20곳 — 이름 가림)",
+    171
+   ]
+  ],
+  "empty_flr": 0,
+  "feb_mar": 409,
+  "clean_rows": 713
+ },
+ "ops_overlap_B": {
+  "x_g00_known": {
+   "cb": 14235,
+   "buyback": 7128
+  },
+  "x_g02_bonus": {
+   "bonus": 1087
+  },
+  "x_g09_treasury": {
+   "buyback_sell": 4720,
+   "buyback": 2582
+  },
+  "cb_early": {
+   "cb": 1699,
+   "bw": 40
+  },
+  "bond_issue_other": {
+   "bw": 1173,
+   "eb": 619
+  },
+  "rights_issue": {
+   "paid_in": 22128,
+   "paid_bonus_mix": 435
+  },
+  "cap_reduction": {
+   "reduction": 2151
+  }
+ },
+ "ops_overlap_B_nohead": {
+  "x_g00_known": {
+   "cb": 5567,
+   "buyback": 4750
+  },
+  "x_g02_bonus": {
+   "bonus": 826
+  },
+  "x_g09_treasury": {
+   "buyback_sell": 4024,
+   "buyback": 2154
+  },
+  "cb_early": {
+   "cb": 953,
+   "bw": 29
+  },
+  "bond_issue_other": {
+   "bw": 441,
+   "eb": 428
+  },
+  "rights_issue": {
+   "paid_in": 9109,
+   "paid_bonus_mix": 103
+  },
+  "cap_reduction": {
+   "reduction": 1151
+  }
+ },
+ "ops_total_B": {
+  "cb": 15934,
+  "buyback": 9710,
+  "None": 24515,
+  "bonus": 1087,
+  "buyback_sell": 4720,
+  "bw": 1213,
+  "eb": 619,
+  "paid_in": 22128,
+  "paid_bonus_mix": 435,
+  "reduction": 2151
+ },
+ "split_merge_in_B": 0,
+ "ops_window_rights_issue": {
+  "rows": 7989,
+  "not_yk_now": 2556,
+  "with_head": 4994
+ },
+ "ops_window_cap_reduction": {
+  "rows": 924,
+  "not_yk_now": 424,
+  "with_head": 431
+ },
+ "ops_window_bond_issue_other": {
+  "rows": 635,
+  "not_yk_now": 47,
+  "with_head": 285
+ },
+ "cap_reduction": {
+  "decision_B_clean": 1152,
+  "in_20230626_20261110": 471,
+  "in_20230601_20261110": 474,
+  "w1_listed": 310,
+  "w1_yk_now": 228
+ },
+ "g99_only_rows": 529397,
+ "g99_only_by_family": {
+  "inquiry_price": 3897,
+  "rumor": 4700,
+  "cb_issue_exch": 83,
+  "reit_spac": 2319,
+  "d_insider": 147448,
+  "d_5pct": 116305,
+  "d_proxy": 23811,
+  "d_tradeplan": 1580,
+  "div_calendar": 5183,
+  "div_decision": 17664,
+  "record_date": 27270,
+  "shmeet": 90477,
+  "cb_refix": 13632,
+  "cb_exercise": 9628,
+  "cb_early": 8433,
+  "raise_withdraw": 105,
+  "bond_issue_other": 3274,
+  "issue_followup": 4,
+  "cap_reduction": 2888,
+  "split_merge": 6,
+  "stock_option": 877,
+  "credit": 20878,
+  "asset_deal": 2894,
+  "ops_shock": 834,
+  "distress": 1132,
+  "fair_other": 2,
+  "valueup": 1283,
+  "gov_esg": 6510,
+  "mgmt_change": 2637,
+  "mkt_notice": 4057,
+  "misc_mgmt": 9586
+ },
+ "noise_orphans": {
+  "x_g08b_halt": 58,
+  "x_g08a_lit": 9,
+  "x_g07_bio_ip": 23,
+  "x_g03_maj_change": 1
+ },
+ "overlap_known_div_decision": {
+  "days": 13974,
+  "with_known": 516,
+  "per": {
+   "cb_issue": 3,
+   "trust_new": 180,
+   "trust_end": 19,
+   "supply_new": 85,
+   "capex": 53,
+   "retire": 236
+  }
+ },
+ "overlap_known_bond_issue_other": {
+  "days": 1309,
+  "with_known": 306,
+  "per": {
+   "cb_issue": 255,
+   "trust_new": 14,
+   "trust_end": 5,
+   "supply_new": 10,
+   "capex": 4,
+   "retire": 27
+  }
+ },
+ "overlap_known_rights_issue": {
+  "days": 8145,
+  "with_known": 717,
+  "per": {
+   "cb_issue": 661,
+   "trust_new": 1,
+   "supply_new": 36,
+   "capex": 20,
+   "retire": 6
+  }
+ },
+ "overlap_known_sales_swing": {
+  "days": 21182,
+  "with_known": 438,
+  "per": {
+   "cb_issue": 50,
+   "trust_new": 84,
+   "trust_end": 7,
+   "supply_new": 141,
+   "capex": 56,
+   "retire": 119
+  }
+ },
+ "misc_mgmt": {
+  "rows": 10348,
+  "bare": 8648,
+  "bare_by_rm": {
+   "유": 7819,
+   "코": 618,
+   "넥": 211
+  },
+  "tail_themes": {
+   "그 밖": 868,
+   "공급계약·수주·낙찰": 190,
+   "국책과제·정부사업": 301,
+   "MOU·투자계약·우선협상": 160,
+   "보고서 미제출·제출 일정": 34,
+   "집행정지·처분": 52,
+   "만기연장·채권": 45,
+   "기술료·마일스톤·판권": 50
+  }
+ },
+ "raise_withdraw": {
+  "clean": 347,
+  "mkt": {
+   "K": 347
+  }
+ }
+}
