@@ -7,3 +7,7 @@ STOP_020
 raw/
 __pycache__/
 *.stdout.log
+*.db-shm
+*.db-wal
+# 공시 글 발췌(재현 가능 — trust_renew_scan.py)
+out_trust_renew.json
