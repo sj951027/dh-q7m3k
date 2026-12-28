@@ -1,0 +1,3 @@
+20261223 rows 2774 refetched_after 2774 not_refetched 0 close_missing 0 fetched_by_day {'20261224': 17, '20261228': 2757}
+20261224 rows 2773 refetched_after 2757 not_refetched 16 close_missing 0 fetched_by_day {'20261224': 16, '20261228': 2757}
+20261228 rows 2638 refetched_after 0 not_refetched 2638 close_missing 0 fetched_by_day {'20261228': 2638}
