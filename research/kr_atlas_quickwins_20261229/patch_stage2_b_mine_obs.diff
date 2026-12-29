@@ -1,0 +1,75 @@
+--- a/stage2_risk_filter_v2_6.py
++++ b/stage2_risk_filter_v2_6.py
+@@ -15,6 +15,7 @@
+ """
+ 
+ import io
++import re
+ import zipfile
+ import xml.etree.ElementTree as ET
+ import requests
+@@ -81,6 +82,28 @@
+     "조회공시",        # 조회공시 답변 (미확정/진행 중일 수 있음)
+     "미확정",          # 확정 안 됨 (폭탄 진행 중)
+ ]
++
++
++# 지뢰 깃발(관측 전용): 위 위험·주의 낱말이 못 잡는 경고 제목. 세어서 칸에 적기만 하고
++#   risk_level·danger/warning 수에는 넣지 않는다(목록·점수 불변). 승격은 따로 검증한 뒤에.
++#   mine_obs_count 는 사건 수가 아니라 최근 365일 '제목 수'다 — 예고와 지정, 정정본이 따로 세지고, 예고가 '미지정'으로 끝나도 남는다.
++MINE_PATTERNS = [
++    ("unf_notice", re.compile(r"불성실공시법인지정예고")),
++    ("unf_desig", re.compile(r"^(\[[^\]]*\])*불성실공시법인지정(?!예고)")),
++    ("audit_delay", re.compile(r"(감사|검토)보고서\)?(의)?(제출)?(지연|연기)(?!.*(제재면제|해소|철회))")),
++]
++MINE_EXCLUDE = ("자회사의주요경영사항", "종속회사의주요경영사항")   # 남의 회사 일
++
++
++def mine_flag(report_name):
++    """제목 → 'unf_notice' | 'unf_desig' | 'audit_delay' | None."""
++    n = re.sub(r"\s+", "", report_name or "")
++    if any(x in n for x in MINE_EXCLUDE):
++        return None
++    for key, pat in MINE_PATTERNS:
++        if pat.search(n):
++            return key
++    return None
+ 
+ 
+ # ============================================================
+@@ -199,11 +222,16 @@
+     warning_hits, warning_urls, warning_rcepts = [], [], []
+     false_positive_avoided, fp_urls, fp_rcepts = [], [], []
+     soft_downgraded, soft_urls, soft_rcepts = [], [], []
++    mine_hits, mine_keys = [], []   # 지뢰 깃발(관측 전용)
+ 
+     for disc in disclosures:
+         report_name = disc.get('report_nm', '') or ''
+         name_norm = report_name.replace(' ', '')
+         entry, url, rcept_no = _disc_entry(disc)
++        mine_key = mine_flag(report_name)
++        if mine_key:
++            mine_hits.append(entry)
++            mine_keys.append(mine_key)
+ 
+         # 제외 패턴 사전 확인 (STRONG / SOFT 분리)
+         resume_bad = any(all(w in name_norm for w in ws) for ws in RESUME_BAD_PATTERNS)
+@@ -255,6 +283,9 @@
+         'soft_downgraded_urls': ' || '.join([u for u in soft_urls[:3] if u]),
+         'danger_rcept_nos': ' || '.join([r for r in danger_rcepts[:3] if r]),
+         'warning_rcept_nos': ' || '.join([r for r in warning_rcepts[:3] if r]),
++        'mine_obs_count': len(mine_hits),
++        'mine_obs_kinds': ','.join(sorted(set(mine_keys))),
++        'mine_obs_details': ' || '.join(mine_hits[:3]),
+     }
+ 
+ 
+@@ -356,7 +387,7 @@
+ 
+     # 결합
+     df_final = df_merged.merge(df_risk, on='ticker', how='left')
+-    for col in ['danger_count', 'warning_count', 'fp_avoided_count', 'soft_downgraded_count']:
++    for col in ['danger_count', 'warning_count', 'fp_avoided_count', 'soft_downgraded_count', 'mine_obs_count']:
+         if col in df_final.columns:
+             df_final[col] = df_final[col].fillna(0).astype(int)
+         else:

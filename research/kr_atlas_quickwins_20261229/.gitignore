@@ -1,0 +1,5 @@
+# 로컬 전용 — 올리지 않는다(색인에서 다시 만들 수 있다 · 용량)
+*.db
+*.db-journal
+*.parquet
+__pycache__/

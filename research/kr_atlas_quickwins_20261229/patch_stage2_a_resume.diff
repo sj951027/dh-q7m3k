@@ -1,0 +1,24 @@
+--- a/stage2_risk_filter_v2_6.py
++++ b/stage2_risk_filter_v2_6.py
+@@ -70,6 +70,10 @@
+     "사실무근",        # 풍문 완전 부인
+     "정지해제",        # 거래정지 → 해제 (호재)
+ ]
++
++# '정지해제'가 호재가 아닌 경우: 정리매매를 하려고 정지를 푸는 것, 상장폐지를 막는 가처분이 기각돼 풀리는 것.
++#   한 묶음의 낱말이 모두 있으면 '정지해제'로 위험을 지우지 않는다(사실무근 등 다른 제외 낱말은 그대로).
++RESUME_BAD_PATTERNS = [("정리매매",), ("상장폐지", "기각")]
+ 
+ SOFT_EXCLUDE_PATTERNS = [
+     "해명",            # 해명 공시 (일부 인정 가능성)
+@@ -202,7 +206,9 @@
+         entry, url, rcept_no = _disc_entry(disc)
+ 
+         # 제외 패턴 사전 확인 (STRONG / SOFT 분리)
+-        has_strong = any(ex.replace(' ', '') in name_norm for ex in STRONG_EXCLUDE_PATTERNS)
++        resume_bad = any(all(w in name_norm for w in ws) for ws in RESUME_BAD_PATTERNS)
++        has_strong = any(ex.replace(' ', '') in name_norm for ex in STRONG_EXCLUDE_PATTERNS
++                         if not (ex == "정지해제" and resume_bad))
+         has_soft = any(ex.replace(' ', '') in name_norm for ex in SOFT_EXCLUDE_PATTERNS)
+ 
+         danger_found = False
