@@ -1,6 +1,6 @@
 # WHERE.md — 분야 안내: 무슨 일이면 무엇을 먼저 보나 (2026-11-15 시작 · Claude·다른 에이전트 공통 · 짧게 유지)
 
-**지위**: 결론을 담지 않는다 — **가리키기만** 한다. 번호(K·D·P)의 내용은 `KNOWLEDGE.md`·`DECISIONS.md`·`PROMISES.md`(`KNOWLEDGE.md` 의 줄이 `knowledge/K##.md` 를 가리키면 그 카드 — K42~ 와 11/21·12/26 에 옮긴 옛 행 35개)가 정본이다. **(2026-12-12 D71) 번호가 `KNOWLEDGE.md` 표에 없으면 '닫은 축' 절에 이름이 있고 줄 전체는 `knowledge/closed.md`**(K05·K06·K09~K13·K17·K22·K26·K29·K33·K44·K47·K50~K52·K54·K58) · **번호가 `DECISIONS.md` 표에 없으면 A-2 가 가리키는 `decisions/` 주제 파일**(구조 `structure.md` · 표시 `display.md` · 자료 운영 `data_ops.md` · 자동화·돈 `automation.md` · 연구·새 트랙 `research.md` · 끝난 판정 `verdicts.md`)에 있다 — 그 번호를 답에 쓰기 전에 연다.
+**지위**: 결론을 담지 않는다 — **가리키기만** 한다. 번호(K·D·P)의 내용은 `KNOWLEDGE.md`·`DECISIONS.md`·`PROMISES.md`(`KNOWLEDGE.md` 의 줄이 `knowledge/K##.md` 를 가리키면 그 카드 — K42~ 와 11/21·12/26 에 옮긴 옛 행 35개)가 정본이다. **(2026-12-12 D71) 번호가 `KNOWLEDGE.md` 표에 없으면 '닫은 축' 절에 이름이 있고 줄 전체는 `knowledge/closed.md`**(K05·K06·K09~K13·K17·K22·K26·K29·K33·K44·K47·K50~K52·K54·K58·K62) · **번호가 `DECISIONS.md` 표에 없으면 A-2 가 가리키는 `decisions/` 주제 파일**(구조 `structure.md` · 표시 `display.md` · 자료 운영 `data_ops.md` · 자동화·돈 `automation.md` · 연구·새 트랙 `research.md` · 끝난 판정 `verdicts.md`)에 있다 — 그 번호를 답에 쓰기 전에 연다.
 **찾는 법**: ① 아래 표에서 일의 종류를 찾아 '먼저 볼 것'과 '꼭 같이 볼 한계'를 연다. ② 표에 없거나 모자라면 낱말로 저장소를 검색한다(세 장 → `KNOWLEDGE_ARCHIVE.md` → 지도 §10·§12 → `research/` 파일 이름·본문 → `worklog/`). ③ **검색 0건은 '결론 없음'이 아니라 '미확인'**이다 — 다른 낱말·옛 이름으로 한 번 더 찾고, 그래도 없으면 "찾지 못했다"고 적는다. ④ 놓쳤던 낱말은 이 표의 '낱말' 칸에 보탠다.
 
 | 일의 종류 | 먼저 볼 것 | 꼭 같이 볼 한계 | 낱말(별칭) |
