@@ -1,0 +1,31 @@
+--- a/stage2_risk_filter_v2_6.py
++++ b/stage2_risk_filter_v2_6.py
+@@ -47,6 +47,19 @@
+ # ============================================================
+ # 위험/주의/제외 키워드
+ # ============================================================
++
++# 치명 낱말 보강(365일 방식): 아래 DANGER_KEYWORDS 와 뜻이 같은데 공시 제목의 글자가 달라 놓치던 것. 본인 회사 일만 세고, 제목 자체가 '풀렸다'는 것은 뺀다.
++#   유가증권은 코스닥과 달리 '주권매매거래정지(실질심사 …)' 제목이 따로 안 나와 이 낱말이 없으면 '안전'으로 지나간다.
++#   한 번 걸리면 다른 위험 낱말과 똑같이 365일 동안 위험이다(뒤에 풀려도 앞 제목은 남는다).
++GAP_DANGER_KEYWORDS = ["실질심사", "기업심사위원회", "개선기간", "파산신청", "파산선고", "채권은행등의관리절차",
++                       "부도발생", "원리금연체", "원리금미지급", "전액잠식"]
++GAP_DANGER_NOT = ("대상제외", "상장유지", "미해당", "기각", "취하", "해제", "관리절차종료",
++                  "미진행", "해소", "자회사의주요경영사항", "종속회사의주요경영사항")
++
++
++def _gap_keywords(name_norm):
++    return [] if any(x in name_norm for x in GAP_DANGER_NOT) else GAP_DANGER_KEYWORDS
++
+ 
+ DANGER_KEYWORDS = [
+     "감사의견거절", "감사의견한정", "감사의견 거절", "감사의견 한정",
+@@ -206,7 +219,7 @@
+         has_soft = any(ex.replace(' ', '') in name_norm for ex in SOFT_EXCLUDE_PATTERNS)
+ 
+         danger_found = False
+-        for kw in DANGER_KEYWORDS:
++        for kw in DANGER_KEYWORDS + _gap_keywords(name_norm):
+             if kw.replace(' ', '') in name_norm:
+                 danger_found = True
+                 if has_strong:

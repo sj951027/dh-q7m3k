@@ -1,0 +1,137 @@
+--- a/stage2_risk_filter_v2_6.py
++++ b/stage2_risk_filter_v2_6.py
+@@ -48,6 +48,43 @@
+ # 위험/주의/제외 키워드
+ # ============================================================
+ 
++# 치명 낱말 보강: 아래 DANGER_KEYWORDS 와 뜻이 같은데 공시 제목의 글자가 달라 놓치던 것. (낱말들, 풀렸다는 낱말들) 한 줄이 한 묶음.
++#   유가증권은 코스닥과 달리 '주권매매거래정지(실질심사 …)' 제목이 따로 안 나와 이 낱말이 없으면 '안전'으로 지나간다.
++#   같은 묶음에서 그 뒤에(같은 날이면 접수번호 순서) 풀렸다는 제목이 나오면 더는 위험으로 보지 않는다(풀린 뒤 다시 나면 다시 위험). 자회사 줄은 양쪽 다 세지 않는다.
++#   부도·연체는 풀렸다는 제목이 거의 안 나오고 전액잠식은 회사 스스로 낸 '해소 자료'뿐이라, 이 둘은 사실상 365일 위험이다.
++GAP_DANGER_RULES = [
++    (("실질심사", "기업심사위원회", "개선기간", "상장유지결정"), ("대상제외", "상장유지", "미해당")),   # '상장유지결정'은 푸는 제목을 알아보는 데만 쓰인다
++    (("파산신청", "파산선고"), ("기각", "취하")),
++    (("채권은행등의관리절차",), ("해제", "종료")),
++    (("부도발생", "원리금연체", "원리금미지급"), ("사유해소",)),
++    (("전액잠식",), ()),
++]
++GAP_NOT_DANGER = ("미진행", "해소")
++GAP_SUBSIDIARY = ("자회사의주요경영사항", "종속회사의주요경영사항")
++
++
++def _gap_keywords(disc, disclosures):
++    """이 제목이 아직 안 풀린 치명 제목이면 걸린 묶음의 낱말들, 아니면 빈 목록."""
++    def norm(d):
++        n = (d.get('report_nm', '') or '').replace(' ', '')
++        if any(x in n for x in GAP_SUBSIDIARY):
++            return ''
++        return n.replace('기각에대한', '').replace('기각결정에대한', '')   # '기각에 대한 항고'는 풀린 것이 아니다
++
++    def when(d):
++        return (d.get('rcept_dt', '') or '', d.get('rcept_no', '') or '')
++    name = norm(disc)
++    if any(x in name for x in GAP_NOT_DANGER):
++        return []
++    for words, clears in GAP_DANGER_RULES:
++        if not any(w in name for w in words) or any(c in name for c in clears):
++            continue
++        if not any(when(d) >= when(disc) and any(w in norm(d) for w in words)
++                   and any(c in norm(d) for c in clears) for d in disclosures):
++            return list(words)
++    return []
++
++
+ DANGER_KEYWORDS = [
+     "감사의견거절", "감사의견한정", "감사의견 거절", "감사의견 한정",
+     "관리종목", "상장폐지",
+@@ -58,7 +95,7 @@
+ ]
+ 
+ WARNING_KEYWORDS = [
+-    "유상증자", "전환사채", "신주인수권부사채",
++    "유상증자", "유무상증자", "전환사채", "신주인수권부사채",
+     "주식병합", "감자결정",
+     "최대주주변경", "대규모손실",
+ ]
+@@ -123,13 +160,18 @@
+ 
+ 
+ def fetch_disclosures(corp_code, api_key, days_back=365):
+-    """DART 공시 목록을 total_page 기준으로 끝까지 조회."""
++    """DART 공시 목록을 total_page 기준으로 끝까지 조회.
++
++    둘째 값: ok = 끝까지 봄 · partial = 첫 쪽은 봤지만 뒤쪽을 못 봄(목록은 최근 것부터라 오래된 위험이 빠졌을 수 있다) · unknown = 첫 쪽부터 실패.
++    """
+     end_date = datetime.now().strftime("%Y%m%d")
+     start_date = (datetime.now() - timedelta(days=days_back)).strftime("%Y%m%d")
+ 
+     all_disclosures = []
+     page = 1
+     fetch_status = "unknown"   # 정상 응답(000/013) 못 받으면 unknown = 조회 실패(미점검)
++    retry_waits = [1, 3]       # 둘째 쪽부터만: 실패하면 1초·3초 쉬고 다시(회사 하나에 두 번까지 · 요청 제한 020 은 다시 부르지 않음)
++    total_page = 1
+     while True:
+         try:
+             _drate.wait()
+@@ -147,26 +189,36 @@
+             )
+             data = resp.json()
+             status = data.get('status')
++            if page > 1 and status != '000':
++                if status == '020':
++                    break
++                raise RuntimeError(f"{page}쪽 응답 {status}")   # 첫 쪽이 더 있다고 했으므로 013 도 실패로 본다
+             if status == '013':            # 정상: 기간 내 공시 없음(진짜 깨끗) → 검사 성공
+                 fetch_status = "ok"
+                 break
+             if status != '000':            # 010/020/800/900 등 = 조회 실패 → unknown 유지
+                 break
+-            fetch_status = "ok"            # 000 = 정상 응답
+             disclosures = data.get('list', []) or []
++            if page > 1 and len(disclosures) == 0:
++                raise RuntimeError(f"{page}쪽이 비어 있음")
++            fetch_status = "partial"       # 000 = 정상 응답. 끝 쪽까지 봐야 ok
+             all_disclosures.extend(disclosures)
+ 
+             try:
+-                total_page = int(data.get('total_page', page))
++                total_page = int(data['total_page'])
+             except Exception:
+-                total_page = page
++                total_page = max(total_page, page)   # 못 읽으면 앞 쪽에서 받은 값
+ 
+             if page >= total_page or len(disclosures) == 0:
++                fetch_status = "ok"
+                 break
+ 
+             page += 1
+             time.sleep(0.05)
+         except Exception:
++            if page > 1 and retry_waits:
++                time.sleep(retry_waits.pop(0))
++                continue
+             break
+ 
+     return all_disclosures, fetch_status
+@@ -206,7 +258,7 @@
+         has_soft = any(ex.replace(' ', '') in name_norm for ex in SOFT_EXCLUDE_PATTERNS)
+ 
+         danger_found = False
+-        for kw in DANGER_KEYWORDS:
++        for kw in DANGER_KEYWORDS + _gap_keywords(disc, disclosures):
+             if kw.replace(' ', '') in name_norm:
+                 danger_found = True
+                 if has_strong:
+@@ -369,6 +421,12 @@
+     df_final['dart_status'] = 'SAFE'
+     df_final.loc[df_final['danger_count'] > 0, 'dart_status'] = 'RISK'
+     df_final.loc[df_final['_dart_fetch'] == 'unknown', 'dart_status'] = 'UNKNOWN'
++    # 뒤쪽을 못 본 종목: 본 데까지 위험이 있으면 그대로 위험, 없으면 '위험 없음'이 아니라 확인불가.
++    part = (df_final['_dart_fetch'] == 'partial') & (df_final['danger_count'] == 0)
++    df_final.loc[part, 'dart_status'] = 'UNKNOWN'
++    if part.any():
++        print(f"\n   ⚠️  공시 목록 뒤쪽 조회 실패 {int(part.sum())}개 → 확인불가: "
++              + ", ".join(df_final.loc[part, 'ticker'].astype(str).head(20)))
+     df_final = df_final.drop(columns=['_dart_fetch'])
+ 
+     n_total = len(df_final)

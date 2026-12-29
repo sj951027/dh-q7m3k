@@ -1,0 +1,55 @@
+--- a/stage2_risk_filter_v2_6.py
++++ b/stage2_risk_filter_v2_6.py
+@@ -47,6 +47,43 @@
+ # ============================================================
+ # 위험/주의/제외 키워드
+ # ============================================================
++
++# 치명 낱말 보강: 아래 DANGER_KEYWORDS 와 뜻이 같은데 공시 제목의 글자가 달라 놓치던 것. (낱말들, 풀렸다는 낱말들) 한 줄이 한 묶음.
++#   유가증권은 코스닥과 달리 '주권매매거래정지(실질심사 …)' 제목이 따로 안 나와 이 낱말이 없으면 '안전'으로 지나간다.
++#   같은 묶음에서 그 뒤에(같은 날이면 접수번호 순서) 풀렸다는 제목이 나오면 더는 위험으로 보지 않는다(풀린 뒤 다시 나면 다시 위험). 자회사 줄은 양쪽 다 세지 않는다.
++#   부도·연체는 풀렸다는 제목이 거의 안 나오고 전액잠식은 회사 스스로 낸 '해소 자료'뿐이라, 이 둘은 사실상 365일 위험이다.
++GAP_DANGER_RULES = [
++    (("실질심사", "기업심사위원회", "개선기간", "상장유지결정"), ("대상제외", "상장유지", "미해당")),   # '상장유지결정'은 푸는 제목을 알아보는 데만 쓰인다
++    (("파산신청", "파산선고"), ("기각", "취하")),
++    (("채권은행등의관리절차",), ("해제", "종료")),
++    (("부도발생", "원리금연체", "원리금미지급"), ("사유해소",)),
++    (("전액잠식",), ()),
++]
++GAP_NOT_DANGER = ("미진행", "해소")
++GAP_SUBSIDIARY = ("자회사의주요경영사항", "종속회사의주요경영사항")
++
++
++def _gap_keywords(disc, disclosures):
++    """이 제목이 아직 안 풀린 치명 제목이면 걸린 묶음의 낱말들, 아니면 빈 목록."""
++    def norm(d):
++        n = (d.get('report_nm', '') or '').replace(' ', '')
++        if any(x in n for x in GAP_SUBSIDIARY):
++            return ''
++        return n.replace('기각에대한', '').replace('기각결정에대한', '')   # '기각에 대한 항고'는 풀린 것이 아니다
++
++    def when(d):
++        return (d.get('rcept_dt', '') or '', d.get('rcept_no', '') or '')
++    name = norm(disc)
++    if any(x in name for x in GAP_NOT_DANGER):
++        return []
++    for words, clears in GAP_DANGER_RULES:
++        if not any(w in name for w in words) or any(c in name for c in clears):
++            continue
++        if not any(when(d) >= when(disc) and any(w in norm(d) for w in words)
++                   and any(c in norm(d) for c in clears) for d in disclosures):
++            return list(words)
++    return []
++
+ 
+ DANGER_KEYWORDS = [
+     "감사의견거절", "감사의견한정", "감사의견 거절", "감사의견 한정",
+@@ -206,7 +243,7 @@
+         has_soft = any(ex.replace(' ', '') in name_norm for ex in SOFT_EXCLUDE_PATTERNS)
+ 
+         danger_found = False
+-        for kw in DANGER_KEYWORDS:
++        for kw in DANGER_KEYWORDS + _gap_keywords(disc, disclosures):
+             if kw.replace(' ', '') in name_norm:
+                 danger_found = True
+                 if has_strong:
