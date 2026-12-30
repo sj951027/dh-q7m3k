@@ -1,0 +1,98 @@
+{
+ "cells": 860,
+ "same": 859,
+ "by_field": {
+  "trust.amount": [
+   40,
+   40
+  ],
+  "trust.start": [
+   40,
+   40
+  ],
+  "trust.end": [
+   40,
+   40
+  ],
+  "trust.board": [
+   40,
+   40
+  ],
+  "trust.renewal": [
+   40,
+   40
+  ],
+  "retire.n_common": [
+   40,
+   40
+  ],
+  "retire.total_common": [
+   40,
+   40
+  ],
+  "retire.amount": [
+   40,
+   40
+  ],
+  "retire.board": [
+   40,
+   40
+  ],
+  "retire.retire_date": [
+   40,
+   40
+  ],
+  "retire.how": [
+   39,
+   40
+  ],
+  "supply.amount": [
+   60,
+   60
+  ],
+  "supply.recent_sales": [
+   60,
+   60
+  ],
+  "supply.pct": [
+   60,
+   60
+  ],
+  "supply.start": [
+   60,
+   60
+  ],
+  "supply.end": [
+   60,
+   60
+  ],
+  "supply.contract_date": [
+   60,
+   60
+  ],
+  "supply.withheld": [
+   60,
+   60
+  ]
+ },
+ "not_read": {
+  "trust": [],
+  "retire": [],
+  "supply": []
+ },
+ "extra": {
+  "trust": [],
+  "retire": [],
+  "supply": []
+ },
+ "diff": [
+  [
+   "retire",
+   "20250214800386",
+   "how",
+   "held",
+   "new_buy",
+   "판단이 갈릴 수 있음: 취득방법 칸은 '기타의 방법'(신탁계약), 취득 예정기간 칸은 2024-11-19~2025-05-19로 적혀 있음. 본문에 소각 주식수는 '현재기준 신탁계약에 의해 취득완료된 수량'이라 되어 있어 held로 적음. 금액은 결의 전일 종가 14,760원 기준."
+  ]
+ ]
+}

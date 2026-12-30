@@ -1,0 +1,14 @@
+{
+ "made": "2026-12-30T09:02:55",
+ "reason": null,
+ "files": {
+  "research/kr_events_20261227/calc_prep_20261230/lock.py": "12392955cc3e4c887a79fd75f2211543b5b681ab318cc4566dd8366a31503524",
+  "research/kr_events_20261227/calc_prep_20261230/common.py": "9778d7e437174334c24e3d4dd84319cc61abb54e75fad8ff67897f96716fc4b7",
+  "research/lib/tenyr.py": "63a07254c6d432e6d330cee1e4811f30ba04366a86f7a61c92836170f8600233",
+  "research/lib/event_day.py": "9a1aae0aa696293ba6b754c1244da6d1c428ffc60c4429bab3d668dfa60931f7",
+  "research/kr_events_20261227/out_prereg_freeze.json": "0eb2f492e8b6e858288950f7721ed00de8a7a6f07c8095ec97175013c0e86dd5",
+  "research/kr_events_20261227/calc_prep_20261230/trust_calc.py": "0181bd7f5e861e413393f8168f54514a5319352b9140463bc0ac4fca6ff81ba7",
+  "research/kr_events_20261227/pilot_trust.db": "36a0bb3e461b723d7e2417bfe09efd5f3836046b605ee9f4bb018f28699f4a2a",
+  "research/kr_events_20261227/kr_events_pilot.db": "1d12d1b081eadaac580bf28cca06f6fec869fbee1ab02f6a4851bd08849d1330"
+ }
+}
