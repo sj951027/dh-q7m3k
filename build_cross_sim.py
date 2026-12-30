@@ -25,6 +25,7 @@ ENTRY_LAG=1 · 공통 벤치마크(전체상장 거래대금≥5억 EW, KOSPI �
 """
 import json
 import sqlite3
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -125,8 +126,9 @@ def simulate(picks_by_day, close, dts, start, end, cost=0.0):
     return pd.Series(out).sort_index()
 
 
-def picks_by_day_from_scores(df, dts, topn, universe):
-    """run_id → 거래일 매핑(비거래일 run 은 직전 거래일; 같은 날 여럿이면 거래일과 같은 run 우선, 없으면 최소)."""
+def picks_by_day_from_scores(df, dts, topn, universe, lost=None):
+    """run_id → 거래일 매핑(비거래일 run 은 직전 거래일; 같은 날 여럿이면 거래일과 같은 run 우선, 없으면 최소).
+    lost: 목록을 주면 시세가 없어(universe 밖) 뺀 뽑힘을 거기에 적는다([이슈 #12] 로그용)."""
     import bisect
     runs = sorted(df.run_id.astype(str).unique())
     cand = {}
@@ -140,7 +142,10 @@ def picks_by_day_from_scores(df, dts, topn, universe):
         sub = df[df.run_id.astype(str) == run]
         if len(sub) == 0:
             continue
-        out[day] = [c for c in sub.nlargest(topn, "s").ticker if c in universe]
+        top = sub.nlargest(topn, "s").ticker
+        out[day] = [c for c in top if c in universe]
+        if lost is not None:
+            lost += [c for c in top if c not in universe]
     return out
 
 
@@ -168,6 +173,10 @@ def main():
     R = px.pivot_table(index="date", columns="ticker", values="change_pct", aggfunc="last").reindex(dts)
     C = px.pivot_table(index="date", columns="ticker", values="close", aggfunc="last").reindex(dts)
     V = px.pivot_table(index="date", columns="ticker", values="volume", aggfunc="last").reindex(dts)
+    # [이슈 #12] 보충표에만 시세가 있는 종목도 산다(본 표 우선 · 모의 계좌와 같은 규칙). 못 읽으면 예외 → 종료코드 1.
+    import extra_ohlcv
+    merged, _ = extra_ohlcv.merge_extra({"close": C, "volume": V, "change_pct": R}, db=OHLCV)
+    C, V, R = merged["close"], merged["volume"], merged["change_pct"]
     amt20 = (C * V).rolling(20, min_periods=10).mean() / 1e8
     K = pd.read_sql("SELECT date, close FROM market_daily WHERE series='KOSPI'",
                     oc).set_index("date")["close"].reindex(dts).ffill()
@@ -232,9 +241,12 @@ def main():
         return round(float(((1 + seg).cumprod().iloc[-1] - 1) * 100), 1)
     full_bench = daily_series(lambda t: amt20.loc[t][amt20.loc[t] >= 5].index.intersection(R.columns),
                               "20260601", end)
-    t_rows = []
+    t_rows = []; lost = {}
     for name, tbl, col, mid, reg in MODELS:
-        s = daily_series(picks_by_day_from_scores(scores[name], dts, TOPN, universe), reg, end)
+        gone = []
+        s = daily_series(picks_by_day_from_scores(scores[name], dts, TOPN, universe, lost=gone), reg, end)
+        if gone:
+            lost[name] = len(gone)
         if len(s) == 0:
             continue
         nav = (1 + s).cumprod()
@@ -252,6 +264,7 @@ def main():
                topn=TOPN, panels=panels, trailing=trailing)
     (HERE / "docs" / "cross_sim.json").write_text(
         json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    print("  · 상위 20 중 시세가 없어 빠진 칸: " + (" · ".join(f"{k} {n}" for k, n in lost.items()) or "없음"))
     print(f"💾 docs/cross_sim.json 생성 — 패널 {len(panels)}개, 기준일 {end}")
 
 
@@ -260,3 +273,4 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         print(f"⚠ cross_sim 생성 실패(비치명): {e}")
+        sys.exit(1)   # [이슈 #12] 조용히 낡는 것 방지 — 부르는 쪽(run_and_diversify.run_script)은 코드만 적고 계속 간다(배포 무관)

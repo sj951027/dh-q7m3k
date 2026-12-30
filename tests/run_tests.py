@@ -12,6 +12,7 @@ FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_extra_ohlc
 FILES += ["test_alert_exit_codes.py"]
 FILES += ["test_backup_verified.py"]
 FILES += ["test_price_krx_failures.py"]
+FILES += ["test_extra_merge_scoreboard.py", "test_price_jump_rule.py"]
 fail = 0
 for f in FILES:
     print(f"━━ {f}")

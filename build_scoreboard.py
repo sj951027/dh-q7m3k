@@ -4,6 +4,7 @@
 "모델 등록일부터 매 거래일, 시장별 상위 10을 다음날 종가에 사서 40거래일 뒤 종가에 팔았다면" 을 전 모델에 같은 규칙으로 잰다.
   · 앵커/게이트/거래일 매핑은 leaderboard.py 규약(anchor · dedupe_by_anchor · build_gates) 그대로
   · 비교 = 같은 시장 전체 종목 동일가중 평균(ohlcv.db 에 그날 가격이 있는 종목) · 시장별 계산 후 평균
+  · [이슈 #12] 돈 계산(뽑힘·비교 평균·꾸준함)의 시세 = 본 표 + 보충표(daily_ohlcv_extra). 국면별 IC(regime_split)·buy_context 는 본 표 그대로
   · 대형(ls_t1)은 그 run 의 large_final 전체가 비교대상 (트랙 A 와 숫자 비교 금지)
   · 점프컷 없음 · 비용 0(화면에 왕복 0.35 병기) · 희석 배지 제외·PIT 유니버스·40일 블록 CI 는 미적용 → 그래서 '참고 성적'
   · 검증 결론(고정)은 docs/models_registry.json sealed, 지금 흐름(참고)은 docs/leaderboard.json h20/h5 를 그대로 옮긴다
@@ -330,28 +331,44 @@ def _regime_ad_now(asof):
         return None
 
 
+def missing_px(df, close):
+    """[이슈 #12] 상위 10 가운데 가격이 없어 평균에서 빠지는 칸 수 → (진입일에 없음, 진입일엔 있는데 오늘 없음). 로그용."""
+    have = close.notna(); n_ent = n_now = 0
+    for r in df.itertuples():
+        tk = [x for v in r.tops.values() for x in v]
+        e = have.iloc[int(r.t) + 1].reindex(tk, fill_value=False); z = have.iloc[-1].reindex(tk, fill_value=False)
+        n_ent += int((~e).sum()); n_now += int((e & ~z).sum())
+    return n_ent, n_now
+
+
 def main():
     close, mktmap = lb.load_ohlcv(); dates = list(close.index)
     mk = pd.Series(mktmap).str.lower()
+    # [이슈 #12] 돈 계산용 시세 = 본 표 + 보충표. 못 읽으면 예외 → 종료코드 1(보충 종목이 빠진 평균을 정상처럼 게시하지 않는다).
+    #   lb.load_ohlcv 는 판정 도구·골든 시험이 같이 쓰므로 고치지 않고 여기서만 합친다.
+    import extra_ohlcv
+    merged, mk_ex = extra_ohlcv.merge_extra({"close": close}, db=lb.OHLCV_DB)
+    close_all = merged["close"]; mk_all = pd.concat([mk, mk_ex[~mk_ex.index.isin(mk.index)].str.lower()])
     con = sqlite3.connect(f"file:{HERE/'history.db'}?mode=ro", uri=True)
     partial, dbl, didx = lb.build_gates(con, dates); excl = partial | dbl
     lbj = json.loads((HERE / "docs/leaderboard.json").read_text(encoding="utf-8"))
     reg_json = json.loads((HERE / "docs/models_registry.json").read_text(encoding="utf-8"))
-    # [2026-10-03 Codex 검토 반영] 대형(ls_t1)만 보충 시세(daily_ohlcv_extra)를 합친 close 로 — 리더보드 ls_t1 블록과 같은 경로. 트랙 A 는 본 표 그대로(0-diff).
+    # [2026-10-03 Codex 검토 반영] 대형(ls_t1)만 보충 시세(daily_ohlcv_extra)를 합친 close 로 — 리더보드 ls_t1 블록과 같은 경로(이 길은 그대로 둔다 — ls_t1 0-diff).
     close_lg = close
     try:
-        import extra_ohlcv
         ex = extra_ohlcv.load_extra_close(lb.OHLCV_DB, exclude=set(close.columns))
         if len(ex): close_lg = close.join(ex.reindex(close.index), how="left")
     except Exception as e:
         print(f"   ⚠ 대형 보충 시세 생략(비치명): {e}")
-    res = [observe(con, m, (close_lg if m["track"] == "large" else close), mk, dates, didx, excl, reg_json) for m in lbj["models"] if m["model"] in NAME]
+    res = [observe(con, m, (close_lg if m["track"] == "large" else close_all), mk_all, dates, didx, excl, reg_json) for m in lbj["models"] if m["model"] in NAME]
+    lost = {r["model"]: missing_px(r["_df"], close_lg if r["track"] == "large" else close_all) for r in res}
+    print("  · 상위 10 중 가격이 없어 빠진 칸(진입일에 없음/오늘 없음): " + (" · ".join(f"{k} {a}/{b}" for k, (a, b) in lost.items() if a or b) or "없음"))
     regime = load_regime(dates)
     rad = load_regime_ad(dates)
     for r, m in zip(res, [m for m in lbj["models"] if m["model"] in NAME]):
         try:
             r["recent"] = recent_form(r["_df"], dates, didx)
-            r["steady"] = steadiness(r["_df"], close, mk, dates) if m["track"] != "large" else None   # 대형은 후보군(large_final) 비교라 여기선 생략
+            r["steady"] = steadiness(r["_df"], close_all, mk_all, dates) if m["track"] != "large" else None   # 대형은 후보군(large_final) 비교라 여기선 생략
             if r.get("fix") and r["steady"]: r["steady"]["pos_share"] = r["fix"]["win"]
             r["regime_money"] = regime_money(r["_df"], regime)
             r["regime_ad_money"] = {k: regime_money(r["_df"], s) for k, s in rad.items()} if rad else None   # [2026-10-20] 칸 'A'~'D' 키

@@ -249,6 +249,39 @@ def load_extra_close(db=None, exclude=()):
     return px.pivot_table(index="date", columns="ticker", values="close", aggfunc="last").sort_index()
 
 
+def merge_extra(wide, db=None):
+    """[이슈 #12] 읽기 전용: 본 표 date×ticker 표들({열 이름: 표}, 첫 표가 기준)에 보충표를 합친다 → (합친 표들, 보충 종목의 시장).
+    규칙은 paper_account.load_prices 와 같다 — 본 표에 값이 있는 (종목, 날짜)는 본 표 · 달력은 본 표 것(보충표에만 있는 날짜는 버린다) ·
+    보충표를 못 읽거나 비어 있으면 조용히 넘기지 않고 예외 · 마지막 날 시세가 없는 종목이 있으면 경고 한 줄. 성적표(build_scoreboard)·따라사기(build_cross_sim)가 쓴다.
+    순위 상관 판정(leaderboard.load_ohlcv)과 ls_t1 블록(load_extra_close)은 이 함수를 쓰지 않는다."""
+    import pandas as pd
+    base = next(iter(wide.values())); days = base.index
+    try:
+        con = sqlite3.connect(f"file:{db or U.DB_PATH}?mode=ro", uri=True)
+        try:
+            ex = pd.read_sql(f"SELECT ticker,date,market,{','.join(wide)} FROM {TABLE} WHERE date>=?", con, params=(str(days[0]),))
+        finally:
+            con.close()
+    except Exception as e:
+        raise RuntimeError(f"보충표 {TABLE} 를 읽지 못함: {type(e).__name__}") from None
+    ex["ticker"] = ex["ticker"].astype(str)
+    ex = ex[ex["date"].isin(days)]
+    if ex.empty:
+        raise RuntimeError(f"보충표 {TABLE} 에 쓸 행이 없음")
+    last = ex[~ex["ticker"].isin(base.columns)].groupby("ticker")["date"].max(); n_old = int((last < days[-1]).sum())
+    if n_old:                                                          # 수집이 멈추면 따라사기는 마지막 값에 묶이고 성적표는 그 종목을 뺀다
+        print(f"   {'⚠ 보충표 낡음' if last.max() < days[-1] else '· 보충표'}: {days[-1]} 시세가 없는 종목 {n_old}/{len(last)} (보충표 마지막 날짜 {last.max()})")
+    out = {}
+    for c, w in wide.items():
+        e = ex.pivot(index="date", columns="ticker", values=c).reindex(days)
+        new = e[e.columns.difference(w.columns)]
+        m = pd.concat([w, new], axis=1)
+        for t in e.columns.intersection(w.columns):                    # 두 표에 다 있는 종목(지금 0): 본 표 행이 없는 날만 채운다
+            m[t] = w[t].where(base[t].notna() | w[t].notna(), e[t])
+        out[c] = m
+    return out, ex.groupby("ticker")["market"].last()
+
+
 def main():
     ap = argparse.ArgumentParser(description="대형 트랙용 시세 보충 표(daily_ohlcv_extra) 수집")
     ap.add_argument("--backfill", action="store_true")
