@@ -276,7 +276,11 @@ def _sweep_parts(bdir):
     """[P58] 옮기는 도중 강제로 꺼졌거나 다른 프로그램이 잡고 있어 백업 폴더에 남은 중간 파일(.part)을 치운다. 확인을 마치지 못한
     파일이라 백업으로 쓸 수 없다. verified_backup 이 만드는 이름만, 12시간 넘은 것만(지금 쓰는 중인 것은 건드리지 않되 다음 날 배치에서는
     치워지게). 못 지워도 백업 실패가 아니다(다음에 다시)."""
-    for p in sorted(p for pat in ("history_*.db.gz.part", "ohlcv_full_*.db.gz.part") for p in bdir.glob(pat)):
+    try:
+        parts = sorted(p for pat in ("history_*.db.gz.part", "ohlcv_full_*.db.gz.part") for p in bdir.glob(pat))
+    except OSError:                                     # 폴더 읽기가 잠깐 실패해도 백업은 해 본다
+        return
+    for p in parts:
         try:
             if time.time() - p.stat().st_mtime > PART_KEEP_S:
                 p.unlink()

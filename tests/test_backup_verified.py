@@ -205,7 +205,7 @@ old_p = [B.olds[0] + ".part", "ohlcv_full_20200101.db.gz.part"]              # �
 stay = [B.olds[1] + ".part", "사진.part", "history_20200101.txt.part"]        # 둘 것: 방금 쓴 것 · 우리가 만든 이름이 아닌 것
 for n in old_p + stay:
     (B.b / n).write_bytes(b"half")
-for n in old_p + stay[1:]:
+for n in old_p + stay[1:] + B.olds:                                          # 앞 백업도 오래된 것으로 — 정식 백업까지 지우는 결함을 잡는다
     os.utime(B.b / n, (dt.datetime.now().timestamp() - 23 * 3600,) * 2)
 rc, out = B.run(keep=10)
 check("오래된 .part 만 치움 · 방금 쓴 것과 다른 이름은 둠 · 앞 백업 그대로 · 종료코드 0", lambda: rc == 0 and B.names() == sorted(B.olds + [B.new] + stay) and all((B.b / n).read_bytes() == b"old " + n.encode() for n in B.olds), (rc, B.names()))
