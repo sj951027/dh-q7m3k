@@ -191,6 +191,7 @@ def _load_dotenv_backup_keys():
 
 BACKUP_STATUS = HERE / "logs" / "backup_status.json"   # 지난 백업 결과 — 텔레그램이 다음 배치에서 읽는다(백업은 알림 뒤에 돈다)
 BACKUP_FAILED = []                                      # 이번 실행에서 실패한 백업 이름
+PART_KEEP_S = 12 * 3600                                 # 백업 폴더의 .part 가 이보다 오래됐으면 지난 실행이 남긴 것으로 본다(초)
 BACKUP_WAIT_S = 60                                      # DB 가 다른 프로그램의 쓰기로 잠겨 있을 때 기다리는 상한(초) — 넘으면 실패로 친다
 
 
@@ -271,6 +272,19 @@ def _prune(paths, keep):
             print(f"   ℹ️  오래된 백업을 못 지움(다음에 다시): {p.name} — {type(e).__name__}")
 
 
+def _sweep_parts(bdir):
+    """[P58] 옮기는 도중 강제로 꺼졌거나 다른 프로그램이 잡고 있어 백업 폴더에 남은 중간 파일(.part)을 치운다. 확인을 마치지 못한
+    파일이라 백업으로 쓸 수 없다. verified_backup 이 만드는 이름만, 12시간 넘은 것만(지금 쓰는 중인 것은 건드리지 않되 다음 날 배치에서는
+    치워지게). 못 지워도 백업 실패가 아니다(다음에 다시)."""
+    for p in sorted(p for pat in ("history_*.db.gz.part", "ohlcv_full_*.db.gz.part") for p in bdir.glob(pat)):
+        try:
+            if time.time() - p.stat().st_mtime > PART_KEEP_S:
+                p.unlink()
+                print(f"   🗑  남은 중간 파일 삭제: {p.name}")
+        except OSError as e:
+            print(f"   ℹ️  남은 중간 파일을 못 지움(다음에 다시): {p.name} — {type(e).__name__}")
+
+
 def _note_backup(ok):
     """백업 결과를 남긴다(못 써도 비치명). 시작할 때 ok=False 로 먼저 적어, 도중에 꺼지면 실패로 남게 한다."""
     try:
@@ -296,6 +310,7 @@ def backup_db(keep=4, min_gap_days=7, ohlcv_gap_days=7):
         return
     bdir = Path(os.environ.get("BACKUP_DIR", "").strip() or (HERE / "backup"))
     bdir.mkdir(parents=True, exist_ok=True)
+    _sweep_parts(bdir)                                  # 백업을 건너뛰는 날에도 치운다
     olds = sorted(bdir.glob("history_*.db.gz"))
     if olds:
         try:

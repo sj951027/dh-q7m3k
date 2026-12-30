@@ -58,7 +58,7 @@ def main():
     # 1) 밸류에이션 (네트워크). pykrx 미설치/네트워크 실패해도 계속 진행.
     rc = run([sys.executable, "fetch_valuation.py", "--date", run_id])
     if rc != 0:
-        print("[v3_daily] 밸류에이션 수집 실패/건너뜀 — value_score 없이 진행")
+        print("[v3_daily] 밸류에이션 일부 또는 전부 못 받음 — 못 받은 시장만 value_score 없이 진행")
 
     # 2) 조용한 재점수화 + 보관 폴더 누적
     rc = run([sys.executable, "v3_rescore.py",

@@ -2,7 +2,8 @@
 """백업이 열리는지 확인(이슈 #18-3) — 임시 폴더의 작은 가짜 DB 만. 실제 history.db · 실제 백업 폴더는 건드리지 않는다.
 
 계약: 확인된 백업만 정식 이름으로 남는다 · 실패하면 앞 백업을 하나도 지우지 않고 종료코드 1 + 결과 파일(ok=false) ·
-      성공하면 풀었을 때 quick_check ok 이고 모든 표가 원본과 같다 · 보존 개수·같은 날 건너뛰기는 종전대로.
+      성공하면 풀었을 때 quick_check ok 이고 모든 표가 원본과 같다 · 보존 개수·같은 날 건너뛰기는 종전대로 ·
+      백업 폴더에 남은 오래된 .part 만 치운다(P58).
 실행: python tests/test_backup_verified.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
 """
 import contextlib
@@ -196,6 +197,25 @@ B = Box(); (B.t / "f").write_text("x"); B.bdir = str(B.t / "f" / "sub")       # 
 (B.r / "valuation_kospi_20200101.csv").write_text("x")
 rc, out = B.run()
 check("백업 폴더를 못 열어도 정리는 하고 · 종료코드 1 · 결과 파일 ok=false", lambda: rc == 1 and "Traceback" not in out and not (B.r / "valuation_kospi_20200101.csv").exists() and B.status()["ok"] is False, out[-200:])
+B.close()
+
+print("F. 지난 실행이 백업 폴더에 남긴 .part (P58)")
+B = Box()
+old_p = [B.olds[0] + ".part", "ohlcv_full_20200101.db.gz.part"]              # 지울 것: 우리 이름 + 하루 지남(배치 간격보다 조금 짧은 23시간)
+stay = [B.olds[1] + ".part", "사진.part", "history_20200101.txt.part"]        # 둘 것: 방금 쓴 것 · 우리가 만든 이름이 아닌 것
+for n in old_p + stay:
+    (B.b / n).write_bytes(b"half")
+for n in old_p + stay[1:]:
+    os.utime(B.b / n, (dt.datetime.now().timestamp() - 23 * 3600,) * 2)
+rc, out = B.run(keep=10)
+check("오래된 .part 만 치움 · 방금 쓴 것과 다른 이름은 둠 · 앞 백업 그대로 · 종료코드 0", lambda: rc == 0 and B.names() == sorted(B.olds + [B.new] + stay) and all((B.b / n).read_bytes() == b"old " + n.encode() for n in B.olds), (rc, B.names()))
+(B.b / old_p[0]).write_bytes(b"half"); os.utime(B.b / old_p[0], (1, 1))
+rc, out = B.run(keep=10)
+check("백업을 건너뛰는 날에도 치움", lambda: rc == 0 and "건너뜀" in out and old_p[0] not in B.names(), (rc, out[-200:]))
+if os.name == "nt":                                                          # 다른 프로그램이 잡고 있으면 못 지운다(윈도우)
+    (B.b / old_p[0]).write_bytes(b"half"); os.utime(B.b / old_p[0], (1, 1)); (B.b / B.new).unlink()
+    hold = open(B.b / old_p[0], "rb"); rc, out = B.run(keep=10); hold.close()
+    check("못 지워도 백업은 성공 · 실패로 적지 않는다", lambda: rc == 0 and B.status()["ok"] is True and B.new in B.names() and "못 지움" in out, (rc, out[-300:]))
 B.close()
 
 print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_backup_verified 통과"))

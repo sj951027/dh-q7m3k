@@ -142,7 +142,7 @@ def worker(days, db_path):
     import io, json, sqlite3, time, contextlib
     from datetime import datetime
     import pandas as pd
-    from krx_public import load_stock
+    from krx_public import load_stock, reason, watch
     with contextlib.redirect_stderr(io.StringIO()):
         stock = load_stock()                                                  # 로그인 없이(2026-12-24 · P50)
     end = datetime.now().strftime("%Y%m%d"); start = (datetime.now() - pd.Timedelta(days=int(days * 1.6) + 7)).strftime("%Y%m%d")
@@ -152,18 +152,20 @@ def worker(days, db_path):
                    buy_qty INTEGER, sell_qty INTEGER, net_qty INTEGER, fetched_at TEXT, replaced_at TEXT)""")
     con.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT)")
     for mk in MARKETS:
-        got = {}
+        got = {}; bad = ""                                                    # bad = KRX 응답이 이상했던 첫 까닭(이슈 #17-5 ②)
         for kind, fn in [("val", stock.get_market_trading_value_by_date), ("qty", stock.get_market_trading_volume_by_date)]:
             for on in ["매수", "매도", "순매수"]:
                 try:
-                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), watch() as seen:
                         got[(kind, on)] = fn(start, end, mk, etf=False, etn=False, elw=False, on=on, detail=True)
                 except Exception as e:
                     got[(kind, on)] = pd.DataFrame(); status["markets"][mk] = {"err": f"{kind} {on} {type(e).__name__}"}
+                if not len(got[(kind, on)]):
+                    bad = bad or reason(seen)
                 time.sleep(0.5)
         ok, why, qok = valid_snapshot(got)
         if not ok:
-            status["markets"][mk] = {"ok": False, "why": why}; continue
+            status["markets"][mk] = {"ok": False, "why": why + (f" · {bad}" if bad else "")}; continue
         rows = to_rows(mk, got, fetched_at, qty_ok=qok)
         n, nrev = store_rows(con, rows, fetched_at)
         status["markets"][mk] = {"ok": True, "rows": n, "days": n // len(DETAIL), "revision": nrev, "qty": qok, "note": why, "last": str(pd.Timestamp(got[("val", "순매수")].index[-1]).strftime("%Y%m%d"))}
@@ -238,6 +240,8 @@ def main():
             line = next((ln for ln in reversed((r.stdout or "").splitlines()) if ln.startswith("STATUS ")), None)
             if line:
                 refresh = json.loads(line[7:]); refresh["status"] = refresh_status(refresh.get("markets", {}))     # [F1] ok/partial/failed
+                if refresh.get("why"):
+                    print(f"  ⚠ 수급 갱신 실패(비치명): {refresh['why']}")
                 for mk, v in refresh.get("markets", {}).items():
                     print(f"  {mk}: " + (f"{v.get('days')}일 덧붙임(~{v.get('last')}) · revision {v.get('revision')}" + (f" · {v.get('note')}" if v.get("note") else "") if v.get("ok") else f"저장 안 함 — {v.get('why') or v.get('err')}"))
             else:
@@ -260,6 +264,9 @@ if __name__ == "__main__":
         main()
     except BaseException as e:                               # 어떤 실패도 배치를 막지 않는다(SystemExit 포함)
         try:
+            if "--worker" in sys.argv:                       # 부모는 STATUS 줄만 읽는다 — 까닭 없이 '종료코드 0'으로 남지 않게(이슈 #17-5 ②)
+                import json
+                print("STATUS " + json.dumps({"markets": {}, "why": f"수집 중 오류 {type(e).__name__}"}, ensure_ascii=False))
             print(f"⚠ market_flows_obs 실패(비치명): {type(e).__name__}")
         except Exception:
             pass

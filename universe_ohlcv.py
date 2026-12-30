@@ -36,6 +36,9 @@ ADJ_TOL = 0.05                # [2026-09-04] 재확인 창에서 기존 종가�
                               #   보고 그 종목의 전 기간을 다시 받는다. 7일 창만 덮어쓰면 과거는 옛 배수로 남아 가짜 급등이 생김
                               #   (실측 2026-08-21~25 감자 재상장 15종목: +400~+1,577% 단절 — patch_note/20260904_ops_fixes.md)
 SLEEP = 0.0                   # FDR 은 rate limit 부담 적음. 필요시 0.1~0.3 으로.
+OK_RATE_MIN = 0.9             # [이슈 #18-1] 일상 증분에서 시세를 받은 종목, 또는 그 가운데 마지막 날 행까지 받은 종목이 이 비율 밑이면
+                              #   종료코드 3 → .bat 이 실패 단계로 모아 텔레그램 ⚠️. 실측: 남은 로그 87개는 모두 스킵 0 · 마지막 날 행 비율은
+                              #   82일 중 최저 94.7%(12/02). 알림만 — 받은 행은 그대로 적재하고 배치도 계속된다.
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS daily_ohlcv (
@@ -368,6 +371,7 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
 
     end = today.strftime("%Y-%m-%d")
     n_ok = n_skip = n_rows = n_readj = 0
+    last_days = []
     _revs = []   # [2026-09-21] 종가 정정 감시용 (date, old, new)
     t0 = time.time()
 
@@ -414,6 +418,7 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
             added = upsert_ohlcv(con, code, mkt, shares, res, fetched_at, shares_by_date=smap)
             n_rows += added
             n_ok += 1
+            last_days.append(str(res.index[-1])[:10].replace("-", ""))
 
         if SLEEP:
             time.sleep(SLEEP)
@@ -441,6 +446,20 @@ def collect(backfill=False, years=3, limit=None, incremental_window=INCREMENTAL_
         log_revisions(_agg, n_ok, fetched_at)
         log_revision_details(_revs, today.strftime("%Y%m%d"), fetched_at, _agg)   # [2026-09-22] 상세(측정만·실패 격리)
     print(f"       소요 {time.time()-t0:.0f}초. DB: {DB_PATH}")
+    if backfill or tickers or limit:
+        return 0
+    return ok_rc(n_ok, len(universe), last_days)
+
+
+def ok_rc(n_ok, n_total, last_days):
+    """받은 종목 비율 → 종료코드(0 또는 3). last_days = 종목마다 받은 마지막 날짜 — 일부만 어제에서 멈춘 것을 잡는다(모두 멈춘 날은
+    점검표 price_stop_note 가 본다). 대상이 0종목이어도 3."""
+    day = max(last_days, default="")
+    n_day = last_days.count(day) if day else 0
+    if n_total and min(n_ok, n_day) / n_total >= OK_RATE_MIN:
+        return 0
+    print(f"   ⚠️ 시세를 받은 종목 {n_ok}/{n_total} · 마지막 날({day or '없음'}) 행까지 받은 종목 {n_day} — 기준 {OK_RATE_MIN:.0%} 미만, 종료코드 3 으로 끝냄(받은 행은 적재됨)")
+    return 3
 
 
 def status():
@@ -477,10 +496,10 @@ def main():
 
     if args.status:
         status()
-        return
-    collect(backfill=args.backfill, years=args.years,
-            limit=args.limit, incremental_window=args.window, tickers=args.tickers)
+        return 0
+    return collect(backfill=args.backfill, years=args.years,
+                   limit=args.limit, incremental_window=args.window, tickers=args.tickers)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

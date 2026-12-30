@@ -21,6 +21,49 @@ import os
 LOGIN_KEYS = ("KRX_ID", "KRX_PW")
 
 
+def _kind(r):
+    """응답 하나의 종류를 짧은 말로. 'ok' = 행이 있는 JSON. 예외를 내지 않는다."""
+    try:
+        if r.status_code != 200:
+            return f"HTTP {r.status_code}"
+        try:
+            d = r.json()
+        except ValueError:
+            return "점검 화면 추정"          # 200 인데 JSON 이 아님 — 2026-12-24 KRX 점검일의 꼴
+        return "ok" if isinstance(d, dict) and any(isinstance(v, list) and v for v in d.values()) else "빈 표"
+    except Exception:
+        return "응답을 못 읽음"
+
+
+@contextlib.contextmanager
+def watch():
+    """[이슈 #18-2 · #17-5] `with watch() as seen:` 안에서 오간 KRX 응답의 종류를 seen 에 차례로 적는다.
+    왜: pykrx 는 JSON 이 아닌 응답도 삼키고 빈 표를 돌려줘서, 점검인지 휴장일인지 부르는 쪽이 알 수 없다.
+    보기만 한다 — 요청을 늘리지 않고, 응답·예외는 그대로 넘긴다. 나가면 원래대로 되돌린다. 스레드에서 겹쳐 쓰지 않는다."""
+    import requests
+    seen, real = [], requests.Session.request
+
+    def spy(self, method, url, *a, **k):
+        try:
+            r = real(self, method, url, *a, **k)
+        except Exception as e:
+            seen.append(f"접속 실패 {type(e).__name__}")
+            raise
+        seen.append(_kind(r))
+        return r
+
+    requests.Session.request = spy
+    try:
+        yield seen
+    finally:
+        requests.Session.request = real
+
+
+def reason(seen):
+    """watch() 의 기록 → 못 받은 까닭 한 마디(첫 이상 응답). 응답은 멀쩡했는데 값이 0 뿐이면 '값이 비어 있음'."""
+    return next((s for s in seen if s != "ok"), "값이 비어 있음" if seen else "요청 없음")
+
+
 def load_stock():
     """로그인 없이 pykrx.stock 을 돌려준다. pykrx 가 없으면 ImportError 그대로."""
     for k in LOGIN_KEYS:
