@@ -1,0 +1,150 @@
+diff --git a/build_dashboard.py b/build_dashboard.py
+index c17a55c..847cc2d 100644
+--- a/build_dashboard.py
++++ b/build_dashboard.py
+@@ -87,6 +87,29 @@ def load_v3_top(market, run_id=None, top_n=30, buckets=("BUY", "WAIT")):
+     return d[keep]
+ 
+ 
++SECTOR_CACHE = Path("sector_cache.json")
++
++
++def sector_dup_text(tickers, sector_map, top_n=10):
++    """목록 맨 앞 top_n 종목의 업종 중복 수 한 줄 — 표시 전용(순서·점수·선별에 손대지 않는다). 순수 함수.
++    이 페이지의 표(버킷 → 점수 순) 앞 10종목이다 — 성적표 상위 10(점수 순)·화면 권고10 과 다른 목록. 업종은 sector_cache.json 기준.
++    두 종목 이상인 업종만 많은 순으로 적고, 캐시에 없거나 '미분류'인 종목은 서로 묶지 않고 수만 따로 적는다.
++    업종이 몰렸다는 사실일 뿐 경고가 아니다(업종 쏠림·낙폭은 닫힌 축 — K05 · K06 · D34). 종목이나 업종 자료가 없으면 None."""
++    head = [str(t).zfill(6) for t in list(tickers)[:top_n]]
++    if not head or not sector_map:
++        return None
++    counts, unknown = {}, 0
++    for t in head:
++        sec = str(sector_map.get(t) or "").strip()
++        if sec in ("", "-", "미분류"):
++            unknown += 1
++        else:
++            counts[sec] = counts.get(sec, 0) + 1
++    dup = sorted(((s, n) for s, n in counts.items() if n >= 2), key=lambda x: -x[1])      # 같은 수면 목록에 먼저 나온 순
++    text = f"이 표 상위 {len(head)}종목 업종 중복: " + (" · ".join(f"{s} {n}개" for s, n in dup) or "없음")
++    return text + (f" (미분류 {unknown}개 별도)" if unknown else "")
++
++
+ def build_data_payload() -> dict:
+     """대시보드용 데이터 페이로드 생성."""
+     payload = {
+@@ -145,6 +168,11 @@ def build_data_payload() -> dict:
+                     df_top[col] = None
+             payload["latest"][market]["top"] = df_top.fillna("-").to_dict(orient="records")
+             payload["latest"][market]["ranked_by"] = "v3" if used_v3 else "v2"
++            try:      # 업종 중복 한 줄(표시 전용) — 실패하면 줄이 없을 뿐(비치명)
++                payload["latest"][market]["sector_dup"] = sector_dup_text(
++                    df_top["ticker"], json.loads(SECTOR_CACHE.read_text(encoding="utf-8")))
++            except Exception as e:
++                print(f"  ⚠ 업종 중복 줄 생략(비치명): {e}")
+ 
+         latest_meta = df_runs.iloc[0].to_dict()
+         payload["latest"][market]["meta"] = {
+@@ -803,6 +831,7 @@ function renderTop(market) {
+   const el = document.getElementById('top-' + market);
+   if (!top.length) { el.innerHTML = '<div class="empty">최신 결과가 없습니다.</div>'; return; }
+ 
++  const dup = PAYLOAD.latest[market].sector_dup;   // 상위 10종목 업종 중복 수(표시 전용)
+   const maxScore = Math.max(...top.map(r => r.final_score_v3 || 0));
+   const rows = top.map((r, i) => {
+     const v3 = r.final_score_v3;
+@@ -829,6 +858,7 @@ function renderTop(market) {
+     `;
+   }).join('');
+   el.innerHTML = `
++    ${dup ? `<div style="font-size:12px;color:var(--ink-soft);margin:0 0 8px">${dup}</div>` : ''}
+     <table class="data">
+       <thead><tr>
+         <th>#</th><th>종목</th><th>산업</th>
+diff --git a/tests/test_sector_dup_line.py b/tests/test_sector_dup_line.py
+new file mode 100644
+index 0000000..d577693
+--- /dev/null
++++ b/tests/test_sector_dup_line.py
+@@ -0,0 +1,82 @@
++# -*- coding: utf-8 -*-
++"""'오늘의 과매도 목록'의 업종 중복 한 줄(build_dashboard.sector_dup_text) — 합성 입력만, 운영 DB·네트워크 없음.
++
++계약:
++  A. 두 종목 이상인 업종만, 많은 순(같으면 목록에 먼저 나온 순). 하나도 없으면 '없음'.
++  B. 캐시에 없는 종목·'미분류'는 서로 묶지 않고 수만 따로 적는다.
++  C. 앞 10종목만 센다. 10종목이 안 되면 실제 수로 적는다. 종목이나 캐시가 없으면 None.
++  D. 화면 배선: 목록(top)의 값·순서는 그대로이고 sector_dup 키 하나만 는다. 캐시가 없거나 깨져도 대시보드는 만들어진다.
++실행: python tests/test_sector_dup_line.py   (SF_ROOT 로 볼 코드 폴더를 바꿀 수 있다)
++"""
++import json
++import os
++import sqlite3
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, os.environ.get("SF_ROOT") or str(Path(__file__).resolve().parent.parent))
++CWD = os.getcwd(); T = tempfile.mkdtemp(prefix="sd_"); os.chdir(T)      # build_dashboard 는 불러올 때 지금 폴더에 docs/ 를 만든다
++import build_dashboard as bd
++
++fails = 0
++
++
++def check(name, cond):
++    global fails
++    print(("  ✓ " if cond else "  ✗ ") + name)
++    if not cond:
++        fails += 1
++
++
++f = getattr(bd, "sector_dup_text", None)
++check("함수가 있다", callable(f))
++if not callable(f):
++    print("\n❌ 고치기 전 코드"); sys.exit(1)
++TK = [f"{i:06d}" for i in range(1, 16)]
++m = lambda *s: dict(zip(TK, s))
++
++print("A. 세기")
++check("많은 순", f(TK[:10], m("가", "반도체", "반도체", "나", "반도체", "화학", "화학", "다", "라", "마")) == "이 표 상위 10종목 업종 중복: 반도체 3개 · 화학 2개")
++check("적은 업종이 앞에 나와도 많은 순", f(TK[:10], m("화학", "화학", "반도체", "반도체", "반도체", "가", "나", "다", "라", "마")) == "이 표 상위 10종목 업종 중복: 반도체 3개 · 화학 2개")
++check("같은 수면 먼저 나온 순", f(TK[:10], m("화학", "반도체", "반도체", "화학", "가", "나", "다", "라", "마", "바")) == "이 표 상위 10종목 업종 중복: 화학 2개 · 반도체 2개")
++check("겹침 없음", f(TK[:10], m(*"가나다라마바사아자차")) == "이 표 상위 10종목 업종 중복: 없음")
++
++print("B. 미분류")
++check("미분류끼리는 업종 중복이 아니다", f(TK[:10], m("미분류", "미분류", "미분류", *"가나다라마바사")) == "이 표 상위 10종목 업종 중복: 없음 (미분류 3개 별도)")
++check("캐시에 없음·빈 값·'-'·None 도 미분류", f(TK[:10], {TK[0]: "", TK[1]: "-", TK[2]: None, TK[3]: "가", TK[4]: "가"}) == "이 표 상위 10종목 업종 중복: 가 2개 (미분류 8개 별도)")
++
++print("C. 범위")
++check("11번째부터는 안 센다", f(TK, m(*"가나다라마바사아자차", "가", "가", "가", "가", "가")) == "이 표 상위 10종목 업종 중복: 없음")
++check("10종목이 안 되면 실제 수", f(TK[:4], m("가", "가", "나", "다")) == "이 표 상위 4종목 업종 중복: 가 2개")
++check("앞자리 0 이 빠진 숫자 코드", f([1, 2], m("가", "가")) == "이 표 상위 2종목 업종 중복: 가 2개")
++check("종목 없음 · 캐시 없음 → None", f([], m("가")) is None and f(TK, {}) is None and f(TK, None) is None)
++
++print("D. 화면 배선")
++con = sqlite3.connect("history.db")
++con.execute("CREATE TABLE runs(run_id TEXT, market TEXT, market_regime TEXT, regime_score REAL, usdkrw REAL, foreign_kospi_5d_억 REAL, stage1_count INT)")
++con.execute("CREATE TABLE stage3_final(run_id TEXT, market TEXT, ticker TEXT, name TEXT, final_score REAL, q_basis TEXT, sector TEXT)")
++con.execute("INSERT INTO runs VALUES('20261230','kospi','약세',-1,1300,0,10)")
++con.commit(); con.close()
++Path("v3_archive").mkdir()
++Path("v3_archive/v3_kospi_20261230.csv").write_text("ticker,name,sector,final_score_v3,grade,bucket,q_basis\n" + "".join(
++    f"{t},종목{i},표의업종,{90 - i},B,WAIT,3개월\n" for i, t in enumerate(TK[:12])), encoding="utf-8")
++os.environ["OHLCV_DB"] = "없는파일.db"
++runs = {}
++for name, body in (("정상", json.dumps(m("반도체", "반도체", "반도체", "화학"), ensure_ascii=False)), ("깨짐", "{x"), ("없음", None)):
++    p = Path("sector_cache.json"); p.unlink(missing_ok=True)
++    if body is not None:
++        p.write_text(body, encoding="utf-8")
++    runs[name] = bd.build_data_payload()["latest"]
++check("세는 기준은 표의 업종 칸이 아니라 sector_cache", runs["정상"]["kospi"].get("sector_dup") == "이 표 상위 10종목 업종 중복: 반도체 3개 (미분류 6개 별도)")
++check("캐시가 깨졌거나 없으면 줄만 없다", all("sector_dup" not in runs[k]["kospi"] for k in ("깨짐", "없음")))
++check("목록은 세 경우 모두 같고 순서도 점수순", runs["정상"]["kospi"]["top"] == runs["깨짐"]["kospi"]["top"] == runs["없음"]["kospi"]["top"]
++      and [r["ticker"] for r in runs["정상"]["kospi"]["top"]] == TK[:12])
++check("그날 실행이 없는 시장에는 키가 없다", "sector_dup" not in runs["정상"]["kosdaq"])
++check("화면 글에 줄 자리가 하나 있고, 값이 없으면 빈 글", bd.HTML_TEMPLATE.count("${dup ? `<div") == 1 and "PAYLOAD.latest[market].sector_dup" in bd.HTML_TEMPLATE)
++
++os.chdir(CWD)
++import shutil
++shutil.rmtree(T, ignore_errors=True)
++print("\n" + (f"❌ 실패 {fails}" if fails else "✅ 통과"))
++sys.exit(1 if fails else 0)

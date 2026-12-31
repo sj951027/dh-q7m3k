@@ -1,0 +1,167 @@
+diff --git a/market_flows_obs.py b/market_flows_obs.py
+index 09eedbf..d9dc2d5 100644
+--- a/market_flows_obs.py
++++ b/market_flows_obs.py
+@@ -1,5 +1,5 @@
+ # -*- coding: utf-8 -*-
+-"""시장 수급(KRX 투자자별 매매) 일일 갱신 + 관측 요약 JSON — 표시·점수 어디에도 아직 안 들어감(자료만 쌓음) (2026-10-31 · 보강 2026.10.46)
++"""시장 수급(KRX 투자자별 매매) 일일 갱신 + 관측 요약 JSON — 점수·판정엔 안 들어감 · 표시는 텔레그램 🚦 의 연기금 60일 참고 한 항목뿐 (2026-10-31 · 보강 2026.10.46)
+ 
+ 무엇: ① `../dh-q7m3k-data/market_flows_10y.db`(연구 수집기 research/fetch_market_flows_10y.py 가 만든 11년 표)에 최근 N 일을 덧붙인다.
+       ② 코스피·코스닥 11구분의 20일·60일 누적 순매수(원·거래대금 대비 %)를 `docs/market_flows_obs.json` 에 쓴다(관측·가중 0).
+@@ -209,7 +209,7 @@ def build_json(con, refresh):
+     except Exception:
+         calendar = None
+     out = {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"), "last_success_at": last_ok, "refresh_status": refresh, "unit": "KRW",
+-           "note": "KRX 투자자별 매매 20·60일 누적 순매수(관측·가중 0 — 점수·판정·게이트·표시에 넣지 않음; 연구 RESEARCH_flow_regime_a_10y_20261031). 창이 불완전하면 null.",
++           "note": "KRX 투자자별 매매 20·60일 누적 순매수(관측·가중 0 — 점수·판정·게이트에 넣지 않음; 표시는 텔레그램의 연기금 60일 참고 한 항목뿐; 연구 RESEARCH_flow_regime_a_10y_20261031). 창이 불완전하면 null.",
+            "calendar": ("시세 본표 거래일 기준(창 안 결손일 있으면 null)" if calendar else "달력 없음 — 행 기준(결손일 검사 못 함)"), "markets": {}}
+     for mk in MARKETS:
+         f = F[F.market == mk]
+diff --git a/notify_telegram.py b/notify_telegram.py
+index e7462a4..b4939fa 100644
+--- a/notify_telegram.py
++++ b/notify_telegram.py
+@@ -1044,6 +1044,27 @@ def _regime_ad_text(info):
+     return f"🧭 시장국면: {s}" if s else None
+ 
+ 
++def _add_pension60(ls, info, flows=None):
++    """[F03 의 60일 창 — 관측 전용 · 보류(P14 · D120)] 🚦 코스피 덩어리 끝에 '연기금 60거래일 누적 순매수 ÷ 같은 기간 거래대금' 한 항목을 붙인다.
++    값은 docs/market_flows_obs.json(market_flows_obs.py) 그대로 — 새로 계산하지 않는다. 좋다/나쁘다 말·색·행동 라벨은 붙이지 않는다
++    (급락 사건 단위 차이의 구간이 0 을 걸치고 코스닥 연기금은 부호가 반대). 점수·판정·게이트에 들어가지 않는다.
++    한 줄 폭 34(한글 2·그 밖 1) 안에 다 안 들어가 '단, …' 항목처럼 두 줄로 접는다.
++    코스피 등락과 날짜가 다르거나 창이 불완전(null)하거나 파일을 못 읽으면 붙이지 않는다 — ls 를 그대로 돌려준다(예외 없음)."""
++    try:
++        if flows is None:
++            flows = json.loads((HERE / "docs" / "market_flows_obs.json").read_text(encoding="utf-8"))
++        k = flows["markets"]["KOSPI"]
++        if str(k["data_as_of"]) != str(info["kospi"]["date"]):
++            return ls
++        pct = round(float(k["w60"]["연기금"]["pct"]), 2) + 0.0      # + 0.0 = '-0.00%' 막기
++        if not abs(pct) <= 100:                                    # NaN·무한대도 여기서 걸린다
++            return ls
++        i = ls.index("") if "" in ls else len(ls) - 1              # 코스피 덩어리의 끝(코스닥이 없으면 맨 아래 '(20거래일 전 대비)' 앞)
++        return ls[:i] + [f"· 연기금 60일 순매수 {pct:+.2f}%", "  (거래대금 대비·관측 전용·보류)"] + ls[i:]
++    except Exception:
++        return ls
++
++
+ def _regime_block():
+     """[2026-10-20 밤] 시장 자리 블록 — [2026-12-07 D60] 먼저 🚦 '오늘 자리'(buy_context.signal_block), 그것이 비면
+     docs/scoreboard.json 의 buy_context(칸별 과거 성적)로 종전 🧭 형식(2026-11-26 D49 짧은 네 줄 — buy_context.block),
+@@ -1071,7 +1092,7 @@ def _regime_block():
+         if info:
+             ls = bc.signal_block(info, ctx)
+             if ls:
+-                return ls
++                return _add_pension60(ls, info)
+     except Exception:
+         pass
+     try:
+diff --git a/tests/test_pension60_line.py b/tests/test_pension60_line.py
+new file mode 100644
+index 0000000..c72edb6
+--- /dev/null
++++ b/tests/test_pension60_line.py
+@@ -0,0 +1,100 @@
++# -*- coding: utf-8 -*-
++"""텔레그램 🚦 코스피 덩어리의 '연기금 60일' 참고 항목 — 합성 입력만, 네트워크·운영 DB 없음, 전송 없음.
++
++계약:
++  A. 코스피 덩어리 끝(코스닥 앞 빈 줄 바로 앞)에 두 줄이 붙고, 나머지 줄은 글자·순서까지 그대로다.
++  B. 날짜가 다르거나 · 창이 null 이거나 · 값이 깨졌거나 · 파일이 없으면 종전 줄 그대로(예외 없음).
++  C. 문구: 폭 34 이하 · '관측 전용'과 '보류'가 늘 보임 · 직접 지시 말·⚠️·태그 기호 없음 · 연기금 값이 코스피 행동 라벨을 바꾸지 않음.
++  D. _regime_block 이 파일에서 읽어 붙인다. 종전 🧭 형식으로 물러난 날에는 붙이지 않는다.
++실행: python tests/test_pension60_line.py   (SF_ROOT 로 볼 코드 폴더를 바꿀 수 있다)
++"""
++import json
++import os
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, os.environ.get("SF_ROOT") or str(Path(__file__).resolve().parent.parent))
++import buy_context as bc
++import notify_telegram as nt
++
++fails = 0
++
++
++def check(name, cond):
++    global fails
++    print(("  ✓ " if cond else "  ✗ ") + name)
++    if not cond:
++        fails += 1
++
++
++def width(s):
++    return sum(2 if ord(c) > 0x2E80 else 1 for c in s)
++
++
++def flows(pct, date="20261230", w60=True):
++    return {"markets": {"KOSPI": {"date": date, "data_as_of": date, "w20": {"연기금": {"sum": 1.0, "pct": 9.99}},
++                                  "w60": {"연기금": {"sum": 1.0, "pct": pct}, "외국인": {"sum": 1.0, "pct": -7.77}} if w60 else None},
++                        "KOSDAQ": {"date": date, "data_as_of": date, "w60": {"연기금": {"sum": 1.0, "pct": -8.88}}}}}
++
++
++INFO = {"kospi": {"date": "20261230", "r20_pct": -2.6}, "kosdaq": {"date": "20261230", "r20_pct": 5.3}}
++ST = {"events_n": 10, "events_pos": 6, "mean": 1.0, "further_n": 4, "further_then_up": 1}
++CTX = {m: {c: ST for c in ("A2", "A1", "A", "B", "C", "D1", "D2", "D")} for m in ("kospi", "kosdaq")}
++add = getattr(nt, "_add_pension60", None)
++check("함수가 있다", callable(add))
++if not callable(add):
++    print("\n❌ 고치기 전 코드"); sys.exit(1)
++BASE = bc.signal_block(INFO, CTX)
++NEW2 = ["· 연기금 60일 순매수 +0.33%", "  (거래대금 대비·관측 전용·보류)"]
++
++print("A. 자리")
++out = add(list(BASE), INFO, flows(0.3276))
++i = BASE.index("")
++check("코스닥 앞 빈 줄 바로 앞에 두 줄", out[i:i + 2] == NEW2 and out[i + 2] == "")
++check("나머지는 그대로", out[:i] + out[i + 2:] == BASE)
++one = bc.signal_block({"kospi": INFO["kospi"]}, CTX)
++o1 = add(list(one), INFO, flows(0.3276))
++check("코스닥이 없으면 맨 아래 기준 줄 앞", o1[-1] == "(20거래일 전 대비)" and o1[-3:-1] == NEW2 and o1[:-3] + o1[-1:] == one)
++src = list(BASE); add(src, INFO, flows(1.0)); check("받은 목록을 고치지 않는다", src == BASE)
++
++print("B. 못 쓰는 값 → 종전 그대로")
++same = lambda f, info=INFO: add(list(BASE), info, f) == BASE
++check("수급 날짜가 하루 묵음", same(flows(0.3, date="20261229")))
++check("60일 창 null", same(flows(0.3, w60=False)))
++check("NaN · 무한대 · 문자 · None", all(same(flows(x)) for x in (float("nan"), float("inf"), float("-inf"), "x", None)))
++check("KOSPI 칸 없음 · 빈 dict · 목록", same({"markets": {}}) and same({}) and same([]))
++check("견주는 날짜는 코스피 것 — 코스닥만 하루 묵어도 붙는다", add(list(BASE), {"kospi": INFO["kospi"], "kosdaq": {"date": "20261229", "r20_pct": 5.3}}, flows(0.3276)) == out)
++check("등락 쪽 날짜 없음", same(flows(0.3), {"kospi": {"r20_pct": -2.6}}))
++
++print("C. 문구")
++for pct, want in ((0.3276, "+0.33%"), (-0.0126, "-0.01%"), (-0.004, "+0.00%"), (0.0, "+0.00%"), (-12.34, "-12.34%")):
++    ls = add(list(BASE), INFO, flows(pct))
++    check(f"{pct} → {want}", ls[i] == f"· 연기금 60일 순매수 {want}")
++    check(f"  폭 34 이하({max(width(x) for x in ls)})", max(width(x) for x in ls[i:i + 2]) <= 34)
++txt = "\n".join(NEW2)
++check("'관측 전용'·'보류' 표기", "관측 전용" in txt and "보류" in txt)
++check("지시 말·경고 표시·태그 기호 없음", not any(w in "\n".join(out[i:i + 2]) for w in ("사라", "사세요", "파세요", "유리", "주의", "⚠️", "🔔", "<", ">", "&")))
++check("연기금 부호가 달라도 첫 줄(행동 라벨)은 같다", add(list(BASE), INFO, flows(5.0))[0] == add(list(BASE), INFO, flows(-5.0))[0] == BASE[0])
++check("20일 값·외국인·코스닥 값을 잘못 집지 않는다", not any(x in "\n".join(out) for x in ("9.99", "7.77", "8.88")))
++
++print("D. _regime_block 배선")
++keep = nt.HERE
++with tempfile.TemporaryDirectory() as t:
++    try:
++        d = Path(t) / "docs"; d.mkdir(); nt.HERE = Path(t)
++        w = lambda n, o: (d / n).write_text(json.dumps(o, ensure_ascii=False), encoding="utf-8")
++        w("data.json", {"regime_ad": INFO}); w("scoreboard.json", {"buy_context": CTX})
++        check("수급 파일이 없으면 종전 그대로", nt._regime_block() == BASE)
++        w("market_flows_obs.json", flows(0.3276))
++        check("파일이 있으면 붙는다", nt._regime_block() == out)
++        (d / "market_flows_obs.json").write_text("{깨짐", encoding="utf-8")
++        check("깨진 파일이면 종전 그대로", nt._regime_block() == BASE)
++        w("market_flows_obs.json", flows(0.3276)); w("data.json", {"regime_ad": {"kosdaq": INFO["kosdaq"]}})
++        rb = nt._regime_block() or []
++        check("🧭 형식으로 물러난 날에는 안 붙인다", rb and not any("연기금" in x for x in rb))
++    finally:
++        nt.HERE = keep
++
++print("\n" + (f"❌ 실패 {fails}" if fails else "✅ 통과"))
++sys.exit(1 if fails else 0)
