@@ -1,0 +1,131 @@
+diff --git a/build_alpha_beta.py b/build_alpha_beta.py
+index 42c83ad..71d2e01 100644
+--- a/build_alpha_beta.py
++++ b/build_alpha_beta.py
+@@ -43,4 +43,13 @@ def main():
+     C = px.pivot_table(index="date", columns="ticker", values="close", aggfunc="last").reindex(dts)
+     V = px.pivot_table(index="date", columns="ticker", values="volume", aggfunc="last").reindex(dts)
++    # [이슈 #12] 보충표에만 시세가 있는 종목도 센다(build_cross_sim 과 같은 규칙 · 본 표 우선). 못 읽으면 종전처럼 본 표만으로 만들고 종료코드 1.
++    extra_ok = True
++    try:
++        import extra_ohlcv
++        merged, _ = extra_ohlcv.merge_extra({"close": C, "volume": V, "change_pct": R}, db=str(OHLCV))
++        C, V, R = merged["close"], merged["volume"], merged["change_pct"]
++    except Exception as e:
++        extra_ok = False
++        print(f"   ⚠ 보충표 합치기 실패({type(e).__name__}) — 본 표만으로 계산")
+     amt20 = (C * V).rolling(20, min_periods=10).mean() / 1e8
+ 
+@@ -104,4 +113,6 @@ def main():
+           " | ".join(f"{m} β{v['beta']:.2f} α{v['alpha_d_pct']:+.2f}%/일(t{v['alpha_t']})"
+                      for m, v in out["models"].items()))
++    if not extra_ok:
++        raise SystemExit(1)
+ 
+ 
+diff --git a/build_daily_lists.py b/build_daily_lists.py
+index 7caece6..e7f8310 100644
+--- a/build_daily_lists.py
++++ b/build_daily_lists.py
+@@ -52,4 +52,10 @@ def main():
+     out_dir = HERE / "docs" / "hist"; out_dir.mkdir(exist_ok=True)
+     close, mktmap = lb.load_ohlcv()
++    rc = 0
++    try:                                                            # [이슈 #12] 보충표에만 시세가 있는 종목의 가격 칸이 비던 것 — 순위가 본체라 못 읽으면 본 표만으로 계속하고 종료코드 1
++        import extra_ohlcv
++        close = extra_ohlcv.merge_extra({"close": close}, db=lb.OHLCV_DB)[0]["close"]
++    except Exception as e:
++        print(f"   ⚠ 보충표 합치기 실패({type(e).__name__}) — 보충 종목의 가격 칸은 빈다"); rc = 1
+     dates = list(close.index); N = len(dates)
+     last = close.iloc[-1]
+@@ -102,4 +108,5 @@ def main():
+         print(f"  ✓ docs/hist/{model}.json — {len(days)}일 ({days[-1]['date'] if days else '-'}~{days[0]['date'] if days else '-'}), 일당 {len(days[0]['rows']) if days else 0}행")
+     con.close()
++    return rc
+ 
+ 
+@@ -107,5 +114,5 @@ if __name__ == "__main__":
+     rc = 0
+     try:
+-        main()
++        rc = main()
+     except Exception as e:
+         print(f"⚠ daily_lists 생성 실패(비치명): {e}")
+diff --git a/tests/test_gap12_extra_display.py b/tests/test_gap12_extra_display.py
+new file mode 100644
+index 0000000..0057d9a
+--- /dev/null
++++ b/tests/test_gap12_extra_display.py
+@@ -0,0 +1,72 @@
++# -*- coding: utf-8 -*-
++"""[이슈 #12] 알파베타 화면·지난 날짜 목록이 보충표에만 시세가 있는 종목을 세는지 — 가짜 DB 만.
++실행: python -X utf8 tests/test_gap12_extra_display.py   (다른 폴더의 코드는 환경 변수 SF_ROOT)"""
++import contextlib, io, json, os, sqlite3, sys, tempfile, types
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++TMP = tempfile.TemporaryDirectory(prefix="gap12b_", ignore_cleanup_errors=True); T = Path(TMP.name)
++os.environ["OHLCV_DB"] = str(T / "none.db"); os.environ["OHLCV_10Y_DB"] = str(T / "none.db")
++sys.path.insert(0, str(Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parents[1]).resolve()))
++import numpy as np, pandas as pd
++import leaderboard as lb, build_alpha_beta as ab, build_daily_lists as dl
++fails = 0
++
++
++def check(name, cond):
++    global fails
++    print(("  ✓ " if cond else "  ✗ ") + name); fails += not cond
++
++
++D = [d.strftime("%Y%m%d") for d in pd.bdate_range("2026-07-01", periods=50)]
++MAIN, EXTRA = [f"1{i:05d}" for i in range(30)], [f"X{i:05d}" for i in range(20)]
++
++
++def build(extra=True):
++    d = Path(tempfile.mkdtemp(dir=T)); (d / "docs").mkdir(); db = d / "o.db"; rng = np.random.default_rng(1)
++    o = sqlite3.connect(db)
++    for t, ks in (("daily_ohlcv", MAIN), ("daily_ohlcv_extra", EXTRA))[:2 if extra else 1]:
++        o.execute(f"CREATE TABLE {t} (ticker TEXT, date TEXT, close INTEGER, volume INTEGER, change_pct REAL, shares INTEGER, is_suspended INTEGER, market TEXT)")
++        o.executemany(f"INSERT INTO {t} VALUES (?,?,?,1000000,?,1,0,'KOSDAQ')", [(k, y, 100000 + j, float(rng.normal(0, .02))) for k in ks for j, y in enumerate(D)])
++    o.commit(); o.close()
++    h = sqlite3.connect(d / "history.db")
++    for t, c in (("v3_scores", "final_score_v3"), ("lowvol_scores", "lowvol_score"), ("wu_scores", "wu_score")):
++        h.execute(f"CREATE TABLE {t} (run_id TEXT, market TEXT, ticker TEXT, model_id TEXT, {c} REAL, frozen_at TEXT)")
++    h.execute("CREATE TABLE stage1_oversold (run_id TEXT, ticker TEXT)"); h.execute("CREATE TABLE stage3_final (run_id TEXT, ticker TEXT, name TEXT)")
++    for y in D:
++        h.execute("INSERT INTO stage1_oversold VALUES (?,'1')", (y,))
++        h.executemany("INSERT INTO lowvol_scores VALUES (?,'kosdaq',?,'lv_b',?,?)", [(y, k, 100 - i, y) for i, k in enumerate(EXTRA + MAIN[:5])])     # 상위 20 이 모두 보충 종목
++        h.executemany("INSERT INTO wu_scores VALUES (?,'kosdaq',?,'sv_a',?,?)", [(y, k, 100 - i, y) for i, k in enumerate(MAIN)])
++    h.commit(); h.close()
++    lb.OHLCV_DB = str(db); ab.OHLCV = db; ab.HERE = dl.HERE = d
++    return d
++
++
++sys.modules["v30_obs_formulas"] = sys.modules["le_obs_3m"] = types.SimpleNamespace(main=lambda: None)      # 날짜 목록 뒤에 이어 도는 다른 산출물 둘은 대상 밖
++
++
++def run(mod):
++    """그 파일의 __main__ 갈래까지 실제로 돌린다 → 배치가 보는 종료코드"""
++    src = Path(mod.__file__).read_text(encoding="utf-8"); tail = src[src.index('if __name__ == "__main__":'):]
++    try:
++        with contextlib.redirect_stdout(io.StringIO()):
++            exec(compile(tail, "tail", "exec"), {**vars(mod), "__name__": "__main__"})
++        return 0
++    except SystemExit as e:
++        return e.code or 0
++
++
++dl.MODELS = {"lv_b": dl.MODELS["lv_b"]}; J = lambda d, f: json.loads((d / "docs" / f).read_text(encoding="utf-8"))
++sys.argv = ["x"]; d = build()
++r = run(ab); j = J(d, "alpha_beta.json")
++check("알파베타: 상위 20 이 모두 보충 종목이어도 그 모델이 나온다 · 종료코드 0", r == 0 and "lv_b" in j["models"] and "sv_a" in j["models"])
++c = sqlite3.connect(d / "o.db"); px = pd.concat([pd.read_sql(f"SELECT * FROM {t}", c) for t in ("daily_ohlcv", "daily_ohlcv_extra")]); c.close()
++want = px.groupby("date").change_pct.mean()[D[10:]].iloc[-ab.WINDOW:]      # 비교 평균 = 두 표의 모든 종목(거래대금 조건은 모두 넘게 꾸몄다)
++check("  …비교 평균에도 보충 종목이 든다(종가·거래량까지 합쳐야 맞는다)", abs(j["models"]["lv_b"]["bench_cum_pct"] - ((1 + want).prod() - 1) * 100) < .06)
++r = run(dl); rows = J(d, "hist/lv_b.json")["days"][1]["rows"]
++check("지난 날짜 목록: 보충 종목의 그날·오늘 가격과 등락이 찬다 · 종료코드 0", r == 0 and all(x["px_then"] and x["px_now"] and x["chg_pct"] is not None for x in rows))
++check("  …본 표 종목의 값과 순위는 그대로", [(x["rank"], x["px_then"], x["px_now"]) for x in rows if x["ticker"] == MAIN[0]] == [(21, 100048.0, 100049.0)] and rows[0]["ticker"] == EXTRA[0])
++d = build(extra=False); r = run(ab)
++check("보충표가 없으면 알파베타는 본 표만으로 새로 만들고 종료코드 1", r == 1 and "sv_a" in J(d, "alpha_beta.json")["models"])
++r = run(dl); check("보충표가 없어도 지난 날짜 목록은 순위를 내고 종료코드 1", r == 1 and len(J(d, "hist/lv_b.json")["days"]) == 10)
++print(f"\n{'✅ 통과' if not fails else f'❌ 실패 {fails}'}"); sys.exit(1 if fails else 0)

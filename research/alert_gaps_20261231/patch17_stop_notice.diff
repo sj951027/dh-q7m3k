@@ -1,0 +1,403 @@
+diff --git a/.github/workflows/batch_watch.yml b/.github/workflows/batch_watch.yml
+index 3508c48..5f69449 100644
+--- a/.github/workflows/batch_watch.yml
++++ b/.github/workflows/batch_watch.yml
+@@ -60,7 +60,7 @@ jobs:
+           if [ -z "${TOKEN:-}" ] || [ -z "${CHAT:-}" ]; then
+             echo "::error::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 이 없어 알림을 못 보냄 (감지 결과: MISSED $TODAY)"; exit 1
+           fi
+-          MSG="⚠️ 스크리너 배치 미실행 감지(PC 밖 확인): ${LABEL} 배치의 자동 push 가 없어요(그날 20시 뒤 기준). 마지막 자동 push: ${LAST}. PC 가 꺼졌거나 재시작 뒤 로그인 안 된 상태일 수 있어요. 일부러 건너뛴 날이면 skip_dates.txt 에 ${TODAY} 를 적어 두세요."
++          MSG="⚠️ 스크리너 배치 미실행 감지(PC 밖 확인): ${LABEL} 배치의 자동 push 가 없어요(그날 20시 뒤 기준). 마지막 자동 push: ${LAST}. PC 가 꺼졌거나 재시작 뒤 로그인 안 된 상태일 수 있어요. 그날 밤 배포 보류·스크리너 실패·배치 중단 알림이 왔으면 그 때문이에요(그런 날은 올리지 않아요). 일부러 건너뛴 날이면 skip_dates.txt 에 ${TODAY} 를 적어 두세요."
+           curl -sS --fail --connect-timeout 10 --max-time 30 -o /dev/null -w "telegram http %{http_code}\n" \
+             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" \
+             "https://api.telegram.org/bot${TOKEN}/sendMessage"
+diff --git a/.gitignore b/.gitignore
+index 750eaba..5f46619 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -95,6 +95,7 @@ large_report.html
+ /deploy_ok.flag
+ /batch_failed.flag
+ /inner_failed.flag
++/stop_notice.flag
+ # 실행 로그(auto/manual 래퍼 산출물, 2026-08-11) — 머신 로컬, 추적 제외
+ /logs/
+ 
+diff --git a/notify_telegram.py b/notify_telegram.py
+index e7462a4..14f1da0 100644
+--- a/notify_telegram.py
++++ b/notify_telegram.py
+@@ -724,7 +724,12 @@ def _status_lines_v3():
+         return out
+     except Exception:
+         # [2026-11-07 Codex 4-2] 이 경로는 ⚠️ 가 없어 제목이 "✅ 이상 없음" 이 됐다 → 확인 필요로 표시(표시 전용, 임계값·게이트 무변경).
+-        return ["⚠️ 📊 모델 현황 만들기 실패(비치명) — 성적표 페이지에서 직접 확인"]
++        # [이슈 #17] 리더보드 파일이 없거나 깨진 날에도 실패 단계·자료 경고는 싣는다('갱신 대기' 갈래와 같은 줄).
++        try:
++            ev = _change_events_v3([], 40, lambda m: 40)
++        except Exception:
++            ev = []
++        return ["⚠️ 📊 모델 현황 만들기 실패(비치명) — 성적표 페이지에서 직접 확인"] + (["", "🔔 " + _esc(" · ".join(ev))] if ev else [])
+ 
+ 
+ # [2026-10-02] 재무 결손 경고 기준 — **시장별** 결손률이 이 값 이상이면 알린다(전일 대비 조건 없음).
+@@ -856,6 +861,7 @@ V3_ARCHIVE = HERE / "v3_archive"   # v3_rescore.py 가 그날 점수와 함께 
+ 
+ VALUE_STATUS = "logs/valuation_status.json"              # (HERE 기준) fetch_valuation.py 가 남기는 시장별 결과(까닭·실제 자료 날짜). 없으면 까닭 없이 알린다
+ BACKUP_STATUS = "logs/backup_status.json"                # (HERE 기준) cleanup.py 가 남기는 지난 백업 결과. 없으면 줄 없음
++UNDELIVERED = "logs/notify_undelivered.txt"              # (HERE 기준) 전송이 확인 안 된 날짜(YYYYMMDD). 없으면 줄 없음
+ MKT_KO = {"kospi": "코스피", "kosdaq": "코스닥"}
+ 
+ 
+@@ -896,6 +902,26 @@ def _backup_warning():
+     return []
+ 
+ 
++def note_undelivered():
++    """[이슈 #17] 오늘 알림의 전송이 확인되지 않았다는 표시(logs/ — git 밖). 못 써도 예외 없음."""
++    try:
++        p = HERE / UNDELIVERED
++        p.parent.mkdir(exist_ok=True)
++        old = p.read_text(encoding="utf-8").split() if p.exists() else []
++        p.write_text(" ".join(sorted(set(old) | {datetime.now().strftime("%Y%m%d")})), encoding="utf-8")
++    except Exception:
++        pass
++
++
++def _undelivered_warning():
++    """앞선 배치의 알림이 안 나갔으면 한 줄. 이 줄이 실린 알림이 나가면 main() 이 표시를 지운다."""
++    try:
++        ds = [d for d in (HERE / UNDELIVERED).read_text(encoding="utf-8").split() if len(d) == 8 and d.isdigit()]
++        return [f"⚠️ 전송 확인 안 된 알림({' · '.join(f'{d[4:6]}/{d[6:]}' for d in ds)}) — 그날 로그 확인"] if ds else []
++    except Exception:
++        return []
++
++
+ def _value_missing_warning(run_id=None):
+     """[2026-11-29 D55 ③] 그날 v3 가 가치 자료 없이 채점됐으면 경고 한 줄(없으면 빈 목록). 표시 전용 — 점수·판정·보류 무관.
+     왜: 2026-08-24 · 2026-11-23 두 날 KRX 로그인 실패로 가치 점수 0(v3)·ROE 중립값(lowvol)으로 채점됐는데 알림은 "이상 없음"이었다
+@@ -1018,6 +1044,7 @@ def _change_events_v3(act, min_oos, need):
+     ev += _value_missing_warning()           # [2026-11-29 D55 ③] 가치 자료 없이 채점된 날(안에서 예외를 삼킨다)
+     ev += _value_stale_warning()             # [이슈 #17-4 나] 앞 날짜 값으로 채운 시장
+     ev += _backup_warning()                  # [이슈 #18-3] 지난 백업 실패
++    ev += _undelivered_warning()             # [이슈 #17] 앞선 알림이 못 나감
+     ev += _krx_password_reminder()           # [2026-11-29] KRX 비밀번호 기한 알림(파일 없으면 아무것도 안 함)
+     # [2026-09-13] 배치 단계 실패(run_all_and_diversify.bat 이 종료코드를 모아 batch_failed.flag 에 씀)
+     try:
+@@ -1201,25 +1228,40 @@ def failed_only_message():
+             + "\n".join(f"• {_esc(n)}" for n in names) + "\n\n로그 확인")
+ 
+ 
++def crashed_message():
++    """[이슈 #17] run_and_diversify.py 가 알리지도 못하고 끝난 날(강제 종료·메모리 오류) — .bat 이 부른다(stop_notice.flag 가 없을 때)."""
++    names = [n for n in os.environ.get("FAILED", "").split() if n != "run_and_diversify"]
++    return ("⚠️ <b>배치 중단 — 본 단계가 강제로 끝남</b>\n\n"
++            + (f"먼저 실패한 단계: {_esc(' '.join(names))}\n" if names else "")
++            + "뒤 단계를 돌리지 않음. 로그 확인 후 재실행 권장.")
++
++
+ def main():
+     _load_dotenv()
+-    if "--failed-only" in sys.argv[1:]:
+-        msg = failed_only_message()
++    if {"--failed-only", "--crashed"} & set(sys.argv[1:]):
++        msg = crashed_message() if "--crashed" in sys.argv[1:] else failed_only_message()
+         if msg is None:
+             return 0
+         print("   " + _plain(msg).replace("\n", "\n   "))
+-        ok = send(message=msg)
+-        has = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+-        return 1 if (has and not ok) else 0
++        if not send(message=msg):
++            note_undelivered()
++            return 1
++        return 0
+     print(f"\n{'━'*64}\n▶  텔레그램 알림\n{'━'*64}")
+     print("   메시지 미리보기:\n")
+     preview = re.sub(r"<[^>]+>", "", build_message())   # 콘솔엔 태그 빼고
+     print("   " + preview.replace("\n", "\n   "))
+     print()
+     ok = send()
+-    # [2026-12-09] 토큰이 있는데 못 보냈으면 종료코드 1(.bat 로그에 실패 줄이 남는다). 토큰이 없어 건너뛴 것은 0.
+-    has = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+-    return 1 if (has and not ok) else 0
++    # [이슈 #17] 못 보냈으면 종료코드 1(.bat 로그에 실패 줄) + 표시. 토큰을 못 읽은 것도 못 보낸 것이다(2026-09-14 에 실제로 그랬다).
++    if not ok:
++        note_undelivered()
++        return 1
++    try:
++        (HERE / UNDELIVERED).unlink(missing_ok=True)
++    except Exception:
++        pass
++    return 0
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/run_all_and_diversify.bat b/run_all_and_diversify.bat
+index 8642124..b08d890 100644
+--- a/run_all_and_diversify.bat
++++ b/run_all_and_diversify.bat
+@@ -10,6 +10,8 @@ if exist batch_failed.flag del batch_failed.flag
+ if exist deploy_ok.flag del deploy_ok.flag
+ 
+ cd /d "%~dp0"
++rem [issue 17] stop_notice.flag is written by run_and_diversify.py right after it sends its own stop message
++if exist stop_notice.flag del stop_notice.flag
+ 
+ rem [2026-08-22] weekday-intraday guard: block Mon-Fri 09:00-15:59 runs.
+ rem Intraday prices contaminate observation data (2026-08-21 incident).
+@@ -89,6 +91,8 @@ if %EXIT_CODE% NEQ 0 (
+     echo   set up your .env file (see .env.example^) and try again.
+     echo ========================================================================
+     echo.
++    rem [issue 17] no flag means the process died before it could say anything
++    if not exist stop_notice.flag python notify_telegram.py --crashed
+     if not defined AUTO pause
+     exit /b %EXIT_CODE%
+ )
+diff --git a/run_and_diversify.py b/run_and_diversify.py
+index 47b17eb..2a03e74 100644
+--- a/run_and_diversify.py
++++ b/run_and_diversify.py
+@@ -129,14 +129,31 @@ def note_failed_step(name):
+         print(f"   ⚠️  실패 목록을 못 씀(비치명): {type(e).__name__}")
+ 
+ 
++def earlier_failed(skip=()):
++    """[이슈 #17] 먼저 실패한 단계 한 줄(없으면 ''). 여기서 멈추는 날은 .bat 이 바로 끝나 batch_failed.flag 가 안 생긴다 —
++    .bat 이 앞에서 모은 이름은 환경변수 FAILED 로 넘어온다(따로 돌리면 없음)."""
++    names = os.environ.get("FAILED", "").split() + [s for s in FAILED_STEPS if s not in skip]
++    return f"먼저 실패한 단계: {' '.join(names)}\n" if names else ""
++
++
++def tell(msg):
++    """멈춤·보류 알림을 보낸다. 전송이 확인되지 않으면 표시를 남겨 다음 배치 알림이 말하게 한다."""
++    import notify_telegram
++    if notify_telegram.send(message=msg) is False:
++        getattr(notify_telegram, "note_undelivered", lambda: None)()
++    try:
++        (HERE / "stop_notice.flag").write_text("sent", encoding="utf-8")      # .bat 이 읽는다: 없으면 본 단계가 알리지도 못하고 죽은 것
++    except Exception:
++        pass
++
++
+ def abort(why, code=1):
+     """[이슈 #17-3 나] 배포 전에 멈추는 길 — .bat 이 바로 끝나 평소 알림이 안 나가므로 여기서 한 줄 보내고 끝낸다.
+     알림이 죽어도 종료코드는 그대로. 오류 글은 싣지 않는다(경로·키가 섞일 수 있음 — 종류 이름만)."""
+     try:
+-        import notify_telegram
+-        notify_telegram.send(message=("⚠️ 배치 중단 — 뒤 단계를 돌리지 않음\n\n"
+-                                      f"까닭: {why}\n"
+-                                      "대시보드는 직전 정상 회차일 수 있음. 로그 확인 후 재실행 권장."))
++        tell("⚠️ 배치 중단 — 뒤 단계를 돌리지 않음\n\n"
++             f"까닭: {why}\n" + earlier_failed() +
++             "대시보드는 직전 정상 회차일 수 있음. 로그 확인 후 재실행 권장.")
+     except Exception as e:
+         print(f"   ⚠️  중단 알림 단계 오류: {type(e).__name__}")
+     sys.exit(code)
+@@ -247,7 +264,9 @@ def git_push():
+     # 변경분 스테이징 — 배포 산출물(docs/)만 allowlist. **git add -A 금지**:
+     #   작업 중인 코드·임시 파일이 자동 커밋되는 것을 막는다(감사 권고). docs/ = Pages 배포면.
+     PUSH_ALLOWLIST = ["docs"]   # 배포 대상이 늘면 여기에 추가(현재는 전부 docs/ 아래)
+-    _git(["add", "--"] + PUSH_ALLOWLIST)
++    rc_add, out_add = _git(["add", "--"] + PUSH_ALLOWLIST)
++    if rc_add != 0:      # [이슈 #17] 잠금 파일(.git/index.lock) 등 — 그냥 두면 아래가 '바뀐 내용 없음(정상)'으로 지나간다
++        print(f"   ⚠️  git add 실패:\n      {out_add[:300]}"); return False
+     # [2026-12-09] docs/ 안만 본다 — 사용자가 미리 올려 둔(staged) 다른 파일은 자동 커밋에 넣지 않는다.
+     rc_diff, _ = _git(["diff", "--cached", "--quiet", "--"] + PUSH_ALLOWLIST)
+     if rc_diff == 0:
+@@ -322,10 +341,10 @@ def main():
+             print("\n❌ 스크리너가 실패해 분산 단계를 건너뜁니다. 위 로그를 확인하세요.")
+             # [2026-12-09] 이 길은 .bat 이 바로 끝나 평소 알림·실패 표시가 안 나간다 → 여기서 한 줄 보낸다(침묵 금지). 알림이 죽어도 종료코드는 그대로.
+             try:
+-                import notify_telegram
+-                notify_telegram.send(message=("⚠️ 스크리너 실패 — 오늘 결과 없음\n\n"
+-                                              f"1단계 스크리너가 종료코드 {rc} 로 끝나 뒤 단계를 돌리지 않았습니다.\n"
+-                                              "대시보드는 직전 정상 회차 유지. 로그 확인 후 재실행 권장."))
++                tell("⚠️ 스크리너 실패 — 오늘 결과 없음\n\n"
++                     f"1단계 스크리너가 종료코드 {rc} 로 끝나 뒤 단계를 돌리지 않았습니다.\n" + earlier_failed(skip=("run_all_v2_6",)) +
++                     "한 시장만 실패했으면 다른 시장은 이미 DB 에 들어가 있습니다.\n"
++                     "대시보드는 직전 정상 회차 유지. 로그 확인 후 재실행 권장.")
+             except Exception as e:
+                 print(f"   ⚠️  실패 알림 단계 오류: {e}")
+             sys.exit(rc)
+@@ -581,7 +600,7 @@ def main():
+                 alert = ("⚠️ 스크리너 — 배포 보류(데이터 불완전/단계 실패)\n\n"
+                          + "\n".join(_reasons)
+                          + "\n\n대시보드는 직전 정상 회차 유지. 원인 확인 후 재실행 권장.")
+-                notify_telegram.send(message=alert)
++                tell(alert)
+         except Exception as e:
+             print(f"   ⚠️  텔레그램 알림 단계 오류: {e}")
+ 
+diff --git a/tests/test_batch_alert_paths.py b/tests/test_batch_alert_paths.py
+index 5cfff8a..db0dfac 100644
+--- a/tests/test_batch_alert_paths.py
++++ b/tests/test_batch_alert_paths.py
+@@ -166,13 +166,13 @@ try:
+     check("접속 시간 초과는 다시 해 본다", r is True and n == 2 and sl == [10])
+     _send, _ld, _bm = nt.send, nt._load_dotenv, nt.build_message
+     try:
+-        nt._load_dotenv = lambda: None; nt.build_message = lambda: "m"
++        nt._load_dotenv = lambda: None; nt.build_message = lambda: "m"; nt.UNDELIVERED = str(Path(tempfile.mkdtemp(prefix="und_")) / "u.txt")   # 실제 logs/ 에 표시를 남기지 않게
+         nt.send = lambda message=None: False
+         check("main: 토큰 있는데 못 보냄 → 1", quiet(nt.main)[0] == 1)
+         nt.send = lambda message=None: True
+         check("main: 보냄 → 0", quiet(nt.main)[0] == 0)
+         del os.environ["TELEGRAM_BOT_TOKEN"]; nt.send = lambda message=None: False
+-        check("main: 토큰 없어 건너뜀 → 0", quiet(nt.main)[0] == 0)
++        check("main: 토큰을 못 읽어 못 보냄 → 1(이슈 #17 — 9/14 에 조용히 지나갔다)", quiet(nt.main)[0] == 1)
+     finally:
+         nt.send, nt._load_dotenv, nt.build_message = _send, _ld, _bm
+     check("토큰 없으면 전송 시도 자체가 없다", run([Resp(200, True)])[:2] == (False, 0))
+diff --git a/tests/test_gap17_stop_notice.py b/tests/test_gap17_stop_notice.py
+new file mode 100644
+index 0000000..97c937d
+--- /dev/null
++++ b/tests/test_gap17_stop_notice.py
+@@ -0,0 +1,145 @@
++# -*- coding: utf-8 -*-
++"""[이슈 #17] 멈춘 날의 진짜 원인 · 못 보낸 알림 · git add 실패 · 깨진 리더보드 — 가짜 단계·임시 폴더만(실제 전송 없음).
++실행: python -X utf8 tests/test_gap17_stop_notice.py   (다른 폴더의 코드는 환경 변수 SF_ROOT)"""
++import contextlib, io, json, os, re, shutil, subprocess, sys, tempfile
++from datetime import datetime
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parents[1]).resolve()
++sys.path.insert(0, str(REPO))
++fails = 0
++ENV = {**{k: v for k, v in os.environ.items() if k.upper() not in ("NODEFAULTCURRENTDIRECTORYINEXEPATH", "FAILED", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")}, "PYTHONUTF8": "1", "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")}
++
++
++def check(name, cond):
++    global fails
++    try:
++        ok, info = bool(cond() if callable(cond) else cond), ""
++    except Exception as e:
++        ok, info = False, f"  ({type(e).__name__}: {str(e)[:80]})"
++    print(("  ✓ " if ok else "  ✗ ") + name + info); fails += not ok
++
++
++def quiet(fn, *a):
++    with contextlib.redirect_stdout(io.StringIO()):
++        return fn(*a)
++
++
++TMP = tempfile.TemporaryDirectory(prefix="gap17_", ignore_cleanup_errors=True); T = Path(TMP.name)
++new = lambda: Path(tempfile.mkdtemp(dir=T))
++
++print("A. 멈춤·보류 알림")
++SRC = (REPO / "run_and_diversify.py").read_text(encoding="utf-8"); STEPS = sorted(set(re.findall(r'run_script\(\["([\w.]+\.py)"', SRC)))
++import types
++import run_and_diversify as RD
++REAL_RUN, HERE0 = subprocess.run, RD.HERE
++
++
++def rad(bad=None, failed="", ok=True, missing=()):
++    """run_and_diversify 의 __main__ 갈래를 임시 폴더에서 돌린다 — 단계 실행과 전송만 가짜, 나머지는 실제 코드. failed = .bat 이 넘겨주는 환경변수 FAILED."""
++    d = new(); sent, und = [], []
++    for s in STEPS + ["notify_telegram.py"]:
++        if s not in missing:
++            (d / s).write_text("", encoding="utf-8")
++
++    def fake(args, **k):
++        return types.SimpleNamespace(returncode=(bad or {}).get(args[1][:-3], 0)) if args[0] == sys.executable else REAL_RUN(args, **k)
++    keep = (RD.INNER_FAILED_FLAG, sys.argv, sys.modules.get("notify_telegram")); rc = 0
++    os.environ["DART_API_KEY"] = "0123456789abcdef0123456789abcdef01234567"; os.environ["FAILED"] = failed
++    try:
++        RD.HERE, RD.INNER_FAILED_FLAG, sys.argv = d, d / "inner_failed.flag", ["x", "--defer-telegram"]
++        sys.modules["notify_telegram"] = types.SimpleNamespace(send=lambda message=None: (sent.append(message or "NORMAL"), ok)[1], note_undelivered=lambda: und.append(1))
++        subprocess.run = fake
++        try:
++            quiet(RD.main)
++        except SystemExit as e:
++            rc = e.code
++    finally:
++        subprocess.run = REAL_RUN; RD.HERE = HERE0; RD.INNER_FAILED_FLAG, sys.argv = keep[:2]; os.environ.pop("FAILED")
++        sys.modules.pop("notify_telegram") if keep[2] is None else sys.modules.__setitem__("notify_telegram", keep[2])
++    return {"rc": rc or 0, "sent": sent, "und": und, "flag": (d / "stop_notice.flag").is_file()}
++
++
++F = " universe_ohlcv kis_flows_daily"
++CASES = {"원인": dict(bad={"run_all_v2_6": 1}, failed=F), "원인없음": dict(bad={"run_all_v2_6": 1}), "중단": dict(missing=("diversify_picks.py",), failed=F, bad={"freeze_scores": 1}),
++         "평소": dict(failed=F), "보류못보냄": dict(bad={"v3_daily": 1}, ok=False), "중단못보냄": dict(missing=("diversify_picks.py",), ok=False), "강제": dict(bad={"run_all_v2_6": 0xC0000005})}
++R = {k: rad(**v) for k, v in CASES.items()}
++one = lambda k: R[k]["sent"][0] if len(R[k]["sent"]) == 1 else ""
++check("스크리너 실패 글에 먼저 실패한 단계(시세·수급)가 실린다 · 종료코드 그대로", "먼저 실패한 단계: universe_ohlcv kis_flows_daily\n" in one("원인") and R["원인"]["rc"] == 1)
++check("앞 단계가 정상이면 그 줄이 없다", one("원인없음") and "먼저 실패한" not in one("원인없음"))
++check("중단 글에도 실린다(안쪽 단계까지)", "먼저 실패한 단계: universe_ohlcv kis_flows_daily freeze_scores\n" in one("중단"))
++check("끝까지 간 날은 여기서 아무것도 안 보낸다", R["평소"]["sent"] == [] and R["평소"]["rc"] == 0)
++check("보류·중단 글을 못 보내면 표시를 남긴다 · 보낸 날은 안 남긴다", R["보류못보냄"]["und"] and R["중단못보냄"]["und"] and not R["원인"]["und"])
++check("알린 날은 표시(stop_notice.flag)를 남긴다 · 끝까지 간 날은 없다 → .bat 이 두 번 보내지 않는다", R["강제"]["flag"] and one("강제") and R["중단"]["flag"] and not R["평소"]["flag"])
++check("앞서 DB 적재만 실패한 것도 중단 글의 원인에 남는다", lambda: (RD.FAILED_STEPS.append("run_all_v2_6"), "run_all_v2_6" in RD.earlier_failed())[1])
++
++print("B. notify_telegram")
++import notify_telegram as nt
++nt.HERE = d = new(); (d / "docs").mkdir(); nt.V3_ARCHIVE = d / "arc"
++nt._load_dotenv = lambda: None; nt._freshness_warnings = nt._input_coverage_warnings = lambda: []; nt._krx_password_reminder = lambda *a, **k: []; nt._run_id_v3 = lambda: "20990102"; nt._uni_latest2 = lambda m: (None, None)
++for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "FAILED"):
++    os.environ.pop(k, None)
++real_send, msgs = nt.send, []
++
++
++def batch(ok, *argv):
++    """배치 끝 알림 한 번. 반환 (종료코드, 보낸 글)."""
++    msgs.clear(); sys.argv = ["x", *argv]
++    nt.send = lambda message=None: (msgs.append(message or nt.build_message()), ok)[1]
++    try:
++        return quiet(nt.main), (msgs or [""])[-1]
++    finally:
++        nt.send = real_send
++
++
++md = datetime.now().strftime("%m/%d"); LINE = f"전송 확인 안 된 알림({md})"
++(d / "docs/leaderboard.json").write_text('{"status": "pending"}', encoding="utf-8")
++check("표시가 없는 평소 날에는 줄이 없다", lambda: batch(True)[0] == 0 and "전송 확인" not in msgs[-1])
++check("못 보낸 날: 종료코드 1", lambda: batch(False)[0] == 1)
++check("또 못 보내도 표시는 한 날짜", lambda: batch(False)[0] == 1 and (d / nt.UNDELIVERED).read_text(encoding="utf-8").split() == [datetime.now().strftime("%Y%m%d")])
++check("다음 배치 알림이 한 번 말하고", lambda: LINE in batch(True)[1])
++check("그다음에는 사라진다", lambda: "전송 확인" not in batch(True)[1])
++sys.argv = ["x"]
++check("토큰을 못 읽은 날(9/14 꼴)도 못 보낸 날이다", lambda: quiet(nt.main) == 1 and LINE in batch(True)[1])
++(d / "batch_failed.flag").write_text("large_score", encoding="utf-8")
++check("보류 날 끝 글을 못 보내도 표시가 남는다", lambda: batch(False, "--failed-only")[0] == 1 and LINE in batch(True)[1])
++for w, txt in (("깨진", "{"), ("없는", None)):
++    (d / "docs/leaderboard.json").unlink(missing_ok=True)
++    if txt:
++        (d / "docs/leaderboard.json").write_text(txt, encoding="utf-8")
++    check(f"리더보드 파일이 {w} 날에도 실패 단계가 실린다", lambda: "배치 단계 실패: large_score" in batch(True)[1] and "확인 필요" in msgs[-1])
++os.environ["FAILED"] = " universe_ohlcv run_and_diversify"
++check("--crashed: 원인 단계만 싣고 자기 이름은 뺀다", lambda: batch(True, "--crashed")[0] == 0 and "먼저 실패한 단계: universe_ohlcv\n" in msgs[-1] and "강제로 끝남" in msgs[-1])
++os.environ.pop("FAILED")
++
++print("C. 배치 파일 — 본 단계가 강제로 끝난 날(실제 cmd)")
++raw = (REPO / "run_all_and_diversify.bat").read_bytes(); check("ASCII 만", all(c < 128 for c in raw))
++if os.name == "nt":
++    s = raw.decode("ascii").replace("\r\n", "\n"); a = s.index("python run_and_diversify.py --defer-telegram\n"); blk = "\n".join(re.findall(r"^if exist stop_notice\.flag del .*$", s[:a], re.M)) + "\n" + s[a:s.index("\n)\n", s.index("if %EXIT_CODE% NEQ 0 (")) + 3]
++
++    def runbat(code, told=False):
++        """배치의 실제 줄에서 python 호출만 바꿔 돌린다: 본 단계 = 'cmd /c exit N' · 알림 = 인자와 FAILED 를 파일에 적기."""
++        x = new(); (x / "stop_notice.flag").write_text("old"); body = blk.replace("python run_and_diversify.py --defer-telegram", ("echo sent>stop_notice.flag\n" if told else "") + f"cmd /d /c exit {code}").replace("python notify_telegram.py --crashed", ">>calls.txt cmd /d /c echo --crashed[%%FAILED%%]"); assert "python" not in body
++        (x / "b.bat").write_bytes(("@echo off\nset AUTO=1\nset \"FAILED= universe_ohlcv\"\n" + body + "echo END\n").replace("\n", "\r\n").encode("ascii"))
++        p = subprocess.run(["cmd", "/d", "/c", "b.bat"], cwd=x, env=ENV, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
++        c = (x / "calls.txt").read_text().splitlines() if (x / "calls.txt").exists() else []
++        return c, "END" in p.stdout, p.returncode & 0xFFFFFFFF
++    Q = [runbat(c, t) for c, t in ((0xC0000005 - 2**32, False), (1, False), (1, True), (0, False))]
++    check("알리지 못하고 죽음(음수) → --crashed 한 번 · 앞 단계 이름이 넘어감 · 배치는 종전대로 멈추고 코드도 그대로", len(Q[0][0]) == 1 and Q[0][0][0].startswith("--crashed[ universe_ohlcv") and not Q[0][1] and Q[0][2] == 0xC0000005)
++    check("알리지 못하고 죽음(1 — taskkill 꼴) → 역시 한 번. 지난 실행의 표시는 안 믿는다", len(Q[1][0]) == 1 and Q[1][2] == 1)
++    check("이미 알리고 1 로 끝남 → 안 보냄 · 0 → 계속 감", Q[2] == ([], False, 1) and Q[3][:2] == ([], True))
++
++print("D. git add 실패")
++if shutil.which("git"):
++    g = new(); bare = new(); G = lambda *a, c=g: subprocess.run(["git", *a], cwd=c, capture_output=True, check=True)
++    G("init", "-q", "--bare", c=bare); G("init", "-q"); G("config", "user.email", "t@t"); G("config", "user.name", "t"); G("remote", "add", "origin", str(bare))
++    (g / "docs").mkdir(); (g / "docs/a.txt").write_text("1"); G("add", "."); G("commit", "-qm", "0"); G("push", "-qu", "origin", "HEAD"); RD.HERE = g
++    check("바뀐 것이 없으면 종전대로 None(정상)", lambda: quiet(RD.git_push) is None)
++    (g / "docs/a.txt").write_text("2"); (g / ".git/index.lock").write_text("")
++    check("다른 git 이 저장소를 잡고 있으면 False(→ 실패 단계 git_push)", lambda: quiet(RD.git_push) is False)
++    (g / ".git/index.lock").unlink()
++    check("풀리면 종전대로 True", lambda: quiet(RD.git_push) is True)
++y = (REPO / ".github/workflows/batch_watch.yml").read_text(encoding="utf-8")
++check("PC 밖 감시: 올리기가 없는 까닭에 '배포 보류·스크리너 실패'도 적는다", "그날 밤 배포 보류·스크리너 실패·배치 중단 알림이 왔으면" in y)
++print(f"\n{'✅ 통과' if not fails else f'❌ 실패 {fails}'}"); sys.exit(1 if fails else 0)

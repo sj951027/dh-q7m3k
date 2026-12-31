@@ -1,0 +1,148 @@
+diff --git a/kis_flows.py b/kis_flows.py
+index 5d75bdd..4052b1f 100644
+--- a/kis_flows.py
++++ b/kis_flows.py
+@@ -509,6 +509,8 @@ def collect_short(ticker, token, ak, sk, d1, d2, with_credit, with_loan):
+             parts.append(parse_loan(j.get(LOAN_API["out"]) or []))
+         except Exception as e:
+             raise RuntimeError(f"대차:{e}")
++    for api, p in zip(["공매도"] + ["신용"] * bool(with_credit) + ["대차"] * bool(with_loan), parts):
++        note_empty(api, p)                     # [이슈 #11] 세 갈래가 다 오류 없이 온 종목만 센다 — 오류와 두 번 세지 않게
+     return _merge_by_date(*parts)
+ 
+ 
+@@ -541,8 +543,22 @@ FAIL_RATE_MAX = 0.05     # [이슈 #11] 종목별 실패가 이 비율 이상이
+                          #   남은 배치 로그 실측(종목 2,000개 이상 단계): 11/18 의 483(17.5%)·1,143(45.5%) 말고는 최대 18(0.7%).
+ 
+ 
+-def fail_rc(n_fail, n_total, what):
+-    """실패 비율 → 종료코드(0 또는 2). 적재한 값은 건드리지 않는다."""
++EMPTY = {}               # [이슈 #11] 갈래별 '오류로 안 잡혔는데 값이 하나도 없는 응답'의 종목 수(rt_cd 가 아예 없는 오류 응답 · output 이 빈 응답)
++
++
++def note_empty(api, rows):
++    """빈 응답을 세기만 하고 받은 값을 그대로 돌려준다(적재 0-diff)."""
++    if not rows:
++        EMPTY[api] = EMPTY.get(api, 0) + 1
++    return rows
++
++
++def fail_rc(n_fail, n_total, what, empty=None):
++    """(실패 + 가장 많이 빈 갈래의 빈 응답) 비율 → 종료코드(0 또는 2). 적재한 값은 건드리지 않는다.
++    신용은 평소에도 약 3% 종목이 비어서(신용 불가) 로그에만 적는다 — 급감은 점검표의 90% 기준이 잡는다."""
++    if empty:
++        print("   • 빈 응답: " + " · ".join(f"{k} {v}" for k, v in empty.items()) + f" / {n_total}종목")
++        n_fail += max((v for k, v in empty.items() if k != "신용"), default=0)
+     if n_total and n_fail / n_total >= FAIL_RATE_MAX:
+         print(f"   ⚠️  {what} 실패 {n_fail}/{n_total}종목({n_fail / n_total:.1%}) — 기준 {FAIL_RATE_MAX:.0%} 이상, 종료코드 2 로 끝냄(적재분은 그대로)")
+         return 2
+@@ -583,7 +599,7 @@ def run_short_phase(con, tickers, token, ak, sk, sleep, days, with_credit, with_
+         "SELECT COUNT(*), COUNT(DISTINCT date) FROM short_flows").fetchone()
+     print(f"💾 short_flows 누적: {total:,}행 · 거래일 {days_n}일"
+           + (f" · 실패 {n_fail}(다음 실행 보충)" if n_fail else ""))
+-    return fail_rc(n_fail, len(tickers), apis)
++    return fail_rc(n_fail, len(tickers), apis, {k: v for k, v in EMPTY.items() if k != "일별 수급"})
+ 
+ 
+ def run_verify(con, tickers, token, app_key, app_secret, date, limit):
+@@ -764,7 +780,7 @@ def main():
+         for i, (tk, name) in enumerate(tickers, 1):
+             time.sleep(args.sleep)
+             try:
+-                rows = parse_rows(fetch_rows(tk, token, app_key, app_secret, date), fetched_at)
++                rows = note_empty("일별 수급", parse_rows(fetch_rows(tk, token, app_key, app_secret, date), fetched_at))
+                 a, b = upsert_flows(con, tk, rows)
+                 n_new += a
+                 n_rep += b
+@@ -781,7 +797,7 @@ def main():
+         if n_fail:
+             print(f"   (실패 {n_fail}종목은 저장 안 함 — 내일 윈도 재기록이 자동 보충)")
+         print("✅ 연기금 등 세부 수급 적재 완료.")
+-        rc = fail_rc(n_fail, len(tickers), "일별 수급")
++        rc = fail_rc(n_fail, len(tickers), "일별 수급", {k: v for k, v in EMPTY.items() if k == "일별 수급"})
+ 
+     # 공매도(+옵션 신용·대차) 단계 — 같은 토큰·유니버스 재사용. 기본 ON.
+     if not args.no_short:
+diff --git a/tests/test_gap11_kis_empty.py b/tests/test_gap11_kis_empty.py
+new file mode 100644
+index 0000000..b8c9b26
+--- /dev/null
++++ b/tests/test_gap11_kis_empty.py
+@@ -0,0 +1,77 @@
++# -*- coding: utf-8 -*-
++"""[이슈 #11] KIS 가 '오류로 안 잡히는 빈 응답'을 많이 줄 때 종료코드가 2 가 되는지 — 가짜 응답·임시 DB 만(네트워크·운영 DB 없음).
++실행: python -X utf8 tests/test_gap11_kis_empty.py   (다른 폴더의 코드는 환경 변수 SF_ROOT)"""
++import contextlib, io, os, sqlite3, sys, tempfile, time
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parents[1]).resolve()))
++import requests
++import kis_flows as K
++
++fails = 0
++
++
++def check(name, cond):
++    global fails
++    print(("  ✓ " if cond else "  ✗ ") + name); fails += not cond
++
++
++DAYS = ["20990105", "20990106", "20990107"]
++BODY = {"daily": ("output2", lambda d: {"stck_bsop_date": d, "stck_clpr": "100", "frgn_ntby_qty": "1", "orgn_ntby_qty": "2", "prsn_ntby_qty": "3"}),
++        "short": ("output2", lambda d: {"stck_bsop_date": d, "ssts_cntg_qty": "5", "ssts_vol_rlim": "1.5", "ssts_tr_pbmn": "7"}),
++        "credit": ("output", lambda d: {"deal_date": d, "whol_loan_rmnd_stcn": "5", "whol_loan_rmnd_amt": "6", "whol_loan_rmnd_rate": "0.1"}),
++        "loan": ("output1", lambda d: {"bsop_date": d, "rmnd_stcn": "5", "rmnd_amt": "6", "prdy_rmnd_vrss": "1"})}
++API = {"investor-trade-by-stock-daily": "daily", "daily-short-sale": "short", "daily-credit-balance": "credit", "daily-loan-trans": "loan"}
++
++
++class Resp:
++    def __init__(self, j): self.j = j
++    def json(self): return self.j
++
++
++def run(phase, bad=(), kind="norc", nbad=0, nerr=0, n=100, err_loan=0):
++    """n 종목을 돌린다. 앞 nbad 종목은 bad 갈래(여럿이면 튜플)가 빈 응답(kind: norc = rt_cd 없는 오류 · empty = rt_cd 0 인데 빈 값), 뒤 nerr 종목은 진짜 오류.
++    반환 (종료코드, 출력, 표에 든 행 수)"""
++    def get(url, headers=None, params=None, timeout=None):
++        a = API[url.rsplit("/", 1)[1]]; t = int(params.get("FID_INPUT_ISCD") or params.get("MKSC_SHRN_ISCD"))
++        if t >= n - nerr or (a == "loan" and t < err_loan):
++            return Resp({"rt_cd": "1", "msg1": "초당 거래건수 초과"})
++        if a in ((bad,) if isinstance(bad, str) else bad) and t < nbad:
++            return Resp({"error_description": "Internal Server Error"} if kind == "norc" else {"rt_cd": "0", BODY[a][0]: []})
++        return Resp({"rt_cd": "0", BODY[a][0]: [BODY[a][1](d) for d in DAYS]})
++    getattr(K, "EMPTY", {}).clear()
++    K.load_env = lambda *a: None; K.get_token = lambda *a: "t"
++    K.load_all_tickers = lambda include_extras=True: ("r", [(f"{i:06d}", "n") for i in range(n)])
++    os.environ["KIS_APP_KEY"] = os.environ["KIS_APP_SECRET"] = "x"
++    keep = (requests.get, time.sleep, sys.argv); buf = io.StringIO()
++    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
++        db = str(Path(d) / "f.db")
++        try:
++            requests.get, time.sleep = get, lambda s: None
++            sys.argv = ["kis_flows.py", "--universe", "all", "--flows-db", db, "--force-daily"] + {"daily": ["--no-short"], "short": ["--no-daily", "--with-credit", "--with-loan"], "both": ["--with-credit", "--with-loan"]}[phase]
++            with contextlib.redirect_stdout(buf):
++                rc = K.main() or 0
++        finally:
++            requests.get, time.sleep, sys.argv = keep
++        c = sqlite3.connect(db)
++        have = {t for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
++        rows = {t: c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("daily_flows", "short_flows") if t in have}; c.close()
++    return rc, buf.getvalue(), rows
++
++
++r = run("daily"); check("평소 날(수급): 0 · 새 줄 없음 · 300행", r[0] == 0 and "빈 응답" not in r[1] and r[2]["daily_flows"] == 300)
++r = run("short"); check("평소 날(공매도·신용·대차): 0 · 새 줄 없음 · 300행", r[0] == 0 and "빈 응답" not in r[1] and r[2]["short_flows"] == 300)
++for k, w in (("norc", "rt_cd 없는 오류"), ("empty", "rt_cd 0 인데 빈 값")):
++    r = run("daily", "daily", k, 8); check(f"수급 8% 가 {w} → 2 · 나머지 92종목은 그대로 적재", r[0] == 2 and r[2]["daily_flows"] == 276)
++    r = run("short", "loan", k, 8); check(f"대차 8% 가 {w} → 2 · 공매도는 그대로 적재", r[0] == 2 and r[2]["short_flows"] == 300)
++    r = run("short", "short", k, 8); check(f"공매도 8% 가 {w} → 2", r[0] == 2)
++r = run("daily", "daily", "empty", 4); check("수급 4% 빈 값 → 0(기준 5% 밑) · 로그에 몇 종목인지", r[0] == 0 and "일별 수급 4 / 100종목" in r[1])
++r = run("daily", "daily", "empty", 3, nerr=3); check("빈 값 3% + 진짜 오류 3% → 합쳐서 2", r[0] == 2)
++r = run("short", "credit", "empty", 8); check("신용은 평소에도 비는 종목이 있어 로그에만(종료코드 0)", r[0] == 0 and "신용 8" in r[1])
++r = run("short", ("short", "loan"), "empty", 3); check("같은 3종목이 공매도·대차 둘 다 비면 3% 로 센다(6% 아님) → 0", r[0] == 0)
++r = run("short", "short", "empty", 3, err_loan=3); check("같은 3종목이 공매도는 비고 대차는 오류면 한 번만 센다 → 0", r[0] == 0)
++r = run("daily", nerr=5); check("진짜 오류 5% → 종전대로 2", r[0] == 2)
++r = run("daily", nerr=4); check("진짜 오류 4% → 종전대로 0", r[0] == 0)
++r = run("both", "daily", "empty", 8); check("두 단계를 이어 돌려도 수급의 빈 값이 공매도 단계 수에 섞이지 않는다", r[0] == 2 and r[1].count("빈 응답:") == 1)
++print(f"\n{'✅ 통과' if not fails else f'❌ 실패 {fails}'}"); sys.exit(1 if fails else 0)

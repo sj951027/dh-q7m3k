@@ -1,0 +1,518 @@
+diff --git a/build_alpha_beta.py b/build_alpha_beta.py
+index 42c83ad..6441e78 100644
+--- a/build_alpha_beta.py
++++ b/build_alpha_beta.py
+@@ -15,6 +15,7 @@ build_alpha_beta.py — 알파/베타 상시 관측 패널 → docs/alpha_beta.j
+ """
+ import json
+ import sqlite3
++import sys
+ from datetime import datetime
+ from pathlib import Path
+ 
+@@ -110,3 +111,4 @@ if __name__ == "__main__":
+         main()
+     except Exception as e:
+         print(f"⚠ alpha_beta 생성 실패(비치명): {e}")
++        sys.exit(1)   # [이슈 #13] 부르는 쪽은 이름만 적고 계속 간다(배포 무관) — 0 으로 끝나면 어제 화면이 조용히 남는다
+diff --git a/build_recent_ic.py b/build_recent_ic.py
+index c2b6d50..1780e9e 100644
+--- a/build_recent_ic.py
++++ b/build_recent_ic.py
+@@ -12,6 +12,7 @@ leaderboard.py 함수 재사용(게이트·앵커·dedupe·IC 동일 규약), 
+ """
+ import json
+ import sqlite3
++import sys
+ from datetime import datetime
+ from pathlib import Path
+ 
+@@ -90,3 +91,4 @@ if __name__ == "__main__":
+         main()
+     except Exception as e:
+         print(f"⚠ recent_ic 생성 실패(비치명): {e}")
++        sys.exit(1)   # [이슈 #13] 부르는 쪽은 이름만 적고 계속 간다(배포 무관) — 0 으로 끝나면 어제 화면이 조용히 남는다
+diff --git a/build_sector_dd.py b/build_sector_dd.py
+index 30a5701..c211e5e 100644
+--- a/build_sector_dd.py
++++ b/build_sector_dd.py
+@@ -120,9 +120,9 @@ def main():
+         print(f"  📉 업종 낙폭 {len(secs)}개 업종(값 없음 {len(stale)}) · 기준일 {asof} → {Path(a.out).name} · 20일 고점 대비 가장 깊은 3: "
+               + " · ".join(f"{k} {v['dd20']:+.1f}%" for k, v in worst))
+         return 0
+-    except Exception as e:                       # 비치명: 표시 자료라 배치를 세우지 않는다
++    except Exception as e:                       # 비치명: 부르는 쪽(run_script)은 이름만 적고 계속 간다 [이슈 #13]
+         print(f"  ⚠️ build_sector_dd 실패(비치명): {type(e).__name__}: {e}")
+-        return 0
++        return 1
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/run_all_and_diversify.bat b/run_all_and_diversify.bat
+index 8642124..dc53097 100644
+--- a/run_all_and_diversify.bat
++++ b/run_all_and_diversify.bat
+@@ -4,6 +4,7 @@ chcp 65001 > nul
+ rem [2026-07-26] force UTF-8 so emoji output does not crash with UnicodeEncodeError when AUTO redirects the log (cp949).
+ rem [2026-09-04] rem lines kept ASCII: non-ASCII text after chcp made cmd re-read a fragment ('6]' is not recognized...).
+ set PYTHONUTF8=1
++rem [issue 13] "if errorlevel 1" misses negative exit codes (killed / access violation) - "if not errorlevel 0" catches those
+ rem [2026-09-13] collect non-zero exits per python step (summary at the end + telegram warning line)
+ set "FAILED="
+ if exist batch_failed.flag del batch_failed.flag
+@@ -50,11 +51,14 @@ echo   universe_ohlcv before screener - ensures ohlcv latest date == today
+ echo ========================================================================
+ python universe_ohlcv.py
+ if errorlevel 1 set "FAILED=%FAILED% universe_ohlcv"
++if not errorlevel 0 set "FAILED=%FAILED% universe_ohlcv"
+ python extra_ohlcv.py
+ if errorlevel 1 set "FAILED=%FAILED% extra_ohlcv"
++if not errorlevel 0 set "FAILED=%FAILED% extra_ohlcv"
+ rem [2026-10-07] earnings badge: fetch newly filed periodic reports (DART, non-fatal) - before run_and_diversify so today badges show today
+ python earnings_incr.py
+ if errorlevel 1 set "FAILED=%FAILED% earnings_incr"
++if not errorlevel 0 set "FAILED=%FAILED% earnings_incr"
+ 
+ echo.
+ echo ========================================================================
+@@ -62,22 +66,26 @@ echo   [B track] market series + universe events (P2/P3 data layers, non-fatal)
+ echo ========================================================================
+ python market_series.py
+ if errorlevel 1 set "FAILED=%FAILED% market_series"
++if not errorlevel 0 set "FAILED=%FAILED% market_series"
+ rem [2026-10-31] market investor flows (KRX, 11 groups, 20/60-day sums) -> docs/market_flows_obs.json. observation only, non-fatal, exit 0 always
+ python market_flows_obs.py
+ python universe_events.py
+ if errorlevel 1 set "FAILED=%FAILED% universe_events"
++if not errorlevel 0 set "FAILED=%FAILED% universe_events"
+ 
+ rem [2026-09-11] KIS investor flows BEFORE screener: supply source moved from Naver to KIS daily_flows
+ rem   (Naver item pages now redirect to stock.naver.com app page - no HTML table). Non-fatal: screener
+ rem   falls back to supply=0 if daily_flows is missing. Short/credit/loan stay in the Large section.
+ python kis_flows.py --universe all --sleep 0.1 --flows-db ..\dh-q7m3k-data\ohlcv.db --no-short
+ if errorlevel 1 set "FAILED=%FAILED% kis_flows_daily"
++if not errorlevel 0 set "FAILED=%FAILED% kis_flows_daily"
+ 
+ rem [2026-09-12] telegram moved to the end of this batch (after the Large push) so the pages linked
+ rem   in the message (_large_obs.html / _large_test.html) and the ls_t1 counts are already deployed.
+ rem   A gate-hold / degraded alert is still sent immediately inside run_and_diversify.py.
+ python run_and_diversify.py --defer-telegram
+ if errorlevel 1 set "FAILED=%FAILED% run_and_diversify"
++if not errorlevel 0 set "FAILED=%FAILED% run_and_diversify"
+ 
+ set EXIT_CODE=%ERRORLEVEL%
+ 
+@@ -99,14 +107,19 @@ echo   [Large] universe + buyback + observe + flows + report (approx 8 min)
+ echo ========================================================================
+ python large_universe.py
+ if errorlevel 1 set "FAILED=%FAILED% large_universe"
++if not errorlevel 0 set "FAILED=%FAILED% large_universe"
+ python catalyst_large.py
+ if errorlevel 1 set "FAILED=%FAILED% catalyst_large"
++if not errorlevel 0 set "FAILED=%FAILED% catalyst_large"
+ python large_score.py
+ if errorlevel 1 set "FAILED=%FAILED% large_score"
++if not errorlevel 0 set "FAILED=%FAILED% large_score"
+ python kis_flows.py --universe all --sleep 0.1 --flows-db ..\dh-q7m3k-data\ohlcv.db --no-daily --with-credit --with-loan
+ if errorlevel 1 set "FAILED=%FAILED% kis_flows_short"
++if not errorlevel 0 set "FAILED=%FAILED% kis_flows_short"
+ python fetch_consensus.py
+ if errorlevel 1 set "FAILED=%FAILED% fetch_consensus"
++if not errorlevel 0 set "FAILED=%FAILED% fetch_consensus"
+ 
+ echo.
+ echo ========================================================================
+@@ -114,27 +127,35 @@ echo   [Large] build report (daily_ohlcv already updated above)
+ echo ========================================================================
+ python build_large_report.py
+ if errorlevel 1 set "FAILED=%FAILED% build_large_report"
++if not errorlevel 0 set "FAILED=%FAILED% build_large_report"
+ python build_large_test.py
+ if errorlevel 1 set "FAILED=%FAILED% build_large_test"
++if not errorlevel 0 set "FAILED=%FAILED% build_large_test"
+ python large_verdict.py
+ if errorlevel 1 set "FAILED=%FAILED% large_verdict"
++if not errorlevel 0 set "FAILED=%FAILED% large_verdict"
+ rem [2026-09-17] past-day list tabs for model pages (docs/hist/*.json, display only, non-fatal)
+ python build_daily_lists.py
+ if errorlevel 1 set "FAILED=%FAILED% build_daily_lists"
++if not errorlevel 0 set "FAILED=%FAILED% build_daily_lists"
+ rem [2026-09-18] model scoreboard (docs/scoreboard.json, display only, non-fatal)
+ python build_scoreboard.py
+ if errorlevel 1 set "FAILED=%FAILED% build_scoreboard"
++if not errorlevel 0 set "FAILED=%FAILED% build_scoreboard"
+ rem [2026-10-21] paper account (cash-included simulation, docs/paper_account.json, display only, non-fatal, backfill label)
+ python paper_account.py
+ python data_health.py
+ rem [2026-09-24] lead track ld_a: monthly observation picks (first trading day only, gate inside, non-fatal)
+ python lead_observe.py
+ if errorlevel 1 set "FAILED=%FAILED% lead_observe"
++if not errorlevel 0 set "FAILED=%FAILED% lead_observe"
+ python build_lead_page.py
+ if errorlevel 1 set "FAILED=%FAILED% build_lead_page"
++if not errorlevel 0 set "FAILED=%FAILED% build_lead_page"
+ rem [2026-10-24] v3 challenger v32a observation page (docs/v32a.html, display only, non-fatal)
+ python build_v32a_page.py
+ if errorlevel 1 set "FAILED=%FAILED% build_v32a_page"
++if not errorlevel 0 set "FAILED=%FAILED% build_v32a_page"
+ 
+ echo.
+ echo ========================================================================
+@@ -147,6 +168,7 @@ if exist deploy_ok.flag (
+   rem [issue 17-3] mark_batch_done writes docs/batch_done.json so the outside watch can tell a finished batch from a stopped one
+   python -c "import sys, run_and_diversify as r; r.mark_batch_done(); sys.exit(1 if r.git_push() is False else 0)"
+   if errorlevel 1 set "FAILED=%FAILED% git_push"
++  if not errorlevel 0 set "FAILED=%FAILED% git_push"
+ ) else (
+   echo [Large] push skipped - deploy gate held ^(deploy_ok.flag absent^)
+ )
+diff --git a/run_all_v2_6.py b/run_all_v2_6.py
+index 927a345..6fa036a 100644
+--- a/run_all_v2_6.py
++++ b/run_all_v2_6.py
+@@ -201,6 +201,7 @@ def main():
+             print(f"    {status}  {r['name'][:50]:<50} {mins:>2}분 {secs:>2}초{out}")
+ 
+     # 누적 적재
++    load_failed = False
+     if not args.no_accumulate and Path('accumulate_history.py').exists():
+         print(f"\n{'='*72}")
+         print(f"📦  누적 적재 (SQLite + Parquet)")
+@@ -209,8 +210,10 @@ def main():
+             rc = subprocess.run([sys.executable, 'accumulate_history.py', '--archive']).returncode
+             if rc != 0:
+                 print(f"⚠️  적재 스크립트가 0이 아닌 코드로 종료: {rc}")
++                load_failed = True
+         except Exception as e:
+             print(f"⚠️  적재 중 예외 발생: {e}")
++            load_failed = True
+ 
+     # 대시보드 자동 생성
+     if not args.no_dashboard and Path('build_dashboard.py').exists():
+@@ -236,7 +239,8 @@ def main():
+     print(f"⏱️   총 소요시간: {time_str}   (시작: {datetime.fromtimestamp(total_start).strftime('%H:%M:%S')} → 종료: {datetime.now().strftime('%H:%M:%S')})")
+     print(f"{'='*72}\n")
+     # 스테이지 실패 시 종료코드 1 — 호출자(run_and_diversify)가 실패/degraded 배포를 막도록.
+-    return 0 if all_success else 1
++    # [이슈 #13] 4 = 스크리너는 끝났고 DB 적재만 실패(run_and_diversify 가 종전처럼 계속 가고 이름만 알린다)
++    return 1 if not all_success else (4 if load_failed else 0)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/run_and_diversify.py b/run_and_diversify.py
+index 47b17eb..c77848b 100644
+--- a/run_and_diversify.py
++++ b/run_and_diversify.py
+@@ -43,6 +43,7 @@ HERE = Path(__file__).resolve().parent
+ #   batch_failed.flag 에 쓰지 않는 까닭: 그 파일은 .bat 이 배치 끝에서 지우거나 덮어쓴다. 표시 전용 — 배포 게이트(deploy_ok)와 무관.
+ INNER_FAILED_FLAG = HERE / "inner_failed.flag"
+ FAILED_STEPS = []
++SOFT_FAIL = 4   # [이슈 #13] 본체는 끝났고 딸린 일(DB 적재·v3 병합)만 실패 — 흐름과 배포는 종전 그대로, 이름만 알린다
+ 
+ 
+ def load_dotenv(path=None):
+@@ -221,6 +222,31 @@ def check_completeness(db_path, run_id=None, floor_frac=0.5, recent_n=10):
+         con.close()
+ 
+ 
++def models_without_rows(db_path, px_path=None, back=5):
++    """[이슈 #13] 앞선 back 개 run 에는 점수 행이 있었는데 이번 run 에는 0행인 모델(은퇴 제외). 적재 단계는 0행이어도 종료코드 0 이라 여기서 센다.
++    거래일(시세 본표에 있는 날) run 끼리만 견준다 — 휴장일 번호의 run 은 원래 행이 없다. 이번 run 이 거래일이 아니면 빈 목록.
++    행이 있는지만 본다 — 표시 전용(배포 게이트 무관). 은퇴 목록은 docs/models_registry.json(못 읽으면 빈 목록 → 은퇴 모델도 알린다)."""
++    ro = lambda p: sqlite3.connect(f"file:{Path(p).as_posix()}?mode=ro", uri=True)
++    con, px = ro(db_path), ro(px_path or HERE.parent / "dh-q7m3k-data" / "ohlcv.db")
++    try:
++        trade = lambda d: px.execute("SELECT 1 FROM daily_ohlcv WHERE date=? LIMIT 1", (d,)).fetchone() is not None
++        ids = [str(r[0]) for r in con.execute("SELECT DISTINCT run_id FROM stage3_final ORDER BY run_id DESC LIMIT ?", (back + 6,))]
++        if not ids or not trade(ids[0]):
++            return []
++        prev = [i for i in ids[1:] if trade(i)][:back]
++        try:
++            retired = set(json.loads((HERE / "docs" / "models_registry.json").read_text(encoding="utf-8"))["retired"])
++        except Exception:
++            retired = set()
++        out = []
++        for t in ("v3_scores", "lowvol_scores", "wu_scores"):
++            has = lambda i: {r[0] for r in con.execute(f"SELECT DISTINCT model_id FROM {t} WHERE run_id=?", (i,))}
++            out += sorted(set().union(*map(has, prev)) - has(ids[0]) - retired)
++        return out
++    finally:
++        con.close(); px.close()
++
++
+ def git_push():
+     """결과를 GitHub에 commit + push. 키 유출 방지 안전장치 포함.
+     [2026-12-09] 반환: True=올림 · None=올릴 것 없음/건너뜀(정상) · False=올리지 못함(.bat 이 실패 단계 git_push 로 모아 텔레그램 ⚠️)."""
+@@ -318,7 +344,7 @@ def main():
+         if not (HERE / "run_all_v2_6.py").exists():
+             print("❌ run_all_v2_6.py 를 찾을 수 없습니다 (같은 폴더에 있어야 함)."); abort("run_all_v2_6.py 없음")
+         rc = run_script(["run_all_v2_6.py"], "1단계: 스크리너 (KOSPI + KOSDAQ)")
+-        if rc != 0:
++        if rc not in (0, SOFT_FAIL):
+             print("\n❌ 스크리너가 실패해 분산 단계를 건너뜁니다. 위 로그를 확인하세요.")
+             # [2026-12-09] 이 길은 .bat 이 바로 끝나 평소 알림·실패 표시가 안 나간다 → 여기서 한 줄 보낸다(침묵 금지). 알림이 죽어도 종료코드는 그대로.
+             try:
+@@ -340,7 +366,7 @@ def main():
+     #      그날 v3 가 만들어지고 latest_*_final.csv 에 병합된다.
+     if (HERE / "v3_daily.py").exists():
+         rc = run_script(["v3_daily.py"], "2.6단계: v3 점수 생성·병합")
+-        if rc != 0:
++        if rc not in (0, SOFT_FAIL):
+             deploy_ok = False; critical_fail.append("v3 점수 생성(2.6)")
+ 
+     # 2.65) 챌린저(v31a~) 섀도우 누적 — 조용히 {model}_archive 에만 저장(추가 네트워크 0).
+@@ -520,6 +546,14 @@ def main():
+     if (HERE / "build_recent_ic.py").exists():
+         run_script(["build_recent_ic.py"], "2.917단계: 요즘 폼 패널 (관측, 판정 무관)")
+ 
++    # [이슈 #13] 점수 적재가 0행으로 끝난 모델 — 이름만 남긴다(게이트 무관)
++    try:
++        for m in models_without_rows(HERE / "history.db"):
++            print(f"   ⚠️  {m}: 이번 run 점수 0행")
++            note_failed_step(f"{m}:0행")
++    except Exception as e:
++        print(f"   ⚠️  점수 행 점검 못 함(비치명): {type(e).__name__}")
++
+     # 완전성 게이트: degraded(행수 비정상↓) 데이터는 공개 배포(push + 평소 텔레)를 보류.
+     #   DB 기록은 남기고(감사·재현), 어제 대시보드 유지. degraded면 '보류' 알림만 보냄(침묵 금지).
+     gate_issues, gate_details = [], []
+@@ -528,6 +562,7 @@ def main():
+         deploy_ok = deploy_ok and comp_ok   # 치명 단계 실패와 결합(둘 중 하나라도 나쁘면 보류)
+     except Exception as e:
+         print(f"\n   ⚠️ 완전성 점검 실패 — 게이트 건너뛰고 계속: {e}")
++        note_failed_step("check_completeness")
+     if gate_details:
+         print(f"\n   🔎 완전성 점검: {' · '.join(gate_details)}")
+     if not deploy_ok:
+@@ -575,7 +610,8 @@ def main():
+                 _reasons = ([f"• 단계 실패: {cf}" for cf in critical_fail]
+                             + [f"• {it}" for it in gate_issues])
+                 # [이슈 #13] 위 세 치명 단계 말고도 실패한 안쪽 단계가 있으면 같이 적는다(보류인 날은 끝 알림이 없다)
+-                _inner = [s for s in FAILED_STEPS if s not in ("v3_daily", "diversify_picks", "build_dashboard")]
++                _inner = [s for s in FAILED_STEPS if s not in ("v3_daily", "diversify_picks", "build_dashboard")
++                          or (s == "v3_daily" and not any("v3" in cf for cf in critical_fail))]      # 병합만 실패한 v3_daily 는 위 목록에 없으니 여기 적는다
+                 if _inner:
+                     _reasons.append(f"• 그 밖의 실패 단계: {' '.join(_inner)}")
+                 alert = ("⚠️ 스크리너 — 배포 보류(데이터 불완전/단계 실패)\n\n"
+diff --git a/tests/test_gap13_silent_steps.py b/tests/test_gap13_silent_steps.py
+new file mode 100644
+index 0000000..decd660
+--- /dev/null
++++ b/tests/test_gap13_silent_steps.py
+@@ -0,0 +1,195 @@
++# -*- coding: utf-8 -*-
++"""[이슈 #13] 실패해도 이름이 안 남던 단계 — 강제 종료(음수 코드) · 표시용 셋 · DB 적재/v3 병합 · 0행 적재. 가짜 단계·임시 폴더만.
++실행: python -X utf8 tests/test_gap13_silent_steps.py   (다른 폴더의 코드는 환경 변수 SF_ROOT)"""
++import contextlib, io, json, os, re, shutil, sqlite3, subprocess, sys, tempfile
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parents[1]).resolve()
++sys.path.insert(0, str(REPO))
++fails = 0
++ENV = {**{k: v for k, v in os.environ.items() if k.upper() not in ("NODEFAULTCURRENTDIRECTORYINEXEPATH", "FAILED")}, "PYTHONUTF8": "1", "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")}
++
++
++def check(name, cond):
++    global fails
++    try:
++        ok, info = bool(cond() if callable(cond) else cond), ""
++    except Exception as e:
++        ok, info = False, f"  ({type(e).__name__}: {str(e)[:80]})"
++    print(("  ✓ " if ok else "  ✗ ") + name + info); fails += not ok
++
++
++@contextlib.contextmanager
++def tmp():
++    d = Path(tempfile.mkdtemp(prefix="gap13_"))
++    try:
++        yield d
++    finally:
++        shutil.rmtree(d, ignore_errors=True)
++
++
++def quiet(fn, *a):
++    with contextlib.redirect_stdout(io.StringIO()):
++        return fn(*a)
++
++
++print("A. 배치 파일 — 음수 종료코드(실제 cmd)")
++raw = (REPO / "run_all_and_diversify.bat").read_bytes(); bat = raw.decode("ascii").replace("\r\n", "\n")
++check("ASCII 만 · 새 줄마다 앞줄과 같은 이름", lambda: (lambda a, b: len(a) == 21 and a == b)(re.findall(r'if errorlevel 1 set "FAILED=%FAILED% (\w+)"', bat), re.findall(r'if errorlevel 1 set "FAILED=%FAILED% (\w+)"\n *if not errorlevel 0 set "FAILED=%FAILED% \1"', bat)))
++if os.name == "nt":
++    head = bat[bat.index("python universe_ohlcv.py\n"):bat.index("set EXIT_CODE=")]
++    push = bat[bat.index("if exist deploy_ok.flag (\n"):bat.index("rem telegram_pending.flag")]
++
++    def runbat(codes):
++        """codes = {단계: 종료코드}. 배치의 실제 줄에서 python 호출만 'cmd /c exit N' 으로 바꿔 돌리고, 실패 목록에 모인 이름을 본다."""
++        with tmp() as d:
++            ex = lambda n: f"cmd /d /c exit {codes.get(n, 0)}"
++            body = re.sub(r"(?m)^( *)python (\w+)\.py[^\n]*", lambda m: m[1] + ex(m[2]), head + "\n" + push)
++            body = re.sub(r"(?m)^( *)python -c [^\n]*", lambda m: m[1] + ex("git_push"), body); assert "python" not in body
++            (d / "deploy_ok.flag").write_text("ok"); (d / "b.bat").write_bytes(('@echo off\nset "FAILED="\n' + body + "\necho END\n").replace("\n", "\r\n").encode("ascii"))
++            p = subprocess.run(["cmd", "/d", "/c", "b.bat"], cwd=d, env=ENV, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
++            f = d / "batch_failed.flag"; return (f.read_text().split() if f.exists() else []), "END" in p.stdout
++    MIX = {"universe_ohlcv": 0xC0000005 - 2**32, "extra_ohlcv": 1, "earnings_incr": -1, "market_series": 3, "universe_events": 0xC0000409 - 2**32, "git_push": 0xC0000005 - 2**32}
++    check("모두 0 → 실패 목록 없음", lambda: runbat({}) == ([], True))
++    check("1 · 3 · -1 · 0xC0000005(메모리 접근 오류) · 0xC0000409(강제 중단) → 괄호 안팎 모두 이름이 한 번씩", lambda: runbat(MIX) == (list(MIX), True))
++
++print("B. 표시용 셋 — 자료가 없으면 종료코드 1")
++import runpy
++os.environ["OHLCV_DB"] = os.environ["OHLCV_10Y_DB"] = str(Path(tempfile.gettempdir()) / "gap13_none.db")      # 운영 DB 를 못 열게
++
++
++def alone(f):
++    """그 파일만 빈 폴더에 두고 돌린다(HERE = 빈 폴더라 읽을 자료가 없다) → (종료코드, 출력)"""
++    with tmp() as d:
++        (d / "r").mkdir(); shutil.copy2(REPO / f, d / "r"); buf = io.StringIO(); keep = sys.argv; rc = 0
++        try:
++            sys.argv = [f]
++            with contextlib.redirect_stdout(buf):
++                runpy.run_path(str(d / "r" / f), run_name="__main__")
++        except SystemExit as e:
++            rc = e.code or 0
++        finally:
++            sys.argv = keep
++        return rc, buf.getvalue()
++
++
++for f in ("build_alpha_beta.py", "build_recent_ic.py", "build_sector_dd.py"):
++    check(f"{f} → 1 · 오류를 삼키고 문구는 종전대로", lambda: (lambda r: r[0] == 1 and "실패(비치명)" in r[1])(alone(f)))
++
++print("C. 1단계의 DB 적재 · v3 병합만 실패 → 4")
++import run_all_v2_6 as RA, v3_daily as VD
++
++
++def runall(acc, ok=True):
++    with tmp() as d:
++        (d / "accumulate_history.py").write_text(f"import sys; sys.exit({acc})", encoding="utf-8")
++        keep = (RA.run_market, RA.time.sleep, sys.argv, os.getcwd())
++        try:
++            RA.run_market = lambda m: ([], ok); RA.time.sleep = lambda s: None; sys.argv = ["x"]; os.chdir(d)
++            need = [n for n in re.findall(r"'(\w+\.py)'", (REPO / "run_all_v2_6.py").read_text(encoding="utf-8"))]
++            for n in need:
++                if not (d / n).exists():
++                    (d / n).write_text("", encoding="utf-8")
++            return quiet(RA.main)
++        finally:
++            RA.run_market, RA.time.sleep, sys.argv = keep[:3]; os.chdir(keep[3])
++
++
++check("run_all: 정상 0 · 적재만 실패 4 · 스크리너 실패는 종전대로 1", lambda: (runall(0), runall(1), runall(0, False), runall(1, False)) == (0, 4, 1, 1))
++
++
++def v3(codes):
++    keep = (VD.run, VD.latest_run_id, sys.argv, VD.DB)
++    try:
++        VD.DB = Path(__file__); VD.run = lambda a: codes.get(Path(a[1]).stem, 0); VD.latest_run_id = lambda: "20990101"; sys.argv = ["x"]
++        return quiet(VD.main)
++    finally:
++        VD.run, VD.latest_run_id, sys.argv, VD.DB = keep
++
++
++check("v3_daily: 정상 0 · 병합만 실패 4 · 재점수화 실패는 그 코드 · 가치 자료 실패는 종전대로 0", lambda: (v3({}), v3({"v3_merge": 1}), v3({"v3_rescore": 1}), v3({"fetch_valuation": 3})) == (0, 4, 1, 0))
++
++print("D. run_and_diversify — 흐름은 그대로, 이름만")
++SRC = (REPO / "run_and_diversify.py").read_text(encoding="utf-8"); STEPS = sorted(set(re.findall(r'run_script\(\["([\w.]+\.py)"', SRC)))
++
++
++def db(path, runs, holiday=()):
++    """옆에 시세 DB(px_이름)도 만든다 — holiday 에 든 run 은 거래일이 아니다. runs = {run_id: {표: [모델]}} → 점수 표만 있는 가짜 history.db"""
++    c = sqlite3.connect(path); c.execute("CREATE TABLE stage3_final (run_id TEXT, market TEXT)")
++    for t in ("v3_scores", "lowvol_scores", "wu_scores"):
++        c.execute(f"CREATE TABLE {t} (run_id TEXT, model_id TEXT)")
++    for r, m in runs.items():
++        c.execute("INSERT INTO stage3_final VALUES (?, 'kospi')", (r,))
++        for t, ms in m.items():
++            c.executemany(f"INSERT INTO {t} VALUES (?,?)", [(r, x) for x in ms])
++    c.commit(); c.close(); path = Path(path); p = sqlite3.connect(path.with_name("px_" + path.name)); p.execute("CREATE TABLE daily_ohlcv (date TEXT)")
++    p.executemany("INSERT INTO daily_ohlcv VALUES (?)", [(r,) for r in runs if r not in holiday]); p.commit(); p.close()
++
++
++FULL = {"v3_scores": ["v30"], "lowvol_scores": ["lv_b", "lv_e", "mom_b"], "wu_scores": ["sv_a"]}
++HOLE = {"v3_scores": ["v30"], "lowvol_scores": ["lv_b"], "wu_scores": ["sv_a"]}
++
++
++import types
++import run_and_diversify as RD
++REAL_RUN = subprocess.run
++
++
++def rad(bad=None, runs=None, late=None, gate_dies=False):
++    """run_and_diversify.main() 을 임시 폴더에서 돌린다 — 단계 실행만 가짜(종료코드를 정해 줌), 나머지는 실제 코드."""
++    with tmp() as top:
++        d = top / "repo"; (d / "docs").mkdir(parents=True); (top / "dh-q7m3k-data").mkdir(); sent, ran = [], []
++        for s in STEPS + ["notify_telegram.py"]:
++            (d / s).write_text("", encoding="utf-8")
++        (d / "docs/models_registry.json").write_text('{"retired": {"mom_b": {}}}', encoding="utf-8"); db(d / "history.db", runs or {"20990101": FULL, "20990102": FULL}); os.replace(d / "px_history.db", top / "dh-q7m3k-data" / "ohlcv.db")
++
++        def fake(args, **k):
++            if args[0] != sys.executable:
++                return REAL_RUN(args, **k)
++            ran.append(args[1:])
++            if (late or {}).get(args[1]):                 # 적재 단계가 돌 때 비로소 이번 run 의 행이 생긴다(순서 시험)
++                c = sqlite3.connect(d / "history.db"); t, ms = late[args[1]]; c.executemany(f"INSERT INTO {t} VALUES ('20990102',?)", [(m,) for m in ms]); c.commit(); c.close()
++            return types.SimpleNamespace(returncode=(bad or {}).get(args[1][:-3], 0))
++        keep = (RD.HERE, RD.INNER_FAILED_FLAG, sys.argv, sys.modules.get("notify_telegram")); rc = 0
++        try:
++            RD.HERE, RD.INNER_FAILED_FLAG, sys.argv = d, d / "inner_failed.flag", ["x", "--defer-telegram"]
++            os.environ["DART_API_KEY"] = "0123456789abcdef0123456789abcdef01234567"
++            sys.modules["notify_telegram"] = types.SimpleNamespace(send=lambda message=None: (sent.append(message or "NORMAL"), True)[1])
++            subprocess.run = fake; keep_gate = RD.check_completeness
++            if gate_dies:
++                RD.check_completeness = lambda *a: 1 / 0
++            try:
++                quiet(RD.main)
++            except SystemExit as e:
++                rc = e.code
++            finally:
++                RD.check_completeness = keep_gate
++        finally:
++            subprocess.run = REAL_RUN; RD.HERE, RD.INNER_FAILED_FLAG, sys.argv = keep[:3]
++            sys.modules.pop("notify_telegram") if keep[3] is None else sys.modules.__setitem__("notify_telegram", keep[3])
++        f = d / "inner_failed.flag"
++        return {"rc": rc or 0, "flag": f.read_text(encoding="utf-8").split() if f.is_file() else [], "ok": (d / "deploy_ok.flag").is_file(), "sent": "".join(sent), "n": len(ran)}
++
++
++CASES = {"평소": {}, "적재": dict(bad={"run_all_v2_6": 4}), "병합": dict(bad={"v3_daily": 4}), "v3실패": dict(bad={"v3_daily": 1}), "스크리너": dict(bad={"run_all_v2_6": 1}), "0행": dict(runs={"20990101": FULL, "20990102": HOLE}), "게이트죽음": dict(gate_dies=True),
++         "순서": dict(runs={"20990101": FULL, "20990102": {}}, late={"freeze_scores.py": ("v3_scores", ["v30"]), "lowvol_score.py": ("lowvol_scores", ["lv_b", "lv_e"]), "wu_score.py": ("wu_scores", ["sv_a"])}),
++         "병합+보류": dict(bad={"v3_daily": 4, "diversify_picks": 1}), "적재+병합+보류": dict(bad={"run_all_v2_6": 4, "v3_daily": 4, "build_dashboard": 1})}
++R = {k: rad(**v) for k, v in CASES.items()}
++n = R["평소"]["n"]
++check(f"평소 날: 단계 {n}번 · 목록 없음 · 배포 정상", n >= 30 and R["평소"]["flag"] == [] and R["평소"]["ok"] and R["평소"]["rc"] == 0)
++for k, w in (("적재", "run_all_v2_6"), ("병합", "v3_daily"), ("0행", "lv_e:0행"), ("게이트죽음", "check_completeness")):
++    check(f"{k} → 이름 '{w}' 하나 · 뒤 단계·배포·종료코드는 평소와 같음", R[k]["flag"] == [w] and R[k]["ok"] and R[k]["rc"] == 0 and R[k]["n"] == n)
++check("점검은 점수 적재 단계들 뒤에 돈다(앞이면 매일 헛경보)", R["순서"]["flag"] == [] and R["순서"]["n"] == n)
++check("병합만 실패한 날 다른 까닭으로 보류되면 보류 글에 v3_daily 도 적힌다", "그 밖의 실패 단계: v3_daily" in R["병합+보류"]["sent"] and "분산 추천" in R["병합+보류"]["sent"] and "그 밖의 실패 단계: run_all_v2_6 v3_daily" in R["적재+병합+보류"]["sent"])
++check("v3 점수 생성 실패(1)는 보류 글에 두 번 적히지 않는다", "v3 점수 생성" in R["v3실패"]["sent"] and "v3_daily" not in R["v3실패"]["sent"])
++check("v3 점수 생성 실패(1)는 종전대로 배포 보류", not R["v3실패"]["ok"] and "배포 보류" in R["v3실패"]["sent"])
++check("스크리너 실패(1)는 종전대로 멈춤", R["스크리너"]["rc"] == 1 and R["스크리너"]["n"] == 1 and "스크리너 실패" in R["스크리너"]["sent"])
++with tmp() as d:
++    RD.HERE = d; (d / "docs").mkdir(); f = lambda runs, holiday=(), i=[0]: (i.__setitem__(0, i[0] + 1), db(d / f"{i[0]}.db", runs, holiday), RD.models_without_rows(d / f"{i[0]}.db", d / f"px_{i[0]}.db"))[2]
++    check("은퇴 목록을 못 읽으면 은퇴 모델도 알린다(놓치는 쪽이 아니라)", lambda: f({"1": FULL, "2": HOLE}) == ["lv_e", "mom_b"])
++    check("run 이 하나뿐이거나 새 모델이 늘어난 날은 빈 목록", lambda: f({"1": FULL}) == [] and f({"1": HOLE, "2": FULL}) == [])
++    check("세 표를 모두 본다", lambda: f({"1": FULL, "2": {}}) == ["v30", "lv_b", "lv_e", "mom_b", "sv_a"])
++    check("휴장일 번호의 run 은 점검하지 않고, 그다음 거래일은 휴장일이 아니라 앞 거래일과 견준다", lambda: f({"1": FULL, "2": {}}, ("2",)) == [] and f({"1": FULL, "2": {}, "3": HOLE}, ("2",)) == ["lv_e", "mom_b"])
++    check("이틀째 비어도 계속 알린다", lambda: f({"1": FULL, "2": HOLE, "3": HOLE}) == ["lv_e", "mom_b"])
++print(f"\n{'✅ 통과' if not fails else f'❌ 실패 {fails}'}"); sys.exit(1 if fails else 0)
+diff --git a/v3_daily.py b/v3_daily.py
+index fe8ddeb..8f1d4ac 100644
+--- a/v3_daily.py
++++ b/v3_daily.py
+@@ -67,6 +67,7 @@ def main():
+         print("[v3_daily] 재점수화 실패")
+         return rc
+ 
++    rc2 = 0
+     # 3) 본체 CSV(docs/latest_*)에 v3 컬럼 병합 → HTML/대시보드가 v3 사용
+     if (HERE / "v3_merge.py").exists():
+         rc2 = run([sys.executable, "v3_merge.py", "--run_id", run_id])
+@@ -75,7 +76,7 @@ def main():
+ 
+     print(f"[v3_daily] 완료. v3_archive/ 누적 + docs/latest_* 에 v3 컬럼 병합.")
+     print("           검증은 주 1회 정도  python v3_backtest.py  로 직접 확인.")
+-    return 0
++    return 4 if rc2 else 0      # [이슈 #13] 4 = 점수는 만들었고 병합만 실패(배포는 종전 그대로, 이름만 알린다)
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,169 @@
+diff --git a/build_scoreboard.py b/build_scoreboard.py
+index affc9a4..aca2a66 100644
+--- a/build_scoreboard.py
++++ b/build_scoreboard.py
+@@ -341,6 +341,11 @@ def missing_px(df, close):
+     return n_ent, n_now
+ 
+ 
++def missing_latest(df, close):
++    """[이슈 #12] 가장 최근 매수일(= 시세 마지막 날)의 상위 10 가운데 그날 시세가 없는 칸 수. 지난 날은 세지 않는다 — 폐지 종목 때문에 매일 울리지 않게."""
++    return missing_px(df[df.t + 1 == len(close) - 1], close)[0] if len(df) else 0
++
++
+ def main():
+     close, mktmap = lb.load_ohlcv(); dates = list(close.index)
+     mk = pd.Series(mktmap).str.lower()
+@@ -380,6 +385,7 @@ def main():
+         ens = ensemble(res)
+     except Exception as e:
+         ens = None; print(f"   ⚠ 묶음 생략(비치명): {e}")
++    frames = [(r["track"], r["_df"]) for r in res]
+     for r in res: r.pop("_df", None)
+     res.sort(key=lambda r: (r["track"] == "large", r["retired"], -(r["fix"]["exc_mean"] if r["fix"] and r["fix"]["n"] >= 4 else -99)))   # 은퇴는 트랙 맨 아래
+     payload = {"asof": dates[-1], "generated": datetime.now().isoformat(timespec="seconds"), "H": H, "TOP": TOP, "COST": COST,
+@@ -387,7 +393,8 @@ def main():
+                "ensemble": ens, "regime_now": (regime.iloc[-1] if regime is not None else None), "recent_days": RECENT_DAYS,
+                "regime_ad_now": _regime_ad_now(dates[-1]), "regime_ad_cells": regime_ad.CELLS,
+                "buy_context": build_buy_context(close, dates),
+-               "persistence_note": PERSISTENCE_NOTE}
++               "persistence_note": PERSISTENCE_NOTE,
++               "missing_latest": sum(missing_latest(r_df, close_lg if trk == "large" else close_all) for trk, r_df in frames)}   # [이슈 #12] 텔레그램이 읽는다(화면은 안 씀)
+     (HERE / "docs" / "scoreboard.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+     done = sum(1 for r in res if r["fix"] and r["fix"]["n"] >= 4)
+     print(f"  ✓ docs/scoreboard.json — {len(res)}모델 (40일 완결 4일↑ {done}개) · {dates[-1]} 기준")
+diff --git a/data_health.py b/data_health.py
+index ba07713..cefbb5a 100644
+--- a/data_health.py
++++ b/data_health.py
+@@ -94,8 +94,9 @@ def trading_lag(last_date, ref_date, calendar):
+ 
+ 
+ def count_floor(key, n_med):
+-    """건수 급감 기준 비율 — KIS 5갈래 0.9(평소 건수가 KIS_MIN_MED 이상일 때), 나머지 0.5. 순수 함수."""
+-    return COUNT_DROP_KIS if key in KIS_KEYS and n_med and n_med >= KIS_MIN_MED else COUNT_DROP
++    """건수 급감 기준 비율 — KIS 5갈래와 보충표 0.9(평소 건수가 KIS_MIN_MED 이상일 때), 나머지 0.5. 순수 함수."""
++    # [이슈 #12] 보충표도 90% — 136종목 중 68종목까지 빠져도 조용했고, 빠진 종목은 성적표 평균에서 빠진다(KIS_KEYS 에 넣지 않는 까닭: 묶음 문구가 'KIS …'가 된다)
++    return COUNT_DROP_KIS if (key in KIS_KEYS or key == "extra") and n_med and n_med >= KIS_MIN_MED else COUNT_DROP
+ 
+ 
+ def price_stop_note(run_date, ref_date, skip=()):
+diff --git a/notify_telegram.py b/notify_telegram.py
+index e7462a4..b0e13fa 100644
+--- a/notify_telegram.py
++++ b/notify_telegram.py
+@@ -475,6 +475,15 @@ def _freshness_warnings():
+     return out
+ 
+ 
++def _scoreboard_missing():
++    """[이슈 #12] 성적표의 가장 최근 매수일 상위 10 에 시세가 없는 칸이 있으면 한 줄(평균에서 조용히 빠지므로). 표시 전용 — 제목은 안 바꾼다."""
++    try:
++        n = int(json.loads((HERE / "docs" / "scoreboard.json").read_text(encoding="utf-8")).get("missing_latest") or 0)
++        return [f"성적표: 최근 매수일 상위 10 중 시세 없는 {n}칸이 평균에서 빠짐"] if n > 0 else []
++    except Exception:
++        return []
++
++
+ def _uni_latest2(model):
+     """대표 모델의 최신 run·직전 run 유니버스 크기 (표시 전용, 실패 시 None)."""
+     try:
+@@ -1007,6 +1016,7 @@ def _change_events_v3(act, min_oos, need):
+         u, u0 = _uni_latest2(mid)
+         if u and u0 and u < 0.5 * u0:
+             ev.append(f"⚠️ {mid} 유니버스 {u0}→{u} 급감(판정 표본 얇아짐)")
++    ev += _scoreboard_missing()              # [이슈 #12]
+     try:
+         ev += _freshness_warnings()
+     except Exception:
+diff --git a/tests/test_gap12_scoreboard_missing.py b/tests/test_gap12_scoreboard_missing.py
+new file mode 100644
+index 0000000..46d6526
+--- /dev/null
++++ b/tests/test_gap12_scoreboard_missing.py
+@@ -0,0 +1,85 @@
++# -*- coding: utf-8 -*-
++"""[이슈 #12] 보충표가 일부만 빠진 날의 점검표 경고 · 최근 매수일의 뽑힘에 시세가 없을 때 성적표·텔레그램 표시 — 가짜 자료만.
++실행: python -X utf8 tests/test_gap12_scoreboard_missing.py   (다른 폴더의 코드는 환경 변수 SF_ROOT)"""
++import contextlib, io, json, os, sqlite3, sys, tempfile
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++ROOT = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parents[1]).resolve()
++TMP = tempfile.TemporaryDirectory(prefix="gap12_", ignore_cleanup_errors=True); T = Path(TMP.name)
++os.environ["OHLCV_DB"] = str(T / "none.db"); os.environ["OHLCV_10Y_DB"] = str(T / "none.db")     # import 전에 — 운영 DB 를 못 열게
++sys.path.insert(0, str(ROOT))
++import pandas as pd
++import data_health as H, leaderboard as lb, build_scoreboard as sb
++fails = 0
++
++
++def check(name, cond):
++    global fails
++    print(("  ✓ " if cond else "  ✗ ") + name); fails += not cond
++
++
++print("A. 점검표 — 보충표 건수")
++CAL = [f"209901{d:02d}" for d in range(5, 10)]
++
++
++def health(key, n, med):
++    rows = H.assess({key: {"last": CAL[-1], "n_last": n, "n_hist": [med] * 10}}, CAL[-1], CAL)
++    r = next(x for x in rows if x["key"] == key); return r["status"], H.warning_lines([r], CAL[-1])
++
++
++s, w = health("extra", 122, 136); check("122/136 → 경고 한 줄(문구에 KIS 가 안 들어감)", s == "count" and len(w) == 1 and "보충표" in w[0] and "KIS" not in w[0])
++check("123/136 → 정상", health("extra", 123, 136)[0] == "ok"); check("136/136 → 정상", health("extra", 136, 136)[0] == "ok")
++check("다른 갈래의 기준은 그대로(시세 51% 정상 · 수급 89% 경고)", health("ohlcv", 1326, 2600)[0] == "ok" and health("flows", 2456, 2760)[0] == "count")
++
++print("B. 성적표 — 최근 매수일의 빈 칸")
++D = [d.strftime("%Y%m%d") for d in pd.bdate_range("2026-06-01", periods=80)]
++KP, KQ = [f"1{i:05d}" for i in range(12)], [f"2{i:05d}" for i in range(12)]
++
++
++def build(ghost_run=None, ghost="Z99999", large=False):
++    """가짜 저장소. ghost_run 의 상위 10 에만 ghost(기본: 어느 표에도 없는 종목)를 넣는다. large 면 대형 트랙(ls_t1)으로."""
++    d = Path(tempfile.mkdtemp(dir=T)); (d / "docs").mkdir(); lb.OHLCV_DB = str(d / "o.db"); sb.HERE = d
++    o = sqlite3.connect(lb.OHLCV_DB)
++    for t in ("daily_ohlcv", "daily_ohlcv_extra"):
++        o.execute(f"CREATE TABLE {t} (ticker TEXT, date TEXT, close INTEGER, volume INTEGER, change_pct REAL, shares INTEGER, is_suspended INTEGER, market TEXT)")
++        o.executemany(f"INSERT INTO {t} VALUES (?,?,1000,1,0,1,0,?)", [(x, y, m) for x, m in ([(k, "KOSPI") for k in KP] + [(k, "KOSDAQ") for k in KQ] if t == "daily_ohlcv" else [("X00001", "KOSDAQ")]) for y in D])
++    o.execute("CREATE TABLE market_daily (series TEXT, date TEXT, close REAL)"); o.commit(); o.close()
++    h = sqlite3.connect(d / "history.db")
++    for t, c in (("v3_scores", "final_score_v3"), ("lowvol_scores", "lowvol_score"), ("wu_scores", "wu_score")):
++        h.execute(f"CREATE TABLE {t} (run_id TEXT, market TEXT, ticker TEXT, model_id TEXT, {c} REAL, frozen_at TEXT)")
++    h.execute("CREATE TABLE stage1_oversold (run_id TEXT, ticker TEXT)"); h.execute("CREATE TABLE large_final (run_id TEXT, market TEXT, ticker TEXT, per REAL, pbr REAL, rim_spread REAL, div_yield REAL)")
++    for y in D[25:]:
++        h.execute("INSERT INTO stage1_oversold VALUES (?,'1')", (y,))
++        for m, ks in (("kospi", KP), ("kosdaq", ([ghost] if y == ghost_run else []) + KQ)):
++            h.executemany("INSERT INTO large_final VALUES (?,?,?,?,?,?,?)", [(y, m, k, 5 + i, 1 + i, 100 - i, 50 - i) for i, k in enumerate(ks)])
++            h.executemany("INSERT INTO lowvol_scores VALUES (?,?,?,'lv_b',?,?)", [(y, m, k, 100 - i, y) for i, k in enumerate(ks)])
++    h.commit(); h.close()
++    (d / "docs/leaderboard.json").write_text(json.dumps({"models": [{"model": "ls_t1" if large else "lv_b", "track": "large" if large else "lowvol", "reg_date": D[25], "oos_days": 40, "h20": {}, "h5": {}}]}), encoding="utf-8")
++    (d / "docs/models_registry.json").write_text(json.dumps({"sealed": {}, "retired": {}}), encoding="utf-8")
++    with contextlib.redirect_stdout(io.StringIO()):
++        sb.main()
++    return json.loads((d / "docs/scoreboard.json").read_text(encoding="utf-8"))
++
++
++a = build(); check("평소 날 → 빈 칸 0", a["missing_latest"] == 0)
++b = build(D[-2]); check("어제 목록에 시세 없는 종목 1개(오늘이 매수일) → 1", b["missing_latest"] == 1)
++check("지난 목록에만 있으면 0(폐지 종목 때문에 매일 울리지 않게)", build(D[40])["missing_latest"] == 0)
++check("오늘 목록(아직 안 산 것)에만 있으면 0", build(D[-1])["missing_latest"] == 0)
++check("보충표에 시세가 있는 종목은 빈 칸이 아니다", build(D[-2], "X00001")["missing_latest"] == 0)
++check("대형 트랙도 센다", build(D[-2], large=True)["missing_latest"] == 1)
++strip = lambda j: {k: v for k, v in j.items() if k not in ("generated", "models", "missing_latest")}
++check("늘어난 키는 missing_latest 하나 · 값이 섞이지 않는다", strip(a) == strip(b) and "_df" not in a["models"][0])
++
++print("C. 텔레그램 줄")
++import notify_telegram as nt
++nt.HERE = Path(tempfile.mkdtemp(dir=T)); (nt.HERE / "docs").mkdir(); nt._freshness_warnings = nt._input_coverage_warnings = lambda: []; nt._krx_password_reminder = lambda *a, **k: []; nt._run_id_v3 = lambda: "20990102"; nt._uni_latest2 = lambda m: (None, None); nt.V3_ARCHIVE = nt.HERE
++
++
++def ev(txt):
++    (nt.HERE / "docs/scoreboard.json").write_text(txt, encoding="utf-8"); return nt._change_events_v3([], 40, lambda m: 40)
++
++
++r = ev('{"missing_latest": 2}'); check("빈 칸 2 → 한 줄 · ⚠️ 없음(제목은 안 바뀐다)", len(r) == 1 and "시세 없는 2칸" in r[0] and "⚠️" not in r[0])
++check("0 · 옛 파일(키 없음) · 깨진 파일 → 줄 없음", ev('{"missing_latest": 0}') == ev("{}") == ev("{") == [])
++print(f"\n{'✅ 통과' if not fails else f'❌ 실패 {fails}'}"); sys.exit(1 if fails else 0)
