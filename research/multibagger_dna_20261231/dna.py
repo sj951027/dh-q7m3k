@@ -332,7 +332,7 @@ def explore(D, F, P, out):
 
 def confirm(D, F, P, out):
     J = json.load(open(out / "explore.json", encoding="utf-8")); picks = J["picks"]; k = max(len(picks), 1); ex = {r["깃발"]: r for r in J["rows"]}
-    G = grid(D, F, P, "C"); assert G["date"].min() >= CON_BEG; desc = describe(G, D); w, fp = calibrate(G, SINGLES); print("구간 폭 배수", w, fp, flush=True)
+    G = grid(D, F, P, "C"); assert min(G["date"].tolist()) >= CON_BEG; desc = describe(G, D); w, fp = calibrate(G, SINGLES); print("구간 폭 배수", w, fp, flush=True)
     names = SINGLES + [p for p in picks if p not in SINGLES]; R = [measure(G, n, w) for n in names]; by = {r["깃발"]: r for r in R}; pl = perm_lifts(G, names); G5 = grid(D, F, P, "C", floor=FLOOR)
     for z, r in enumerate(R):
         r["뒤섞기p"] = float((1 + (pl[:, z] >= r["배수"]).sum()) / (NP + 1)); r5 = measure(G5, r["깃발"], w); r["배수5억"] = r5["배수"]; r["비대칭5억"] = r5["비대칭"]
