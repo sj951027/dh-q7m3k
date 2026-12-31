@@ -191,6 +191,8 @@ def fetch_ohlcv(code, start, end):
     또는 빈 경우 None."""
     import FinanceDataReader as fdr
     try:
+        import naver_count_fix
+        naver_count_fix.apply()          # [2026-12-31] 네이버가 3,000개 넘는 요청을 403 으로 막는다 → 필요한 만큼만 나눠 받는다
         df = fdr.DataReader(code, start, end)
         if df is None or len(df) == 0:
             return None

@@ -1,0 +1,347 @@
+diff --git a/naver_count_fix.py b/naver_count_fix.py
+new file mode 100644
+index 0000000..5cd8919
+--- /dev/null
++++ b/naver_count_fix.py
+@@ -0,0 +1,82 @@
++# -*- coding: utf-8 -*-
++"""naver_count_fix.py — 네이버 일봉을 한 번에 3,000개 이하로 나눠 받는다 (2026-12-31)
++
++왜: FinanceDataReader(0.9.202)는 종목 일봉을 늘 `count=6000` 으로 묻는데, 2026-12-31 아침부터 네이버가 3,000개를 넘는 요청에 403 을 준다
++    (실측: 3000 은 정상 · 3001 은 403). 도구는 그 403 을 '자료 없음'(빈 표)으로 돌려줘서, 그대로 두면 배치가 시세를 하나도 못 받는다.
++무엇: 도구의 네이버 읽기 함수 하나만 갈아 끼운다. 주소·칸·등락률 계산(자르기 전에 전날 종가로)·기간 자르기는 원래 함수와 같다.
++    다른 점 셋: ① 필요한 날 수만큼만 묻는다(매일 증분이면 10여 개) ② 3,000개로 모자라면 앞쪽을 이어서 더 묻는다
++    ③ 200 이 아닌 응답은 빈 표가 아니라 오류로 올린다 — 수집기가 막힌 것을 '자료 없음'으로 적지 않게(스크리너 폴백은 오류를 삼켜 그 종목만 빠진다 — 종전과 같다). 20초 안에 답이 없어도 오류.
++쓰는 법: 시세 도구를 불러온 다음 `naver_count_fix.apply()`. 여러 번 불러도 같다. 지수(KS11·KQ11)·환율·상장목록 길은 건드리지 않는다.
++    한 종목씩만 묻는다 — 쉼표로 여럿을 물으면 도구가 오류를 삼키고 앞 종목 값을 다시 붙인다(도구의 원래 결함 · 우리 코드는 모두 한 종목씩).
++되돌리기: apply() 를 부르는 줄을 지운다.
++"""
++import re
++from datetime import datetime
++from io import StringIO
++
++import numpy as np
++import pandas as pd
++import requests
++
++URL = "https://fchart.stock.naver.com/sise.nhn"
++MAX_COUNT = 3000      # 실측 한도(2026-12-31). 바뀌면 여기만 고친다
++PAD = 5               # 창 첫날의 등락률에 전날 종가가 필요해 며칠 더 받는다
++MAX_PAGES = 10        # 끝없이 도는 것을 막는 상한(3,000개 × 10 = 100년 넘음)
++TIMEOUT = 20
++
++
++def _page(symbol, count, until=None):
++    """[행 글, ...] 오래된 것부터. until(YYYYMMDD) 을 주면 그날까지의 count 개, 아니면 가장 최근 count 개."""
++    p = {"timeframe": "day", "count": count, "requestType": 0, "symbol": symbol}
++    if until:
++        p.update(requestType=2, startTime=until)
++    r = requests.get(URL, params=p, timeout=TIMEOUT)
++    if r.status_code != 200:
++        raise RuntimeError(f"네이버 일봉 HTTP {r.status_code} (count={count})")
++    return re.findall(r'<item data=\"(.*?)\" />', r.text, re.DOTALL)
++
++
++def read(symbol, start, end):
++    """FinanceDataReader.naver.data._naver_data_reader 와 같은 표(날짜 인덱스 · Open/High/Low/Close/Volume/Change)."""
++    first = pd.Timestamp(start).strftime("%Y%m%d")
++    days = int(np.busday_count(pd.Timestamp(start).date(), datetime.now().date())) + 1      # 평일 수 ≥ 거래일 수
++    want = min(max(days, 1) + PAD, MAX_COUNT)
++    rows = got = _page(symbol, want)
++    for _ in range(MAX_PAGES):
++        if len(got) < want or not rows or rows[0][:8] < first:      # 상장일까지 다 왔거나, 창 첫날의 전날까지 받았다
++            break
++        want = MAX_COUNT
++        edge = rows[0][:8]
++        got = _page(symbol, want, until=edge)
++        older = [x for x in got if x[:8] < edge]
++        if not older:
++            if got and got[-1][:8] == edge:                         # 경계일만 왔다 = 상장일이 꼭 장의 끝이다
++                break
++            raise RuntimeError(f"네이버 일봉 이어받기 실패({symbol} {edge} 앞)")      # 잘린 표를 조용히 돌려주지 않는다
++        rows = older + rows
++    if not rows:
++        print(f'"{symbol}" invalid symbol or has no data')
++        return pd.DataFrame()
++    df = pd.read_csv(StringIO("\n".join(rows)), delimiter="|", header=None, dtype={0: str})
++    df.columns = ["Date", "Open", "High", "Low", "Close", "Volume"]
++    df["Date"] = pd.to_datetime(df["Date"], format="%Y%m%d")
++    df.set_index("Date", inplace=True)
++    df.sort_index(inplace=True)
++    df["Change"] = df["Close"].pct_change()
++    return df.loc[start:end]
++
++
++def apply():
++    """시세 도구에 끼운다. 끼웠으면 True. 시험용 가짜 도구처럼 네이버 부분이 없으면 아무것도 안 하고 False."""
++    import FinanceDataReader as fdr
++    if not hasattr(fdr, "__path__"):          # 가짜 모듈
++        return False
++    try:
++        from FinanceDataReader.naver import data as m
++        if not callable(getattr(m, "_naver_data_reader", None)):
++            raise AttributeError("_naver_data_reader")
++    except Exception as e:
++        print(f"  ⚠️  네이버 일봉 우회를 못 끼움({type(e).__name__}: {e}) — 시세 도구의 구조가 바뀐 듯. 원래 방식으로 받는다")
++        return False
++    m._naver_data_reader = read
++    return True
+diff --git a/screener_fdr_v2_6.py b/screener_fdr_v2_6.py
+index 7aeebf3..3e2355c 100644
+--- a/screener_fdr_v2_6.py
++++ b/screener_fdr_v2_6.py
+@@ -42,6 +42,8 @@ def _patched_get(*args, **kwargs):
+ requests.get = _patched_get
+ 
+ import FinanceDataReader as fdr
++import naver_count_fix
++naver_count_fix.apply()                    # [2026-12-31] 네이버 일봉 3,000개 한도 — _get_prices 의 폴백(본 표에 50행이 안 되는 종목)에 걸린다
+ import pandas as pd
+ import numpy as np
+ from datetime import datetime, timedelta
+diff --git a/tests/run_tests.py b/tests/run_tests.py
+index 9f7b3ce..9b1a659 100644
+--- a/tests/run_tests.py
++++ b/tests/run_tests.py
+@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
+ FILES = ["test_index_source.py", "test_extra_ohlcv_targets.py", "test_extra_ohlcv_readjust.py", "test_universe_fallback.py", "test_marcap_blank.py", "test_large_fallback_close.py", "test_batch_alert_paths.py", "test_kis_flows_targets.py","test_earnings_incr.py", "test_close_revision_detail.py", "test_fin_gap_warning.py", "test_stage3_dart_status.py", "test_dart_backfill_streak.py", "test_missed_run_warning.py", "test_batch_watch_decide.py", "test_data_health.py","test_earnings_flag.py", "test_telegram_scoreboard.py", "test_regime_ad.py", "test_buy_context.py", "test_paper_engine.py", "test_paper_account_v2.py", "test_market_flows_obs.py", "test_krx_public.py", "test_shadow_kis_valuation.py", "test_cross_sim_hold.py", "test_shadow_ops_rules.py", "test_lowvol_score_rules.py", "test_wu_score_rules.py", "test_lead_observe_rules.py", "test_v3_models_rules.py", "test_v32a_page_rules.py", "test_notify_verdict_rules.py", "test_large_verdict_rules.py", "test_v32a_verdict_rules.py", "test_v32a_official_close.py", "test_ls_t1_official_close.py", "test_lv_e_official_close.py", "test_verdict_util.py","test_leaderboard_frozen.py", "test_knowledge_sheets.py", "test_knowledge_guard.py"]
+ FILES += ["test_alert_exit_codes.py"]
+ FILES += ["test_backup_verified.py"]
+-FILES += ["test_price_krx_failures.py"]
++FILES += ["test_price_krx_failures.py", "test_naver_count_fix.py"]
+ FILES += ["test_extra_merge_scoreboard.py", "test_price_jump_rule.py"]
+ fail = 0
+ for f in FILES:
+diff --git a/tests/test_naver_count_fix.py b/tests/test_naver_count_fix.py
+new file mode 100644
+index 0000000..a0615e2
+--- /dev/null
++++ b/tests/test_naver_count_fix.py
+@@ -0,0 +1,188 @@
++# -*- coding: utf-8 -*-
++"""네이버 일봉 3,000개 한도 우회(naver_count_fix.py) — 가짜 서버만. 네트워크·운영 DB 를 건드리지 않는다.
++
++가짜 서버는 2026-12-31 에 실측한 대로 답한다: count 가 한도(3,000)를 넘으면 403 · requestType=0 은 가장 최근 count 개 · requestType=2 는 startTime 까지의 count 개.
++계약:
++  A. 한도가 없던 서버에서 **원래 도구의 함수**가 내던 표와 한 칸도 다르지 않다(값·칸·형·날짜 인덱스·창 첫날의 등락률).
++  B. 어떤 요청도 3,000개를 넘지 않는다. 매일 증분은 작게 한 번만 묻는다.
++  C. 막힘(403)·서버 오류·연결 실패는 오류로 올라가 수집기가 '오류'로 적는다. 정말 자료가 없는 종목만 '자료 없음'.
++  D. apply() 는 여러 번 불러도 같고, 가짜 도구면 조용히 지나가고, 도구 구조가 바뀌었으면 경고하고 원래 방식으로 둔다.
++  E. 부르는 곳 셋(수집 · 스크리너 폴백 · 사후 검증)에 끼워져 있다.
++실행: python tests/test_naver_count_fix.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import contextlib
++import io
++import os
++import re
++import sys
++import types
++from datetime import datetime
++from pathlib import Path
++
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++sys.path.insert(0, str(REPO))
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++import pandas as pd  # noqa: E402
++import requests  # noqa: E402
++import FinanceDataReader as fdr  # noqa: E402
++from FinanceDataReader.naver import data as nd  # noqa: E402
++
++fails = 0
++
++
++def check(name, cond, info=""):
++    global fails
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"{type(e).__name__}: {e}"
++    print(("  ✓ " if ok else "  ✗ ") + name + ("" if ok else f"  ({str(info)[:200]})"))
++    fails += not ok
++
++
++ORIGINAL = nd._naver_data_reader
++try:
++    import naver_count_fix as F
++except ImportError:
++    print("  ✗ naver_count_fix.py 가 없음"); print("\n❌ 실패 1건"); sys.exit(1)
++import universe_ohlcv as U  # noqa: E402
++
++TODAY = pd.Timestamp(datetime.now().date())
++DAYS = pd.bdate_range(end=TODAY, periods=8000)
++
++
++def series(n, drop=()):
++    return [f"{d:%Y%m%d}|{1000 + i % 37}|{1100 + i % 37}|{900 + i % 37}|{1000 + (i * 7) % 211}|{i % 5 * 100}" for i, d in enumerate(DAYS[-n:]) if i not in drop]
++
++
++DATA = {"LONG": series(8000), "MID": series(900), "NEW": series(6), "ONE": series(1), "EDGE": series(3000), "EDGE1": series(3001), "GAP": series(900, drop=set(range(700, 760))), "NONE": []}
++DATA["000001"], DATA["000002"] = DATA["MID"], []                       # 도구의 정식 입구는 여섯 자리 코드만 네이버로 보낸다
++
++
++class Server:
++    def __init__(self, limit=3000, status=200, raise_=None, stuck=False, page2=None):          # page2: 이어받는 요청에만 '403' 또는 빈 응답 'empty'
++        self.limit, self.status, self.raise_, self.stuck, self.page2, self.asked, self.kw = limit, status, raise_, stuck, page2, [], []
++
++    def get(self, url, params=None, **kw):
++        self.kw.append(kw)
++        p = dict(params or {})
++        if not p:                                                    # 원래 도구는 주소에 붙여 묻는다
++            p = dict(x.split("=") for x in url.split("?")[1].split("&"))
++        n = int(p["count"]); self.asked.append(n)
++        if self.raise_:
++            raise self.raise_
++        code = self.status if self.status != 200 else (403 if self.limit and n > self.limit else 200)
++        rows = DATA.get(p["symbol"], [])
++        if len(self.asked) > 1 and self.page2:
++            code, rows = (403, rows) if self.page2 == "403" else (code, [])
++        if str(p.get("requestType")) == "2" and not self.stuck:
++            rows = [x for x in rows if x[:8] <= p["startTime"]]
++        text = "" if code != 200 else "<chartdata>\n" + "\n".join(f'<item data="{x}" />' for x in rows[-n:]) + "\n</chartdata>"
++        return types.SimpleNamespace(status_code=code, text=text)
++
++
++@contextlib.contextmanager
++def serve(srv):
++    keep = requests.get
++    requests.get = srv.get
++    try:
++        with contextlib.redirect_stdout(io.StringIO()):
++            yield srv
++    finally:
++        requests.get = keep
++
++
++def both(sym, start, end=None):
++    """(한도 없던 때 원래 도구의 표, 한도 있는 지금 우회의 표, 우회가 보낸 요청 수들)."""
++    s, e = pd.Timestamp(start), pd.Timestamp(end) if end is not None else pd.Timestamp(datetime.now())
++    with serve(Server(limit=None)):
++        a = ORIGINAL(sym, s, e)
++    with serve(Server()) as v:
++        b = F.read(sym, s, e)
++    return a, b, v.asked
++
++
++def same(a, b):
++    pd.testing.assert_frame_equal(a, b, check_freq=False, check_exact=True)
++    return True
++
++
++print("A. 원래 도구와 같은 표")
++day = lambda k: DAYS[-k]
++CASES = [("매일 증분(7일)", "LONG", TODAY - pd.Timedelta(days=7)), ("3년", "LONG", TODAY - pd.Timedelta(days=1100)), ("한도 바로 앞(2,990일째부터)", "LONG", day(2990)),
++         ("한도 바로 뒤(3,000일째부터 — 전날이 다음 장에 있다)", "LONG", day(3000)), ("3,001일째부터", "LONG", day(3001)), ("두 장 경계(5,999일째)", "LONG", day(5999)),
++         ("상장 6일째 종목을 1년 창으로", "NEW", TODAY - pd.Timedelta(days=370)), ("오늘 상장", "ONE", TODAY - pd.Timedelta(days=7)), ("상장한 지 꼭 3,000일", "EDGE", "1990-01-01"), ("꼭 3,001일", "EDGE1", "1990-01-01"),
++         ("가운데가 비어 있는 종목의 빈 곳 바로 뒤부터", "GAP", DAYS[-900:][760]), ("시작일이 주말", "MID", next(d for d in pd.date_range(TODAY - pd.Timedelta(days=60), periods=7) if d.weekday() == 6))]
++for name, sym, st in CASES:
++    def one():
++        a, b, asked = both(sym, st)
++        return same(a, b) and len(b) > 0 and max(asked) <= 3000
++    check(name, one)
++check("8,000일 전부 — 원래 도구가 주던 최근 6,000일은 같고, 그 앞도 잘리지 않는다", lambda: (lambda a, b, q: len(a) == 6000 and len(b) == 8000 and same(a.iloc[1:], b.iloc[-5999:]) and max(q) <= 3000)(*both("LONG", "1980-01-01")))
++check("끝 날짜로 자르기", lambda: same(*both("LONG", day(500), day(300))[:2]) and len(both("LONG", day(500), day(300))[1]) == 201)
++check("창 첫날의 등락률이 빈 칸이 아니다(전날 종가를 받아서 계산)", lambda: both("LONG", TODAY - pd.Timedelta(days=7))[1]["Change"].notna().all() and both("LONG", day(3000))[1]["Change"].notna().all())
++
++print("B. 요청 크기")
++check("매일 증분은 한 번 · 20개 이하", lambda: (lambda q: len(q) == 1 and q[0] <= 20)(both("LONG", TODAY - pd.Timedelta(days=7))[2]))
++check("3년은 한 번", lambda: len(both("LONG", TODAY - pd.Timedelta(days=1100))[2]) == 1)
++check("8,000일은 세 번으로 나눔 · 모두 3,000 이하", lambda: (lambda q: len(q) == 3 and max(q) <= 3000)(both("LONG", "1980-01-01")[2]))
++
++
++def broken(**kw):
++    """이어받기가 잘못될 때 (오류 글, 보낸 요청 수) — 오류 없이 끝나면 글이 빈다."""
++    with serve(Server(**kw)) as v:
++        try:
++            F.read("LONG", pd.Timestamp("1980-01-01"), TODAY); return "", len(v.asked)
++        except RuntimeError as e:
++            return str(e), len(v.asked)
++
++
++check("서버가 같은 장만 되풀이하면 끝없이 돌지 않고 오류", lambda: broken(stuck=True)[1] == 2 and "이어받기 실패" in broken(stuck=True)[0])
++check("둘째 장이 막히거나 비면 잘린 표가 아니라 오류", lambda: "403" in broken(page2="403")[0] and "이어받기 실패" in broken(page2="empty")[0])
++with serve(Server()) as v:
++    F.read("LONG", pd.Timestamp("1980-01-01"), TODAY)
++check("기다리는 시간에 상한이 있다", lambda: all(k.get("timeout") for k in v.kw))
++
++print("C. 막힘과 자료 없음")
++
++
++def fetch(srv, sym="000001", patched=True):
++    nd._naver_data_reader = ORIGINAL
++    with serve(srv):
++        if patched:
++            return U.fetch_ohlcv(sym, f"{TODAY - pd.Timedelta(days=7):%Y-%m-%d}", f"{TODAY:%Y-%m-%d}")
++        return fdr.DataReader(sym, f"{TODAY - pd.Timedelta(days=7):%Y-%m-%d}")
++
++
++check("(되짚기) 원래 도구는 막히면 빈 표를 준다 — 이번 일의 꼴", lambda: len(fetch(Server(), patched=False)) == 0)
++check("지금 한도에서 수집기가 시세를 받는다", lambda: len(fetch(Server())) >= 5)
++check("한도가 더 줄어 막히면 '오류 · HTTP 403' 으로 적힌다(자료 없음이 아님)", lambda: (lambda x: x[0] == "ERR" and "403" in x[1])(fetch(Server(limit=1))))
++check("서버 오류 500 · 연결 실패도 오류", lambda: fetch(Server(status=500))[0] == "ERR" and fetch(Server(raise_=requests.exceptions.ConnectionError("down")))[0] == "ERR")
++check("정말 자료가 없는 종목은 종전대로 None", lambda: fetch(Server(), "000002") is None)
++
++print("D. 끼우기")
++nd._naver_data_reader = ORIGINAL
++check("두 번 끼워도 같다", lambda: F.apply() and F.apply() and nd._naver_data_reader is F.read)
++with serve(Server()):
++    q = fdr.DataReader("000002", "2026-01-01")
++check("끼운 뒤 도구의 정식 입구(DataReader)로도 우회를 탄다 — 없는 종목은 빈 표", lambda: len(q) == 0)
++DATA["005930"] = DATA["LONG"]
++with serve(Server()):
++    q = fdr.DataReader("005930", f"{TODAY - pd.Timedelta(days=7):%Y-%m-%d}")
++check("  있는 종목은 값이 온다", lambda: len(q) >= 5 and list(q.columns) == ["Open", "High", "Low", "Close", "Volume", "Change"])
++real = sys.modules["FinanceDataReader"]; sys.modules["FinanceDataReader"] = types.SimpleNamespace(DataReader=None)
++check("시험용 가짜 도구면 아무것도 안 하고 False", lambda: F.apply() is False)
++sys.modules["FinanceDataReader"] = real
++nd._naver_data_reader = ORIGINAL; hold = nd.__dict__.pop("_naver_data_reader"); buf = io.StringIO()
++with contextlib.redirect_stdout(buf):
++    r = F.apply()
++nd._naver_data_reader = hold
++check("도구의 구조가 바뀌면 경고하고 원래 방식으로 둔다", lambda: r is False and "우회를 못 끼움" in buf.getvalue())
++
++print("E. 부르는 곳")
++src = lambda n: (REPO / n).read_text(encoding="utf-8")
++check("수집 · 스크리너 폴백 · 사후 검증에 끼워져 있다", lambda: all(re.search(r"import FinanceDataReader as fdr[^\n]*\n(?:[^\n]*\n){0,2}?\s*naver_count_fix\.apply\(\)|import naver_count_fix\s+naver_count_fix\.apply\(\)", src(n)) for n in ("universe_ohlcv.py", "screener_fdr_v2_6.py", "validate_scores.py")))
++
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_naver_count_fix 통과"))
++sys.exit(1 if fails else 0)
+diff --git a/tests/test_price_krx_failures.py b/tests/test_price_krx_failures.py
+index 8a54c79..941cf45 100644
+--- a/tests/test_price_krx_failures.py
++++ b/tests/test_price_krx_failures.py
+@@ -57,7 +57,7 @@ def price(a):
+     t = Path(tempfile.mkdtemp(prefix="px_"))
+     try:
+         w = t / "repo"; w.mkdir(); (t / "dh-q7m3k-data").mkdir()
+-        for f in ("universe_ohlcv.py", "listing_cache.py"):
++        for f in ("universe_ohlcv.py", "listing_cache.py", "naver_count_fix.py"):
+             shutil.copy2(REPO / f, w)
+         (w / "FinanceDataReader.py").write_text(FDR, encoding="utf-8")
+         env = {"T_HOW": how, "DH_DATA_DIR": str(t / "dh-q7m3k-data")}
+diff --git a/universe_ohlcv.py b/universe_ohlcv.py
+index 656bebd..902807e 100644
+--- a/universe_ohlcv.py
++++ b/universe_ohlcv.py
+@@ -191,6 +191,8 @@ def fetch_ohlcv(code, start, end):
+     또는 빈 경우 None."""
+     import FinanceDataReader as fdr
+     try:
++        import naver_count_fix
++        naver_count_fix.apply()          # [2026-12-31] 네이버가 3,000개 넘는 요청을 403 으로 막는다 → 필요한 만큼만 나눠 받는다
+         df = fdr.DataReader(code, start, end)
+         if df is None or len(df) == 0:
+             return None
+diff --git a/validate_scores.py b/validate_scores.py
+index 31ed0b5..31f9257 100644
+--- a/validate_scores.py
++++ b/validate_scores.py
+@@ -156,6 +156,8 @@ class PriceProvider:
+     def _import_fdr(self):
+         if self._fdr is None:
+             import FinanceDataReader as fdr
++            import naver_count_fix
++            naver_count_fix.apply()      # [2026-12-31] 네이버 일봉 3,000개 한도
+             self._fdr = fdr
+         return self._fdr
+ 

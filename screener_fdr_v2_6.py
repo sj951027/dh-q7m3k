@@ -42,6 +42,8 @@ def _patched_get(*args, **kwargs):
 requests.get = _patched_get
 
 import FinanceDataReader as fdr
+import naver_count_fix
+naver_count_fix.apply()                    # [2026-12-31] 네이버 일봉 3,000개 한도 — _get_prices 의 폴백(본 표에 50행이 안 되는 종목)에 걸린다
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta

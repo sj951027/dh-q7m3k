@@ -156,6 +156,8 @@ class PriceProvider:
     def _import_fdr(self):
         if self._fdr is None:
             import FinanceDataReader as fdr
+            import naver_count_fix
+            naver_count_fix.apply()      # [2026-12-31] 네이버 일봉 3,000개 한도
             self._fdr = fdr
         return self._fdr
 

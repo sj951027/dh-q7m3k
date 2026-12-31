@@ -57,7 +57,7 @@ def price(a):
     t = Path(tempfile.mkdtemp(prefix="px_"))
     try:
         w = t / "repo"; w.mkdir(); (t / "dh-q7m3k-data").mkdir()
-        for f in ("universe_ohlcv.py", "listing_cache.py"):
+        for f in ("universe_ohlcv.py", "listing_cache.py", "naver_count_fix.py"):
             shutil.copy2(REPO / f, w)
         (w / "FinanceDataReader.py").write_text(FDR, encoding="utf-8")
         env = {"T_HOW": how, "DH_DATA_DIR": str(t / "dh-q7m3k-data")}
