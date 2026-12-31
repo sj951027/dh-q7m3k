@@ -1,0 +1,604 @@
+diff --git a/cleanup.py b/cleanup.py
+index 4fb3f08..ca96fec 100644
+--- a/cleanup.py
++++ b/cleanup.py
+@@ -47,6 +47,7 @@ import sqlite3
+ import sys
+ import tempfile
+ import time
++import zlib
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+@@ -289,6 +290,93 @@ def _sweep_parts(bdir):
+             print(f"   ℹ️  남은 중간 파일을 못 지움(다음에 다시): {p.name} — {type(e).__name__}")
+ 
+ 
++REOPEN_STATUS = HERE / "logs" / "backup_reopen.json"    # {파일 이름: {"ok", "at", "why"}} — data_health.py 가 읽어 안 열리는 것이 있으면 알린다
++REOPEN_RE = re.compile(r"(history|ohlcv_full|ohlcv_core)_(\d{8})\.db\.gz")
++
++
++def open_check(p):
++    """[이슈 #18-3 · P38] 백업 파일 하나를 이 PC 임시 폴더로 복사해 푼 뒤 quick_check. 원래 파일은 읽기만 한다.
++    반환 (True, "") 열림 · (False, 까닭) 깨짐 · (None, 까닭) 확인 못 함 — 동기화 프로그램이 잡고 있거나 임시 디스크가 모자란 것은 깨진 것이 아니다."""
++    tmpd = None
++    try:
++        tmpd = Path(tempfile.mkdtemp(prefix="dh_backup_"))
++        got, db = tmpd / "copy", tmpd / "open.db"
++        for k in range(3):
++            try:
++                shutil.copyfile(p, got)
++                break
++            except PermissionError:
++                if k == 2:
++                    raise
++                time.sleep(2)
++        if p.name.endswith(".gz"):
++            with gzip.open(got, "rb") as a, open(db, "wb") as b:      # 끝까지 풀면 gzip 의 CRC·길이도 확인된다
++                shutil.copyfileobj(a, b, 1 << 20)
++        else:
++            os.replace(got, db)
++        c = sqlite3.connect(db)
++        try:
++            r = c.execute("PRAGMA quick_check(1)").fetchone()[0]
++            if r != "ok":
++                return False, f"quick_check: {str(r)[:60]}"
++            m = REOPEN_RE.fullmatch(p.name)
++            need = {"history": "stage3_final", "ohlcv_full": "daily_ohlcv"}.get(m[1]) if m else None
++            if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table'").fetchone() or (need and not c.execute(f"SELECT 1 FROM {need} LIMIT 1").fetchone()):
++                return False, "표가 비어 있음"
++        finally:
++            c.close()
++        return True, ""
++    except (gzip.BadGzipFile, EOFError, zlib.error, sqlite3.DatabaseError) as e:
++        return False, type(e).__name__
++    except Exception as e:
++        return None, type(e).__name__
++    finally:
++        if tmpd:
++            shutil.rmtree(tmpd, ignore_errors=True)
++
++
++def reopen_targets(names, seen, today):
++    """이번에 다시 열어 볼 파일. 순수 함수. ① 오늘 것이 아닌 가장 최근 history(복원하면 쓸 것 — 동기화 폴더에서 하루를 지낸 뒤)
++    ② 나머지 가운데 연 지 가장 오래된 하나(안 열어 본 것 먼저) ③ 지난번에 안 열렸던 것 전부(잠깐 잠겼던 것이면 바로 풀리게).
++    오늘 만든 것은 verified_backup 이 방금 확인했으므로 뺀다."""
++    day = lambda n: (lambda m: m[2] if m else "")(REOPEN_RE.fullmatch(n))
++    left = [n for n in names if day(n) != today]
++    hist = sorted(n for n in left if n.startswith("history_"))
++    pick = hist[-1:]
++    rest = sorted((n for n in left if n not in pick), key=lambda n: ((seen.get(n) or {}).get("at", ""), n))
++    return pick + rest[:1] + [n for n in rest[1:] if (seen.get(n) or {}).get("ok") is False]
++
++
++def reopen_backups(bdir=None):
++    """백업 폴더에 이미 남아 있는 파일을 배치마다 조금씩 다시 열어 본다(실측: 하나에 4~5초, PC 가 바쁘면 15초쯤). 만들 때의 확인(verified_backup) 뒤에
++    동기화·디스크 문제로 망가지는 것과, 확인 장치가 생기기 전에 만든 것을 잡는다. 지우거나 고치지 않고,
++    종료코드·지난 백업 결과(BACKUP_STATUS)도 안 바꾼다 — 안 열리는 것은 점검표(data_health.py)가 다음 배치에서 알린다."""
++    try:
++        _load_dotenv_backup_keys()
++        bdir = Path(bdir or os.environ.get("BACKUP_DIR", "").strip() or (HERE / "backup"))
++        dart = {p.name for p in (HERE / "research" / "dart_history").glob("*.db")}
++        names = [p.name for p in bdir.iterdir() if REOPEN_RE.fullmatch(p.name) or p.name in dart] if bdir.is_dir() else []
++        try:
++            seen = json.loads(REOPEN_STATUS.read_text(encoding="utf-8"))
++            seen = {k: v for k, v in seen.items() if k in names and isinstance(v, dict)}
++        except Exception:
++            seen = {}
++        for n in reopen_targets(names, seen, f"{dt.date.today():%Y%m%d}"):
++            t = time.monotonic(); ok, why = open_check(bdir / n)
++            seen[n] = {"ok": (seen.get(n) or {}).get("ok") if ok is None else ok, "at": f"{dt.datetime.now():%Y%m%d_%H%M}", "why": why}   # 확인 못 한 날은 앞 결과를 그대로 둔다
++            if ok is None:
++                print(f"   ℹ️  남은 백업을 이번엔 확인 못 함(다음에 다시): {n} — {why}")
++            elif not ok:
++                print(f"   ⚠️  남은 백업이 안 열림: {n} — {why} (지우지 않음)")
++            else:
++                print(f"   🔎 남은 백업 다시 열어 봄: {n} · 정상 ({time.monotonic() - t:.0f}초)")
++        if names:
++            REOPEN_STATUS.parent.mkdir(exist_ok=True)
++            REOPEN_STATUS.write_text(json.dumps(seen, ensure_ascii=False, indent=1), encoding="utf-8")
++    except Exception as e:
++        print(f"   ⚠️  남은 백업 다시 열어 보기를 못 함(비치명): {type(e).__name__}")
++
++
+ def _note_backup(ok):
+     """백업 결과를 남긴다(못 써도 비치명). 시작할 때 ok=False 로 먼저 적어, 도중에 꺼지면 실패로 남게 한다."""
+     try:
+@@ -478,6 +566,7 @@ def main():
+             BACKUP_FAILED.append("folder")
+             print(f"   ⚠️  백업 폴더를 쓸 수 없음 — 백업 없이 정리만: {type(e).__name__}")
+             _note_backup(False)
++        reopen_backups()                                # 새 백업을 건너뛰거나 실패한 날에도 본다
+ 
+     runs = db_run_ids()
+     root_t = collect_root(args)
+diff --git a/data_health.py b/data_health.py
+index ba07713..f7913b5 100644
+--- a/data_health.py
++++ b/data_health.py
+@@ -8,6 +8,8 @@
+ 무엇을 보나 (갈래 = 표 또는 표의 열 하나):
+   시세 본표 · 보충표(대형 136종목) · 수급(KIS) · 공매도 · 대차잔고 · 신용잔고(정상 3거래일 지연) · PER/PBR ·
+   지수 코스피·코스닥 · 컨센서스(주 1회) · DART 공시 · 상장 변화 · 실적 증분 수집 · 점수 run
++  + 맨 끝 두 줄(P38 · 되감기에는 없다): 'DB 백업' = 최신 백업이 며칠 전 것인가(백업은 이 점검 뒤에 도므로 직전 배치 날 것이면 정상) + 남은 백업을
++    다시 열어 본 결과(cleanup.py) · '재무 DB 사본' = research/dart_history/*.db 가 백업 폴더에도 같은 크기로 있는가.
+ 
+ 출력:
+   python data_health.py            → docs/data_health.json · docs/data_health.md 갱신 + 콘솔 표. 항상 종료코드 0(감시 도구가 배치를 막지 않게).
+@@ -19,6 +21,7 @@ from __future__ import annotations
+ 
+ import json
+ import os
++import re
+ import sqlite3
+ import sys
+ from datetime import datetime, timedelta
+@@ -386,6 +389,142 @@ def collect(ohlcv_db=OHLCV_DB, history_db=HISTORY_DB, earnings_db=EARNINGS_DB, a
+     return out, ref, cal
+ 
+ 
++# ──────────────────────────────────────────────── DB 백업이 며칠 전 것인가 ────────────────────────────────────────────────
++# [P38] 백업(cleanup.py)은 이 점검표·알림 **뒤에** 돌아, 며칠째 멈춰도 알림에 안 떴다. 허용치를 따로 정하지 않고 cleanup 의 간격(달력일)을 그대로 쓴다:
++#   '마지막 백업 + 간격'이 된 뒤 **이미 끝난 거래일**(시세 마지막 날보다 앞)이 있으면 그날 배치가 백업을 못 한 것이다. 시세 마지막 날 몫은 아직 안 돈 것이 정상.
++#   간격: history = 배치의 `--backup-gap 1` · ohlcv = backup_db 의 ohlcv_gap_days 7 (둘이 바뀌면 tests/test_backup_age.py 가 알린다).
++BACKUP_GAP = {"history": 1, "ohlcv": 7}
++BACKUP_HEAD = "⚠️ DB 백업"
++BACKUP_STATUS = HERE / "logs" / "backup_status.json"      # cleanup.py 가 남기는 지난 백업 결과(이슈 #18-3 패치 뒤에만 있다)
++
++
++REOPEN_STATUS = HERE / "logs" / "backup_reopen.json"      # cleanup.py 가 남은 백업을 다시 열어 본 결과
++DART_DIR = HERE / "research" / "dart_history"             # 다시 받는 데 며칠씩 걸리는 재무 DB(git 에 없음)
++
++
++def reopen_note(files, seen):
++    """(안 열린 이름들, 문구). 지금 폴더에 있는 파일만 본다. 순수 함수."""
++    have = {n for n, _ in files or []}
++    cur = {k: v for k, v in (seen or {}).items() if k in have and isinstance(v, dict)}
++    bad = sorted(k for k, v in cur.items() if v.get("ok") is False)
++    if bad:
++        return bad, f"안 열리는 백업 {len(bad)}개: " + ", ".join(bad[:2]) + (" 등" if len(bad) > 2 else "")
++    n = sum(v.get("ok") is True for v in cur.values())
++    return [], (f"다시 열어 본 {n}개 모두 열림" if n else "")
++
++
++def copy_row(originals, files, ref_date):
++    """점검표의 '재무 DB 사본' 한 줄. originals·files = [(이름, 크기)], files=None 이면 백업 폴더를 못 연 것(그 경고는 'DB 백업' 줄이 낸다).
++    같은 이름·같은 크기면 있는 것으로 본다 — 내용은 cleanup.py 가 돌아가며 열어 본다. 순수 함수."""
++    row = {"key": "dart_copy", "name": "재무 DB 사본", "last": ref_date, "lag": 0, "allowed": 0, "n_last": None, "n_med": None, "status": "ok", "note": ""}
++    if not originals:
++        return {**row, "note": "원본 파일 없음"}
++    if files is None:
++        return {**row, "status": "missing", "note": "백업 폴더를 못 엶"}
++    have = dict(files)
++    gone = [n for n, _ in sorted(originals) if n not in have]
++    diff = [n for n, s in sorted(originals) if n in have and have[n] != s]
++    note = " · ".join(([", ".join(gone) + " 사본 없음"] if gone else []) + ([", ".join(diff) + " 크기가 원본과 다름"] if diff else []))
++    return {**row, "n_last": len(originals) - len(gone) - len(diff), "n_med": len(originals), "status": "missing" if note else "ok", "note": note}
++
++
++def backup_dates(files, mode, today):
++    """[(파일 이름, 크기)] → {"history": 마지막 날 | None, "ohlcv": …}. 순수 함수. ohlcv 는 full·core 일 때만 본다.
++    날짜는 **파일 이름**에서 — cleanup 의 간격·보존 계산과 같은 기준이고, 수정 시각은 폴더를 옮기거나 동기화하면 바뀐다.
++    이름이 정확히 맞는 것만(.part·다른 DB 사본 제외) · 0바이트와 오늘보다 뒤 날짜는 뺀다."""
++    pats = {"history": r"history_(\d{8})\.db\.gz"}
++    if mode in ("full", "core"):
++        pats["ohlcv"] = rf"ohlcv_{mode}_(\d{{8}})\.db\.gz"
++    out = {}
++    for k, pat in pats.items():
++        ds = [m.group(1) for n, size in files for m in [re.fullmatch(pat, n)] if m and size > 0 and m.group(1) <= today]
++        out[k] = max(ds) if ds else None
++    return out
++
++
++def backup_overdue(last, gap, ref_date, calendar):
++    """'last + gap 달력일' 부터 ref_date 앞까지의 거래일 수 = 백업했어야 하는데 안 한 배치 날 수. 순수 함수."""
++    due = (datetime.strptime(last, "%Y%m%d") + timedelta(days=gap)).strftime("%Y%m%d")
++    return sum(1 for d in calendar if due <= d < ref_date)
++
++
++def backup_row(files, mode, ref_date, calendar, today, skip=()):
++    """점검표의 'DB 백업' 한 줄. files=None 이면 폴더를 못 연 것. skip = skip_dates.txt 의 날(일부러 건너뛴 배치는 빠진 백업이 아니다). 순수 함수."""
++    row = {"key": "backup", "name": "DB 백업", "last": None, "lag": None, "allowed": BACKUP_GAP["history"], "n_last": None, "n_med": None, "status": "ok"}
++    if files is None:
++        return {**row, "status": "missing", "note": "백업 폴더를 못 엶"}
++    last, bits = backup_dates(files, mode, today), []
++    for k, d in last.items():
++        if d is None:
++            row["status"] = "missing"; bits.append(f"{k} 없음"); continue
++        late = backup_overdue(d, BACKUP_GAP[k], ref_date, [x for x in calendar if x not in skip])
++        if late and row["status"] == "ok":
++            row["status"] = "lag"
++        bits.append(f"{k} 마지막 {_md(d)}({trading_lag(d, ref_date, calendar)}거래일 전" + (f" · 백업 {late}번 빠짐)" if late else ")"))
++    return {**row, "last": last["history"], "lag": trading_lag(last["history"], ref_date, calendar), "note": " · ".join(bits)}
++
++
++def backup_rows(ref_date, calendar, skip=()):
++    """점검표 맨 끝 두 줄 [DB 백업, 재무 DB 사본](예외 없음)."""
++    row, files = backup_branch(ref_date, calendar, skip)
++    try:
++        try:
++            seen = json.loads(REOPEN_STATUS.read_text(encoding="utf-8"))
++        except Exception:
++            seen = {}
++        bad, note = reopen_note(files, seen)
++        if note:
++            row = {**row, "status": "state" if bad and row["status"] == "ok" else row["status"], "note": " · ".join(x for x in (row["note"], note) if x)}
++        cp = copy_row([(p.name, p.stat().st_size) for p in DART_DIR.glob("*.db")], files, ref_date)
++    except Exception as e:
++        cp = {"key": "dart_copy", "name": "재무 DB 사본", "last": None, "lag": None, "allowed": 0, "n_last": None, "n_med": None, "status": "missing", "note": f"점검 실패({e.__class__.__name__})"}
++    return [row, cp]
++
++
++def backup_branch(ref_date, calendar, skip=()):
++    """(점검표 줄, 파일 목록 | None). 백업 폴더를 cleanup.py 와 같은 길(환경변수 → .env 의 그 키 → backup/)로 찾아 이름·크기만 읽는다(예외 없음).
++    폴더 경로는 어디에도 적지 않는다(점검표 docs/ 는 공개된다). cleanup 의 .env 읽기가 환경변수에 남긴 값은 되돌린다."""
++    try:
++        import cleanup
++        keys = ("BACKUP_DIR", "BACKUP_OHLCV", "OHLCV_DB"); old = {k: os.environ.get(k) for k in keys}
++        try:
++            cleanup._load_dotenv_backup_keys()
++            bdir = Path(os.environ.get("BACKUP_DIR", "").strip() or (cleanup.HERE / "backup"))
++            mode = os.environ.get("BACKUP_OHLCV", "full").strip().lower()
++        finally:
++            for k, v in old.items():
++                os.environ.pop(k, None) if v is None else os.environ.update({k: v})
++        try:
++            files = []
++            for p in bdir.iterdir():
++                try:
++                    files.append((p.name, p.stat().st_size))
++                except OSError:                                  # 읽는 사이 사라진 임시 파일 하나로 폴더 전체를 못 엶으로 치지 않는다
++                    pass
++        except OSError:
++            files = None
++        return backup_row(files, mode, ref_date, calendar, datetime.now().strftime("%Y%m%d"), skip), files
++    except Exception as e:
++        return {"key": "backup", "name": "DB 백업", "last": None, "lag": None, "allowed": BACKUP_GAP["history"], "n_last": None, "n_med": None,
++                "status": "missing", "note": f"점검 실패({e.__class__.__name__})"}, None
++
++
++def backup_warning(row, copy=None):
++    """정상이면 빈 목록, 아니면 줄마다 하나. 폴더를 못 연 날은 'DB 백업' 줄 하나만 낸다."""
++    out = [] if row["status"] == "ok" else [f"{BACKUP_HEAD} 확인: {row['note']}"]
++    if copy and copy["status"] != "ok" and copy["note"] != row["note"]:
++        out.append(f"⚠️ 재무 DB 사본 확인: {copy['note']}")
++    return out
++
++
++def _backup_fail_noted():
++    """지난 백업의 실패 기록이 있나 — 있으면 notify_telegram 이 '지난 DB 백업 실패' 줄을 따로 내므로 같은 일로 두 번 알리지 않는다."""
++    try:
++        return json.loads(BACKUP_STATUS.read_text(encoding="utf-8")).get("ok") is False
++    except Exception:
++        return False
++
++
+ def run(asof=None):
+     """수집 + 판정 → (rows, ref, warnings). ref 를 못 구하면 빈 결과(예외 없음)."""
+     try:
+@@ -393,7 +532,11 @@ def run(asof=None):
+         if not ref:
+             return [], None, ["⚠️ 자료 없음: 시세 본표(기준일을 못 구함)"]
+         rows = assess(branches, ref, cal, _skip_dates())
+-        return rows, ref, warning_lines(rows, ref)
++        warns = warning_lines(rows, ref)
++        if not asof:                                             # 되감기 땐 검사하지 않음(폴더는 현재 상태뿐)
++            b = backup_rows(ref, cal, _skip_dates())
++            rows += b; warns += backup_warning(*b)               # 맨 끝 — 텔레그램 줄 수 제한에서 자료 경고를 밀어내지 않게
++        return rows, ref, warns
+     except Exception as e:
+         return [], None, [f"⚠️ 자료 점검표 실행 실패({e.__class__.__name__})"]
+ 
+@@ -401,7 +544,10 @@ def run(asof=None):
+ def telegram_lines(max_lines=4):
+     """텔레그램에 실을 ⚠️ 줄(정상이면 빈 목록). 많으면 앞 max_lines 줄 + 'docs/data_health.md 참고'."""
+     try:
+-        _, _, warns = run()
++        rows, _, warns = run()
++        b = next((r for r in rows if r["key"] == "backup"), None)
++        if b and b["status"] == "lag" and "안 열리는" not in b["note"] and _backup_fail_noted():   # 하루이틀 빠진 것만 겹침으로 본다(파일이 없거나 폴더를 못 연 것은 그대로 낸다)
++            warns = [w for w in warns if not w.startswith(BACKUP_HEAD)]
+         if len(warns) > max_lines:
+             warns = warns[:max_lines] + [f"⚠️ 자료 경고 {len(warns) - max_lines}건 더 — docs/data_health.md"]
+         return warns
+diff --git a/tests/test_backup_age.py b/tests/test_backup_age.py
+new file mode 100644
+index 0000000..0cb41e7
+--- /dev/null
++++ b/tests/test_backup_age.py
+@@ -0,0 +1,127 @@
++# -*- coding: utf-8 -*-
++"""점검표의 'DB 백업' 줄(약속 P38) — 꾸민 파일 목록과 임시 폴더만. 실제 백업 폴더·.env·DB 는 읽지 않는다.
++
++계약:
++  A. 정상(직전 거래일 백업 · 주 1회 시세 백업)은 조용하다. 연휴·주말은 세지 않는다. 배치가 백업했어야 할 날이 지나갔으면 알린다.
++  B. 파일은 이름이 정확히 맞는 것만(.part·dart_hist·0바이트·앞날 날짜 제외). 폴더를 못 열거나 파일이 없으면 '없음'.
++  C. 폴더를 찾는 길은 cleanup.py 와 같고, 경로는 어디에도 안 나오고, 환경변수를 바꿔 놓지 않는다.
++  D. 다른 갈래의 줄은 그대로 · 되감기에는 없음 · 텔레그램에서는 맨 끝 · 지난 백업 실패 기록이 있으면 텔레그램에는 안 겹친다.
++  E. 간격 값이 배치·cleanup 의 실제 값과 같다.
++실행: python tests/test_backup_age.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import inspect
++import os
++import re
++import sys
++import tempfile
++from pathlib import Path
++
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++sys.path.insert(0, str(REPO))
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++import cleanup  # noqa: E402
++import data_health as dh  # noqa: E402
++
++fails = 0
++
++
++def check(name, cond, info=""):
++    global fails
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"{type(e).__name__}: {e}"
++    print(("  ✓ " if ok else "  ✗ ") + name + ("" if ok else f"  ({str(info)[:200]})"))
++    fails += not ok
++
++
++H, O = (lambda d: (f"history_{d}.db.gz", 130_000_000)), (lambda d: (f"ohlcv_full_{d}.db.gz", 150_000_000))
++CAL = [f"202612{d:02d}" for d in (14, 15, 16, 17, 18, 21, 22, 23, 24, 28, 29, 30)]   # 12/25 휴장
++R = lambda files, ref, mode="full", today=None: dh.backup_row(files, mode, ref, [d for d in CAL if d <= ref], today or ref)
++W = lambda row: dh.backup_warning(row)
++
++print("A. 며칠 전인가")
++r = lambda: R([H("20261222"), H("20261223"), O("20261222")], "20261224")
++check("직전 거래일 백업 = 정상 · 줄에 날짜와 며칠 전인지", lambda: r()["status"] == "ok" and W(r()) == [] and "history 마지막 12/23(1거래일 전)" in r()["note"] and "ohlcv 마지막 12/22(2거래일 전)" in r()["note"])
++check("같은 날 배치 뒤에 다시 보면 0거래일 전", lambda: "12/24(0거래일 전)" in R([H("20261224"), O("20261222")], "20261224")["note"])
++check("휴장(12/25)·주말은 세지 않음 — 12/28 배치에 12/24 백업은 1거래일 전", lambda: R([H("20261224"), O("20261222")], "20261228")["status"] == "ok" and R([H("20261224"), O("20261222")], "20261228")["lag"] == 1)
++r2 = lambda: R([H("20261222"), O("20261222")], "20261224")
++check("하루 빠짐(12/23 배치가 백업 못 함) → 한 줄 · 자정 넘긴 이름도 같은 셈", lambda: r2()["status"] == "lag" and len(W(r2())) == 1 and "2거래일 전 · 백업 1번 빠짐" in W(r2())[0])
++check("주 1회 시세 백업: 7일째 배치 때는 아직 정상(그 배치가 알림 뒤에 만든다)", lambda: R([H("20261221"), O("20261215")], "20261222")["status"] == "ok")
++check("일부러 건너뛴 날(skip_dates.txt)은 빠진 백업으로 세지 않는다 · 며칠 전인지는 그대로", lambda: (lambda x: x["status"] == "ok" and "2거래일 전" in x["note"])(dh.backup_row([H("20261222"), O("20261222")], "full", "20261224", CAL[:9], "20261224", {"20261223"})))
++check("  그 배치도 못 만들었으면 다음 날 알림 · history 는 멀쩡", lambda: R([H("20261222"), O("20261215")], "20261223")["status"] == "lag" and "ohlcv 마지막 12/15(6거래일 전 · 백업 1번 빠짐)" in W(R([H("20261222"), O("20261215")], "20261223"))[0])
++check("  7일째가 휴장이면 그다음 거래일까지 기다린다(12/18 + 7 = 12/25 → 12/28)", lambda: R([H("20261224"), O("20261218")], "20261228")["status"] == "ok" and R([H("20261228"), O("20261218")], "20261229")["status"] == "lag")
++check("시세 백업을 껐거나(off) 값이 이상하면 history 만 본다", lambda: all(R([H("20261223")], "20261224", m)["status"] == "ok" and "ohlcv" not in R([H("20261223")], "20261224", m)["note"] for m in ("off", "ful")))
++check("core 로 바꾸면 core 파일을 본다", lambda: R([H("20261223"), ("ohlcv_core_20261222.db.gz", 9)], "20261224", "core")["status"] == "ok" and R([H("20261223"), O("20261222")], "20261224", "core")["status"] == "missing")
++
++print("B. 파일 고르기 · 없음")
++junk = [("dart_hist.db", 9), ("dart_hist_2016_2022.db", 9), ("history_20261224.db.gz.part", 9), ("history_20261224.db.gz", 0), ("history_20991231.db.gz", 9), ("xhistory_20261224.db.gz", 9), ("ohlcv_core_20261224.db.gz", 9), ("history_20261224 (1).db.gz", 9)]
++check("다른 파일이 섞여도 결과가 같다", lambda: R(junk + [H("20261223"), O("20261222")], "20261224") == r())
++check("그런 것만 있으면 없음", lambda: R(junk, "20261224")["status"] == "missing" and "history 없음 · ohlcv 없음" in W(R(junk, "20261224"))[0])
++check("폴더를 못 엶 → 한 줄", lambda: W(R(None, "20261224")) == ["⚠️ DB 백업 확인: 백업 폴더를 못 엶"])
++check("문구에 < > & 없음(텔레그램 HTML)", lambda: not any(c in x for row in (R(None, "20261224"), R(junk, "20261224"), r2()) for x in W(row) for c in "<>&"))
++
++print("C. 폴더 찾기")
++KEYS = ("BACKUP_DIR", "BACKUP_OHLCV", "OHLCV_DB"); keep = {k: os.environ.pop(k, None) for k in KEYS}; here = cleanup.HERE
++with tempfile.TemporaryDirectory() as td:
++    T = Path(td); cleanup.HERE = T; sec = T / "비밀 폴더"
++    put = lambda d: (d.mkdir(exist_ok=True), [(d / n).write_bytes(b"x") for n, _ in (H("20261223"), O("20261222"))])
++    B = lambda: dh.backup_branch("20261224", [d for d in CAL if d <= "20261224"])[0]
++    try:
++        check("폴더가 없으면 못 엶(예외 없음)", lambda: B()["note"] == "백업 폴더를 못 엶")
++        put(T / "backup"); check("아무 설정이 없으면 backup/", lambda: B()["status"] == "ok" and "ohlcv 마지막" in B()["note"])
++        (T / ".env").write_text("BACKUP_DIR='" + str(sec) + "'\nOHLCV_DB=x\nBACKUP_OHLCV=off\nOTHER_KEY=never\n", encoding="utf-8")
++        check(".env 의 폴더(아직 없음) → 못 엶 · 경로가 줄에 안 나옴", lambda: B()["note"] == "백업 폴더를 못 엶" and "비밀" not in str(B()) + str(W(B())))
++        put(sec); check(".env 의 폴더와 off 설정을 따른다", lambda: B()["status"] == "ok" and "ohlcv" not in B()["note"])
++        check("환경변수를 바꿔 놓지 않는다", lambda: not any(k in os.environ for k in KEYS + ("OTHER_KEY",)))
++        os.environ["BACKUP_DIR"] = str(T / "backup"); check("실제 환경변수가 .env 보다 먼저 · 값 그대로 남음", lambda: (B()["status"], os.environ["BACKUP_DIR"]) == ("ok", str(T / "backup")))
++        check("만들거나 바꾼 파일 없음", lambda: sorted(p.name for p in T.iterdir()) == sorted([".env", "backup", "비밀 폴더"]))
++    finally:
++        cleanup.HERE = here
++        for k in KEYS:
++            os.environ.pop(k, None)
++            if keep[k] is not None:
++                os.environ[k] = keep[k]
++
++print("D. 점검표·텔레그램에 끼우기")
++BAD = {k: {"last": "20261224", "n_last": 100, "n_hist": [100] * 10} for k, *_ in dh.BRANCHES}
++for k in ("dart", "uni_events", "extra", "valuation"):
++    BAD[k] = {"last": None, "n_last": None, "n_hist": []}
++real = {k: getattr(dh, k, None) for k in ("collect", "backup_branch", "_skip_dates", "BACKUP_STATUS", "REOPEN_STATUS", "DART_DIR")}
++with tempfile.TemporaryDirectory() as td:
++    dh.collect = lambda asof=None, **k: (BAD, "20261224", CAL[:9]); dh._skip_dates = lambda: set(); dh.BACKUP_STATUS = Path(td) / "backup_status.json"; dh.REOPEN_STATUS = Path(td) / "none.json"; dh.DART_DIR = Path(td) / "none"
++    dh.backup_branch = lambda ref, cal, skip=(): (r2(), [])
++    plain = dh.assess(BAD, "20261224", CAL[:9]); pw = dh.warning_lines(plain, "20261224")
++    try:
++        rows, ref, warns = dh.run()
++        check("앞 갈래의 줄·경고는 그대로 · 맨 끝에 두 줄(백업 · 재무 DB 사본)만 는다", lambda: rows[:-2] == plain and [r["key"] for r in rows[-2:]] == ["backup", "dart_copy"] and warns[:-1] == pw and warns[-1].startswith("⚠️ DB 백업"))
++        check("표에도 한 행", lambda: dh.to_markdown(rows, ref, "t").replace(dh.to_markdown(plain, ref, "t").split("\n\n정상 지연")[0], "").count("| DB 백업 | 20261222 | 2(1) |") == 1)
++        check("되감기에는 없다", lambda: dh.run(asof="20261224_2359")[0] == plain)
++        check("자료 경고 4줄이 그대로 앞에 남고 백업은 '1건 더'로", lambda: len(pw) == 4 and dh.telegram_lines()[:4] == pw and "1건 더" in dh.telegram_lines()[4])
++        for k in ("extra", "valuation"): BAD[k] = dict(BAD["ohlcv"])
++        check("자리가 있으면 텔레그램에 그대로", lambda: dh.telegram_lines()[-1].startswith("⚠️ DB 백업"))
++        dh.BACKUP_STATUS.write_text('{"ok": false, "at": "20261223_2150"}', encoding="utf-8")
++        check("지난 백업 실패 기록이 있으면 텔레그램에는 안 겹친다 · 점검표에는 남는다", lambda: not any("백업" in x for x in dh.telegram_lines()) and any("백업" in x for x in dh.run()[2]))
++        dh.BACKUP_STATUS.write_text('{"ok": true}', encoding="utf-8"); check("성공 기록이면 종전대로 낸다(기록은 성공인데 파일이 사라진 경우)", lambda: any("백업" in x for x in dh.telegram_lines()))
++        dh.backup_branch = real["backup_branch"]; imp = cleanup._load_dotenv_backup_keys
++        cleanup._load_dotenv_backup_keys = lambda: 1 / 0
++        try:
++            check("백업 점검이 죽어도 다른 줄은 나온다", lambda: len(dh.run()[0]) == len(plain) + 2 and "점검 실패(ZeroDivisionError)" in dh.run()[2][-1])
++        finally:
++            cleanup._load_dotenv_backup_keys = imp
++    finally:
++        for k, v in real.items():
++            setattr(dh, k, v)
++
++print("E. 다른 파일과 맞물린 값")
++bat = (REPO / "run_all_and_diversify.bat").read_text(encoding="utf-8", errors="replace"); cl = (REPO / "cleanup.py").read_text(encoding="utf-8"); nt = (REPO / "notify_telegram.py").read_text(encoding="utf-8")
++check("간격 = 배치의 --backup-gap · cleanup 의 ohlcv_gap_days", lambda: dh.BACKUP_GAP == {"history": int(re.search(r"cleanup\.py .*--backup-gap (\d+)", bat)[1]), "ohlcv": inspect.signature(cleanup.backup_db).parameters["ohlcv_gap_days"].default})
++check("파일 이름 꼴 = cleanup 이 만드는 이름", lambda: all(s in cl for s in ('f"history_{dt.date.today():%Y%m%d}.db.gz"', 'f"ohlcv_full_{dt.date.today():%Y%m%d}.db.gz"', 'f"ohlcv_core_{dt.date.today():%Y%m%d}.db.gz"')))
++check("실패 기록 파일 = logs/backup_status.json (cleanup·notify 쪽에 있으면 같은 이름)", lambda: real["BACKUP_STATUS"] == dh.HERE / "logs" / "backup_status.json" and all("backup_status.json" in s for s in (cl, nt) if "BACKUP_STATUS" in s))
++check("run() 이 skip_dates 를 넘긴다", lambda: "backup_rows(ref, cal, _skip_dates())" in inspect.getsource(dh.run))
++check("배치 순서: 점검표 → 알림 → 백업", lambda: bat.index("python data_health.py") < bat.index("python notify_telegram.py") < bat.index("python cleanup.py"))
++check("실패 기록을 쓰는 코드가 있으면 그것을 알리는 줄도 있다(없으면 겹침 막기가 알림을 지운다)", lambda: "backup_status.json" not in cl or "_backup_warning()" in nt)
++
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_backup_age 통과"))
++sys.exit(1 if fails else 0)
+diff --git a/tests/test_backup_reopen.py b/tests/test_backup_reopen.py
+new file mode 100644
+index 0000000..52d3055
+--- /dev/null
++++ b/tests/test_backup_reopen.py
+@@ -0,0 +1,162 @@
++# -*- coding: utf-8 -*-
++"""남은 백업 다시 열어 보기 · 재무 DB 사본 줄(이슈 #18-3 · 약속 P38) — 임시 폴더의 작은 가짜 DB 만. 실제 백업 폴더·.env·DB 는 읽지 않는다.
++
++계약:
++  A. 정상 백업은 '열림', 잘리거나 바이트가 바뀌었거나 압축은 멀쩡한데 안의 DB 가 깨졌거나 빈 것은 '안 열림'. 원래 파일은 그대로, 임시 폴더에 아무것도 안 남는다.
++  B. 고르기: 오늘 것은 빼고 가장 최근 history 하나 + 연 지 가장 오래된 하나 + 지난번에 안 열린 것 전부. 여러 날 돌면 모든 파일을 연다.
++  C. cleanup.py 실행: 안 열리면 경고 줄 · 파일을 지우지 않음 · 결과 파일에 남음(종료코드는 새 백업의 성공 여부 그대로). 새 백업을 건너뛴 날에도 본다. 폴더가 없어도 죽지 않는다.
++  D. 점검표: 안 열리는 백업·사본 없음·크기 다름을 한 줄씩. 정상이면 조용하다. 폴더를 못 연 날은 한 줄만. 경로는 안 나온다.
++실행: python tests/test_backup_reopen.py   (다른 폴더의 코드를 시험하려면 환경 변수 SF_ROOT)
++"""
++import datetime as dt
++import gzip
++import json
++import os
++import shutil
++import sqlite3
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++REPO = Path(os.environ.get("SF_ROOT") or Path(__file__).resolve().parent.parent).resolve()
++sys.path.insert(0, str(REPO))
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++import cleanup  # noqa: E402
++import data_health as dh  # noqa: E402
++
++fails = 0
++
++
++def check(name, cond, info=""):
++    global fails
++    try:
++        ok = bool(cond() if callable(cond) else cond)
++    except Exception as e:
++        ok, info = False, f"{type(e).__name__}: {e}"
++    print(("  ✓ " if ok else "  ✗ ") + name + ("" if ok else f"  ({str(info)[:200]})"))
++    fails += not ok
++
++
++def make_db(p, table="stage3_final", rows=3000):
++    c = sqlite3.connect(p); c.execute(f"CREATE TABLE {table}(a TEXT, b TEXT)")
++    c.executemany(f"INSERT INTO {table} VALUES(?,?)", [(f"{i:06d}", "가나다" * 20) for i in range(rows)]); c.execute(f"CREATE INDEX ix ON {table}(a)"); c.commit(); c.close()
++    return p
++
++
++T = Path(tempfile.mkdtemp(prefix="reopen_")); TMP = T / "tmp"; TMP.mkdir(); keep_tmp = tempfile.tempdir; tempfile.tempdir = str(TMP)
++D = lambda k: f"{dt.date.today() - dt.timedelta(days=k):%Y%m%d}"
++raw = make_db(T / "h.db").read_bytes(); gz = gzip.compress(raw, 1)
++torn = bytearray(raw); n = len(raw) // 4096; torn[(n // 3) * 4096:(n // 3 + 4) * 4096] = b"\xff" * (4 * 4096)
++flip = bytearray(gz); flip[len(gz) // 2] ^= 0xFF
++try:
++    print("A. 열리나")
++    def put(name, data):
++        p = T / name; p.write_bytes(data); return p
++    good = put(f"history_{D(1)}.db.gz", gz); before = good.read_bytes()
++    check("정상 → 열림 · 원래 파일 그대로", lambda: cleanup.open_check(good) == (True, "") and good.read_bytes() == before)
++    for name, data in (("뒤가 잘림", gz[:-200]), ("가운데 한 바이트가 바뀜", bytes(flip)), ("압축은 멀쩡한데 안의 DB 가 깨짐", gzip.compress(bytes(torn), 1)), ("0바이트", b""), ("빈 DB", gzip.compress(b"", 1))):
++        check(f"{name} → 안 열림", lambda: cleanup.open_check(put(f"history_{D(2)}.db.gz", data))[0] is False)
++    make_db(T / "o.db", "other"); check("다른 DB 가 들어 있음(판정 표 없음) → 안 열림", lambda: cleanup.open_check(put(f"history_{D(2)}.db.gz", gzip.compress((T / "o.db").read_bytes(), 1)))[0] is False)
++    check("압축 안 한 재무 DB 사본: 정상/깨짐", lambda: cleanup.open_check(T / "o.db")[0] is True and cleanup.open_check(put("dart_hist.db", bytes(torn)))[0] is False)
++    check("없는 파일은 '확인 못 함'(깨짐 아님) · 예외 없음", lambda: cleanup.open_check(T / "nope.db.gz") == (None, "FileNotFoundError"))
++    real_copy, real_sleep = cleanup.shutil.copyfile, cleanup.time.sleep; tries = []
++    def locked(a, b): tries.append(1); raise PermissionError(13, "잠김")
++    def full(a, b): raise OSError(28, "디스크 부족")
++    try:
++        cleanup.time.sleep = lambda s: None
++        cleanup.shutil.copyfile = locked; check("다른 프로그램이 잡고 있음 → 세 번 해 보고 '확인 못 함'", lambda: cleanup.open_check(good) == (None, "PermissionError") and len(tries) == 3)
++        cleanup.shutil.copyfile = full; check("임시 디스크 부족 → '확인 못 함'", lambda: cleanup.open_check(good) == (None, "OSError"))
++    finally:
++        cleanup.shutil.copyfile, cleanup.time.sleep = real_copy, real_sleep
++    check("임시 폴더에 안 남음", lambda: not list(TMP.iterdir()))
++
++    print("B. 무엇을 여나")
++    names = [f"history_{d}.db.gz" for d in ("20261228", "20261229", "20261230", "20261231")] + ["ohlcv_full_20261222.db.gz", "ohlcv_full_20261229.db.gz", "dart_hist.db"]
++    R = cleanup.reopen_targets
++    check("오늘 것은 빼고 가장 최근 history + 안 열어 본 것 하나", lambda: R(names, {}, "20261231") == ["history_20261230.db.gz", "dart_hist.db"])
++    check("지난번에 안 열린 것은 차례와 상관없이 다시", lambda: "ohlcv_full_20261229.db.gz" in R(names, {"ohlcv_full_20261229.db.gz": {"ok": False, "at": "20991231"}}, "20261231"))
++    def cover():
++        seen, hit = {}, set()
++        for k in range(8):
++            for x in R(names, seen, "20261231"):
++                seen[x] = {"ok": True, "at": f"{k:04d}"}; hit.add(x)
++        return hit == set(names) - {"history_20261231.db.gz"}
++    check("날마다 돌면 모든 파일을 연다", cover)
++    check("파일이 없거나 오늘 것뿐이면 아무것도 안 연다", lambda: R([], {}, "20261231") == [] and R(["history_20261231.db.gz"], {}, "20261231") == [])
++
++    print("C. cleanup.py 실행"); LOG = []
++    def box(files, folder=True, gap="1", dart=()):
++        b = Path(tempfile.mkdtemp(prefix="bx_", dir=T)); r = b / "repo"; r.mkdir(); shutil.copyfile(REPO / "cleanup.py", r / "cleanup.py"); make_db(r / "history.db")
++        bk = b / "비밀 드라이브"
++        if folder: bk.mkdir()
++        for k, v in files.items(): (bk / k).write_bytes(v)
++        if dart: (r / "research" / "dart_history").mkdir(parents=True)
++        for k in dart: (r / "research" / "dart_history" / k).write_bytes(raw)
++        env = {**os.environ, "PYTHONUTF8": "1", "BACKUP_DIR": str(bk), "BACKUP_OHLCV": "off", "OHLCV_DB": str(b / "none.db"), "TEMP": str(TMP), "TMP": str(TMP)}
++        p = subprocess.run([sys.executable, "cleanup.py", "--yes", "--no-dart", "--backup-db", "--backup-gap", gap, "--backup-keep", "10"], cwd=r, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, stdin=subprocess.DEVNULL)
++        f = r / "logs" / "backup_reopen.json"; LOG.append(p.stdout + p.stderr + (f.read_text(encoding="utf-8") if f.exists() else ""))
++        return p.returncode, p.stdout + p.stderr, (json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}), sorted(x.name for x in bk.iterdir()) if bk.exists() else None
++    y = f"history_{D(1)}.db.gz"
++    rc, out, st, left = box({y: gz, "dart_hist.db": raw, "딴 파일.db": b"x"}, dart=["dart_hist.db"])
++    check("정상: 종료코드 0 · 두 파일을 열어 봄 · 상관없는 파일은 안 봄", lambda: rc == 0 and sorted(st) == ["dart_hist.db", y] and all(v["ok"] for v in st.values()), (rc, out[-300:], st))
++    rc, out, st, left = box({y: gz[:-200]})
++    check("망가진 옛 백업: 경고 줄 · 종료코드는 그대로 0 · 지우지 않음 · 새 백업은 정상으로 남음", lambda: rc == 0 and "안 열림" in out and left == sorted([y, f"history_{D(0)}.db.gz"]) and st[y]["ok"] is False, (rc, out[-300:], left))
++    rc, out, st, left = box({y: gz[:-200], f"history_{D(3)}.db.gz": gz}, gap="7")
++    check("새 백업을 건너뛴 날에도 본다", lambda: "건너뜀" in out and rc == 0 and st[y]["ok"] is False, (rc, out[-300:]))
++    rc, out, st, left = box({}, folder=False)
++    check("폴더가 없던 첫날: 새 백업만 만들고 조용히", lambda: rc == 0 and st == {} and "안 열림" not in out, (rc, out[-300:]))
++    check("경로가 결과 파일·출력에 안 나옴(안 열린 날 포함) · 임시 폴더 비어 있음", lambda: len(LOG) == 4 and not any("비밀" in x for x in LOG) and any("안 열림" in x for x in LOG) and not list(TMP.iterdir()), list(TMP.iterdir()))
++    keep = (cleanup.HERE, cleanup.REOPEN_STATUS, cleanup.open_check)
++    import contextlib, io
++    def direct(d, chk=None):
++        cleanup.HERE, cleanup.REOPEN_STATUS = T / "none", T / "direct.json"; cleanup.open_check = chk or keep[2]; b = io.StringIO()
++        try:
++            with contextlib.redirect_stdout(b): cleanup.reopen_backups(d)
++        finally:
++            cleanup.HERE, cleanup.REOPEN_STATUS, cleanup.open_check = keep
++        return b.getvalue()
++    check("없는 폴더를 바로 줘도 조용히 끝난다", lambda: direct(T / "없는 폴더") == "" and not (T / "direct.json").exists())
++    bk = T / "bk2"; bk.mkdir(); (bk / y).write_bytes(gz)
++    check("도중에 예외가 나도 밖으로 안 나간다(정리를 막지 않음)", lambda: "비치명" in direct(bk, lambda p: 1 / 0))
++    direct(bk); direct(bk, lambda p: (None, "PermissionError"))
++    check("확인 못 한 날은 앞 결과(열림)를 그대로 둔다", lambda: json.loads((T / "direct.json").read_text(encoding="utf-8"))[y] ["ok"] is True)
++
++    print("D. 점검표")
++    ok = {"key": "backup", "name": "DB 백업", "status": "ok", "note": "history 마지막 12/30(1거래일 전)", "last": "20261230", "lag": 1, "allowed": 1, "n_last": None, "n_med": None}
++    files = [("history_20261230.db.gz", 9), ("dart_hist.db", 218)]
++    check("안 열린 것이 있으면 이름과 함께 · 폴더에서 사라진 파일의 옛 기록은 안 센다", lambda: dh.reopen_note(files, {"history_20261230.db.gz": {"ok": False}, "gone.db.gz": {"ok": False}}) == (["history_20261230.db.gz"], "안 열리는 백업 1개: history_20261230.db.gz"))
++    check("모두 열리면 개수만 · 기록이 없으면 빈 글", lambda: dh.reopen_note(files, {"dart_hist.db": {"ok": True}}) == ([], "다시 열어 본 1개 모두 열림") and dh.reopen_note(files, {"dart_hist.db": {"ok": None}}) == ([], "") and dh.reopen_note(files, {}) == ([], "") and dh.reopen_note(None, None) == ([], ""))
++    C = lambda o, f=files: dh.copy_row(o, f, "20261231")
++    check("사본이 있고 크기가 같으면 조용", lambda: C([("dart_hist.db", 218)])["status"] == "ok" and dh.backup_warning(ok, C([("dart_hist.db", 218)])) == [])
++    check("사본 없음 · 크기 다름 → 한 줄", lambda: dh.backup_warning(ok, C([("dart_hist.db", 219), ("earnings_q_10y.db", 5)])) == ["⚠️ 재무 DB 사본 확인: earnings_q_10y.db 사본 없음 · dart_hist.db 크기가 원본과 다름"])
++    check("원본이 없는 PC 에서는 조용", lambda: C([])["status"] == "ok")
++    off = dh.backup_row(None, "full", "20261230", ["20261230"], "20261230")
++    check("폴더를 못 연 날은 한 줄만", lambda: dh.backup_warning(off, C([("dart_hist.db", 218)], None)) == ["⚠️ DB 백업 확인: 백업 폴더를 못 엶"])
++    real = {k: getattr(dh, k) for k in ("collect", "backup_branch", "_skip_dates", "BACKUP_STATUS", "REOPEN_STATUS", "DART_DIR")}
++    try:
++        base = {k: {"last": "20261230", "n_last": 100, "n_hist": [100] * 10} for k, *_ in dh.BRANCHES}
++        dh.collect = lambda asof=None, **k: (base, "20261230", ["20261229", "20261230"]); dh._skip_dates = lambda: set(); dh.backup_branch = lambda *a: (dict(ok), files)
++        dh.BACKUP_STATUS = T / "bs.json"; dh.REOPEN_STATUS = T / "ro.json"; dh.DART_DIR = T / "dart"; dh.DART_DIR.mkdir(); (dh.DART_DIR / "dart_hist.db").write_bytes(b"x" * 218)
++        check("모두 정상 → 경고 0 · 줄 둘만 늘어남", lambda: dh.run()[2] == [] and len(dh.run()[0]) == len(dh.BRANCHES) + 2)
++        dh.REOPEN_STATUS.write_text(json.dumps({"history_20261230.db.gz": {"ok": False}}), encoding="utf-8")
++        check("안 열리는 백업 → 점검표와 텔레그램에 한 줄", lambda: len(dh.run()[2]) == 1 and "안 열리는 백업 1개" in dh.telegram_lines()[0])
++        dh.BACKUP_STATUS.write_text('{"ok": false}', encoding="utf-8")
++        check("  지난 백업 실패 기록과 겹쳐도 이 줄은 안 지운다", lambda: any("안 열리는" in x for x in dh.telegram_lines()))
++        dh.backup_branch = lambda *a: ({**ok, "status": "lag", "note": "history 마지막 12/28(2거래일 전 · 백업 1번 빠짐)"}, files); dh.REOPEN_STATUS.write_text("{}", encoding="utf-8")
++        check("  하루 빠진 줄은 실패 기록과 겹치면 텔레그램에서만 뺀다", lambda: dh.telegram_lines() == [] and len(dh.run()[2]) == 1)
++        dh.backup_branch = lambda *a: ({**ok, "status": "missing", "note": "history 없음"}, files)
++        check("  백업 파일이 아예 없으면 실패 기록이 있어도 낸다", lambda: dh.telegram_lines() == ["⚠️ DB 백업 확인: history 없음"])
++        dh.backup_branch = lambda *a: (dict(ok), files); (dh.DART_DIR / "earnings_q_10y.db").write_bytes(b"x")
++        check("사본 없는 재무 DB → run() 과 텔레그램에 한 줄", lambda: dh.run()[2] == dh.telegram_lines() == ["⚠️ 재무 DB 사본 확인: earnings_q_10y.db 사본 없음"]); (dh.DART_DIR / "earnings_q_10y.db").unlink()
++        dh.REOPEN_STATUS.write_text("깨진 글", encoding="utf-8")
++        check("결과 파일이 깨져도 예외 없음", lambda: dh.run()[2] == [])
++        check("문구에 < > & 없음(텔레그램 HTML)", lambda: not any(c in x for x in dh.backup_warning(ok, C([("a.db", 1)])) for c in "<>&"))
++    finally:
++        for k, v in real.items():
++            setattr(dh, k, v)
++finally:
++    tempfile.tempdir = keep_tmp; shutil.rmtree(T, ignore_errors=True)
++print("\n" + (f"❌ 실패 {fails}건" if fails else "✅ test_backup_reopen 통과"))
++sys.exit(1 if fails else 0)
