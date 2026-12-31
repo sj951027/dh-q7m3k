@@ -1,0 +1,42 @@
+[2022~2026] 응답 {'ALL': 36834, '코드=옛 규칙': 36834, '코드=정확 일치': 35552}
+ 손익계산서 줄 가운데 옛 낱말이 든 id 전부: {'dart_OperatingIncomeLoss': 36011, 'dart_NonOperatingProfitLoss': 1282, 'ifrs-full_ProfitLossFromOperatingActivities': 782}
+ 앞뒤 공백·대소문자만 다른 영업이익 id: 없음
+ 새 규칙이 집는 길: {'id · dart_OperatingIncomeLoss': 36011, 'id · ifrs-full_ProfitLossFromOperatingActivities': 782, '이름 정확 · -표준계정코드 미사용-': 33, '- · (못 찾음)': 5, '이름 정확 · ifrs-full_OtherOperatingIncomeExpense': 2, '이름 정확 · ifrs-full_Revenue': 1}
+ 달라지는 응답 1282 · 회사 203 · 옛 id {'dart_NonOperatingProfitLoss': 1282} · 새 방법 {'id': 1281, '이름 정확': 1} · 새로 못 찾음 0 · 부호 반대 594
+ 영업외손익을 집는 비율(연도별 응답): {2022: '0/2223', 2023: '82/9202', 2024: '315/9842', 2025: '533/10332', 2026: '352/5235'}
+ 따로 볼 영업이익 줄 32
+방법     id                                           이름              
+id     dart_OperatingIncomeLoss                     영업수익                 4
+                                                    영업순손익                9
+                                                    영업총손실                1
+                                                    영엽손실                 1
+       ifrs-full_ProfitLossFromOperatingActivities  영업활동으로부터의 이익(손실)    14
+이름 정확  ifrs-full_OtherOperatingIncomeExpense        영업손실                 2
+       ifrs-full_Revenue                            영업이익                 1
+ 영업현금흐름이 집는 id: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 36626, '-표준계정코드 미사용-': 129, 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities': 14, 'ifrs-full_CashFlowsFromUsedInOperations': 12, 'dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities': 12, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations': 4}
+ 현금흐름표 줄 가운데 낱말이 든 id 전부: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 36626, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations': 78, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations': 64}
+id                                                                    이름                
+-표준계정코드 미사용-                                                          영업활동으로 인한 현금흐름        42
+                                                                      영업활동으로 인한 순현금흐름       41
+                                                                      영업활동현금흐름              16
+dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities             영업활동으로부터 창출된 현금흐름     12
+-표준계정코드 미사용-                                                          영업활동으로 인한 순현금흐름액      11
+ifrs-full_CashFlowsFromUsedInOperations                               영업활동으로 인한 현금흐름         7
+-표준계정코드 미사용-                                                          영업활동순현금흐름              7
+ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities   영업활동순현금흐름              6
+                                                                      영업활동으로 인한 현금흐름         6
+ifrs-full_CashFlowsFromUsedInOperations                               I. 영업활동으로인한현금흐름        5
+-표준계정코드 미사용-                                                          영업활동순현금흐름 합계           4
+                                                                      영업활동 순현금흐름유입(유출)       3
+ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations  영업활동으로 인한 순현금흐름액       2
+-표준계정코드 미사용-                                                          영업활동 현금흐름              2
+ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities   영업활동으로 인한 순현금흐름        2
+-표준계정코드 미사용-                                                          I. 영업활동으로 인한 현금흐름      1
+                                                                      영업활동으로인한순현금흐름          1
+                                                                      영업활동으로 인한 순현금흐름 합계     1
+ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations  영업영업활동으로 인한 순현금흐름      1
+                                                                      영업활동으로 인한 순현금흐름        1
+
+real	0m33.849s
+user	0m0.062s
+sys	0m0.047s

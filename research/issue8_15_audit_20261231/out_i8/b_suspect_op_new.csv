@@ -1,0 +1,33 @@
+﻿출처,api,corp_code,연도,기간,표,방법,id,이름,억,같은 표의 다른 이익 줄
+2022~2026,ALL,00137997,2025,H1,CFS,이름 정확,ifrs-full_Revenue,영업이익,270.3,[]
+2022~2026,ALL,00105040,2025,Q1,CFS,id,dart_OperatingIncomeLoss,영엽손실,-5.6,[]
+2022~2026,ALL,00231664,2023,Y,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),1539.3,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.8), ('ifrs-full_Revenue', '영업수익', 1707.4)]"
+2022~2026,ALL,00231664,2024,Y,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),1756.8,"[('dart_NonOperatingProfitLoss', '영업외손익', 0.2), ('ifrs-full_Revenue', '영업수익', 1922.5)]"
+2022~2026,ALL,00231664,2025,Y,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),1380.8,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.3), ('ifrs-full_Revenue', '영업수익', 1628.7)]"
+2022~2026,ALL,00231664,2024,Q1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),97.9,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.0), ('ifrs-full_Revenue', '영업수익', 122.3)]"
+2022~2026,ALL,00231664,2024,H1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),870.2,"[('dart_NonOperatingProfitLoss', '영업외손익', 0.3), ('ifrs-full_Revenue', '영업수익', 906.5)]"
+2022~2026,ALL,00231664,2024,Q3,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),37.7,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.0), ('ifrs-full_Revenue', '영업수익', 62.7)]"
+2022~2026,ALL,00231664,2025,Q1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),153.8,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.1), ('ifrs-full_Revenue', '영업수익', 227.0)]"
+2022~2026,ALL,00231664,2025,H1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),1630.1,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.0), ('ifrs-full_Revenue', '영업수익', 1714.8)]"
+2022~2026,ALL,00231664,2025,Q3,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-9.4,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.0), ('ifrs-full_Revenue', '영업수익', 18.2)]"
+2022~2026,ALL,00231664,2026,Q1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),154.3,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.1), ('ifrs-full_Revenue', '영업수익', 184.2)]"
+2022~2026,ALL,00231664,2026,H1,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),757.7,"[('dart_NonOperatingProfitLoss', '영업외손익', 0.1), ('ifrs-full_Revenue', '영업수익', 854.0)]"
+2022~2026,ALL,00346911,2025,H1,CFS,이름 정확,ifrs-full_OtherOperatingIncomeExpense,영업손실,-17.5,[]
+2022~2026,ALL,00346911,2025,Q3,CFS,이름 정확,ifrs-full_OtherOperatingIncomeExpense,영업손실,13.2,[]
+2022~2026,ALL,00545716,2022,Y,CFS,id,dart_OperatingIncomeLoss,영업수익,27389.4,"[('-표준계정코드 미사용-', '영업이익', 3083.9)]"
+2022~2026,ALL,00545716,2023,Q1,CFS,id,dart_OperatingIncomeLoss,영업수익,7212.4,"[('-표준계정코드 미사용-', '영업이익', 853.0)]"
+2022~2026,ALL,00545716,2023,H1,CFS,id,dart_OperatingIncomeLoss,영업수익,6886.2,"[('-표준계정코드 미사용-', '영업이익', 852.7)]"
+2022~2026,ALL,00545716,2023,Q3,CFS,id,dart_OperatingIncomeLoss,영업수익,6873.3,"[('-표준계정코드 미사용-', '영업이익', 814.3)]"
+2022~2026,ALL,01135941,2023,Y,CFS,id,dart_OperatingIncomeLoss,영업순손익,-180.7,[]
+2022~2026,ALL,01135941,2024,Y,CFS,id,dart_OperatingIncomeLoss,영업순손익,106.4,[]
+2022~2026,ALL,01135941,2025,Y,CFS,id,dart_OperatingIncomeLoss,영업순손익,738.1,[]
+2022~2026,ALL,01135941,2024,Q1,CFS,id,dart_OperatingIncomeLoss,영업순손익,-267.2,[]
+2022~2026,ALL,01135941,2025,Q1,CFS,id,dart_OperatingIncomeLoss,영업순손익,-73.8,[]
+2022~2026,ALL,01135941,2025,H1,CFS,id,dart_OperatingIncomeLoss,영업순손익,364.5,[]
+2022~2026,ALL,01135941,2025,Q3,CFS,id,dart_OperatingIncomeLoss,영업순손익,275.4,[]
+2022~2026,ALL,01135941,2026,Q1,CFS,id,dart_OperatingIncomeLoss,영업순손익,107.3,[]
+2022~2026,ALL,01135941,2026,H1,CFS,id,dart_OperatingIncomeLoss,영업순손익,183.8,[]
+2022~2026,ALL,01264438,2022,Y,CFS,id,dart_OperatingIncomeLoss,영업총손실,-178.6,"[('ifrs-full_Revenue', '영업수익', 406.2), ('ifrs-full_ProfitLossFromContinuingOperations', '계속영업손실', -126.8), ('ifrs-full_ProfitLossFromDiscontinuedOperations', '중단영업이익(손실)', None)]"
+2022~2026,ALL,01854392,2025,Y,OFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.5,"[('ifrs-full_Revenue', '영업수익', 0.0)]"
+2022~2026,ALL,01854392,2026,Q1,OFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.2,"[('ifrs-full_Revenue', '영업수익', 0.0)]"
+2022~2026,ALL,01854392,2026,H1,OFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-0.1,"[('ifrs-full_Revenue', '영업수익', 0.0)]"

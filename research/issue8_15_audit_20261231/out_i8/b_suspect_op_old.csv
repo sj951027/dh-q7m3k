@@ -1,0 +1,22 @@
+﻿출처,api,corp_code,연도,기간,표,방법,id,이름,억,같은 표의 다른 이익 줄
+2015~2022,ALL,00120562,2016,Y,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),1277.7,[]
+2015~2022,ALL,00120562,2016,Q1,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),277.9,[]
+2015~2022,ALL,00120562,2016,H1,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),291.6,[]
+2015~2022,ALL,00120562,2016,Q3,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),519.3,[]
+2015~2022,ALL,00120562,2017,Q1,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),300.1,[]
+2015~2022,ALL,00120562,2017,H1,CFS,이름 일부,-표준계정코드 미사용-,영업이익 (손실),270.8,[]
+2015~2022,ALL,00109189,2020,H1,CFS,이름 정확,ifrs-full_GrossProfit,영업손실,-2.9,"[('ifrs-full_Revenue', '영업수익', 10.2), ('ifrs-full_ProfitLossFromContinuingOperations', '계속영업 반기순이익', 9.6), ('ifrs-full_ProfitLossFromDiscontinuedOperations', '중단영업 반기순이익', 445.7)]"
+2015~2022,ALL,00109189,2020,Q3,CFS,이름 정확,ifrs-full_GrossProfit,영업손실,-7.9,"[('ifrs-full_Revenue', '영업수익', 14.4), ('ifrs-full_ProfitLossFromContinuingOperations', '계속영업 분기순이익', 801.1), ('ifrs-full_ProfitLossFromDiscontinuedOperations', '중단영업 분기순이익', 507.8)]"
+2015~2022,ALL,00545716,2021,Y,CFS,id,dart_OperatingIncomeLoss,영업수익,24226.6,"[('-표준계정코드 미사용-', '영업이익', 2454.9)]"
+2015~2022,ALL,00545716,2021,Q3,CFS,id,dart_OperatingIncomeLoss,영업수익,6114.9,"[('-표준계정코드 미사용-', '영업이익', 729.0)]"
+2015~2022,ALL,00545716,2022,Q1,CFS,id,dart_OperatingIncomeLoss,영업수익,6480.3,"[('-표준계정코드 미사용-', '영업이익', 705.2)]"
+2015~2022,ALL,00545716,2022,H1,CFS,id,dart_OperatingIncomeLoss,영업수익,6838.9,"[('-표준계정코드 미사용-', '영업이익', 794.4)]"
+2015~2022,ALL,00545716,2022,Q3,CFS,id,dart_OperatingIncomeLoss,영업수익,7176.8,"[('-표준계정코드 미사용-', '영업이익', 939.7)]"
+2015~2022,ALL,01108442,2015,Y,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.1,[]
+2015~2022,ALL,01108442,2016,Y,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.5,[]
+2015~2022,ALL,01108442,2016,Q1,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.1,[]
+2015~2022,ALL,01108442,2016,H1,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.0,[]
+2015~2022,ALL,01108442,2016,Q3,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.3,[]
+2015~2022,ALL,01108442,2017,Q1,OFS,이름 정확,ifrs_GrossProfit,영업손실,-0.1,[]
+2015~2022,ALL,01108442,2017,H1,OFS,이름 정확,ifrs_GrossProfit,영업이익,0.0,[]
+2015~2022,ALL,01187494,2017,H1,OFS,이름 정확,ifrs_GrossProfit,영업이익,-0.0,[]

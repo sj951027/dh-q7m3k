@@ -1,0 +1,9 @@
+[cache] {'응답': 2135, '배지 쪽이 영업외손익을 집음': 0, '같은 줄': 2131, '배지 쪽만 못 찾음': 4} · 회사 2
+                                                                               응답  회사
+종류         stage3_id                                   stage3_이름        배지_이름        
+배지 쪽만 못 찾음 ifrs-full_ProfitLossFromOperatingActivities IV. 영업이익         NaN     2   1
+                                                       영업활동으로부터의 이익(손실) NaN     2   1
+
+real	0m22.764s
+user	0m0.015s
+sys	0m0.078s

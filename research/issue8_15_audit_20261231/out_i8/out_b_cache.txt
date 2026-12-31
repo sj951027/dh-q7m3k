@@ -1,0 +1,79 @@
+[캐시] 응답 {'ALL': 2135, '코드=옛 규칙': 2147, '코드=정확 일치': 2017, 'SINGLE': 12}
+ 손익계산서 줄 가운데 옛 낱말이 든 id 전부: {'dart_OperatingIncomeLoss': 2123, 'dart_NonOperatingProfitLoss': 130, 'ifrs-full_ProfitLossFromOperatingActivities': 10}
+ 앞뒤 공백·대소문자만 다른 영업이익 id: 없음
+ 새 규칙이 집는 길: {'id · dart_OperatingIncomeLoss': 2123, '이름 정확 · (id 없음)': 12, 'id · ifrs-full_ProfitLossFromOperatingActivities': 10, '이름 정확 · -표준계정코드 미사용-': 2}
+ 달라지는 응답 130 · 회사 74 · 옛 id {'dart_NonOperatingProfitLoss': 130} · 새 방법 {'id': 130} · 새로 못 찾음 0 · 부호 반대 81
+ 영업외손익을 집는 비율(연도별 응답): {2025: '50/972', 2026: '80/1175'}
+ 따로 볼 영업이익 줄 4
+방법  id                                           이름              
+id  dart_OperatingIncomeLoss                     영업순손익               2
+    ifrs-full_ProfitLossFromOperatingActivities  영업활동으로부터의 이익(손실)    2
+ 영업현금흐름이 집는 id: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 2127, '-표준계정코드 미사용-': 7, 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities': 1}
+ 현금흐름표 줄 가운데 낱말이 든 id 전부: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 2127, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesContinuingOperations': 12, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations': 7}
+id                                                                   이름             
+-표준계정코드 미사용-                                                         영업활동으로 인한 순현금흐름    2
+                                                                     영업활동현금흐름           2
+                                                                     영업활동으로 인한 현금흐름     2
+                                                                     영업활동순현금흐름          1
+ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities  영업활동순현금흐름          1
+ 이름에 영업이익·손실·손익이 든, 낱말 없는 id 의 줄(응답 전체가 남은 캐시):
+계속영업이익(손실)                     258
+중단영업이익(손실)                     212
+계속영업이익                          42
+지배기업의 소유주에게 귀속될 계속영업손익          33
+지배기업의 소유주에게 귀속될 중단영업손익          32
+중단영업손익                          31
+중단영업이익                          29
+비지배지분에 귀속될 계속영업이익(손실)           25
+비지배지분에 귀속될 중단영업이익(손실)           22
+계속영업손익                          21
+중단영업손실                          15
+영업이익                            13
+법인세비용차감전계속영업이익                   5
+기본주당계속영업이익(손실)                   5
+기타영업손익                           4
+희석주당계속영업이익(손실)                   3
+기본주당계속영업손익                       3
+기본주당중단영업이익(손실)                   3
+희석주당중단영업이익(손실)                   3
+보통주희석주당계속영업이익                    3
+세후중단영업이익                         3
+희석주당계속영업손익                       2
+희석주당중단영업이익(손실) - 보통주             2
+지배기업의 소유주에게 귀속되는 계속영업이익(손실)      2
+지배기업의 소유주에게 귀속될 계속영업이익(손실)       2
+기본주당중단영업손익                       2
+기본주당계속영업이익(손실) - 우선주             2
+기본주당계속영업이익(손실) - 보통주             2
+계속사업영업손익                         2
+계속영업손실                           2
+희석주당계속영업이익(손실) - 우선주             2
+희석주당중단영업손익                       2
+희석주당계속영업이익(손실) - 보통주             2
+기본주당중단영업이익(손실) - 우선주             2
+희석주당중단영업이익(손실) - 우선주             2
+비지배지분에 귀속되는 계속영업이익(손실)           2
+보통주기본주당계속영업이익                    2
+기본주당중단영업이익(손실) - 보통주             2
+기타영업손실                           2
+기타영업이익                           2
+당기계속영업이익                         2
+지배기업의 소유주에게 귀속될 중단영업이익(손실)       2
+법인세차감전계속영업이익(손실)                 2
+법인세비용차감전계속영업이익(손실)               2
+구형우선주희석주당계속영업이익                  1
+기본및희석주당중단영업이익                    1
+구형우선주기본주당계속영업손익                  1
+구형우선주기본주당계속영업이익                  1
+기본및희석주당계속영업손실                    1
+구형우선주기본주당계속영업손실                  1
+기본주당 계속영업이익(손실)                  1
+영업손실                             1
+세후중단영업이익(손실)                     1
+세후중단영업손익                         1
+보통주희석주당계속영업손익                    1
+보통주희석주당계속영업손실                    1
+보통주희석주당계속영업이익(손실)                1
+비지배지분에 귀속되는 중단영업손익               1
+보통주기본주당계속영업이익(손실)                1
+법인세비용차감전중단영업이익(손실)               1

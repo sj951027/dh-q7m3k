@@ -1,0 +1,21 @@
+| 셈 | 사는 날(t+1) 급등을 세나 | 첫 보유일(t+2) 급등을 세나 |
+|---|---|---|
+| build_cross_sim.simulate (따라사기) | 안 센다 | 센다 |
+| paper_engine.simulate (모의 계좌 paper_account) | 안 센다 | 센다 |
+| validate_scores.forward_return_from_series (compute_ic 카드) | 안 센다 | 센다 |
+| leaderboard.model_ic (판정표 · large_verdict 도 같은 식) | 안 센다 | 센다 |
+| build_v32a_page.d20_rows (v32a 관측) | 안 센다 | 센다 |
+| v3_backtest.forward_returns (2.55단계 로그) | 센다 ← 어긋남 | 센다 |
+
+식을 눈으로 읽은 것(함수가 DB·main 안에 묶여 있어 못 찔러 봄) — 줄 번호는 지금 코드
+  build_recent_ic.py:54: fwd = close.iloc[t + lb.ENTRY_LAG + lb.H_PRIMARY] / close.iloc[t + lb.ENTRY_LAG] - 1
+  build_scoreboard.py:74: e = close.iloc[t + 1]; done = t + 1 + H < N
+  build_scoreboard.py:75: r_fix = (close.iloc[t + 1 + H] / e - 1) if done else None
+  build_scoreboard.py:254: r = close.iloc[t + 1 + h] / close.iloc[t + 1] - 1
+  build_scoreboard.py:314: b40 = ((c.shift(-1 - H) / c.shift(-1) - 1).mean(axis=1, skipna=True) * 100).replace([np.inf, -np.inf], np.nan)
+  large_verdict.py:153: fwd = close.iloc[t + L.ENTRY_LAG + h] / close.iloc[t + L.ENTRY_LAG] - 1
+  build_large_test.py:98: fwd = close.iloc[t + 1 + h] / close.iloc[t + 1] - 1
+  build_daily_lists.py:86: p0 = close.iloc[t].get(tk); p1 = last.get(tk)
+  build_daily_lists.py:89: chg = round((p1 / p0 - 1) * 100, 1) if (p0 and p1 and p0 > 0) else None
+  le_obs_3m.py:73: p0 = close.iloc[t].get(x.ticker); p1 = last.get(x.ticker)
+  build_lead_page.py:96: p0 = r.get("close"); p1 = latest.get(r["ticker"])

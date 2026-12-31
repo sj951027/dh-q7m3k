@@ -1,0 +1,46 @@
+[2015~2022] 응답 {'ALL': 56421, '코드=옛 규칙': 56426, '코드=정확 일치': 56426, 'SINGLE': 5}
+ 손익계산서 줄 가운데 옛 낱말이 든 id 전부: {'dart_OperatingIncomeLoss': 56043}
+ 앞뒤 공백·대소문자만 다른 영업이익 id: 없음
+ 새 규칙이 집는 길: {'id · dart_OperatingIncomeLoss': 56043, '이름 정확 · -표준계정코드 미사용-': 294, '- · (못 찾음)': 68, '이름 정확 · ifrs_GrossProfit': 8, '이름 일부 · -표준계정코드 미사용-': 6, '이름 정확 · (id 없음)': 5, '이름 정확 · ifrs-full_GrossProfit': 2}
+ 달라지는 응답 0
+ 영업외손익을 집는 비율(연도별 응답): {2015: '0/1790', 2016: '0/7161', 2017: '0/7488', 2018: '0/7834', 2019: '0/8128', 2020: '0/8448', 2021: '0/8811', 2022: '0/6766'}
+ 따로 볼 영업이익 줄 21
+방법     id                        이름       
+id     dart_OperatingIncomeLoss  영업수익         5
+이름 일부  -표준계정코드 미사용-              영업이익 (손실)    6
+이름 정확  ifrs-full_GrossProfit     영업손실         2
+       ifrs_GrossProfit          영업손실         6
+                                 영업이익         2
+ 영업현금흐름이 집는 id: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 27988, 'ifrs_CashFlowsFromUsedInOperatingActivities': 27633, '-표준계정코드 미사용-': 632, 'ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities': 26, 'dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities': 25, 'ifrs_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities': 6}
+ 현금흐름표 줄 가운데 낱말이 든 id 전부: {'ifrs-full_CashFlowsFromUsedInOperatingActivities': 27988, 'ifrs_CashFlowsFromUsedInOperatingActivities': 27633, 'ifrs-full_CashFlowsFromUsedInOperatingActivitiesDiscontinuedOperations': 1}
+id                                                                   이름                
+-표준계정코드 미사용-                                                         영업활동으로 인한 현금흐름        180
+                                                                     영업활동으로 인한 순현금흐름       179
+                                                                     영업활동순현금흐름              57
+                                                                     영업활동으로인한순현금흐름          25
+ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities  영업활동으로 인한 현금흐름         25
+-표준계정코드 미사용-                                                         영업활동 현금흐름              22
+                                                                     영업활동현금흐름               22
+                                                                     Ⅰ.영업활동 현금흐름            19
+dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities            영업활동으로부터 창출된 현금흐름      19
+-표준계정코드 미사용-                                                         영업활동으로 인한 순현금흐름 합계     17
+                                                                     영업활동순현금흐름 합계           14
+                                                                     영업활동으로인한현금흐름           12
+                                                                     영업활동 순현금흐름유입           12
+                                                                     영업활동 순현금흐름유입(유출)       11
+                                                                     영업활동 순현금흐름              9
+                                                                     영업활동으로인한 현금흐름           8
+                                                                     영업활동으로 인한 현금 흐름         7
+                                                                     영업활동으로인한 순현금흐름          7
+                                                                     Ⅰ.영업활동으로인한 현금흐름         7
+                                                                     I.영업활동으로 인한 현금흐름        7
+ifrs_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities       영업활동으로 인한 현금흐름          6
+dart_AdjustmentsForAssetsLiabilitiesOfOperatingActivities            영업활동으로인한순현금흐름           6
+-표준계정코드 미사용-                                                         Ⅰ.영업활동현금흐름              5
+                                                                     영업활동으로부터창출된현금흐름         4
+                                                                     1.영업활동으로 인한 현금흐름        3
+                                                                     Ⅰ. 영업활동현금흐름             2
+                                                                     Ⅰ.영업활동으로 인한 현금흐름        1
+                                                                     영업활동으로인한 순 현금흐름         1
+                                                                     영업활동으로창출된현금흐름           1
+ifrs-full_OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities  영업활동으로인한순현금흐름           1

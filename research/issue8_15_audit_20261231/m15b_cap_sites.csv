@@ -1,0 +1,20 @@
+﻿파일,줄,매일 도나,판정/표시,동결,되살리기를 켤 자리인가
+leaderboard.py,60 · 195-197,예(run_and_diversify.py),판정 재료(모든 모델 순위 상관) + 리더보드 표시,예 — 돈 잣대 구현 동결 파일(PREREGISTER_ops_adoption §1),아니다 — 고치지 않는다
+large_verdict.py,143 · 154-155,예(run_all_and_diversify.bat),판정 도구(ls_t1 h120 ≈2027-03) + 화면,지금 있는 판정 — D122 ③ 으로 지금 규칙 그대로,아니다
+build_recent_ic.py,55-57,예(run_and_diversify.py),표시(최근 순위 상관),파일 동결은 아님 · 리더보드와 같은 자를 써야 함,아니다 — 리더보드와 숫자가 갈린다
+build_scoreboard.py,255-256,예(run_all_and_diversify.bat),표시(국면별 순위 상관),파일 동결은 아님 · 위와 같음,아니다 — 위와 같음
+pair_compare.py,56 · 110,아니다(손으로),참고 비교,아님,필요 없음(equal_footing.py 16 · pair_all_now.py 15 가 불러 쓴다)
+factor_scan.py,30 · 67-69,아니다(손으로),연구,아님,필요 없음 — 새 연구라면 공용 계산부를 쓴다
+top_gainers.py,39,아니다(손으로),연구,아님,필요 없음
+wu_factor_scan.py,36,아니다(손으로),연구,아님,필요 없음
+research/verdict_lv_e_w2_20261116.py,61 · 77-78,아니다(판정 때),판정(lv_e 2차 ≈1/4),예 — D92 · D122,아니다
+research/verdict_lv_e_official_close_20261224.py,85 · 345,아니다(판정 때),판정(lv_e 2차 공식 종가 병기),예 — D92 · D122,아니다
+research/verdict_ls_t1_official_close_20261224.py,176 · 182 · 233,아니다(판정 때),판정(ls_t1 h60 끝 · h120 남음),예 — D90 · D122,아니다
+research/lib/verdict_core.py,33(Ctx) · 41(fwd),아니다,새 판정 도구의 공용 계산부,아님,**여기** — patch15b2 의 official 인자
+research/lib/fwd_window.py,21-23 · 34-54,아니다,위 계산부가 부르는 함수(상한 값을 인자로 받는다),아님,고칠 것 없음 — 받은 등락 표대로 돈다
+research/verdict_common_20261226.py,130(prepare) · 168(count_cells),아니다,판정 공통 틀 초안(잠금 — 지금 있는 판정이 표에 들어 있다),아님(초안),나중 — 새 판정의 사전등록에 켠다고 적을 때 Spec 한 칸을 더하고 Ctx 에 넘긴다
+lead_observe.py,32,예(run_all_and_diversify.bat),종목 거르기(ld_a 후보 — 판정식의 상한이 아님),예 — ld_a 스펙(spec_hash 에 들어 있음),아니다 — 다른 규칙이다(이슈 #15 ② 밖)
+wu_score.py,53 · 98 · 181,예(run_and_diversify.py),종목 거르기(30% — wu 계열 점수 자격),예 — wu 계열 스펙,아니다 — 다른 규칙이다(이슈 #15 ② 밖)
+research/jan_prep_20261227/p35_p36/verdict_day_notes.py,71,아니다(판정 날),lv_e 2차 판정 날 병기 숫자(D125) — verdict_core.Ctx 를 불러 쓴다,지금 규칙 그대로,아니다 — 그래서 patch15b2 는 1/4 판정이 끝난 뒤에 붙인다
+whole_score.py,63 · 274,아니다(손으로),종목 거르기(30%),아님,아니다 — 다른 규칙이다
+top_gainers.py,37 · 112,아니다(손으로),종목 거르기(30%),아님,아니다 — 다른 규칙이다

@@ -1,0 +1,5 @@
+﻿출처,api,corp_code,연도,기간,표,방법,id,이름,억,같은 표의 다른 이익 줄
+캐시,ALL,00231664,2026,Q3,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),-33.1,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.0), ('ifrs-full_OperatingExpense', '영업비용', 93.0), ('ifrs-full_Revenue', '영업수익', 60.0)]"
+캐시,ALL,01135941,2026,Q3,CFS,id,dart_OperatingIncomeLoss,영업순손익,666.5,[]
+캐시,ALL,01135941,2025,Y,CFS,id,dart_OperatingIncomeLoss,영업순손익,738.1,"[('dart_NonOperatingExpense', '영업외비용', 90.1), ('dart_NonOperatingIncome', '영업외수익', 64.6)]"
+캐시,ALL,00231664,2025,Y,CFS,id,ifrs-full_ProfitLossFromOperatingActivities,영업활동으로부터의 이익(손실),1380.8,"[('dart_NonOperatingProfitLoss', '영업외손익', -0.3), ('ifrs-full_OperatingExpense', '영업비용', 247.9), ('ifrs-full_Revenue', '영업수익', 1628.7)]"
