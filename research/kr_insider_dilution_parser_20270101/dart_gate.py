@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""DART 실호출 관문 — 이 시제품 폴더가 쓸 수 있는 호출은 통틀어 30건.
+"""DART 실호출 관문 — 이 시제품 폴더가 쓸 수 있는 호출은 통틀어 60건(1차 30 · 2차 30).
 
 * 보내기 '전에' 장부(call_ledger.jsonl)에 적는다 → 실패한 호출도 센다.
 * 받은 응답은 raw/ 에 남긴다(git 에 올리지 않음: 보고자 이름·생년월일·전화번호가 들어 있다).
@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 LEDGER = HERE / "call_ledger.jsonl"
-MAX_CALLS = 30
+MAX_CALLS = 60          # 1차 30 + 2차(처음 보는 공시) 30 — 사용자 승인 2027-01-01
 GAP_SEC = 1.0
 BASE = "https://opendart.fss.or.kr/api/"
 
