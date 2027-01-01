@@ -1,3 +1,15 @@
+diff --git a/.gitignore b/.gitignore
+index 750eaba..bec0e12 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -139,6 +139,7 @@ krx_password_due.txt
+ 
+ # KIS 현재가 shadow 기록 스위치(이 PC 에만 — 파일이 있으면 run_auto_logged.bat 이 배치 뒤에 부른다)
+ shadow_kis_on.flag
++krx_fallback_on.flag
+ # 2026-12-26 D110: CBOE 값에서 나온 열 — 로컬 DB 에서 다시 만든다(RESEARCH_crash_fragility_vix_20261226.md 9절)
+ research/out_crash_fragility/vix_vars.csv
+ 
 diff --git a/accumulate_valuation.py b/accumulate_valuation.py
 index f4073a4..71de8a9 100644
 --- a/accumulate_valuation.py
@@ -14,10 +26,10 @@ index f4073a4..71de8a9 100644
              "SELECT COUNT(*) FROM valuation_daily WHERE date=? AND market=?",
 diff --git a/krx_fallback.py b/krx_fallback.py
 new file mode 100644
-index 0000000..57288dc
+index 0000000..29b86c8
 --- /dev/null
 +++ b/krx_fallback.py
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,166 @@
 +# -*- coding: utf-8 -*-
 +"""krx_fallback.py — KRX 를 못 받은 날 KIS 종가 + 이월한 주당 값으로 가치 파일을 만든다 (D101 · 스위치 krx_fallback_on.flag)
 +
@@ -77,37 +89,63 @@ index 0000000..57288dc
 +    return pd.read_csv(fs[-1], dtype={"ticker": str, "ref_date": str, "krx_day": str}, encoding="utf-8-sig") if fs else None
 +
 +
++def read_status(day):
++    """fetch_valuation 이 남긴 그날 결과. 파일이 없거나 다른 날 것이면(pykrx 를 아예 못 불러온 날) '두 시장 모두 못 받음'."""
++    try:
++        st = json.loads(STATUS.read_text(encoding="utf-8"))
++        if str(st["run_id"]) == day and set(st["markets"]) >= set(MARKETS):
++            return st
++    except (OSError, ValueError, KeyError, TypeError):
++        pass
++    return {"run_id": day, "markets": {m: {"used": None, "why": "결과 파일 없음"} for m in MARKETS}}
++
++
 +def valuation(day):
 +    prev = q("SELECT MAX(date) d FROM daily_ohlcv WHERE date<?", day).d[0]
 +    now, settled, px = closes(day, day), closes(prev, day), prices(day)
 +    backup = dict(zip(px.ticker, px.close))
 +    files = {m: HERE / f"valuation_{m}_{day}.csv" for m in MARKETS}
 +    marks = {m: HERE / f"valuation_{m}_{day}.fallback.csv" for m in MARKETS}
-+    st = json.loads(STATUS.read_text(encoding="utf-8"))
-+    got = [m for m in MARKETS if files[m].exists() and st.get("run_id") == day and st["markets"][m]["used"] == day]
++    st = read_status(day)
++    got = [m for m in MARKETS if files[m].exists() and st["markets"][m]["used"] == day]
 +    parts = []
 +    for m in got:                                            # KRX 를 받은 시장 — 상태를 새로 심는다
 +        k = pd.read_csv(files[m], dtype={"ticker": str}, encoding="utf-8-sig").rename(columns=str.lower).assign(market=m.upper(), date=day)
 +        parts.append(build_anchor(k, {**backup, **now}, settled, prev).assign(src="이월", krx_day=day))
 +        marks[m].unlink(missing_ok=True)
-+    old = last_state(day)
++    old, unseen = last_state(day), set()
 +    if old is not None:                                      # 못 받은 시장 — 마지막 상태를 하루 굴린다
 +        refetched = {}
 +        for d in old.ref_date.dropna().unique():
 +            c = closes(d, day)
 +            refetched.update({t: c[t] for t in old.ticker[old.ref_date == d] if t in c})
 +        rolled = roll(old, refetched, settled, prev)
++        unseen = set(old.ticker) - set(refetched)            # 지난 종가를 오늘 다시 못 본 종목 — 주식 수 사건이 있었는지 모른다
++        r = rolled.set_index("ticker")
++        for p in parts:                                      # KRX 는 받았는데 KIS 가 실패해 기준 종가가 빈 종목: BPS 가 그대로면 앞 기준을 이어 쓴다
++            t = p.ticker.where(p.ref_close.isna() & (p.bps == p.ticker.map(r.bps)))
++            p["ref_date"] = p.ref_date.where(t.isna(), t.map(r.ref_date))
++            p["ref_close"] = p.ref_close.where(t.isna(), t.map(r.ref_close))
 +        parts.append(rolled[~rolled.market.str.lower().isin(got)])
 +    if not parts:
 +        print("[krx_fallback] 이어 쓸 상태가 없음 — 건너뜀")
 +        return 1
 +    new = pd.concat(parts, ignore_index=True).drop_duplicates("ticker")      # 시장을 옮긴 종목은 KRX 로 받은 쪽(앞)이 이긴다
 +    STATE.mkdir(exist_ok=True)
-+    save(new, STATE / f"state_{day}.csv")
-+    todo, rc = [m for m in MARKETS if not files[m].exists()], 0
++    if (STATE / f"state_{day}.csv").exists() and any(p.stem[6:] > day for p in STATE.glob("state_????????.csv")):
++        print(f"[krx_fallback] {day} 뒤의 상태가 이미 있어 상태는 안 바꿈")
++    else:
++        save(new, STATE / f"state_{day}.csv")
++    todo, rc = [m for m in MARKETS if not files[m].exists() or (marks[m].exists() and not st["markets"][m]["used"])], 0     # 같은 날 다시 돌리면 이월 파일은 새로 만든다
 +    if todo:
 +        more = new.loc[new.ticker.isin(now) & ~new.ticker.isin(px.ticker), ["ticker", "market"]]      # 시세 표에 없는 새 종목
 +        t = build_valuation(pd.concat([px[["ticker", "market"]], more]), new, now, backup)
++        ref = t.ticker.map(new.set_index("ticker").ref_close)
++        jump = t.ticker.map({**backup, **now}) / ref
++        doubt = t.ticker.isin(unseen) & ((jump > 1.35) | (jump < .65))       # 하루 가격제한폭(30%)으로 설명 안 되는 값 — 배수를 모르니 비운다
++        t.loc[doubt, ["PBR", "PER"]] = float("nan")
++        if unseen:
++            print(f"[krx_fallback] 지난 종가를 다시 못 본 종목 {len(unseen)} · 그중 가격이 크게 달라 비운 종목 {int(doubt.sum())}")
 +        krx_day = new.groupby(new.market.str.lower()).krx_day.max()
 +        for m in todo:
 +            p = t[t.market == m.upper()].dropna(subset=["PBR", "PER"])
@@ -119,6 +157,7 @@ index 0000000..57288dc
 +            save(p[KRX_COLS].astype({"BPS": int, "EPS": int}), files[m])
 +            st["markets"][m]["used"] = krx_day[m]
 +            print(f"[krx_fallback] {files[m].name} · {len(p)}종목 · 주당 값은 {krx_day[m]} KRX 값 이월, 종가는 KIS")
++        STATUS.parent.mkdir(exist_ok=True)
 +        tmp = STATUS.with_name(STATUS.name + ".tmp")
 +        tmp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
 +        os.replace(tmp, STATUS)
@@ -140,6 +179,7 @@ index 0000000..57288dc
 +    with con:
 +        con.execute("""CREATE TABLE IF NOT EXISTS investor_daily_kis(market TEXT, date TEXT, investor TEXT, buy_val INTEGER, sell_val INTEGER, net_val INTEGER,
 +                       buy_qty INTEGER, sell_qty INTEGER, net_qty INTEGER, is_aggregate INTEGER, fetched_at TEXT, source TEXT, PRIMARY KEY(market,date,investor))""")
++        con.executemany("DELETE FROM investor_daily_kis WHERE market=? AND date=?", sorted(why))          # 전에는 온전해 보였지만 지금은 아닌 날
 +        con.executemany("INSERT OR REPLACE INTO investor_daily_kis VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", rows)
 +    con.close()
 +    print(f"[krx_fallback] 수급 {len(rows)}행 · 뺀 시장·날 {len(why)}" + "".join(f"\n    {m} {d}: {x}" for (m, d), x in sorted(why.items(), key=lambda z: z[0][1])[-6:]))

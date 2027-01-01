@@ -595,7 +595,7 @@
      "PER>0": 0.001688,
      "DIV>2": 0.001724
     },
-    "restored_cells": 1146
+    "restored_cells": 1142
    },
    "by_age": {
     "from_0831": [
@@ -3320,6 +3320,7 @@
     "exact": 0.204095
    },
    "no_kis_row": 17,
+   "krx_bps_pos_kis_zero": 140,
    "krx_bps0_kis_pos": 31,
    "krx_bps0_kis_pos_spac": 29,
    "krx_eps0_kis_neg": 894,
@@ -3417,6 +3418,7 @@
     "exact": 0.204734
    },
    "no_kis_row": 17,
+   "krx_bps_pos_kis_zero": 140,
    "krx_bps0_kis_pos": 31,
    "krx_bps0_kis_pos_spac": 29,
    "krx_eps0_kis_neg": 894,

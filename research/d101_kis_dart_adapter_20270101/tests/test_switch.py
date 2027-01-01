@@ -27,7 +27,7 @@ def box(tmp_path):
     repo, data = tmp_path / "repo", tmp_path / "dh-q7m3k-data"
     (repo / "logs").mkdir(parents=True)
     data.mkdir()
-    for f in ("v3_daily.py", "run_all_and_diversify.bat", "accumulate_valuation.py"):
+    for f in ("v3_daily.py", "run_all_and_diversify.bat", "accumulate_valuation.py", ".gitignore"):
         b = (guard.ROOT / f).read_bytes().replace(b"\r\n", b"\n")
         (repo / f).write_bytes(b)
     subprocess.run(["git", "init", "-q", "."], cwd=repo, check=True)
@@ -123,7 +123,7 @@ def used(repo):
 
 def test_diff_touches_only_expected_lines():
     s = DIFF.read_text(encoding="utf-8")
-    want = {"accumulate_valuation.py": 3, "krx_fallback.py": None, "run_all_and_diversify.bat": 2, "v3_daily.py": 2}
+    want = {".gitignore": 1, "accumulate_valuation.py": 3, "krx_fallback.py": None, "run_all_and_diversify.bat": 2, "v3_daily.py": 2}
     assert re.findall(r"^diff --git a/(\S+)", s, re.M) == list(want)
     for name, n in want.items():
         part = s.split(f"diff --git a/{name}")[1].split("diff --git")[0]
@@ -148,8 +148,6 @@ def test_split_is_applied_once(box):
     for _ in range(2):                                                                 # 같은 날 두 번 돌려도 같다
         a = blocked(repo, data, DAYS[2])
         assert (a.BPS["000001"], a.EPS["000001"], a.PBR["000001"], a.DIV["000001"]) == (10000, 500, .51, 2.97) and (a.BPS["000002"], a.PBR["000002"]) == (2000, .51)
-        for p in repo.glob(f"valuation_*_{DAYS[2]}*.csv"):
-            p.unlink()
     fake_db(data, px, DAYS[3])
     assert blocked(repo, data, DAYS[3]).BPS["000001"] == 10000                         # 다음 날 또 곱하지 않는다
 
@@ -179,10 +177,49 @@ def test_rerun_after_kis_recovers_same_day(box):
     fake_db(data, old, DAYS[1]); krx_day(repo, DAYS[1], 1010); run(repo, data, "valuation", DAYS[1])
     fake_db(data, {**px, DAYS[1]: old[DAYS[1]]}, DAYS[2], stale=T)
     status(repo, DAYS[2], [None, None]); run(repo, data, "valuation", DAYS[2])
-    for p in repo.glob(f"valuation_*_{DAYS[2]}*.csv"):
-        p.unlink()
+    a = blocked(repo, data, DAYS[2])
+    assert "000001" not in a.index and a.BPS["000002"] == 2000                         # 배수를 모르는 동안은 틀린 PBR 대신 비운다
     fake_db(data, px, DAYS[2])
-    assert blocked(repo, data, DAYS[2]).BPS["000001"] == 10000
+    a = blocked(repo, data, DAYS[2])                                                   # 파일을 지우지 않고 그냥 다시 돌린다
+    assert (a.BPS["000001"], a.PBR["000001"]) == (10000, .51) and used(repo) == {"kospi": DAYS[1], "kosdaq": DAYS[1]}
+
+
+def test_kis_failure_on_last_krx_day_still_catches_next_split(box):
+    repo, data = box
+    old, px = flat(), flat()
+    for d in DAYS[:3]:
+        px[d]["000001"] *= 5
+    px[DAYS[3]]["000001"] = 5150
+    fake_db(data, old, DAYS[1]); krx_day(repo, DAYS[1], 1010); run(repo, data, "valuation", DAYS[1])
+    fake_db(data, old, DAYS[2], stale=T); krx_day(repo, DAYS[2], 1020)                 # KRX 정상 · KIS 통째 실패
+    assert run(repo, data, "valuation", DAYS[2])[0] == 0
+    fake_db(data, px, DAYS[3])                                                         # 다음 날 KRX 막힘 + 병합
+    a = blocked(repo, data, DAYS[3])
+    assert (a.BPS["000001"], a.PBR["000001"], a.BPS["000002"]) == (10000, .52, 2000)
+
+
+@pytest.mark.parametrize("left", [None, "old"])
+def test_missing_or_old_status_file(box, left):
+    """pykrx 를 아예 못 불러온 날 — 결과 파일이 없거나 어제 것이다"""
+    repo, data = box
+    fake_db(data, flat(), DAYS[1]); krx_day(repo, DAYS[1], 1010); run(repo, data, "valuation", DAYS[1])
+    fake_db(data, flat(), DAYS[2])
+    if left is None:
+        (repo / "logs" / "valuation_status.json").unlink()
+    assert run(repo, data, "valuation", DAYS[2])[0] == 0
+    st = json.loads((repo / "logs" / "valuation_status.json").read_text(encoding="utf-8"))
+    assert st["run_id"] == DAYS[2] and used(repo) == {"kospi": DAYS[1], "kosdaq": DAYS[1]}
+
+
+def test_rerun_of_older_day_keeps_later_state(box):
+    repo, data = box
+    fake_db(data, flat(), DAYS[1]); krx_day(repo, DAYS[1], 1010); run(repo, data, "valuation", DAYS[1])
+    fake_db(data, flat(), DAYS[2]); blocked(repo, data, DAYS[2])
+    f = data / "d101_state" / f"state_{DAYS[1]}.csv"
+    b = f.read_bytes()
+    px = flat(); px[DAYS[0]]["000001"] *= 5; fake_db(data, px, DAYS[2])
+    status(repo, DAYS[1], [DAYS[1], DAYS[1]])
+    assert "상태는 안 바꿈" in run(repo, data, "valuation", DAYS[1])[1] and f.read_bytes() == b
 
 
 def test_dividend_survives_missing_kis_row_on_seed_day(box):
@@ -263,6 +300,14 @@ def test_flows_skip_days_with_unknown_new_listing(box):
     fake_db(data, flat(), DAYS[3], flows_only={"0013Y0": 50000})
     rc, out = run(repo, data, "flows", DAYS[3])
     assert rc == 0 and "시장 모르는 종목 1" in out and flow_rows(data)[1] == []            # 조용히 빼고 더하지 않는다
+
+
+def test_flow_day_found_incomplete_later_is_removed(box):
+    repo, data = box
+    fake_db(data, flat(), DAYS[3]); run(repo, data, "flows", DAYS[3])
+    assert len(flow_rows(data)[1]) == 8
+    fake_db(data, flat(), DAYS[3], flows_only={"0013Y0": 50000}); run(repo, data, "flows", DAYS[3])        # 늦게 들어온 새 종목의 행
+    assert flow_rows(data)[1] == []
 
 
 @pytest.mark.skipif(not guard.have_data(), reason="저장된 DB 가 없는 환경")

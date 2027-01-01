@@ -156,7 +156,7 @@ def sec_valuation():
     v0, ev0 = load_valuation(fix_rounding=False)
     plain, asis = run_carry(v0, ev0, DEV[1], conf), run_carry(v, ev, DEV[1], conf, "kis")
     res["carry"]["conf_without_rounding_fix"] = {k: err_stats(plain[k], plain[k.lower()])["within_1pct"] for k in ("BPS", "EPS")}
-    res["carry"]["conf_stored_close_as_is"] = {"PBR_1pct": err_stats(asis.PBR, asis.pbr)["within_1pct"], "flags": compare(asis)["flags"], "restored_cells": int((v.night != v.kis)[v.date >= CONF[0]].sum())}
+    res["carry"]["conf_stored_close_as_is"] = {"PBR_1pct": err_stats(asis.PBR, asis.pbr)["within_1pct"], "flags": compare(asis)["flags"], "restored_cells": int((v.kis.notna() & (v.night != v.kis))[v.date >= CONF[0]].sum())}
     age = lambda r: [{"day": i + 1, "date": d, **{k: err_stats(g[k], g[k.lower()])["within_1pct"] for k in ("BPS", "EPS")}, **{k: flag_diff(g[a], g[b], f) for k, (a, b, f) in FLAGS.items()}} for i, (d, g) in enumerate(r.groupby("date"))]
     res["carry"]["by_age"] = {"from_0831": age(runs["conf"]), "from_0706": age(pd.concat([runs["dev"], runs["long"]]))}
     c = runs["conf"]
@@ -242,7 +242,7 @@ def sec_shadow():
     res, nm = {}, guard.names()
     for day in guard.SHADOW_DAYS:
         m = guard.shadow_pair(day)
-        r = {"BPS": err_stats(m.bps, m.krx_bps), "EPS": err_stats(m.eps, m.krx_eps), "no_kis_row": int(m.bps.isna().sum()),
+        r = {"BPS": err_stats(m.bps, m.krx_bps), "EPS": err_stats(m.eps, m.krx_eps), "no_kis_row": int(m.bps.isna().sum()), "krx_bps_pos_kis_zero": int(((m.krx_bps > 0) & (m.bps == 0)).sum()),
              "krx_bps0_kis_pos": int(((m.krx_bps == 0) & (m.bps > 0)).sum()), "krx_bps0_kis_pos_spac": int(((m.krx_bps == 0) & (m.bps > 0) & m.ticker.map(nm).fillna("").str.contains("스팩")).sum()),
              "krx_eps0_kis_neg": int(((m.krx_eps == 0) & (m.eps < 0)).sum()), "krx_eps0_kis_pos": int(((m.krx_eps == 0) & (m.krx_bps > 0) & (m.eps > 0)).sum()),
              "krx_eps_pos_kis_le0": int(((m.krx_eps > 0) & (m.eps <= 0)).sum()), "kis_bps_neg": int((m.bps < 0).sum())}
