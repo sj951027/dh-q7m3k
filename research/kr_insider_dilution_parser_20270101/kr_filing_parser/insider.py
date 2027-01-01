@@ -25,6 +25,7 @@ REASONS = [
     (r"(주식매수선택권|스톡옵션).*행사", -1, "OPTION_RIGHT_CHANGE"),       # 권리가 쓰여 없어진 줄(주식은 다른 줄로 늘어난다)
     (r"(주식매수선택권|스톡옵션).*행사", +1, "OPTION_EXERCISE"),
     (r"주식매수선택권|스톡옵션", None, "OPTION_RIGHT_CHANGE"),
+    (r"^주식매수청구권.*행사$", +1, "OPTION_EXERCISE"),   # 실물(에이비엘바이오 2025-09): 주식이 '늘면' 청구권(회사에 파는 권리)일 수 없다 — 선택권을 잘못 적은 것
     (r"상속|^유증$|유증받", None, "INHERITANCE"),
     (r"유증.*(참여|청약)|배정유증|유상신주|유상증자|실권주|^신주인수$|일반공모|제3자배정|출자전환|현물출자", +1, "NEW_SHARE_SUBSCRIPTION"),
     (r"(증여|수증).*(취소|반환|해제)", None, "OTHER"),
@@ -168,6 +169,10 @@ BLOCKING = {"SIGN_CONFLICT", "REMARK_CONFLICT", "REMARK_FOOTNOTE", "ARITHMETIC_M
 def _tx(rcept_no, seq, form, label, delta, before, after, price_text, security, event_date, person, filing_dt,
         remark=None, plan_date=None, since=None):
     cls, flags = classify_reason(label, delta)
+    if cls == "UNKNOWN" and re.fullmatch(r"기타(\([+\-−–]\))?", re.sub(r"\s+", "", label or "")) and not re.fullmatch(r"[-−–\s]*", remark or ""):
+        # 사유가 '기타'면 까닭은 비고에 있다(실물 SK리츠 2026-11: 대여주식상환 · ETF설정). 비고로 시장 매매라고 하지는 않는다
+        by_remark = classify_reason(remark, delta)[0]
+        cls, flags = ("OTHER" if by_remark in ("UNKNOWN", "OPEN_MARKET_BUY", "OPEN_MARKET_SELL") else by_remark), ["REASON_FROM_REMARK"]
     market = cls in ("OPEN_MARKET_BUY", "OPEN_MARKET_SELL")
     stock = security_kind(security)
     price, conv, pf = unit_price(price_text, stock)

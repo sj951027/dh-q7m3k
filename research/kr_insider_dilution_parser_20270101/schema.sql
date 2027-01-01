@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS dilution_event(
   proceeds_total INTEGER, fund_use TEXT, payment_date TEXT, board_date TEXT, listing_date TEXT, effective_date TEXT,
   convertible_before INTEGER, convertible_after INTEGER, potential_share_delta INTEGER, remaining_principal INTEGER,
   reprice_cause TEXT, planned_shares_withdrawn INTEGER, allottee_key TEXT,
-  is_correction INTEGER NOT NULL, orig_first_filed TEXT, withdraws_first_filed TEXT, chain_id TEXT, chain_status TEXT,
+  is_correction INTEGER NOT NULL, orig_first_filed TEXT, withdraws_first_filed TEXT, withdraws_count INTEGER, chain_id TEXT, chain_status TEXT,
   link_review INTEGER, link_warnings TEXT,   -- 사슬을 이은 뒤의 확인 필요 여부·까닭(해석 때의 needs_review 와 따로)
   needs_review INTEGER NOT NULL, parse_status TEXT NOT NULL, warnings TEXT,
   PRIMARY KEY(rcept_no, parser_ver, seq));

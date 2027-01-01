@@ -156,7 +156,7 @@ def test_missing_core_number_is_partial():
 
 
 def test_exchangeable_bond_adds_no_new_shares():
-    e = dil("20261226000001", "주요사항보고서(교환사채권발행결정)", cb(form="11399"))
+    e = dil("20261226000001", "주요사항보고서(교환사채권발행결정)", cb(form="11326"))
     assert e["instrument"] == "EB" and not e["is_new_dilution"] and e["dilution_pct"] is None
 
 
@@ -318,4 +318,4 @@ def test_wrong_form_or_company_fails_loudly():
 
 def test_same_person_same_key_across_forms():
     assert insider.person_key("주식회사 가나다", "123-45-00000") == insider.person_key("(주)가나다", "1234500000")
-    assert insider.person_key("홍길동", "700101") != insider.person_key("홍길동", "710101")
+    assert insider.person_key("홍길동", "123456") != insider.person_key("홍길동", "654321")

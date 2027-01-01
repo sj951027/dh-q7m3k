@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 from check_samples import DIL, FIL, TX, stated_price
-from helpers import GOLD, ROWS, sample
+from helpers import GOLD, OOS_ROWS, ROWS, sample
 
 from kr_filing_parser import chain, store
 from kr_filing_parser.pipeline import parse_filing
@@ -77,7 +77,7 @@ def test_everything_fits_the_schema():
 
 def test_fixtures_carry_no_personal_data():
     import re
-    for no in ROWS:
+    for no in (*ROWS, *OOS_ROWS):
         raw = sample(no)[1]
         import io
         import zipfile

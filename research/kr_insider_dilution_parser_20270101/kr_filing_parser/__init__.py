@@ -3,7 +3,7 @@
 
 원칙: 모르면 추측하지 않는다(UNKNOWN·None·needs_review). 정정 전 값은 읽지 않는다. 사유가 적힌 본문 없이 '매수'라고 하지 않는다.
 """
-PARSER_VER = "0.2"
+PARSER_VER = "0.3"
 
 
 class ParseError(ValueError):

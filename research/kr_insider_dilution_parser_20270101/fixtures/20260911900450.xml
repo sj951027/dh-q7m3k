@@ -1,0 +1,161 @@
+<html>
+<head>
+<title>한국첨단소재/전환가액의조정/(2026.09.11)전환가액의조정</title>
+</head>
+<body>
+<div class="xforms">
+<div>
+<div id="LIB_LC000">
+<div>
+<div>
+<span>정정신고(보고)</span>
+<table id="XFormD8_Form0_Table1">
+<tbody>
+<tr>
+<td> <span>정정일자</span> </td>
+<td> <span class="xforms_input">2026-09-11</span> </td>
+</tr>
+</tbody>
+</table>
+<table id="XFormD8_Form0_RepeatTable0">
+<tbody>
+<tr>
+<td> <span>1. 정정관련 공시서류</span> </td>
+<td colspan="2"> <span class="xforms_input">전환가액의 조정</span> </td>
+</tr>
+<tr>
+<td> <span>2. 정정관련 공시서류제출일</span> </td>
+<td colspan="2"> <span class="xforms_input">2026-09-10</span> </td>
+</tr>
+<tr>
+<td> <span>3. 정정사유</span> </td>
+<td colspan="2"> <span class="xforms_input">소액공모 유상증자에 따른 주식가치 희석효과 반영으로 전환가액 조정내역 정정</span> </td>
+</tr>
+<tr>
+<td colspan="3"> <span>4. 정정사항</span> </td>
+</tr>
+<tr>
+<td> <span>정정항목</span> </td>
+<td> <span>정정전</span> </td>
+<td> <span>정정후</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">조정전 전환가액(원)</span> </td>
+<td> <span class="xforms_input">5,604</span> </td>
+<td> <span class="xforms_input">5,531</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">조정후 전환가액(원)</span> </td>
+<td> <span class="xforms_input">3,923</span> </td>
+<td> <span class="xforms_input">3,872</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">조정전 전환가능 주식수(주)</span> </td>
+<td> <span class="xforms_input">892,219</span> </td>
+<td> <span class="xforms_input">903,995</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">조정후 전환가능 주식수(주)</span> </td>
+<td> <span class="xforms_input">1,274,534</span> </td>
+<td> <span class="xforms_input">1,291,322</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">조정근거 및 방법</span> </td>
+<td> <span class="xforms_input">본 사채 발행 후 매 3개월이 되는 날마다 전환가액 조정일 전일을 기산일로 하여 기산일로부터 소급한 1개월 가중산술평균주가, 1주일 가중산술평균주가, 최근일 가중산술평균주가를 산술평균한 가액과 최근일 가중산술평균주가 중 높은 가액이 본건 전환사채의 전환가액보다 낮은 경우에는 그 가액을 새로운 전환가액으로 조정한다. 단, 새로운 전환가격은 발행 당시 전환가격(조정일 전에 신주의 할인발행 등의 사유로 전환가격을 이미 조정한 경우에는 이를 감안하여 산정한 가격)의 70% 이상으로 한다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">본 목에 의한 조정 후 전환가격 중 원단위 미만은 절상한다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">[조정방법] <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">가. 1개월 가중산술평균주가: 2,557.82원 <br java="http://xml.apache.org/xalan/java">나. 1주일 가중산술평균주가: 2,009.83원 <br java="http://xml.apache.org/xalan/java">다. 최근일 가중산술평균주가: 1,945.26원 <br java="http://xml.apache.org/xalan/java">라. 산술평균주가[(가+나+다)/3]: 2,170.97원 <br java="http://xml.apache.org/xalan/java">마. 기준주가(다와 라 중 높은가액): 2,170.97원 <br java="http://xml.apache.org/xalan/java">바. 조정전 전환가액: 5,604원 <br java="http://xml.apache.org/xalan/java">사. 전환가액 조정한도(70%): 3,923원 <br java="http://xml.apache.org/xalan/java">아. 조정후 전환가액(사, 마 중 높은 가액): 3,923원 <br java="http://xml.apache.org/xalan/java">    (원단위 미만 절상)</span> </td>
+<td> <span class="xforms_input">본 사채 발행 후부터 매 3개월이 경과하는 날(해당일이 영업일이 아닌 경우 그 익영업일)을 전환가액 조정일로 하고, 각 전환가액 조정일 전일을 기산일로 하여 그 기산일로부터 소급한 1개월 가중산술평균주가, 1주일 가중산술평균주가 및 최근일 가중산술평균주가를 산술평균한 가액과 최근일 가중산술평균주가 중 높은 가액이 해당 조정일 직전일 현재의 전환가액보다 낮은 경우 동 낮은 가액을 새로운 전환가액으로 한다. 단, 새로운 전환가액은 발행 당시의 전환가액(조정일 전에 신주의 할인발행 등 또는 감자 등의 사유로 전환가액을 이미 하향 또는 상향 조정한 경우에는 이를 감안하여 산정한 가액)의 100분의 70에 해당하는 가액까지로 한다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">한편, 당사는 2026년 8월 실시한 소액공모 유상증자에 따라 보통주 1,578,116주를 1주당 1,901원에 발행하였으며, 이는 당시 제3회 전환사채의 직전 전환가액을 하회하는 가격으로 신주를 발행한 경우에 해당합니다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">이에 따라 「증권의 발행 및 공시 등에 관한 규정」 및 본 사채의 발행조건에 따라 증자에 따른 주식가치 희석효과를 반영하여 아래 산식으로 전환가액을 조정하였으며, 소액공모 유상증자에 따른 조정 후 전환가액은 5,531원입니다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">조정 후 전환가액 = 조정 전 전환가액 × [{A+(B×C/D)} ÷ (A+B)] <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">A : 기발행주식수 28,544,307주 <br java="http://xml.apache.org/xalan/java">B : 신발행주식수 1,578,116주C : 1주당 발행가격 1,901원 <br java="http://xml.apache.org/xalan/java">D : 시가 2,533.41원 <br java="http://xml.apache.org/xalan/java">조정 전 전환가액 : 5,604원 <br java="http://xml.apache.org/xalan/java">소액공모 유상증자에 따른 조정 후 전환가액 : 5,531원 <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">상기 유상증자에 따른 희석효과를 반영하여 조정된 전환가액을 기준으로 금번 정기 전환가액 조정을 산정하였습니다. <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">[조정방법] <br java="http://xml.apache.org/xalan/java">가. 1개월 가중산술평균주가 : 2,557.82원 <br java="http://xml.apache.org/xalan/java">나. 1주일 가중산술평균주가 : 2,009.83원 <br java="http://xml.apache.org/xalan/java">다. 최근일 가중산술평균주가 : 1,945.26원 <br java="http://xml.apache.org/xalan/java">라. 산술평균주가[(가+나+다)/3] : 2,170.97원 <br java="http://xml.apache.org/xalan/java">마. 기준주가(다와 라 중 높은 가액) : 2,170.97원 <br java="http://xml.apache.org/xalan/java">바. 조정 전 전환가액 : 5,531원 <br java="http://xml.apache.org/xalan/java">사. 전환가액 조정한도(70%) : 3,872원 <br java="http://xml.apache.org/xalan/java">아. 조정 후 전환가액 : 3,872원 <br java="http://xml.apache.org/xalan/java"> <br java="http://xml.apache.org/xalan/java">본 목에 의한 조정 후 전환가액 중 원 단위 미만은 상위 원 단위로 절상한다.</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">기타 투자판단에 참고할 사항</span> </td>
+<td> <span class="xforms_input">-</span> </td>
+<td> <span class="xforms_input">이후 당사는 소액공모 유상증자를 통해 보통주 1,578,116주를 1주당 1,901원에 발행하였으며, 해당 발행가액이 제3회 전환사채의 직전 전환가액을 하회함에 따라 관련 규정 및 본 사채의 발행조건에 의거 주식가치 희석효과를 반영하여 전환가액을 5,604원에서 5,531원으로 조정하였습니다</span> </td>
+</tr>
+</tbody>
+</table>
+<table id="XFormD8_Form0_Table0">
+<tbody>
+<tr>
+<td> <span class="xforms_input">-</span> </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="xforms_title">
+<div>
+<span>전환가액의 조정</span>
+</div>
+</div>
+<span class="noprint"> </span>
+<table id="XFormD25_Form0_RepeatTable1">
+<tbody>
+<tr>
+<td colspan="2" rowspan="2"> <span>1. 조정에 관한 사항</span> </td>
+<td> <span>회차</span> </td>
+<td> <span>상장여부</span> </td>
+<td> <span>조정전 전환가액 (원)</span> </td>
+<td colspan="2"> <span>조정후 전환가액 (원)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">비상장</span> </td>
+<td> <span class="xforms_input">5,531</span> </td>
+<td colspan="2"> <span class="xforms_input">3,872</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>2. 전환가능주식수 변동</span> </td>
+<td> <span>회차</span> </td>
+<td colspan="2"> <span>미전환사채의 권면(전자등록)총액 (통화단위)</span> </td>
+<td> <span>조정전 전환가능 주식수 (주)</span> </td>
+<td> <span>조정후 전환가능 주식수 (주)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">5,000,000,000</span> </td>
+<td> <span class="xforms_input">KRW : South-Korean Won</span> </td>
+<td> <span class="xforms_input">903,995</span> </td>
+<td> <span class="xforms_input">1,291,322</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>3. 조정사유</span> </td>
+<td colspan="5"> <span class="xforms_input">시가하락에 따른 전환가액 조정</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>4. 조정근거 및 방법</span> </td>
+<td colspan="5"> <span class="xforms_input">본 사채 발행 후부터 매 3개월이 경과하는 날(해당일이 영업일이 아닌 경우 그 익영업일)을 전환가액 조정일로 하고, 각 전환가액 조정일 전일을 기산일로 하여 그 기산일로부터 소급한 1개월 가중산술평균주가, 1주일 가중산술평균주가 및 최근일 가중산술평균주가를 산술평균한 가액과 최근일 가중산술평균주가 중 높은 가액이 해당 조정일 직전일 현재의 전환가액보다 낮은 경우 동 낮은 가액을 새로운 전환가액으로 한다. 단, 새로운 전환가액은 발행 당시의 전환가액(조정일 전에 신주의 할인발행 등 또는 감자 등의 사유로 전환가액을 이미 하향 또는 상향 조정한 경우에는 이를 감안하여 산정한 가액)의 100분의 70에 해당하는 가액까지로 한다. <br> <br>한편, 당사는 2026년 8월 실시한 소액공모 유상증자에 따라 보통주 1,578,116주를 1주당 1,901원에 발행하였으며, 이는 당시 제3회 전환사채의 직전 전환가액을 하회하는 가격으로 신주를 발행한 경우에 해당합니다. <br> <br>이에 따라 「증권의 발행 및 공시 등에 관한 규정」 및 본 사채의 발행조건에 따라 증자에 따른 주식가치 희석효과를 반영하여 아래 산식으로 전환가액을 조정하였으며, 소액공모 유상증자에 따른 조정 후 전환가액은 5,531원입니다. <br> <br>조정 후 전환가액 = 조정 전 전환가액 × [{A+(B×C/D)} ÷ (A+B)] <br>A : 기발행주식수 28,544,307주 <br>B : 신발행주식수 1,578,116주 <br>C : 1주당 발행가격 1,901원 <br>D : 시가 2,533.41원 <br>조정 전 전환가액 : 5,604원 <br>소액공모 유상증자에 따른 조정 후 전환가액 : 5,531원 <br> <br>상기 유상증자에 따른 희석효과를 반영하여 조정된 전환가액을 기준으로 금번 정기 전환가액 조정을 산정하였습니다. <br> <br>[조정방법] <br>가. 1개월 가중산술평균주가 : 2,557.82원 <br>나. 1주일 가중산술평균주가 : 2,009.83원 <br>다. 최근일 가중산술평균주가 : 1,945.26원 <br>라. 산술평균주가[(가+나+다)/3] : 2,170.97원 <br>마. 기준주가(다와 라 중 높은 가액) : 2,170.97원 <br>바. 조정 전 전환가액 : 5,531원 <br>사. 전환가액 조정한도(70%) : 3,872원 <br>아. 조정 후 전환가액 : 3,872원 <br> <br>본 목에 의한 조정 후 전환가액 중 원 단위 미만은 상위 원 단위로 절상한다.</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>5. 조정가액 적용일</span> </td>
+<td colspan="5"> <span class="xforms_input">2026-09-10</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>6. 이사회결의일(결정일)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td rowspan="2"> <span>- 사외이사 참석여부</span> </td>
+<td> <span>참석(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td> <span>불참(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>- 감사(사외이사가 아닌 감사위원) 참석여부</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>7. 기타 투자판단에 참고할 사항</span> </td>
+<td colspan="5"> <span class="xforms_input">1. 당사의 제3회 무기명식 이권부 무보증 사모 전환사채의 최초 전환가액은 2,802원이었으나, 당사의 주식 액면병합(1주당 액면가액 500원 → 1,000원, 병합비율 2:1)이 2026년 07월 21일자로 효력 발생함에 따라 전환가액이 5,604원으로 조정되었습니다. <br> <br>2. 이후 당사는 소액공모 유상증자를 통해 보통주 1,578,116주를 1주당 1,901원에 발행하였으며, 해당 발행가액이 제3회 전환사채의 직전 전환가액을 하회함에 따라 관련 규정 및 본 사채의 발행조건에 의거 주식가치 희석효과를 반영하여 전환가액을 5,604원에서 5,531원으로 조정하였습니다 <br> <br>3. 당사는 2026년 07월 27일 제3회 전환사채 총 권면금액 10,000,000,000원 중 5,000,000,000원에 대하여 만기 전 취득을 결정하였으며, 해당 사채는 취득 후 전자등록 말소 및 소각 처리되었습니다. 이에 따라 본 전환가액 조정 공시 기준 미상환 제3회 전환사채의 권면금액은 5,000,000,000원입니다. <br> <br>4. 금번 전환가액 조정은 제3회 전환사채 발행조건에 따라 발행일인 2026년 06월 10일로부터 3개월이 경과하는 2026년 09월 10일을 전환가액 조정일로 하여 산정한 결과입니다.</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>※ 관련공시</span> </td>
+<td colspan="3"> <span> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260827000415&amp;rcpno=20260827000781&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-08-27 소액공모실적보고서</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260820000629&amp;rcpno=20260820000629&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-08-20 유상증자최종발행가액확정</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260727000770&amp;rcpno=20260727000402&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-07-27 자기 전환사채 만기전 취득 결정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260522000933&amp;rcpno=20260522000640&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-05-22 전환사채권발행결정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260511000760&amp;rcpno=20260511000760&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-05-11 주식병합결정</a> <br> </span> </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

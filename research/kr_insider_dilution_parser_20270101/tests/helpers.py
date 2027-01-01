@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GOLD = json.loads((ROOT / "out" / "gold_blind.json").read_text(encoding="utf-8"))
 ROWS = {r["rcept_no"]: r for r in json.loads((ROOT / "fixtures" / "listing.json").read_text(encoding="utf-8"))}
+OOS_GOLD = json.loads((ROOT / "out" / "oos_gold.json").read_text(encoding="utf-8"))
+OOS_ROWS = {r["rcept_no"]: r for r in json.loads((ROOT / "out" / "oos_sample.json").read_text(encoding="utf-8"))}
 
 
 def zipped(text, name="x.xml", enc="utf-8", extra=()):
@@ -20,7 +22,7 @@ def zipped(text, name="x.xml", enc="utf-8", extra=()):
 
 
 def sample(rcept_no):
-    return ROWS[rcept_no], zipped((ROOT / "fixtures" / f"{rcept_no}.xml").read_text(encoding="utf-8"), f"{rcept_no}.xml")
+    return ROWS.get(rcept_no) or OOS_ROWS[rcept_no], zipped((ROOT / "fixtures" / f"{rcept_no}.xml").read_text(encoding="utf-8"), f"{rcept_no}.xml")
 
 
 def td(code, text, value=None):
@@ -32,7 +34,7 @@ def correction(first, body=""):
             f"{body}</CORRECTION></LIBRARY>") if first else ""
 
 
-def d002(rows, first=None, corr_body="", net=None, name="홍길동", idno="700101", corp="00000001"):
+def d002(rows, first=None, corr_body="", net=None, name="홍길동", idno="123456", corp="00000001"):
     """rows: (사유, 변동일, 종류, 전, 증감, 후, 단가, 비고)"""
     trs = "".join("<TR>" + td("RPT_RSN", r[0], "99") + td("MDF_DM", r[1], r[1].replace("-", "")) + td("STR_KND", r[2], "1")
                   + td("BFR_STK_CNT", r[3]) + td("MDF_STK_CNT", r[4]) + td("AFR_STK_CNT", r[5]) + td("ACI_AMT2", r[6])
@@ -43,7 +45,7 @@ def d002(rows, first=None, corr_body="", net=None, name="홍길동", idno="70010
             f'<TABLE-GROUP ACLASS="RPT_RSN"><TABLE>{trs}</TABLE></TABLE-GROUP></BODY></DOCUMENT>')
 
 
-def d001(rows, name="홍길동", idno="700101", corp="00000001"):
+def d001(rows, name="홍길동", idno="123456", corp="00000001"):
     trs = "".join("<TR>" + td("SPC_NM", name) + td("SPC_ID2", idno) + td("MDF_DT", r[1], r[1].replace("-", "")) + td("HLD_MTH", r[0], "99")
                   + td("STK_KND", r[2], "1") + td("BFR_MDF_CNT", r[3]) + td("MDF_SDK_CNT", r[4]) + td("AFR_MDF_CNT", r[5])
                   + td("HLD_UNT_PRJ", r[6]) + "</TR>" for r in rows)

@@ -35,17 +35,13 @@
 <TR>
 <TD ROWSPAN="2">성명(명칭)</TD>
 <TD>한     글</TD>
-<TE ACODE="IFR_NM">
-<SPAN>가명01</SPAN>
-</TE>
+<TE ACODE="IFR_NM">가명01</TE>
 <TD>한자(영문)</TD>
 <TE ACODE="IFR_NM_HJ">-</TE>
 </TR>
 <TR>
 <TD COLSPAN="2">생년월일 또는 사업자등록번호 등</TD>
-<TE COLSPAN="2" ACODE="IFR_ID2">
-<SPAN>900001</SPAN>
-</TE>
+<TE COLSPAN="2" ACODE="IFR_ID2">900001</TE>
 </TR>
 <TR>
 <TD>주소(본점소재지)[읍ㆍ면ㆍ동까지만 기재]</TD>

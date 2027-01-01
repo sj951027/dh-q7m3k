@@ -43,8 +43,11 @@ def load_meta():
 
 def parsed():
     meta, out = load_meta(), {}
+    first = {r["rcept_no"] for r in json.loads((HERE / "fixtures" / "listing.json").read_text(encoding="utf-8"))}
     for f in sorted((HERE / "raw").glob("doc_*.zip")):
         r = f.stem[4:]
+        if r not in first:                     # 2차(처음 보는 공시)는 check_oos.py
+            continue
         row = meta.get(r) or dict(rcept_no=r, rcept_dt=r[:8], report_nm=B_TITLES[r], rm="", corp_code=None)
         out[r] = parse_filing(row, f.read_bytes())
     return out

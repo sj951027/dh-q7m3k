@@ -1,0 +1,87 @@
+<html>
+<head>
+<title>한국첨단소재/전환가액의조정/(2026.09.10)전환가액의조정</title>
+</head>
+<body>
+<div class="xforms">
+<div>
+<span class="noprint"> </span>
+<div class="xforms_title">
+<div>
+<span>전환가액의 조정</span>
+</div>
+</div>
+<span class="noprint"> </span>
+<table id="XFormD25_Form0_RepeatTable1">
+<tbody>
+<tr>
+<td colspan="2" rowspan="2"> <span>1. 조정에 관한 사항</span> </td>
+<td> <span>회차</span> </td>
+<td> <span>상장여부</span> </td>
+<td> <span>조정전 전환가액 (원)</span> </td>
+<td colspan="2"> <span>조정후 전환가액 (원)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">비상장</span> </td>
+<td> <span class="xforms_input">5,604</span> </td>
+<td colspan="2"> <span class="xforms_input">3,923</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>2. 전환가능주식수 변동</span> </td>
+<td> <span>회차</span> </td>
+<td colspan="2"> <span>미전환사채의 권면(전자등록)총액 (통화단위)</span> </td>
+<td> <span>조정전 전환가능 주식수 (주)</span> </td>
+<td> <span>조정후 전환가능 주식수 (주)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">5,000,000,000</span> </td>
+<td> <span class="xforms_input">KRW : South-Korean Won</span> </td>
+<td> <span class="xforms_input">892,219</span> </td>
+<td> <span class="xforms_input">1,274,534</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>3. 조정사유</span> </td>
+<td colspan="5"> <span class="xforms_input">시가하락에 따른 전환가액 조정</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>4. 조정근거 및 방법</span> </td>
+<td colspan="5"> <span class="xforms_input">본 사채 발행 후 매 3개월이 되는 날마다 전환가액 조정일 전일을 기산일로 하여 기산일로부터 소급한 1개월 가중산술평균주가, 1주일 가중산술평균주가, 최근일 가중산술평균주가를 산술평균한 가액과 최근일 가중산술평균주가 중 높은 가액이 본건 전환사채의 전환가액보다 낮은 경우에는 그 가액을 새로운 전환가액으로 조정한다. 단, 새로운 전환가격은 발행 당시 전환가격(조정일 전에 신주의 할인발행 등의 사유로 전환가격을 이미 조정한 경우에는 이를 감안하여 산정한 가격)의 70% 이상으로 한다. <br> <br>본 목에 의한 조정 후 전환가격 중 원단위 미만은 절상한다. <br> <br>[조정방법] <br> <br>가. 1개월 가중산술평균주가: 2,557.82원 <br>나. 1주일 가중산술평균주가: 2,009.83원 <br>다. 최근일 가중산술평균주가: 1,945.26원 <br>라. 산술평균주가[(가+나+다)/3]: 2,170.97원 <br>마. 기준주가(다와 라 중 높은가액): 2,170.97원 <br>바. 조정전 전환가액: 5,604원 <br>사. 전환가액 조정한도(70%): 3,923원 <br>아. 조정후 전환가액(사, 마 중 높은 가액): 3,923원 <br>
+(원단위 미만 절상)</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>5. 조정가액 적용일</span> </td>
+<td colspan="5"> <span class="xforms_input">2026-09-10</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>6. 이사회결의일(결정일)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td rowspan="2"> <span>- 사외이사 참석여부</span> </td>
+<td> <span>참석(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td> <span>불참(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>- 감사(사외이사가 아닌 감사위원) 참석여부</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>7. 기타 투자판단에 참고할 사항</span> </td>
+<td colspan="5"> <span class="xforms_input">1. 당사의 제3회 무기명식 이권부 무보증 사모 전환사채의 최초 전환가액은 2,802원이었으나, 당사의 주식 액면병합(1주당 액면가액 500원 → 1,000원, 병합비율 2:1)이 2026년 07월 21일자로 효력 발생함에 따라 전환가액이 5,604원으로 조정되었습니다. <br> <br>2. 당사는 2026년 07월 27일 제3회 전환사채 총 권면금액 10,000,000,000원 중 5,000,000,000원에 대하여 만기 전 취득을 결정하였으며, 해당 사채는 취득 후 전자등록 말소 및 소각 처리되었습니다. 이에 따라 본 전환가액 조정 공시 기준 미상환 제3회 전환사채의 권면금액은 5,000,000,000원입니다. <br> <br>3. 금번 전환가액 조정은 제3회 전환사채 발행조건에 따라 발행일인 2026년 06월 10일로부터 3개월이 경과하는 2026년 09월 10일을 전환가액 조정일로 하여 산정한 결과입니다.</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>※ 관련공시</span> </td>
+<td colspan="3"> <span> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260511000760&amp;rcpno=20260511000760&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-05-11 주식병합결정</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260727000770&amp;rcpno=20260727000402&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-07-27 자기 전환사채 만기전 취득 결정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260522000933&amp;rcpno=20260522000640&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-05-22 전환사채권발행결정(제3회차)</a> <br> </span> </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

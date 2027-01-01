@@ -18,13 +18,13 @@ from .insider import _correction_dates, person_key
 from .titles import withdrawal_scope
 
 FORM_PAID_IN = {"11306"}
-FORM_CB = {"11324"}
+FORM_BOND = {"CB": "11324", "BW": "11325", "EB": "11326"}
 LIVE = {"NEW_ISSUE", "AMENDED_ISSUE"}
 
 
 def _blank(**kw):
     d = dict(rcept_no=None, filing_date=None, corp_code=None, instrument=None, action=None, series=None,
-             is_correction=False, orig_first_filed=None, withdraws_first_filed=None, allotment_method=None, new_shares=None, new_shares_other=None,
+             is_correction=False, orig_first_filed=None, withdraws_first_filed=None, withdraws_count=None, allotment_method=None, new_shares=None, new_shares_other=None,
              shares_before=None, dilution_pct=None, dilution_pct_reported=None, price=None, prev_price=None,
              floor_price=None, proceeds_total=None, fund_use=None, payment_date=None, board_date=None,
              listing_date=None, effective_date=None, convertible_before=None, convertible_after=None,
@@ -171,15 +171,13 @@ def parse_paid_in(doc, rcept_no, filing_dt):
 
 
 def parse_cb(doc, rcept_no, filing_dt, instrument="CB"):
-    """CB. BW·EB 본문은 실물 표본이 없다 → 같은 이름표가 있을 때만 읽고 FORM_NOT_SAMPLED 를 달며, 이름표가 없으면 실패로 낸다."""
-    if (doc.form_code in FORM_CB) != (instrument == "CB") or doc.form_code in FORM_PAID_IN:
+    """CB·BW·EB 발행결정 — 서식 번호만 다르고 값 칸의 이름표는 같다(실물 CB 2 · BW 2 · EB 1건으로 확인)."""
+    if doc.form_code != FORM_BOND[instrument]:
         raise ParseError(f"{instrument} 발행결정 서식이 아님: {doc.form_code}")
     e = _common(doc, rcept_no, filing_dt, instrument)
     w = e["warnings"]
     c = _Codes(doc, ["CB_PUB", None], w)
     labelled = c.need("STK_CNT", "EXE_PRC", "DNM_SUM")
-    if instrument != "CB":
-        w.append("FORM_NOT_SAMPLED")
     tail = _Codes(doc, ["TBL_NSB"], w)
     funds = _funds(c)
     e.update(series=c.num("SEQ_NO"), allotment_method=c.text("ISSU_MTH"), new_shares=c.num("STK_CNT"),
@@ -418,6 +416,26 @@ def parse_conversion(doc, rcept_no, filing_dt, corp_code=None, title=None):
     return out
 
 
+_D = r"\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2}"
+_DECISION = {"PAID_IN": r"유상증자|유무상증자", "CB": r"전환사채", "BW": r"신주인수권부사채", "EB": r"교환사채"}
+
+
+def _target_date(text, inst, series):
+    """거두는 결정의 최초 공시일. 본문에 적힌 날짜 → 없거나 여럿이면 끝의 '관련공시' 목록에서 그 결정의 가장 이른 날짜.
+    이사회결의일은 쓰지 않는다 — 공시일과 며칠 다를 수 있다(실물 애드바이오텍: 결의 6/6, 공시 6/9)."""
+    said = {ymd(d) for d in re.findall(rf"(?:최초\s*공시\s*(?:제출)?일|공시\s*서류\s*최초\s*제출일)[^:：]{{0,15}}[:：]\s*({_D})", text)}
+    if len(said) == 1:
+        return said.pop()
+    m = re.search(r"관련\s*공시(?!\s*를)(?!.*관련\s*공시(?!\s*를))(.*)$", text)
+    cur, got = None, []
+    for x in re.finditer(rf"제\s*(\d{{1,3}})\s*회차|({_D})\s*일?\s*(?:\[[^\]]*\])?\s*((?:(?!제\s*\d)[^\d\[]){{0,40}})", m.group(1) if m else ""):
+        if x.group(1):
+            cur = int(x.group(1))
+        elif inst and re.search(_DECISION.get(inst, r"(?!)"), x.group(3)) and (cur is None or series is None or cur == series):
+            got.append(ymd(x.group(2)))
+    return min((d for d in got if d), default=None)
+
+
 def parse_withdrawal(doc, rcept_no, filing_dt, corp_code=None, title=None):
     """거래소 '기타주요경영사항(… 유상증자 결정 철회)'. 철회 대상의 최초 공시일을 본문에서 찾아 앞 판과 잇는다.
     여러 증권·여러 회차를 한 번에 거두면 하나씩 나눠 돌려준다. 일부 철회거나 무엇을 거두는지 흐리면 확정하지 않는다."""
@@ -431,19 +449,20 @@ def parse_withdrawal(doc, rcept_no, filing_dt, corp_code=None, title=None):
     insts += [k for k in ("CB", "BW", "EB") if k not in insts and re.search(rf"(?<![A-Z]){k}(?![A-Z])", flat)]
     series = [int(x) for x in dict.fromkeys(re.findall(r"제?(\d{1,3})회", flat))]
     t, warn = doc.text, []
-    m = re.search(r"최초\s*공시\s*(?:제출)?일[^:：]{0,15}[:：]\s*(\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2})", t)
-    first = ymd(m.group(1)) if m else None
     by_series = {int(x[1]): ymd(x[0]) for x in re.findall(
         r"(\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2})\s*일?\s*\(\s*제?\s*(\d{1,3})\s*회", t)}      # '2026-11-02 (제4회차), 2026-12-16 (제5회차)'
     m = re.search(r"발행\s*예정\s*주식\s*수?\s*[:：][^\d]{0,15}([\d,]+)\s*주", t)
     shares = _n(m.group(1), warn, "예정주식") if m else None
-    m = re.search(r"증자\s*방식\s*[:：]\s*([^\s\d]{2,30})", t)
+    m = re.search(r"(?:증자\s*방식|발행\s*방법)\s*[:：]\s*(제3자\s*배정[가-힣]*|[^\s\d]{2,30})", t)
     pairs = [(insts[0], x) for x in series] if len(insts) == 1 and series else [(i, None) for i in insts] or [(None, None)]
+    n = re.search(r"(?<!\d)([2-9])건", flat)                       # '유상증자 결정 철회 2건'
+    count = int(n.group(1)) if n and len(pairs) == 1 else None
     out = []
-    for inst, sr in pairs:
+    for inst, sr in pairs * (count or 1):
+        first = by_series.get(sr) or _target_date(t, inst, sr)
         e = _blank(rcept_no=rcept_no, filing_date=filing_dt, corp_code=corp_code, instrument=inst, action="WITHDRAWN", series=sr,
-                   withdraws_first_filed=by_series.get(sr, first), allotment_method=m.group(1) if m and inst == "PAID_IN" else None,
-                   planned_shares_withdrawn=shares if len(pairs) == 1 else None,
+                   withdraws_first_filed=first, withdraws_count=count, allotment_method=m.group(1) if m and inst == "PAID_IN" else None,
+                   planned_shares_withdrawn=shares if len(pairs) == 1 and not count else None,
                    effective_date=ymd(_single(rows, r"결정\(발생\)일자|이사회결의일") or ""),
                    parse_status="OK" if inst else "PARTIAL", warnings=warn)
         if "FULL" not in scopes:

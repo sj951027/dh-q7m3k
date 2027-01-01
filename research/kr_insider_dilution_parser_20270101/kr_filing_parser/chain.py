@@ -73,7 +73,13 @@ def link(filings, failed=()):
             hidden = [u for u in unread if "person_key" not in f and first in _dates(u)
                       and (u["corp_code"], u["instrument"]) == (f["corp_code"], f["instrument"])]
             same = [r for r in cand if f.get("allottee_key") and r.get("allottee_key") == f["allottee_key"]]
-            if len(cand) == 1 and not hidden:
+            n = f.get("withdraws_count") or 1
+            if n > 1 and len(cand) == n and not hidden:          # '2건 철회'이고 그날 원본이 꼭 2건 — 하나씩 거둔다
+                f.update(chain_id=cand[f["seq"] - 1]["chain_id"], chain_status="LINKED")
+            elif n > 1 and len(cand) < n:                        # 거둔다는 건수보다 원본이 적다
+                f.update(chain_id=cand[0]["chain_id"] if len(cand) == 1 else None, chain_status="LINKED" if len(cand) == 1 else "ORIGINAL_MISSING",
+                         needs_review=True)
+            elif len(cand) == 1 and not hidden:
                 f.update(chain_id=cand[0]["chain_id"], chain_status="LINKED")
                 if f.get("allottee_key") and cand[0].get("allottee_key") not in (None, f["allottee_key"]):
                     f["needs_review"] = True             # 대상자가 바뀐 정정일 수도, 모르는 다른 건의 정정일 수도 있다

@@ -17,7 +17,7 @@ DROP = {"IFR_NM_HJ", "IFR_ADR2", "RSP_MAN_ADR2", "RSP_MAN_DPT", "RSP_MAN_DPT2", 
         "RSP_MAN_EML", "IFR_JOB", "IFR_BASE", "RMK", "SUM_RMK", "RLT", "SLT_JDG", "MNTH", "ETC", "ISSU_SLT", "ISSU_HST", "ISSU_ETC",
         "INT_GV_MTH", "RTN_MTH", "EXE_FUNC", "EXE_REG", "OPT_FCT", "DC_RATE_RS", "NOTE_CONT", "ISSU_NOTE", "ART_BAS", "RPT_SBM"}   # 뒤 줄은 긴 약관 글
 KEEP_GROUPS = {"CRP_NM", "IFR_NM", "BFR_PS_CNT", "RPT_RSN", "SUM_INF", "RPT_DST1", "BFR_IFR", "HLD_MTH",
-               "CST_CNT", "STO_ETC", "THD_ASN_INC", "CB_PUB", "THD_ASN_LST", "CRP_ISSU", "TBL_NSB"}
+               "CST_CNT", "STO_ETC", "THD_ASN_INC", "CB_PUB", "BW_PUB", "EB_PUB", "THD_ASN_LST", "CRP_ISSU", "TBL_NSB"}
 KEEP_CODES = {"CI_MTH", "CST_ISS_VAL", "PYM_DT", "EXE_PRC", "STK_CNT", "DNM_SUM"}
 CELL = re.compile(r"<(TE|TU)\b([^>]*)>(.*?)</\1>", re.S)
 
@@ -53,7 +53,10 @@ def dart(t):
     def cell(m):
         tag, a, x = m.groups()
         k = _code(a)
-        if k in DROP and not re.fullmatch(r"퇴사|주\)\d|-", _plain(x)):
+        v = _plain(x)
+        if k in NAME | IDNO and v in (people | ids):        # 칸 안에 줄바꿈·태그가 낀 이름도 통째로
+            x = (people | ids)[v]
+        elif k in DROP and not re.fullmatch(r"퇴사|주\)\d|-|대여주식상환|ETF설정", _plain(x)):
             x = "-"
         return f"<{tag}{a}>{x}</{tag}>"
     t = CELL.sub(cell, t)
@@ -65,6 +68,7 @@ def dart(t):
         body = t.replace(c.group(0), "")
         tabs = re.findall(r"<TABLE\b.*?</TABLE>", c.group(0), re.S)
         keep = [x for i, x in enumerate(tabs) if i < 4 or "변동일" in x or "정정사유" in x]      # 머리(대상 서류·최초제출일·정정표)와 정정 전후 세부변동
+        keep = re.findall(r"<P\b[^>]*>[^<]*최초\s*제출일[^<]*</P>", c.group(0)) + keep        # 표가 아니라 문단에 적는 회사도 있다
         parts.append("<LIBRARY><CORRECTION>" + "\n".join(keep) + "</CORRECTION></LIBRARY>")
     done = []
     for m in re.finditer(r'<TABLE-GROUP ACLASS="([^"]*)".*?</TABLE-GROUP>', body, re.S):
@@ -86,7 +90,11 @@ def dart(t):
 def krx(t):
     t = re.sub(r"<(style|STYLE).*?</\1>|<!--.*?-->|<meta[^>]*>", "", t, flags=re.S)
     t = re.sub(r'\s(?:style|width|border\w*|cellpadding|cellspacing|xmlns:java)="[^"]*"', "", t)
-    return re.sub(r"\s*\n\s*", "\n", t), []
+    # 철회 공시 글 속의 배정 대상자: '배정대상자 : ○○○' · '- ○○○ : 4,229,198주'
+    who = set(re.findall(r"배정\s*대상자\s*:\s*([^<\n]+?)\s*(?:<|\n)", t)) | set(re.findall(r"-\s*([^<:\n-]{2,25}?)\s*:\s*[\d,]+\s*주", t))
+    for i, v in enumerate(sorted(who, key=len, reverse=True), 1):
+        t = t.replace(v, f"가명{i:02d}")
+    return re.sub(r"\s*\n\s*", "\n", t), sorted(who)
 
 
 def main():
