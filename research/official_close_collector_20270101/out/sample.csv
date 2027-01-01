@@ -1,0 +1,31 @@
+ticker,market,group,why
+094170,KOSDAQ,장외 활발,DB 종가와 평균 9.3% 차이
+348210,KOSDAQ,장외 활발,DB 종가와 평균 8.5% 차이
+011080,KOSDAQ,장외 활발,DB 종가와 평균 5.7% 차이
+115180,KOSDAQ,장외 활발,DB 종가와 평균 2.7% 차이
+089230,KOSDAQ,장외 활발,DB 종가와 평균 2.2% 차이
+201490,KOSDAQ,장외 활발,DB 종가와 평균 2.1% 차이
+043260,KOSDAQ,장외 활발,DB 종가와 평균 2.0% 차이
+488280,KOSDAQ,장외 활발,DB 종가와 평균 2.0% 차이
+005930,KOSPI,KOSPI,거래대금 상층
+138930,KOSPI,KOSPI,거래대금 상층
+352820,KOSPI,KOSPI,거래대금 상층
+004310,KOSPI,KOSPI,거래대금 중층
+009470,KOSPI,KOSPI,거래대금 중층
+051600,KOSPI,KOSPI,거래대금 중층
+006040,KOSPI,KOSPI,거래대금 하층
+014820,KOSPI,KOSPI,거래대금 하층
+016610,KOSPI,KOSPI,거래대금 하층
+126340,KOSDAQ,KOSDAQ,거래대금 상층
+161580,KOSDAQ,KOSDAQ,거래대금 상층
+174900,KOSDAQ,KOSDAQ,거래대금 상층
+061970,KOSDAQ,KOSDAQ,거래대금 중층
+355150,KOSDAQ,KOSDAQ,거래대금 중층
+397030,KOSDAQ,KOSDAQ,거래대금 중층
+099440,KOSDAQ,KOSDAQ,거래대금 하층
+199800,KOSDAQ,KOSDAQ,거래대금 하층
+304100,KOSDAQ,KOSDAQ,거래대금 하층
+203400,KOSDAQ,까다로운 종목,병합 조정이 야후에 빠짐(v5.65)
+241820,KOSDAQ,까다로운 종목,권리락 6%(v5.65)
+089150,KOSDAQ,까다로운 종목,권리락 5%(v5.65)
+247540,KOSDAQ,까다로운 종목,권리락 1.5%(이번 확인)
