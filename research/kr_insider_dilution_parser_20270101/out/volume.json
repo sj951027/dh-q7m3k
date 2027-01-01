@@ -1,0 +1,86 @@
+{
+ "q4_trading_days": 62,
+ "q4_range": [
+  "20261001",
+  "20261230"
+ ],
+ "issue_docs_per_day": {
+  "q4_mean": 12.4,
+  "q4_max": 23,
+  "all_time_max": 29,
+  "p99": 26
+ },
+ "issue_counts": {
+  "BW/ATTACHMENT": 13,
+  "BW/CONTENT": 138,
+  "BW/ORIGINAL": 97,
+  "CB/ATTACHMENT": 206,
+  "CB/CONTENT": 2170,
+  "CB/ORDER": 1,
+  "CB/ORIGINAL": 1394,
+  "EB/ATTACHMENT": 10,
+  "EB/CONTENT": 90,
+  "EB/ORDER": 3,
+  "EB/ORIGINAL": 238,
+  "PAID_BONUS_MIX/ATTACHMENT": 5,
+  "PAID_BONUS_MIX/CONTENT": 126,
+  "PAID_BONUS_MIX/ORIGINAL": 33,
+  "PAID_IN/ATTACHMENT": 90,
+  "PAID_IN/CONTENT": 3670,
+  "PAID_IN/ORDER": 1,
+  "PAID_IN/ORIGINAL": 1584
+ },
+ "correction_share": 0.661,
+ "same_day_same_kind_originals": {
+  "groups": 237,
+  "filings": 528,
+  "of_originals": 3346,
+  "share": 0.1578
+ },
+ "rcept_no_date_before_rcept_dt": 699,
+ "rows": 12277,
+ "list_responses": {
+  "list_1fd0f2f1d4.json": {
+   "total": 2810,
+   "first": "20261215",
+   "last": "20261216",
+   "n": 100
+  },
+  "list_33524fc654.json": {
+   "total": 14762,
+   "first": "20261231",
+   "last": "20261231",
+   "n": 100
+  },
+  "list_7079d11810.json": {
+   "total": 7666,
+   "first": "20261231",
+   "last": "20261231",
+   "n": 100
+  },
+  "list_d5bcc24253.json": {
+   "total": 4036,
+   "first": "20261231",
+   "last": "20261230",
+   "n": 100
+  },
+  "list_d7428a53ea.json": {
+   "total": 165,
+   "first": "20261125",
+   "last": "20261125",
+   "n": 100
+  },
+  "list_f10e598c66.json": {
+   "total": 93,
+   "first": "20261230",
+   "last": "20260107",
+   "n": 93
+  },
+  "list_fffb261f8a.json": {
+   "total": 7666,
+   "first": "20261231",
+   "last": "20261231",
+   "n": 100
+  }
+ }
+}

@@ -1,0 +1,95 @@
+<html>
+<head>
+<title>지아이에스/신주인수권행사가액의조정/(2026.11.25)신주인수권행사가액의조정</title>
+</head>
+<body>
+<div class="xforms">
+<div>
+<span class="noprint"> </span>
+<div class="xforms_title">
+<div>
+<span>신주인수권행사가액의 조정</span>
+</div>
+</div>
+<span class="noprint"> </span>
+<table id="XFormD28_Form0_RepeatTable1">
+<tbody>
+<tr>
+<td colspan="2" rowspan="2"> <span>1. 조정에 관한 사항</span> </td>
+<td> <span>회차</span> </td>
+<td> <span>상장여부</span> </td>
+<td> <span>조정전 행사가액 (원)</span> </td>
+<td colspan="2"> <span>조정후 행사가액 (원)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">8</span> </td>
+<td> <span class="xforms_input">비상장</span> </td>
+<td> <span class="xforms_input">2,151</span> </td>
+<td colspan="2"> <span class="xforms_input">1,506</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>2. 행사가능주식수 변동</span> </td>
+<td> <span>회차</span> </td>
+<td colspan="2"> <span>미행사신주인수권 증권의 권면(전자등록)총액 (통화단위)</span> </td>
+<td> <span>조정전 행사가능 주식수(주)</span> </td>
+<td> <span>조정후 행사가능 주식수(주)</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">8</span> </td>
+<td> <span class="xforms_input">15,000,000,000</span> </td>
+<td> <span class="xforms_input">KRW : South-Korean Won</span> </td>
+<td> <span class="xforms_input">6,973,500</span> </td>
+<td> <span class="xforms_input">9,960,159</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>3. 조정사유</span> </td>
+<td colspan="5"> <span class="xforms_input">시가하락에 따른 신주인수권행사가액의 조정</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>4. 조정근거 및 방법</span> </td>
+<td colspan="5"> <span class="xforms_input">가.조정근거 <br>본 사채 발행 후 매 7개월이 경과한 날(해당일이 영업일이 아닌 경우 그 익영업일)을 행사가액 조정일로 하고, 각 행사가액 조정일 전일을 기산일로 하여 그 기산일로부터 소급한 1개월 가중산술평균주가, 1주일 가중산술평균주가 및 최근일 가중산술평균주가를 산술평균한 가액과 최근일 가중산술평균주가 중 높은 가격이 해당 조정일 직전일 현재의 행사가액보다 낮은 경우 동 낮은 가격을 새로운 행사가액으로 한다. 단, 새로운 행사가액은 발행 당시 행사가액(조정일 전에 신주의 할인발행 등 또는 감자 등의 사유로 행사가액을 이미 하향 또는 상향 조정한 경우에는 이를 감안하여 산정한 가액)의 70% 이상이어야 한다. <br> <br>나.조정방법(원단위 미만 절상) <br>
+① 1개월 가중산술평균주가 : 1,421.18원 <br>
+② 1주일 가중산술평균주가 : 1,272.84원 <br>
+③ 최근일 가중산술평균주가 : 1,266.91원 <br>
+④ 산술평균가격[(①+②+③)/3] : 1,320.31원 <br>
+⑤ 기준주가(MAX[③,④]) : 1,321원(원단위 미만 절상) <br>
+⑥ 조정전 행사가액 : 2,151원 <br>
+⑦ 조정가액(MIN[⑤,⑥]) : 1,321원 <br>
+⑧ 행사가액 최저한도액 : 1,506원 <br>
+⑨ 조정후 행사가액 : 1,506원 <br> <br>※ 행사가액 최저한도액 : 1,506원</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>5. 조정가액 적용일</span> </td>
+<td colspan="5"> <span class="xforms_input">2026-11-25</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>6. 이사회결의일(결정일)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td rowspan="2"> <span>-사외이사 참석여부</span> </td>
+<td> <span>참석(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td> <span>불참(명)</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>-감사(사외이사가 아닌 감사위원) 참석여부</span> </td>
+<td colspan="5"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td colspan="2" rowspan="2"> <span>7. 기타 투자판단에 참고할 사항</span> </td>
+<td colspan="5"> <span class="xforms_input">※ 상기사항은 시가하락에 의한 행사가액 조정으로 별도의 이사회결의를 하지 않습니다. <br> <br>※ 상기 '2. 행사가능주식수의 변동'의 행사가능 주식수는 현재 기준 미행사신주인수권 증권의 권면 총액을 행사가액으로 나눈 결과이며, 행사가능 주식수 계산 시 소수점이하는 절하하였습니다.</span> </td>
+</tr>
+<tr>
+<td colspan="2"> <span>※관련공시</span> </td>
+<td colspan="3"> <span> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20250917000472&amp;rcpno=20250917000381&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-09-17 신주인수권부사채권발행결정(제8회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20260928000912&amp;rcpno=20260928000388&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2026-09-28 자기 신주인수권부사채 만기전 취득 결정(제8회차)</a> <br> </span> </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

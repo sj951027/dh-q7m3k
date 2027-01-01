@@ -1,0 +1,60 @@
+{"event": "send", "n": 1, "at": "2027-01-01T22:12:58", "endpoint": "list.json", "params": {"bgn_de": "20261001", "end_de": "20261231", "pblntf_ty": "D", "pblntf_detail_ty": "D002", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 1, "http": 200, "bytes": 24417, "sec": 0.89}
+{"event": "send", "n": 2, "at": "2027-01-01T22:13:00", "endpoint": "list.json", "params": {"bgn_de": "20261001", "end_de": "20261231", "pblntf_ty": "D", "pblntf_detail_ty": "D001", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 2, "http": 200, "bytes": 24417, "sec": 0.3}
+{"event": "send", "n": 3, "at": "2027-01-01T22:13:01", "endpoint": "list.json", "params": {"bgn_de": "20261001", "end_de": "20261231", "pblntf_ty": "I", "pblntf_detail_ty": "I001", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 3, "http": 200, "bytes": 25703, "sec": 0.44}
+{"event": "send", "n": 4, "at": "2027-01-01T22:13:18", "endpoint": "list.json", "params": {"bgn_de": "20261001", "end_de": "20261231", "pblntf_detail_ty": "D002", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 4, "http": 200, "bytes": 24523, "sec": 0.73}
+{"event": "send", "n": 5, "at": "2027-01-01T22:13:19", "endpoint": "list.json", "params": {"bgn_de": "20261125", "end_de": "20261125", "pblntf_ty": "I", "sort": "rpt", "sort_mth": "desc", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 5, "http": 200, "bytes": 25748, "sec": 0.14}
+{"event": "send", "n": 6, "at": "2027-01-01T22:13:46", "endpoint": "list.json", "params": {"bgn_de": "20261214", "end_de": "20261216", "pblntf_ty": "I", "sort": "rpt", "sort_mth": "desc", "page_no": "3", "page_count": "100"}}
+{"event": "recv", "n": 6, "http": 200, "bytes": 26357, "sec": 0.67}
+{"event": "send", "n": 7, "at": "2027-01-01T22:14:13", "endpoint": "list.json", "params": {"corp_code": "01416642", "bgn_de": "20260101", "end_de": "20261231", "pblntf_ty": "I", "page_no": "1", "page_count": "100"}}
+{"event": "recv", "n": 7, "http": 200, "bytes": 24009, "sec": 0.66}
+{"event": "send", "n": 8, "at": "2027-01-01T22:14:14", "endpoint": "document.xml", "params": {"rcept_no": "20261231000032"}}
+{"event": "recv", "n": 8, "http": 200, "bytes": 5426, "sec": 0.08}
+{"event": "send", "n": 9, "at": "2027-01-01T22:14:16", "endpoint": "document.xml", "params": {"rcept_no": "20261125900408"}}
+{"event": "recv", "n": 9, "http": 200, "bytes": 2752, "sec": 0.06}
+{"event": "send", "n": 10, "at": "2027-01-01T22:14:39", "endpoint": "document.xml", "params": {"rcept_no": "20261231000225"}}
+{"event": "recv", "n": 10, "http": 200, "bytes": 5779, "sec": 0.62}
+{"event": "send", "n": 11, "at": "2027-01-01T22:14:40", "endpoint": "document.xml", "params": {"rcept_no": "20261230001039"}}
+{"event": "recv", "n": 11, "http": 200, "bytes": 5271, "sec": 0.08}
+{"event": "send", "n": 12, "at": "2027-01-01T22:14:41", "endpoint": "document.xml", "params": {"rcept_no": "20261231000022"}}
+{"event": "recv", "n": 12, "http": 200, "bytes": 5213, "sec": 0.06}
+{"event": "send", "n": 13, "at": "2027-01-01T22:14:43", "endpoint": "document.xml", "params": {"rcept_no": "20261231000419"}}
+{"event": "recv", "n": 13, "http": 200, "bytes": 5362, "sec": 0.06}
+{"event": "send", "n": 14, "at": "2027-01-01T22:14:44", "endpoint": "document.xml", "params": {"rcept_no": "20261231000392"}}
+{"event": "recv", "n": 14, "http": 200, "bytes": 5256, "sec": 0.08}
+{"event": "send", "n": 15, "at": "2027-01-01T22:14:45", "endpoint": "document.xml", "params": {"rcept_no": "20261231000306"}}
+{"event": "recv", "n": 15, "http": 200, "bytes": 5378, "sec": 0.12}
+{"event": "send", "n": 16, "at": "2027-01-01T22:14:46", "endpoint": "document.xml", "params": {"rcept_no": "20261231000596"}}
+{"event": "recv", "n": 16, "http": 200, "bytes": 25626, "sec": 0.14}
+{"event": "send", "n": 17, "at": "2027-01-01T22:14:47", "endpoint": "document.xml", "params": {"rcept_no": "20261231000281"}}
+{"event": "recv", "n": 17, "http": 200, "bytes": 10817, "sec": 0.08}
+{"event": "send", "n": 18, "at": "2027-01-01T22:15:19", "endpoint": "document.xml", "params": {"rcept_no": "20261231000354"}}
+{"event": "recv", "n": 18, "http": 200, "bytes": 5268, "sec": 0.67}
+{"event": "send", "n": 19, "at": "2027-01-01T22:15:21", "endpoint": "document.xml", "params": {"rcept_no": "20261231000521"}}
+{"event": "recv", "n": 19, "http": 200, "bytes": 5328, "sec": 0.05}
+{"event": "send", "n": 20, "at": "2027-01-01T22:15:22", "endpoint": "document.xml", "params": {"rcept_no": "20260324900889"}}
+{"event": "recv", "n": 20, "http": 200, "bytes": 2152, "sec": 0.09}
+{"event": "send", "n": 21, "at": "2027-01-01T22:15:23", "endpoint": "document.xml", "params": {"rcept_no": "20261012900618"}}
+{"event": "recv", "n": 21, "http": 200, "bytes": 1729, "sec": 0.06}
+{"event": "send", "n": 22, "at": "2027-01-01T22:15:24", "endpoint": "document.xml", "params": {"rcept_no": "20261026000363"}}
+{"event": "recv", "n": 22, "http": 200, "bytes": 6074, "sec": 0.09}
+{"event": "send", "n": 23, "at": "2027-01-01T22:15:25", "endpoint": "document.xml", "params": {"rcept_no": "20261208000350"}}
+{"event": "recv", "n": 23, "http": 200, "bytes": 10261, "sec": 0.09}
+{"event": "send", "n": 24, "at": "2027-01-01T22:15:26", "endpoint": "document.xml", "params": {"rcept_no": "20261230000874"}}
+{"event": "recv", "n": 24, "http": 200, "bytes": 10035, "sec": 0.08}
+{"event": "send", "n": 25, "at": "2027-01-01T22:15:46", "endpoint": "elestock.json", "params": {"corp_code": "00297448"}}
+{"event": "recv", "n": 25, "http": 200, "bytes": 3800, "sec": 0.64}
+{"event": "send", "n": 26, "at": "2027-01-01T22:15:47", "endpoint": "majorstock.json", "params": {"corp_code": "00203023"}}
+{"event": "recv", "n": 26, "http": 200, "bytes": 4438, "sec": 0.12}
+{"event": "send", "n": 27, "at": "2027-01-01T22:15:48", "endpoint": "piicDecsn.json", "params": {"corp_code": "00122825", "bgn_de": "20260601", "end_de": "20261231"}}
+{"event": "recv", "n": 27, "http": 200, "bytes": 1602, "sec": 0.08}
+{"event": "send", "n": 28, "at": "2027-01-01T22:15:50", "endpoint": "cvbdIsDecsn.json", "params": {"corp_code": "01416642", "bgn_de": "20260601", "end_de": "20261231"}}
+{"event": "recv", "n": 28, "http": 200, "bytes": 2289, "sec": 0.11}
+{"event": "send", "n": 29, "at": "2027-01-01T22:15:51", "endpoint": "document.xml", "params": {"rcept_no": "20261125800506"}}
+{"event": "recv", "n": 29, "http": 200, "bytes": 2728, "sec": 0.58}
+{"event": "send", "n": 30, "at": "2027-01-01T22:15:52", "endpoint": "document.xml", "params": {"rcept_no": "20261231000350"}}
+{"event": "recv", "n": 30, "http": 200, "bytes": 5663, "sec": 0.11}

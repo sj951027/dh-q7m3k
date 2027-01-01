@@ -1,0 +1,305 @@
+<DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="dart4.xsd">
+<DOCUMENT-NAME ACODE="11306">주요사항보고서(유상증자결정)</DOCUMENT-NAME>
+<FORMULA-VERSION ADATE="20260723">6.4</FORMULA-VERSION>
+<COMPANY-NAME AREGCIK="00122825">(주)프리티</COMPANY-NAME>
+<BODY>
+<LIBRARY><CORRECTION><TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD></TD>
+</TR>
+<TR>
+<TD>2026 년 12 월 30 일</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>1. 정정대상 공시서류 :</TD>
+<TD>주요사항보고서_유상증자 결정</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>2. 정정대상 공시서류의 최초제출일 :</TD>
+<TD>2026 년 11 월 27 일</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>3. 정정사항</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<THEAD>
+<TR>
+<TH>항  목</TH>
+<TH>정정사유</TH>
+<TH>정 정 전</TH>
+<TH>정 정 후</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD>1. 신주의 종류와 수</TD>
+<TD ROWSPAN="4">납입금 변경에 따른 정정</TD>
+<TD>1,160,000</TD>
+<TD>960,000</TD>
+</TR>
+<TR>
+<TD>3. 증자전 발행주식총수 (주) - 보통주식(주) </TD>
+<TD>5,914,853</TD>
+<TD>7,074,853</TD>
+</TR>
+<TR>
+<TD>4. 자금조달의 목적-운영자금 (원)</TD>
+<TD>2,900,000,000</TD>
+<TD>2,400,000,000</TD>
+</TR>
+<TR>
+<TD>20. 기타 투자판단에 참고할 사항</TD>
+<TD USERMARK="B 0X4D50C0">정정 전1)</TD>
+<TD USERMARK="B 0X54AF00">정정 후1)</TD>
+</TR>
+</TBODY>
+</TABLE></CORRECTION></LIBRARY>
+<TABLE-GROUP ACLASS="CST_CNT">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD ROWSPAN="2">1. 신주의 종류와 수</TD>
+<TD>보통주식 (주)</TD>
+<TE ACODE="CST_CNT">960,000</TE>
+</TR>
+<TR>
+<TD>기타주식 (주)</TD>
+<TE ACODE="PST_CNT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">2. 1주당 액면가액 (원)</TD>
+<TE ACODE="FVAL">2,500</TE>
+</TR>
+<TR>
+<TD ROWSPAN="2">3. 증자전     발행주식총수 (주)</TD>
+<TD>보통주식 (주)</TD>
+<TE ACODE="BFR_CST_CNT">7,074,853</TE>
+</TR>
+<TR>
+<TD>기타주식 (주)</TD>
+<TE ACODE="BFR_PST_CNT">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="6">4. 자금조달의 목적</TD>
+<TD>시설자금 (원)</TD>
+<TE ACODE="FND_USE1">-</TE>
+</TR>
+<TR>
+<TD>영업양수자금 (원)</TD>
+<TE ACODE="FND_USE_SQ">-</TE>
+</TR>
+<TR>
+<TD>운영자금 (원)</TD>
+<TE ACODE="FND_USE2">2,400,000,000</TE>
+</TR>
+<TR>
+<TD>채무상환자금 (원)</TD>
+<TE ACODE="FND_USE_RD">-</TE>
+</TR>
+<TR>
+<TD>타법인 증권취득자금 (원)</TD>
+<TE ACODE="ANC_ACQ_AMT">-</TE>
+</TR>
+<TR>
+<TD>기타자금 (원)</TD>
+<TE ACODE="FND_USE3">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">5. 증자방식</TD>
+<TU AUNIT="CI_MTH" AUNITVALUE="6">제3자배정증자</TU>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="STO_ETC">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD>정관의 근거</TD>
+<TE ACODE="AOI_BAS">-</TE>
+</TR>
+<TR>
+<TD>주식의 내용</TD>
+<TE ACODE="STO_CNT">-</TE>
+</TR>
+<TR>
+<TD>기타</TD>
+<TE ACODE="ETC_CNT">-</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="THD_ASN_INC">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD ROWSPAN="2">6. 신주 발행가액</TD>
+<TD>보통주식 (원)</TD>
+<TE ACODE="CST_ISS_VAL" COLSPAN="2">2,500</TE>
+</TR>
+<TR>
+<TD>기타주식 (원)</TD>
+<TE ACODE="PST_ISS_VAL" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="2">7. 기준주가</TD>
+<TD>보통주식 (원)</TD>
+<TE ACODE="CST_STD_VAL" COLSPAN="2">2,500</TE>
+</TR>
+<TR>
+<TD>기타주식 (원)</TD>
+<TE ACODE="PST_STD_VAL" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">7-1. 기준주가 산정방법</TD>
+<TU AUNIT="STD_MTH" AUNITVALUE="2" COLSPAN="2">최소값[이사회결의일 전일을 기산일로 하여 과거 1개월간ㆍ1주일간ㆍ최근일 가중산술평균주가의 단순평균, 최근일 가중산술평균주가]</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">7-2. 기준주가에 대한 할인율 또는 할증율 (%)</TD>
+<TE ACODE="DC_RATE" COLSPAN="2">-3.8</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">7-3. 할인율(할증률) 산정 근거</TD>
+<TE ACODE="DC_RATE_RS" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">8. 제3자배정에 대한 정관의 근거</TD>
+<TE ACODE="ART_BAS" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">9. 납입일</TD>
+<TU AUNIT="PYM_DT" AUNITVALUE="20261230" COLSPAN="2">2026년 12월 30일</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">10. 신주의 배당기산일</TD>
+<TU AUNIT="DV_ST_DT" AUNITVALUE="20260101" COLSPAN="2">2026년 01월 01일</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">11. 신주권교부예정일</TD>
+<TU AUNIT="NST_GV_DT" AUNITVALUE="-" COLSPAN="2">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">12. 신주의 상장 예정일</TD>
+<TU AUNIT="LST_PLN_DT" AUNITVALUE="20270115" COLSPAN="2">2027년 01월 15일</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">13. 현물출자로 인한 우회상장 해당여부</TD>
+<TU AUNIT="PIN_BL_YN" AUNITVALUE="N" COLSPAN="2">아니오</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">   - 현물출자가 있는지 여부</TD>
+<TU AUNIT="PIN_EXT_YN" AUNITVALUE="N" COLSPAN="2">아니오</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">   - 현물출자 재산 중 주권비상장법인주식이       있는지 여부</TD>
+<TU AUNIT="PIN_SLC_YN" AUNITVALUE="A" COLSPAN="2">해당없음</TU>
+</TR>
+<TR>
+<TD ROWSPAN="2">   - 납입예정 주식의      현물출자 가액</TD>
+<TD>현물출자가액(원)</TD>
+<TE ACODE="PIN_VAL" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD>당사 최근사업연도 자산총액 대비(%)</TD>
+<TE ACODE="PIN_AST_RT" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">   - 납입예정 주식수</TD>
+<TE ACODE="PAY_EXP_CNT" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">14. 우회상장 요건 충족여부</TD>
+<TU AUNIT="BL_CON_YN" AUNITVALUE="A" COLSPAN="2">해당없음</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">15. 이사회결의일(결정일)</TD>
+<TU AUNIT="DRC_DT" AUNITVALUE="20261127" COLSPAN="2">2026년 11월 27일</TU>
+</TR>
+<TR>
+<TD ROWSPAN="2">   - 독립(사외)이사*      참석여부</TD>
+<TD>참석 (명)</TD>
+<TE ACODE="ATD_CNT" COLSPAN="2">1</TE>
+</TR>
+<TR>
+<TD>불참 (명)</TD>
+<TE ACODE="NATD_CNT" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">   - 감사(감사위원) 참석여부</TD>
+<TU AUNIT="ADT_ATD_YN" AUNITVALUE="Y" COLSPAN="2">참석</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">16. 증권신고서 제출대상 여부</TD>
+<TU AUNIT="RPT_SM_YN" AUNITVALUE="N" COLSPAN="2">아니오</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">17. 제출을 면제받은 경우 그 사유</TD>
+<TE ACODE="RPT_SBM" COLSPAN="2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2" ROWSPAN="3">18. 청약이 금지되는 공매도 거래 기간</TD>
+<TD>해당여부</TD>
+<TU AUNIT="SSL_YN" AUNITVALUE="N">아니오</TU>
+</TR>
+<TR>
+<TD>시작일</TD>
+<TU AUNIT="SSL_BGN_DT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD>종료일</TD>
+<TU AUNIT="SSL_END_DT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">19. 공정거래위원회 신고대상 여부</TD>
+<TU AUNIT="TRD_YN" AUNITVALUE="N" COLSPAN="2">미해당</TU>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="THD_ASN_LST">
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>【제3자배정 대상자별 선정경위, 거래내역, 배정내역 등】</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="EXTRACTION">
+<THEAD>
+<TR>
+<TH>제3자배정 대상자</TH>
+<TH>회사 또는최대주주와의 관계</TH>
+<TH>선정경위</TH>
+<TH>증자결정 전후 6월이내 거래내역 및 계획</TH>
+<TH>배정주식수 (주)</TH>
+<TH>비 고</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TE ACODE="PART">가명01</TE>
+<TE ACODE="RLT">-</TE>
+<TE ACODE="SLT_JDG">-</TE>
+<TE ACODE="MNTH">-</TE>
+<TE ACODE="ALL_CNT">960,000</TE>
+<TE ACODE="ETC">-</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+</BODY></DOCUMENT>

@@ -1,0 +1,329 @@
+<DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="dart4.xsd">
+<DOCUMENT-NAME ACODE="11324">주요사항보고서(전환사채권 발행결정)</DOCUMENT-NAME>
+<FORMULA-VERSION ADATE="20260723">6.4</FORMULA-VERSION>
+<COMPANY-NAME AREGCIK="01416642">(주)다보링크</COMPANY-NAME>
+<BODY>
+<TABLE-GROUP ACLASS="CB_PUB">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD COLSPAN="4">1. 사채의 종류</TD>
+<TD>회차</TD>
+<TE ACODE="SEQ_NO">5</TE>
+<TD>종류</TD>
+<TE COLSPAN="2" ACODE="PL_KND">무기명식 이권부 무보증 사모 전환사채</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">2. 사채의 권면(전자등록)총액 (원)</TD>
+<TE COLSPAN="5" ACODE="DNM_SUM">15,000,000,000</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">2-1. 정관상 잔여 발행한도 (원)</TD>
+<TE COLSPAN="5" ACODE="ARI_LMT">467,105,468,000</TE>
+</TR>
+<TR>
+<TD ROWSPAN="4">2-2. (해외발행)</TD>
+<TD COLSPAN="3">권면(전자등록)총액(통화단위)</TD>
+<TE COLSPAN="4" ACODE="FRN_AMT">-</TE>
+<TU AUNIT="AMT_UNIT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="3">기준환율등</TD>
+<TE COLSPAN="5" ACODE="EXC_RT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">발행지역</TD>
+<TE COLSPAN="5" ACODE="ISSU_AREA">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">해외상장시 시장의 명칭</TD>
+<TE COLSPAN="5" ACODE="FRN_NM">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="6">3. 자금조달의    목적</TD>
+<TD COLSPAN="3">시설자금 (원)</TD>
+<TE COLSPAN="5" ACODE="FND_USE1">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">영업양수자금 (원)</TD>
+<TE COLSPAN="5" ACODE="FND_USE_SQ">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">운영자금 (원)</TD>
+<TE COLSPAN="5" ACODE="FND_USE2">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">채무상환자금 (원)</TD>
+<TE COLSPAN="5" ACODE="FND_USE_RD">15,000,000,000</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">타법인 증권 취득자금 (원)</TD>
+<TE COLSPAN="5" ACODE="ANC_ACQ_PRC">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">기타자금 (원)</TD>
+<TE COLSPAN="5" ACODE="FND_USE3">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="2">4. 사채의 이율</TD>
+<TD COLSPAN="3">표면이자율 (%)</TD>
+<TE COLSPAN="5" ACODE="PRFT_RATE">0</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">만기이자율 (%)</TD>
+<TE COLSPAN="5" ACODE="LST_RTN_RT">0</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">5. 사채만기일</TD>
+<TU COLSPAN="5" AUNIT="EXP_DT" AUNITVALUE="20291228">2029년 12월 28일</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">6. 이자지급방법</TD>
+<TE COLSPAN="5" ACODE="INT_GV_MTH">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">7. 원금상환방법</TD>
+<TE COLSPAN="5" ACODE="RTN_MTH">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">8. 사채발행방법</TD>
+<TU COLSPAN="5" AUNIT="ISSU_MTH" AUNITVALUE="2">사모</TU>
+</TR>
+<TR>
+<TD ROWSPAN="12">9. 전환에 관한    사항</TD>
+<TD COLSPAN="3">전환비율 (%)</TD>
+<TE COLSPAN="5" ACODE="EXE_RT">100</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">전환가액 (원/주)</TD>
+<TE COLSPAN="5" ACODE="EXE_PRC">314</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">전환가액 결정방법</TD>
+<TE COLSPAN="5" ACODE="EXE_FUNC">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2" ROWSPAN="3">전환에 따라발행할 주식</TD>
+<TD>종류</TD>
+<TE COLSPAN="5" ACODE="STK_KND">주식회사 다보링크</TE>
+</TR>
+<TR>
+<TD>주식수</TD>
+<TE COLSPAN="5" ACODE="STK_CNT">47,770,700</TE>
+</TR>
+<TR>
+<TD>주식총수 대비비율(%)</TD>
+<TE COLSPAN="5" ACODE="STK_RT">89.08</TE>
+</TR>
+<TR>
+<TD ROWSPAN="2" COLSPAN="2">전환청구기간</TD>
+<TD>시작일</TD>
+<TU COLSPAN="5" AUNIT="SB_BGN_DT" AUNITVALUE="20271228">2027년 12월 28일</TU>
+</TR>
+<TR>
+<TD>종료일</TD>
+<TU COLSPAN="5" AUNIT="SB_END_DT" AUNITVALUE="20291128">2029년 11월 28일</TU>
+</TR>
+<TR>
+<TD COLSPAN="3">전환가액 조정에 관한 사항</TD>
+<TE COLSPAN="5" ACODE="EXE_REG">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="3" COLSPAN="2">시가하락에따른전환가액조정</TD>
+<TD>최저 조정가액 (원)</TD>
+<TE COLSPAN="5" ACODE="MIN_PRC">314</TE>
+</TR>
+<TR>
+<TD>최저 조정가액 근거</TD>
+<TE COLSPAN="5" ACODE="MIN_RSN">-</TE>
+</TR>
+<TR>
+<TD>발행당시 전환가액의70% 미만으로조정가능한 잔여발행한도 (원)</TD>
+<TE COLSPAN="5" ACODE="CTR_LMT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">9-1. 옵션에 관한 사항</TD>
+<TE COLSPAN="5" ACODE="OPT_FCT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">10. 합병 관련 사항</TD>
+<TE COLSPAN="5" ACODE="MRG_FCT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">11. 청약일</TD>
+<TU COLSPAN="5" AUNIT="SBSC_DT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">12. 납입일 </TD>
+<TU COLSPAN="5" AUNIT="PYM_DT" AUNITVALUE="20261228">2026년 12월 28일</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">13. 납입방법 </TD>
+<TU COLSPAN="5" AUNIT="PYM_DET" AUNITVALUE="1">현금</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">14. 대표주관회사</TD>
+<TE COLSPAN="5" ACODE="CHF_AGN">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">15. 보증기관</TD>
+<TE COLSPAN="5" ACODE="WTY_ORG">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">16. 담보제공에 관한 사항</TD>
+<TE COLSPAN="5" ACODE="MOR_OFR">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">17. 이사회결의일(결정일)</TD>
+<TU COLSPAN="5" AUNIT="DRC_DT" AUNITVALUE="20261208">2026년 12월 08일</TU>
+</TR>
+<TR>
+<TD ROWSPAN="2" COLSPAN="2">   - 독립(사외)이사* 참석여부</TD>
+<TD COLSPAN="2">참석 (명)</TD>
+<TE COLSPAN="5" ACODE="ATD_CNT">2</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">불참 (명)</TD>
+<TE COLSPAN="5" ACODE="NATD_CNT">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">   - 감사(감사위원) 참석여부</TD>
+<TU COLSPAN="5" AUNIT="ADT_ATD_YN" AUNITVALUE="Y">참석</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">18. 증권신고서 제출대상 여부</TD>
+<TU COLSPAN="5" AUNIT="RPT_SM_YN" AUNITVALUE="N">아니오</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">19. 제출을 면제받은 경우 그 사유</TD>
+<TE COLSPAN="5" ACODE="RPT_SBM">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4" ROWSPAN="3">20. 본 건 전환사채의 취득이 금지되는 공매도 거래 기간</TD>
+<TD COLSPAN="2">해당여부</TD>
+<TU COLSPAN="3" AUNIT="SSL_YN" AUNITVALUE="N">아니오</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">시작일</TD>
+<TU COLSPAN="3" AUNIT="SSL_BGN_DT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="2">종료일</TD>
+<TU COLSPAN="3" AUNIT="SSL_END_DT" AUNITVALUE="-">-</TU>
+</TR>
+<TR>
+<TD COLSPAN="4">21. 당해 사채의 해외발행과 연계된 대차거래 내역   - 목적, 주식수, 대여자 및 차입자 인적사항,예정처분시기, 대차조건(기간, 상환조건, 이율),상환방식, 당해 전환사채 발행과의 연계성, 수수료 등</TD>
+<TE COLSPAN="5" ACODE="TRD_BD">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">22. 공정거래위원회 신고대상 여부 </TD>
+<TU COLSPAN="5" AUNIT="TRD_YN" AUNITVALUE="N">미해당</TU>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="CRP_ISSU">
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>【특정인에 대한 대상자별 사채발행내역】</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="EXTRACTION">
+<THEAD>
+<TR>
+<TH>발행 대상자명</TH>
+<TH>회사 또는최대주주와의관계</TH>
+<TH>선정경위</TH>
+<TH>발행결정 전후6월이내거래내역 및계획</TH>
+<TH>발행권면(전자등록)총액(원)</TH>
+<TH>비고</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TE ACODE="ISSU_NM" USERMARK="F-10 ">가명01</TE>
+<TE ACODE="RLT">-</TE>
+<TE ACODE="ISSU_SLT">-</TE>
+<TE ACODE="ISSU_HST">-</TE>
+<TE ACODE="ISSU_AMT">15,000,000,000</TE>
+<TE ACODE="ISSU_ETC">-</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="TBL_NSB">
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>【미상환 주권 관련 사채권에 관한 사항】</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD ROWSPAN="6">전환(행사)가능주식</TD>
+<TD ROWSPAN="4">기발행미상환사채권</TD>
+<TD>종류</TD>
+<TD>잔액(원)</TD>
+<TD>전환(행사)가액(원)</TD>
+<TD COLSPAN="2">전환(행사)가능주식수(주)</TD>
+<TD>전환(행사)가능기간</TD>
+<TD>비고</TD>
+</TR>
+<TR>
+<TE ACODE="DEB_KND">2</TE>
+<TE ACODE="BAL_AMT">15,895,587,000</TE>
+<TE ACODE="EXE_MN">1,182</TE>
+<TE COLSPAN="2" ACODE="EXE_STK">13,448,043</TE>
+<TU AUNIT="EXE_DT" AUNITVALUE="20260326-20280226">2026년 03월 26일 ~ 2028년 02월 26일</TU>
+<TE ACODE="NOTE_CONT">-</TE>
+</TR>
+<TR>
+<TE ACODE="DEB_KND">3</TE>
+<TE ACODE="BAL_AMT">400,000,000</TE>
+<TE ACODE="EXE_MN">1,519</TE>
+<TE COLSPAN="2" ACODE="EXE_STK">263,331</TE>
+<TU AUNIT="EXE_DT" AUNITVALUE="20250925-20270825">2025년 09월 25일 ~ 2027년 08월 25일</TU>
+<TE ACODE="NOTE_CONT">-</TE>
+</TR>
+<TR>
+<TD>소계</TD>
+<TE ACODE="SUB_TOT_BAL">16,295,587,000</TE>
+<TE ACODE="SUB_TOT_EXE">-</TE>
+<TD>(A)</TD>
+<TE ACODE="SUB_TOT_STK">13,711,374</TE>
+<TD>-</TD>
+<TE ACODE="SUB_NOTE">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">신규 발행 사채권</TD>
+<TE ACODE="ISSU_BAL">16,000,000,000</TE>
+<TE ACODE="ISSU_EXE">335</TE>
+<TD>(B)</TD>
+<TE ACODE="ISSU_STK">47,761,194</TE>
+<TU AUNIT="ISSU_DT" AUNITVALUE="20271215-20291115">2027년 12월 15일 ~ 2029년 11월 15일</TU>
+<TE ACODE="ISSU_NOTE">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="2">합계</TD>
+<TE ACODE="TOT_BAL">32,295,587,000</TE>
+<TE ACODE="TOT_EXE">-</TE>
+<TE COLSPAN="2" ACODE="TOT_STK">61,472,568</TE>
+<TD>-</TD>
+<TE ACODE="TOT_NOTE">-</TE>
+</TR>
+<TR>
+<TD COLSPAN="5">기발행주식 총수(주) (C)</TD>
+<TE COLSPAN="4" ACODE="ISSU_TOT">53,623,872</TE>
+</TR>
+<TR>
+<TD COLSPAN="5">기발행주식총수 대비 비율(%) (D=(A+B)/C)</TD>
+<TE COLSPAN="4" ACODE="ISSU_STK_RT">114.64</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+</BODY></DOCUMENT>
