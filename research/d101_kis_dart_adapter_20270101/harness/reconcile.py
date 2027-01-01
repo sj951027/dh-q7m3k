@@ -13,7 +13,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
-from d101 import aggregate_flows, build_anchor, build_valuation, carry, dart_per_share, event_factor, pbr, per, turnover_coverage   # noqa: E402
+from d101 import aggregate_flows, build_anchor, build_valuation, carry, dart_per_share, event_factor, full_days, pbr, per, turnover_coverage   # noqa: E402
 from d101.flows import FOREIGN, MERGED      # noqa: E402
 from harness import guard                   # noqa: E402
 
@@ -70,7 +70,7 @@ def find_events(k, vol, broken=None, pb=None):
     return out
 
 
-def load_valuation():
+def load_valuation(fix_rounding=True):
     """KRX 가치 표에 그날 종가·사건 정보를 붙인 긴 표."""
     v = guard.krx_valuation(DEV[0], CONF[1]).sort_values(["ticker", "date"]).reset_index(drop=True)
     f = guard.kis_flows(DEV[0], CONF[1])[["ticker", "date", "close"]].rename(columns={"close": "kis"})
@@ -83,14 +83,15 @@ def load_valuation():
     raw = np.where(same, v.kis, implied)
     v["k"] = v.adj / raw
     prev = v.groupby("ticker").adj.shift()
-    v["broken"] = ((v.adj / (1 + v.change_pct)) / prev - 1).abs() > .05          # 등락률이 가리키는 전날 종가와 저장된 전날 종가가 다르다
+    halted = v.groupby("ticker").volume.shift() == 0
+    v["broken"] = (((v.adj / (1 + v.change_pct)) / prev - 1).abs() > .05) & ~halted   # 등락률이 가리키는 전날 종가와 저장된 전날 종가가 다르다(정지 뒤 재개일은 진짜 사건이라 뺀다)
     v["later"], v["fac"] = 1.0, 1.0
     ev = []
     for t, g in v.groupby("ticker", sort=False):
         k = g.k.to_numpy()
         if np.isfinite(k).sum() < 2 or np.nanmax(k) / np.nanmin(k) < 1.08:
             continue
-        for i, m, sus in find_events(k, g.volume.to_numpy(), g.broken.to_numpy(), g.pbr.to_numpy()):
+        for i, m, sus in find_events(k, g.volume.to_numpy(), g.broken.to_numpy(), g.pbr.to_numpy() if fix_rounding else None):
             ev.append((t, g.date.iloc[i], m, sus))
             v.loc[g.index[:i], "later"] *= m
     ev = pd.DataFrame(ev, columns=["ticker", "date", "mult", "suspended"])
@@ -111,16 +112,17 @@ def factor_at(anchor, ev, d0, d1):
     return dict(zip(g.index, k)), dict(zip(g.index, why))
 
 
-def run_carry(v, ev, d0, days):
-    """d0 에서 KRX 가 끊겼다고 치고 days 의 가치 표를 만든다."""
+def run_carry(v, ev, d0, days, price="night"):
+    """d0 에서 KRX 가 끊겼다고 치고 days 의 가치 표를 만든다. price='kis' 면 거슬러 고쳐진 종가를 되돌리지 않고 그대로 쓴다."""
     day0 = v[v.date == d0]
-    anchor = build_anchor(day0, dict(zip(day0.ticker, day0.night)))
+    px0 = day0.night.where(day0.night > 0, day0.adj / day0.later)
+    anchor = build_anchor(day0, dict(zip(day0.ticker, px0)))
     out = []
     for d in days:
         x = v[v.date == d]
         fac, _ = factor_at(anchor, ev, d0, d)
         backup = dict(zip(x.ticker, x.adj / x.later))
-        t = build_valuation(x[["ticker", "market"]], carry(anchor, fac), dict(zip(x.ticker, x.night)), backup)
+        t = build_valuation(x[["ticker", "market"]], carry(anchor, fac), dict(zip(x.ticker, x[price])), backup)
         out.append(x.merge(t.drop(columns="market"), on="ticker"))
     return pd.concat(out, ignore_index=True)
 
@@ -151,6 +153,12 @@ def sec_valuation():
     runs = {"dev": run_carry(v, ev, DEV[0], dev[1:]), "conf": run_carry(v, ev, DEV[1], conf), "long": run_carry(v, ev, DEV[0], conf)}
     res["carry"] = {n: compare(r) for n, r in runs.items()}
     naive = v[v.date == DEV[1]].set_index("ticker")
+    v0, ev0 = load_valuation(fix_rounding=False)
+    plain, asis = run_carry(v0, ev0, DEV[1], conf), run_carry(v, ev, DEV[1], conf, "kis")
+    res["carry"]["conf_without_rounding_fix"] = {k: err_stats(plain[k], plain[k.lower()])["within_1pct"] for k in ("BPS", "EPS")}
+    res["carry"]["conf_stored_close_as_is"] = {"PBR_1pct": err_stats(asis.PBR, asis.pbr)["within_1pct"], "flags": compare(asis)["flags"], "restored_cells": int((v.night != v.kis)[v.date >= CONF[0]].sum())}
+    age = lambda r: [{"day": i + 1, "date": d, **{k: err_stats(g[k], g[k.lower()])["within_1pct"] for k in ("BPS", "EPS")}, **{k: flag_diff(g[a], g[b], f) for k, (a, b, f) in FLAGS.items()}} for i, (d, g) in enumerate(r.groupby("date"))]
+    res["carry"]["by_age"] = {"from_0831": age(runs["conf"]), "from_0706": age(pd.concat([runs["dev"], runs["long"]]))}
     c = runs["conf"]
     res["carry"]["conf_no_factor"] = {k: err_stats(c.ticker.map(naive[k.lower()]), c[k.lower()]) for k in ("BPS", "EPS")}
     res["carry"]["src_cells"] = c.src.value_counts().to_dict()
@@ -192,7 +200,9 @@ def sec_valuation():
     res["events"] = {"dev": events(DEV[0], DEV[1], runs["dev"]), "conf": events(CONF[0], CONF[1], runs["conf"])}
     fx = ev[ev.date >= CONF[0]]
     krx_chg = set(zip(chg.ticker, chg.date))
-    res["events"]["conf_price_steps"] = {"n": len(fx), "halt": int(fx.suspended.sum()), "halt_without_krx_change_same_day": int(sum((r.ticker, r.date) not in krx_chg for r in fx[fx.suspended].itertuples()))}
+    res["events"]["conf_price_steps"] = {"n": len(fx), "halt": int(fx.suspended.sum()), "halt_without_krx_change_same_day": int(sum((r.ticker, r.date) not in krx_chg for r in fx[fx.suspended].itertuples())),
+                                         "no_halt": int((~fx.suspended).sum()), "no_halt_same_day": int(sum((r.ticker, r.date) in krx_chg for r in fx[~fx.suspended].itertuples())),
+                                         "not_followed_by_krx": [[r.ticker, r.date, round(r.mult, 3), r.suspended] for r in fx.itertuples() if (r.ticker, r.date) not in krx_chg]}
     g, f0 = res["carry"]["conf"], res["formula"]["conf"]["no_later_event"]
     res["gates"] = {"① 산식 PBR": [f0["pbr_ok"], ">=", GATES["pbr_ok"]], "① 산식 PER": [f0["per_ok"], ">=", GATES["per_ok"]],
                     "② 이월 BPS 1% 안": [g["BPS"]["within_1pct"], ">=", GATES["carry_1pct"]], "② 이월 EPS 1% 안": [g["EPS"]["within_1pct"], ">=", GATES["carry_1pct"]],
@@ -279,11 +289,15 @@ def sec_flows():
     buy = k[k.investor == "전체"].set_index(["market", "date"]).buy_val
     g = agg.pivot_table(index=["market", "date"], columns="investor", values="net_val")
     gq = agg.pivot_table(index=["market", "date"], columns="investor", values="net_qty")
-    res = {"days_krx": int(len(w) / 2), "unmapped": len(agg.attrs["unmapped"]), "bad_dates": agg.attrs["bad_dates"], "cells": {}, "gates": {}}
     o = guard.ohlcv(*FLOW)
+    full, why = full_days(f, o, mk, FULL)
     cov = turnover_coverage(f, o, mk)
-    full = cov[cov >= FULL].index
-    res["coverage"] = {m: {"min": round(float(cov.loc[m].min()), 4), "days": len(cov.loc[m]), "full_days": int((cov.loc[m] >= FULL).sum()), "not_full": [d for d, x in cov.loc[m].items() if x < FULL]} for m in ("KOSPI", "KOSDAQ")}
+    unk = f[f.ticker.map(mk).isna()]
+    res = {"days_krx": int(len(w) / 2), "unmapped_short_codes": int(unk[unk.ticker.str.len() < 6].ticker.nunique()), "unmapped_other": int(unk[unk.ticker.str.len() == 6].ticker.nunique()), "cells": {}, "gates": {}}
+    res["coverage"] = {m: {"min": round(float(cov.loc[m].min()), 4), "days": len(cov.loc[m]), "full_days": sum(k[0] == m for k in full), "not_full": {k[1]: x for k, x in sorted(why.items()) if k[0] == m}} for m in ("KOSPI", "KOSDAQ")}
+    # 가치 표 없이 시세 표로만 시장을 알 때: 새 종목이 든 날을 걸러 내는가
+    only = dict(zip(o.ticker, o.market.where(o.market == "KOSPI", "KOSDAQ")))
+    res["price_table_only"] = {"full_days": {m: sum(k[0] == m for k in full_days(f, o, only, FULL)[0]) for m in ("KOSPI", "KOSDAQ")}}
     res["cells_full"] = {}
     for m in ("KOSPI", "KOSDAQ"):
         idx = w.loc[m].index
@@ -332,6 +346,14 @@ def to_md(R):
     for t, k in (("이월 · 확인 구간(기준일 8/31)", "conf"), ("이월 · 개발 구간(기준일 7/06)", "dev"), ("긴 이월(7/06 → 9/01~11/03)", "long")):
         L += ["", f"## {t}", *head, *[row(c, V["carry"][k][c]) for c in ("BPS", "EPS", "PBR", "PER", "DIV")]]
     L += ["", "## 배수 보정을 안 했다면(확인 구간)", *head, *[row(c, V["carry"]["conf_no_factor"][c]) for c in ("BPS", "EPS")]]
+    f = V["formula"]["conf"]
+    L += ["", "## 같이 볼 값", f"- ① 은 뒤에 주식 수 사건이 있는 칸을 뺀 값이다. 빼지 않으면 PBR {f['all']['pbr_ok']} · PER {f['all']['per_ok']}.",
+          f"- 검수용 반올림 보정을 끄면 이월 1% 안: BPS {V['carry']['conf_without_rounding_fix']['BPS']} · EPS {V['carry']['conf_without_rounding_fix']['EPS']}.",
+          f"- 거슬러 고쳐진 종가 {V['carry']['conf_stored_close_as_is']['restored_cells']}칸을 되돌리지 않으면: PBR 1% 안 {V['carry']['conf_stored_close_as_is']['PBR_1pct']} · 점수 입력 {V['carry']['conf_stored_close_as_is']['flags']}."]
+    for t, k in (("8/31", "from_0831"), ("7/06", "from_0706")):
+        L += ["", f"## 이월한 날수별 — 기준일 {t}", "| 거래일째 | 날짜 | BPS 1% 안 | EPS 1% 안 | PBR<1 다름 | PER>0 다름 | DIV>2 다름 |", "|---|---|---|---|---|---|---|"]
+        A = V["carry"]["by_age"][k]
+        L += [f"| {a['day']} | {a['date']} | {a['BPS']} | {a['EPS']} | {a['PBR<1']} | {a['PER>0']} | {a['DIV>2']} |" for i, a in enumerate(A) if a["day"] % 5 == 0 or i in (0, len(A) - 1)]
     L += ["", "## 부분집합(확인 구간)", "| 부분집합 | 칸 | 종목 | KRX BPS 0 | KRX EPS 0 | BPS 1% 안 | EPS 1% 안 | PBR 1% 안 | PER 1% 안 | BPS 결측률 |", "|---|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {k} | {s['cells']} | {s['tickers']} | {s['krx_bps_zero']} | {s['krx_eps_zero']} | {s['BPS']['within_1pct']} | {s['EPS']['within_1pct']} | {s['PBR']['within_1pct']} | {s['PER']['within_1pct']} | {s['BPS']['missing_rate']} |" for k, s in V["subsets"].items()]
     L += ["", "## DART 직접 계산(11/03) · KIS 현재가(12/29·12/30)", *head, row("DART BPS", R["dart"]["BPS"]), row("DART EPS", R["dart"]["EPS"])]

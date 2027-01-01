@@ -4,7 +4,7 @@ import pandas as pd
 
 import pytest
 
-from d101 import aggregate_flows, coverage, to_investor_rows, turnover_coverage
+from d101 import aggregate_flows, coverage, full_days, to_investor_rows, turnover_coverage
 from d101.flows import FOREIGN, MERGED
 
 PARTS = ["secfirm", "insu", "trust", "prveq", "bank", "pension"]
@@ -33,19 +33,32 @@ def test_sum_unit_and_residuals():
     assert val(a, "KOSPI", "20261001", "기타법인") == 5e6                    # −(−25 + 5 + 15)
     assert val(a, "KOSPI", "20261001", "개인", "net_qty") == -250
     assert (a.groupby(["market", "date"]).net_val.sum() == 0).all()           # 시장 전체 합은 0
-    assert set(a.investor) == set(MERGED) and a.attrs["bad_dates"] == []
+    assert set(a.investor) == set(MERGED)
 
 
-def test_unmapped_ticker_is_reported():
-    a = aggregate_flows(F, {k: v for k, v in M.items() if k != "000020"})
-    assert a.attrs["unmapped"] == ["000020"] and val(a, "KOSPI", "20261001", "개인") == -30e6
+P = pd.DataFrame([(t, d, c, 10) for d in ("20261001", "20261002") for t, c in (("000010", 9900), ("000020", 50), ("000030", 50)) if (t, d) in set(zip(F.ticker, F.date))], columns=["ticker", "date", "close", "volume"])
 
 
-def test_hole_drops_the_day_not_silently_zero():
+def test_unknown_market_blocks_the_day():
+    full, why = full_days(F, P, {k: v for k, v in M.items() if k != "000020"})
+    assert why[("KOSPI", "20261001")] == "시장 모르는 종목 1" and ("KOSPI", "20261002") in full
+
+
+def test_truncated_code_is_ignored():
+    f = pd.concat([F, F.iloc[:1].assign(ticker="10")])
+    full, why = full_days(f, P, M)
+    assert not why and val(aggregate_flows(f, M), "KOSPI", "20261001", "개인") == -25e6
+
+
+def test_hole_counts_as_missing_ticker():
     f = F.copy()
-    f.loc[0, "pension_net_val"] = None
-    a = aggregate_flows(f, M)
-    assert a.attrs["bad_dates"] == ["20261001"] and set(a.date) == {"20261002"}
+    f.loc[1, "pension_net_val"] = None                                          # 작은 종목의 빈 칸 — 그 종목만 빠지고 날은 산다
+    full, _ = full_days(f, P, M)
+    assert ("KOSPI", "20261001") in full and val(aggregate_flows(f, M), "KOSPI", "20261001", "개인") == -30e6
+    f = F.copy()
+    f.loc[0, "pension_net_val"] = None                                          # 큰 종목의 빈 칸 — 그날 그 시장은 못 쓴다
+    full, why = full_days(f, P, M)
+    assert ("KOSPI", "20261001") in why and ("KOSDAQ", "20261001") in full
 
 
 def test_duplicate_rows_refused():

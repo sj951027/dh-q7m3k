@@ -82,7 +82,7 @@ def krx_market_flows(d1, d2):
 
 
 def shadow_pair(day):
-    """KIS 현재가의 BPS·EPS 와 같은 날 KRX 의 BPS·EPS — 그 밖의 칸은 읽지 않는다."""
+    """KIS 현재가의 BPS·EPS(+ 성공 표시·결산월)와 같은 날 KRX 의 BPS·EPS — 가격 칸은 읽지 않는다."""
     if day not in SHADOW_DAYS:
         raise PermissionError(f"조회 범위 밖: {day}")
     k = pd.read_csv(SHADOW / f"kis_val_{day}.csv", dtype={"ticker": str}, usecols=["ticker", "ok", "bps", "eps", "stac_month"], encoding="utf-8-sig")

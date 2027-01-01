@@ -1,13 +1,29 @@
+diff --git a/accumulate_valuation.py b/accumulate_valuation.py
+index f4073a4..71de8a9 100644
+--- a/accumulate_valuation.py
++++ b/accumulate_valuation.py
+@@ -62,6 +62,9 @@ def main():
+         if not m:
+             continue
+         mkt, date = m.group(1), m.group(2)
++        if os.path.exists(p[:-4] + ".fallback.csv"):   # [D101] KIS 종가 + 이월로 만든 파일 — KRX 정답지에 섞지 않는다
++            print(f"  · {date} {mkt}: KRX 값이 아니라 적재 안 함")
++            continue
+         # 같은 날짜는 시장별로 함께 들어가므로 (date,market) 단위로 스킵 판단
+         n_exist = con.execute(
+             "SELECT COUNT(*) FROM valuation_daily WHERE date=? AND market=?",
 diff --git a/krx_fallback.py b/krx_fallback.py
 new file mode 100644
-index 0000000..05b5333
+index 0000000..57288dc
 --- /dev/null
 +++ b/krx_fallback.py
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,138 @@
 +# -*- coding: utf-8 -*-
 +"""krx_fallback.py — KRX 를 못 받은 날 KIS 종가 + 이월한 주당 값으로 가치 파일을 만든다 (D101 · 스위치 krx_fallback_on.flag)
 +
-+valuation: 그날 KRX 를 받았으면 상태만 새로 심고, 못 받은 시장이 있으면 상태를 하루 굴려 그 시장 파일만 만든다.
++valuation: 그날 KRX 를 받은 시장은 상태만 새로 심고, 못 받은 시장은 상태를 하루 굴려 그 시장 파일을 만든다.
++           만든 시장은 출처를 valuation_{시장}_{날짜}.fallback.csv 에 남기고(있으면 accumulate_valuation 이 DB 에 안 쌓는다),
++           logs/valuation_status.json 의 used 에 마지막 KRX 날짜를 적는다 → 텔레그램이 '가치 자료가 MM/DD 값'이라고 알린다.
 +flows    : KIS 종목별 수급을 시장별로 더해 market_flows_10y.db 의 새 표 investor_daily_kis 에 쌓는다(KRX 표는 안 건드린다)."""
 +import argparse
 +import json
@@ -21,10 +37,12 @@ index 0000000..05b5333
 +
 +HERE = Path(__file__).resolve().parent
 +sys.path.insert(0, str(HERE / "research" / "d101_kis_dart_adapter_20270101"))
-+from d101 import KRX_COLS, aggregate_flows, build_anchor, build_valuation, roll, to_investor_rows, turnover_coverage   # noqa: E402
++from d101 import KRX_COLS, aggregate_flows, build_anchor, build_valuation, full_days, roll, to_investor_rows   # noqa: E402
 +
 +DATA = Path(os.environ.get("D101_DATA_DIR", HERE.parent / "dh-q7m3k-data"))
-+STATE = DATA / "d101_state.csv"
++STATE = DATA / "d101_state"                                  # state_YYYYMMDD.csv — 날마다 한 파일(같은 날 다시 돌리면 전날 파일에서 다시 굴린다)
++STATUS = HERE / "logs" / "valuation_status.json"
++MARKETS = ("kospi", "kosdaq")
 +
 +
 +def q(sql, *a):
@@ -35,9 +53,16 @@ index 0000000..05b5333
 +        con.close()
 +
 +
-+def closes(day):
-+    d = q("SELECT ticker, close FROM daily_flows WHERE date=? AND close>0", day)
++def closes(day, seen):
++    """{종목: KIS 종가} — seen 날 저녁 뒤에 받은 행만. 그날 KIS 가 실패한 종목의 어제 값을 '오늘 다시 본 값'으로 쓰면 배수를 두 번 곱한다."""
++    d = q("SELECT ticker, close FROM daily_flows WHERE date=? AND close>0 AND substr(fetched_at,1,8)>=?", day, seen)
 +    return dict(zip(d.ticker, d.close))
++
++
++def prices(day):
++    d = q("SELECT ticker, market, close FROM daily_ohlcv WHERE date=? UNION ALL SELECT ticker, market, close FROM daily_ohlcv_extra WHERE date=?", day, day)
++    d["market"] = d.market.str.upper().where(d.market.str.upper() == "KOSPI", "KOSDAQ")
++    return d.drop_duplicates("ticker")
 +
 +
 +def save(df, path):
@@ -46,62 +71,78 @@ index 0000000..05b5333
 +    os.replace(tmp, path)
 +
 +
++def last_state(before):
++    """before 보다 앞선 마지막 상태(없으면 None)."""
++    fs = sorted(p for p in STATE.glob("state_????????.csv") if p.stem[6:] < before)
++    return pd.read_csv(fs[-1], dtype={"ticker": str, "ref_date": str, "krx_day": str}, encoding="utf-8-sig") if fs else None
++
++
 +def valuation(day):
 +    prev = q("SELECT MAX(date) d FROM daily_ohlcv WHERE date<?", day).d[0]
-+    now, settled = closes(day), closes(prev)
-+    files = {m: HERE / f"valuation_{m}_{day}.csv" for m in ("kospi", "kosdaq")}
-+    used = json.loads((HERE / "logs" / "valuation_status.json").read_text(encoding="utf-8"))
-+    ok = {m: f.exists() and used.get("run_id") == day and used["markets"][m]["used"] == day for m, f in files.items()}
-+    state = pd.read_csv(STATE, dtype={"ticker": str, "ref_date": str, "day": str}, encoding="utf-8-sig") if STATE.exists() else None
-+    if state is not None and (state.day == day).all():
-+        rolled = state                                               # 같은 날 다시 돌림 — 두 번 굴리지 않는다
-+    elif state is not None:
-+        old = state.ref_date.dropna().unique()
-+        refetched = {t: c for d in old for t, c in closes(d).items() if t in set(state.ticker[state.ref_date == d])}
-+        rolled = roll(state, refetched, settled, prev)
-+    else:
-+        rolled = None
-+    parts = [] if rolled is None else [rolled[~rolled.market.str.lower().isin([m for m in ok if ok[m]])]]
-+    for m in (m for m in ok if ok[m]):
++    now, settled, px = closes(day, day), closes(prev, day), prices(day)
++    backup = dict(zip(px.ticker, px.close))
++    files = {m: HERE / f"valuation_{m}_{day}.csv" for m in MARKETS}
++    marks = {m: HERE / f"valuation_{m}_{day}.fallback.csv" for m in MARKETS}
++    st = json.loads(STATUS.read_text(encoding="utf-8"))
++    got = [m for m in MARKETS if files[m].exists() and st.get("run_id") == day and st["markets"][m]["used"] == day]
++    parts = []
++    for m in got:                                            # KRX 를 받은 시장 — 상태를 새로 심는다
 +        k = pd.read_csv(files[m], dtype={"ticker": str}, encoding="utf-8-sig").rename(columns=str.lower).assign(market=m.upper(), date=day)
-+        parts.append(build_anchor(k, now, settled, prev).assign(src="이월"))
++        parts.append(build_anchor(k, {**backup, **now}, settled, prev).assign(src="이월", krx_day=day))
++        marks[m].unlink(missing_ok=True)
++    old = last_state(day)
++    if old is not None:                                      # 못 받은 시장 — 마지막 상태를 하루 굴린다
++        refetched = {}
++        for d in old.ref_date.dropna().unique():
++            c = closes(d, day)
++            refetched.update({t: c[t] for t in old.ticker[old.ref_date == d] if t in c})
++        rolled = roll(old, refetched, settled, prev)
++        parts.append(rolled[~rolled.market.str.lower().isin(got)])
 +    if not parts:
 +        print("[krx_fallback] 이어 쓸 상태가 없음 — 건너뜀")
 +        return 1
-+    new = pd.concat(parts, ignore_index=True).assign(day=day)
-+    todo = [m for m in files if not files[m].exists()]
++    new = pd.concat(parts, ignore_index=True).drop_duplicates("ticker")      # 시장을 옮긴 종목은 KRX 로 받은 쪽(앞)이 이긴다
++    STATE.mkdir(exist_ok=True)
++    save(new, STATE / f"state_{day}.csv")
++    todo, rc = [m for m in MARKETS if not files[m].exists()], 0
 +    if todo:
-+        u = q("SELECT ticker, market, close FROM daily_ohlcv WHERE date=? UNION ALL SELECT ticker, market, close FROM daily_ohlcv_extra WHERE date=?", day, day)
-+        u["market"] = u.market.str.upper().where(u.market.str.upper() == "KOSPI", "KOSDAQ")
-+        t = build_valuation(u, new, now, dict(zip(u.ticker, u.close)))
++        more = new.loc[new.ticker.isin(now) & ~new.ticker.isin(px.ticker), ["ticker", "market"]]      # 시세 표에 없는 새 종목
++        t = build_valuation(pd.concat([px[["ticker", "market"]], more]), new, now, backup)
++        krx_day = new.groupby(new.market.str.lower()).krx_day.max()
 +        for m in todo:
-+            p = t.loc[t.market == m.upper(), KRX_COLS].dropna(subset=["PBR", "PER"])
-+            if (p.PBR > 0).sum() < max(5, len(p) * .5):
++            p = t[t.market == m.upper()].dropna(subset=["PBR", "PER"])
++            if m not in krx_day.index or (p.PBR > 0).sum() < max(5, len(p) * .5):
 +                print(f"[krx_fallback] {m}: 유효한 PBR 이 너무 적어 안 만듦")
-+                return 1
-+            save(p.astype({"BPS": int, "EPS": int}), files[m])
-+            print(f"[krx_fallback] {files[m].name} · {len(p)}종목 · KRX 대신 KIS 종가 + 이월")
-+    save(new, STATE)
-+    return 0
++                rc = 1
++                continue
++            save(p, marks[m])                                # 출처 먼저 — 중간에 끊겨도 KRX 값으로 오해되지 않게
++            save(p[KRX_COLS].astype({"BPS": int, "EPS": int}), files[m])
++            st["markets"][m]["used"] = krx_day[m]
++            print(f"[krx_fallback] {files[m].name} · {len(p)}종목 · 주당 값은 {krx_day[m]} KRX 값 이월, 종가는 KIS")
++        tmp = STATUS.with_name(STATUS.name + ".tmp")
++        tmp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
++        os.replace(tmp, STATUS)
++    return rc
 +
 +
 +def flows(day, back=25):
-+    days = q("SELECT DISTINCT date FROM daily_ohlcv WHERE date<=? ORDER BY date DESC LIMIT ?", day, back).date
-+    f = q("SELECT * FROM daily_flows WHERE date BETWEEN ? AND ?", days.min(), day)
-+    o = pd.concat([q(f"SELECT ticker, date, close, volume, UPPER(market) market FROM {t} WHERE date BETWEEN ? AND ?", days.min(), day) for t in ("daily_ohlcv", "daily_ohlcv_extra")])
++    first = q("SELECT MIN(date) d FROM (SELECT DISTINCT date FROM daily_ohlcv WHERE date<=? ORDER BY date DESC LIMIT ?)", day, back).d[0]
++    f = q("SELECT * FROM daily_flows WHERE date BETWEEN ? AND ?", first, day)
++    o = pd.concat([q(f"SELECT ticker, date, close, volume, UPPER(market) market FROM {t} WHERE date BETWEEN ? AND ?", first, day) for t in ("daily_ohlcv", "daily_ohlcv_extra")])
 +    o["market"] = o.market.where(o.market == "KOSPI", "KOSDAQ")
-+    mk = dict(zip(o.ticker, o.market))
-+    cov = turnover_coverage(f, o, mk)
++    mk, old = dict(zip(o.ticker, o.market)), last_state("99999999")
++    if old is not None:                                      # 시세 표에 없는 새 종목의 시장
++        mk = {**dict(zip(old.ticker, old.market)), **mk}
++    full, why = full_days(f, o, mk)
 +    a = aggregate_flows(f, mk)
-+    full = [cov.get(k, 0) >= .99 for k in zip(a.market, a.date)]     # 덜 들어온 날은 안 쓴다 — 다음 배치에서 채워지면 그때 들어간다
-+    rows = to_investor_rows(a[full], f"{datetime.now():%Y-%m-%d %H:%M:%S}")
++    rows = to_investor_rows(a[[k in full for k in zip(a.market, a.date)]], f"{datetime.now():%Y-%m-%d %H:%M:%S}")
 +    con = sqlite3.connect(DATA / "market_flows_10y.db")
 +    with con:
 +        con.execute("""CREATE TABLE IF NOT EXISTS investor_daily_kis(market TEXT, date TEXT, investor TEXT, buy_val INTEGER, sell_val INTEGER, net_val INTEGER,
 +                       buy_qty INTEGER, sell_qty INTEGER, net_qty INTEGER, is_aggregate INTEGER, fetched_at TEXT, source TEXT, PRIMARY KEY(market,date,investor))""")
 +        con.executemany("INSERT OR REPLACE INTO investor_daily_kis VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", rows)
 +    con.close()
-+    print(f"[krx_fallback] 수급 {len(rows)}행 · 덜 들어와 뺀 시장·날 {int((cov < .99).sum())}")
++    print(f"[krx_fallback] 수급 {len(rows)}행 · 뺀 시장·날 {len(why)}" + "".join(f"\n    {m} {d}: {x}" for (m, d), x in sorted(why.items(), key=lambda z: z[0][1])[-6:]))
 +    return 0
 +
 +

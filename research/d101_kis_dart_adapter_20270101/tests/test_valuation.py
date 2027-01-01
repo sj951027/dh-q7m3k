@@ -58,6 +58,11 @@ def base():
     return a
 
 
+def test_anchor_dividend_without_close():
+    a = build_anchor(krx([("000010", "KOSPI", "20260831", 10000, 1000, 2.0), ("000020", "KOSPI", "20260831", 10000, 1000, 0.0)]), {})
+    assert np.isnan(a.dps[0]) and a.dps[1] == 0                                  # 배당 0 은 종가를 몰라도 0
+
+
 def test_carry_same_day_reproduces_krx():
     t = build_valuation(base()[["ticker", "market"]], carry(base()), {"000010": 8000, "000020": 6000, "000030": 700})
     r = one(t, "000010")

@@ -14,21 +14,23 @@ SOURCE = "KIS daily_flows sum (FHPTJ04160001)"
 VAL_UNIT = 1_000_000                        # daily_flows 의 대금 단위는 백만원 → 원
 
 
+NEED = [f"{n}_net_{u}" for u in ("val", "qty") for n in ("person", "foreign", "inst", *INST_PARTS)]
+
+
+def complete_rows(flows):
+    """아홉 구분이 다 찬 행만. 빈 칸이 있는 행은 '수급이 없는 종목'으로 본다 — 0 으로 더하면 기타금융·기타법인이 조용히 틀린다."""
+    return flows[flows[NEED].notna().all(axis=1)]
+
+
 def aggregate_flows(flows, market):
     """종목별 표 → (market, date, investor, net_val 원, net_qty 주, n_tickers). market: {ticker: 'KOSPI'|'KOSDAQ'}.
-    시장을 모르는 종목은 빼고 attrs['unmapped'] 에 코드로 남긴다. 세부 칸이 빈 행이 하나라도 있는 날은 빼고 attrs['bad_dates'] 에 남긴다
-    (빈 칸을 0 으로 더하면 기타금융·기타법인이 조용히 틀린다)."""
+    시장을 모르는 종목과 빈 칸이 있는 행은 더하지 않는다. **그래도 되는 날인지는 full_days() 로 따로 본다.**"""
     if flows.duplicated(["ticker", "date"]).any():
         raise ValueError("같은 종목·날짜가 두 번 들어 있다 — 두 번 더해진다")
-    f = flows.copy()
+    f = complete_rows(flows).copy()
     f["market"] = f.ticker.map(market)
-    unmapped = sorted(f.loc[f.market.isna(), "ticker"].unique())
     f = f[f.market.notna()]
-    names = ["person", "foreign", "inst", *INST_PARTS]
-    cols = [f"{n}_net_{u}" for u in ("val", "qty") for n in names]
-    holes = f[cols].isna().any(axis=1)
-    bad = sorted(f.loc[holes, "date"].unique())
-    f = f[~f.date.isin(bad)]
+    cols = NEED
     g = f.groupby(["market", "date"])
     s = g[cols].sum()
     out = []
@@ -44,9 +46,7 @@ def aggregate_flows(flows, market):
                 x = -(col("person") + col("foreign") + col("inst"))
             r[f"net_{u}"] = x * mul
         out.append(r.assign(investor=inv, n_tickers=g.size()).reset_index())
-    d = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
-    d.attrs["unmapped"], d.attrs["bad_dates"] = unmapped, bad
-    return d
+    return pd.concat(out, ignore_index=True)
 
 
 def turnover_coverage(flows, prices, market):
@@ -55,10 +55,25 @@ def turnover_coverage(flows, prices, market):
     p = prices[(prices.volume > 0) & prices.close.notna()].copy()
     p["market"] = p.ticker.map(market)
     p["v"] = p.close * p.volume
-    have = set(zip(flows.ticker, flows.date))
+    ok = complete_rows(flows)
+    have = set(zip(ok.ticker, ok.date))
     p["got"] = p.v.where([k in have for k in zip(p.ticker, p.date)], 0.0)
     g = p.groupby(["market", "date"])[["got", "v"]].sum()
     return g.got / g.v
+
+
+def full_days(flows, prices, market, need=.99):
+    """합계를 써도 되는 (market, date) 모음과 못 쓰는 까닭. 둘을 다 본다:
+    ① 거래된 종목의 거래대금 need 이상에 수급 행이 있다  ② 시장을 모르는데 수급이 0 이 아닌 종목이 없다
+    — 새로 상장한 종목은 시세 표에도 없을 수 있어 ① 만으로는 빠진 줄 모른다(2026-10-22 는 ① 이 100% 인데 시세 표가 KRX 거래대금의 70% 였다).
+    앞의 0 이 잘린 짧은 코드(6자리 미만)는 온전한 코드의 행이 따로 있는 찌꺼기라 세지 않는다."""
+    cov = turnover_coverage(flows, prices, market)
+    lost = flows[flows.ticker.map(market).isna() & (flows.ticker.str.len() == 6)]
+    lost = lost[(lost[["person_net_val", "foreign_net_val", "inst_net_val"]].fillna(0) != 0).any(axis=1)]
+    unknown = lost.groupby("date").ticker.apply(lambda x: sorted(set(x))).to_dict()
+    bad = {k: f"수급 행 {c:.1%}" for k, c in cov.items() if c < need}
+    bad.update({k: f"시장 모르는 종목 {len(unknown[k[1]])}" for k in cov.index if k[1] in unknown and k not in bad})
+    return {k for k in cov.index if k not in bad}, bad
 
 
 def coverage(flows, date, prev_date):

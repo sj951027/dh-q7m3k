@@ -27,9 +27,9 @@ def snap_factor(k):
 
 def event_factor(saved_close, refetched_close):
     """주당 값에 곱할 배수(5주를 1주로 병합 = 5.0 · 1주를 2주로 무상증자 = 0.5). 사건이 없으면 1.0. 반환 (배수, 이유).
-    KRX 는 분할·병합뿐 아니라 무상증자 등도 **가격을 조정한 바로 그날** BPS·EPS 를 같은 배수로 바꾼다(거래정지 여부와 무관 — REPORT §3).
+    KRX 는 분할·병합뿐 아니라 무상증자 등도 대개 **가격을 조정한 바로 그날** BPS·EPS 를 같은 배수로 바꾼다(거래정지 여부와 무관 — REPORT §2).
     saved_close 는 반드시 **확정된 뒤의** 종가여야 한다: 당일 저녁에 받은 KIS 종가는 다음 날 다른 값으로 바뀔 수 있고 그 폭이 8% 를 넘는 날도 있다.
-    못 가리는 것: 인적분할(가격은 조정되지만 KRX 는 BPS 를 그대로 둔 예가 있다)."""
+    못 가리는 것: 가격은 조정됐는데 KRX 가 BPS 를 그대로 둔 경우(인적분할·증자로 보이는 예가 있다 — REPORT §4)."""
     a, b = np.broadcast_arrays(np.asarray(saved_close, dtype=float), np.asarray(refetched_close, dtype=float))
     with np.errstate(invalid="ignore", divide="ignore"):
         k = np.where((a > 0) & (b > 0), b / a, np.nan)
@@ -39,9 +39,11 @@ def event_factor(saved_close, refetched_close):
 
 def build_anchor(krx, close, settled=None, settled_date=None):
     """KRX 가치 표 하루치 → anchor. krx: ticker, market, date, bps, eps, div · close: {ticker: 그날 종가}(배당수익률을 주당배당으로 되돌릴 때 쓴다)
+    close 에 KIS 종가가 없는 종목은 시세 표 종가라도 채워서 준다 — 비면 그 종목의 배당수익률을 막힌 내내 못 낸다.
     settled/settled_date: 배수를 잴 때 견줄 **확정된** 종가와 그 날짜(보통 전 거래일). 안 주면 close 를 쓴다."""
     a = krx[["ticker", "market", "date", "bps", "eps", "div"]].copy()
-    a["dps"] = a.pop("div") / 100 * a.ticker.map(close).astype(float)
+    dv = a.pop("div")
+    a["dps"] = (dv / 100 * a.ticker.map(close).astype(float)).where(dv > 0, 0.0)          # 배당 0 은 종가를 몰라도 0
     a["ref_close"] = a.ticker.map(settled if settled is not None else close).astype(float)
     a["ref_date"] = settled_date if settled is not None else a.date
     return a.drop(columns="date").reset_index(drop=True)
