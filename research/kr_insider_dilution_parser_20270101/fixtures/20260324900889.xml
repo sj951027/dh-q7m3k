@@ -1,0 +1,93 @@
+<html>
+<head>
+<title>다보링크/전환청구권행사/(2026.03.24)전환청구권행사(제3회차)</title>
+</head>
+<body>
+<div class="xforms">
+<div>
+<span class="noprint"> </span>
+<div class="xforms_title">
+<div>
+<span>전환청구권 행사</span>
+</div>
+</div>
+<span class="noprint"> </span>
+<table id="XFormD27_Form0_Table0">
+<tbody>
+<tr>
+<td> <span>1. 전환청구권 행사주식수 누계 (주) (기 신고된 주식수량 제외)</span> </td>
+<td colspan="2"> <span class="xforms_input">1,049,863</span> </td>
+</tr>
+<tr>
+<td> <span>-발행주식총수(주)</span> </td>
+<td colspan="2"> <span class="xforms_input">51,012,909</span> </td>
+</tr>
+<tr>
+<td> <span>-발행주식총수 대비(%)</span> </td>
+<td colspan="2"> <span class="xforms_input">2.06</span> </td>
+</tr>
+<tr>
+<td> <span>2. 공정거래위원회 신고대상 여부</span> </td>
+<td colspan="2"> <span class="xforms_input">미해당</span> </td>
+</tr>
+<tr>
+<td rowspan="2"> <span>3. 기타 투자판단에 참고할 사항</span> </td>
+<td colspan="2"> <span class="xforms_input">-</span> </td>
+</tr>
+<tr>
+<td> <span>※관련공시</span> </td>
+<td> <span> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20250325000938&amp;rcpno=20250325000750&amp;orgid=F&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-03-25 전환사채권발행결정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20250325001012&amp;rcpno=20250325001012&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-03-25 전환가액의조정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20250625000332&amp;rcpno=20250625000332&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-06-25 전환가액의조정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20250925000338&amp;rcpno=20250925000338&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-09-25 전환가액의조정(제3회차)</a> <br> <a href="http://kind.krx.co.kr/common/disclsviewer.do?method=search&amp;acptno=20251226000165&amp;rcpno=20251226000165&amp;orgid=K&amp;tran=Y&amp;langTpCd=0" target="_blank" xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xh="http://www.w3.org/1999/xhtml" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2025-12-26 전환가액의조정(제3회차)</a> <br> </span> </td>
+</tr>
+</tbody>
+</table>
+<span>일별 전환청구내역</span>
+<table id="XFormD27_Form0_RepeatTable0">
+<tbody>
+<tr>
+<td rowspan="2"> <span>청구일자</span> </td>
+<td colspan="2"> <span>사채의 명칭</span> </td>
+<td rowspan="2"> <span>청구금액</span> </td>
+<td rowspan="2"> <span>전환가액</span> </td>
+<td rowspan="2"> <span>발행한 주식수</span> </td>
+<td rowspan="2"> <span>상장일 또는 예정일</span> </td>
+</tr>
+<tr>
+<td> <span>회차</span> </td>
+<td> <span>종류</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">2026-03-24</span> </td>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">전환사채</span> </td>
+<td> <span class="xforms_input">1,598,945,000원</span> </td>
+<td> <span class="xforms_input">1,523</span> </td>
+<td> <span class="xforms_input">1,049,863</span> </td>
+<td> <span class="xforms_input">2026-04-14</span> </td>
+</tr>
+</tbody>
+</table>
+<span>전환사채 잔액</span>
+<table id="XFormD27_Form0_RepeatTable1">
+<tbody>
+<tr>
+<td> <span>회차</span> </td>
+<td colspan="2"> <span>발행당시 사채의 권면(전자등록)총액(통화단위)</span> </td>
+<td colspan="2"> <span>신고일 현재 미전환사채 잔액 (통화단위)</span> </td>
+<td> <span>전환가액(원)</span> </td>
+<td> <span>전환가능 주식수</span> </td>
+</tr>
+<tr>
+<td> <span class="xforms_input">3</span> </td>
+<td> <span class="xforms_input">1,998,945,000</span> </td>
+<td> <span class="xforms_input">KRW : South-Korean Won</span> </td>
+<td> <span class="xforms_input">400,000,000</span> </td>
+<td> <span class="xforms_input">KRW : South-Korean Won</span> </td>
+<td> <span class="xforms_input">1,523</span> </td>
+<td> <span class="xforms_input">262,639</span> </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

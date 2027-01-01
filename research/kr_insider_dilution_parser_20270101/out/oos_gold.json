@@ -1,0 +1,868 @@
+{
+ "20261113000336": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "432720",
+  "shares_outstanding": 14187572,
+  "report_kind": "변동",
+  "registered_officer": "비등기임원",
+  "officer_title": "이사",
+  "main_shareholder": null,
+  "net_delta": 8000,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261109",
+    "security": "보통주",
+    "qty_before": 68746,
+    "qty_delta": 7000,
+    "qty_after": 75746,
+    "unit_price": 8481,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 2,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261110",
+    "security": "보통주",
+    "qty_before": 75746,
+    "qty_delta": 1000,
+    "qty_after": 76746,
+    "unit_price": 7200,
+    "is_discretionary_open_market_buy": true
+   }
+  ]
+ },
+ "20261113000318": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "095910",
+  "shares_outstanding": 3643663,
+  "report_kind": "변동",
+  "registered_officer": "등기임원",
+  "officer_title": "대표이사",
+  "main_shareholder": "사실상지배주주",
+  "net_delta": 2000,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261112",
+    "security": "보통주",
+    "qty_before": 116554,
+    "qty_delta": 2000,
+    "qty_after": 118554,
+    "unit_price": 4513,
+    "is_discretionary_open_market_buy": true
+   }
+  ]
+ },
+ "20261113000320": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "263860",
+  "shares_outstanding": 9079600,
+  "report_kind": "변동",
+  "registered_officer": null,
+  "officer_title": null,
+  "main_shareholder": "10%이상주주",
+  "net_delta": -1029997,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261106",
+    "security": "보통주",
+    "qty_before": 1372769,
+    "qty_delta": -68000,
+    "qty_after": 1304769,
+    "unit_price": 25794,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 2,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261109",
+    "security": "보통주",
+    "qty_before": 1304769,
+    "qty_delta": -94174,
+    "qty_after": 1210595,
+    "unit_price": 24084,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 3,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261110",
+    "security": "보통주",
+    "qty_before": 1210595,
+    "qty_delta": -94826,
+    "qty_after": 1115769,
+    "unit_price": 22371,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 4,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261111",
+    "security": "보통주",
+    "qty_before": 1115769,
+    "qty_delta": -173800,
+    "qty_after": 941969,
+    "unit_price": 23791,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 5,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261112",
+    "security": "보통주",
+    "qty_before": 941969,
+    "qty_delta": -174500,
+    "qty_after": 767469,
+    "unit_price": 24756,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 6,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261113",
+    "security": "보통주",
+    "qty_before": 767469,
+    "qty_delta": -424697,
+    "qty_after": 342772,
+    "unit_price": 27367,
+    "is_discretionary_open_market_buy": false
+   }
+  ]
+ },
+ "20261112000710": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "395400",
+  "shares_outstanding": 301017620,
+  "report_kind": "변동",
+  "registered_officer": null,
+  "officer_title": null,
+  "main_shareholder": "10%이상주주",
+  "net_delta": -232803,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261105",
+    "security": "보통주",
+    "qty_before": 64792764,
+    "qty_delta": -103723,
+    "qty_after": 64689041,
+    "unit_price": 4806,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 2,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261105",
+    "security": "보통주",
+    "qty_before": 64689041,
+    "qty_delta": 18000,
+    "qty_after": 64707041,
+    "unit_price": 4839,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 3,
+    "reason_label": "대여(-)",
+    "econ_class": "PLEDGE_OR_LOAN",
+    "event_date": "20261105",
+    "security": "보통주",
+    "qty_before": 64707041,
+    "qty_delta": -169762,
+    "qty_after": 64537279,
+    "unit_price": 4950,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 4,
+    "reason_label": "기타(+)",
+    "econ_class": "PLEDGE_OR_LOAN",
+    "event_date": "20261105",
+    "security": "보통주",
+    "qty_before": 64537279,
+    "qty_delta": 169762,
+    "qty_after": 64707041,
+    "unit_price": null,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 5,
+    "reason_label": "기타(+)",
+    "econ_class": "OTHER",
+    "event_date": "20261105",
+    "security": "보통주",
+    "qty_before": 64707041,
+    "qty_delta": 22284,
+    "qty_after": 64729325,
+    "unit_price": 4830,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 6,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261106",
+    "security": "보통주",
+    "qty_before": 64729325,
+    "qty_delta": -47535,
+    "qty_after": 64681790,
+    "unit_price": 4896,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 7,
+    "reason_label": "기타(+)",
+    "econ_class": "OTHER",
+    "event_date": "20261106",
+    "security": "보통주",
+    "qty_before": 64681790,
+    "qty_delta": 5571,
+    "qty_after": 64687361,
+    "unit_price": 4950,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 8,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261109",
+    "security": "보통주",
+    "qty_before": 64687361,
+    "qty_delta": -44542,
+    "qty_after": 64642819,
+    "unit_price": 4827,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 9,
+    "reason_label": "기타(+)",
+    "econ_class": "OTHER",
+    "event_date": "20261109",
+    "security": "보통주",
+    "qty_before": 64642819,
+    "qty_delta": 198,
+    "qty_after": 64643017,
+    "unit_price": 4825,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 10,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261110",
+    "security": "보통주",
+    "qty_before": 64643017,
+    "qty_delta": -47033,
+    "qty_after": 64595984,
+    "unit_price": 4716,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 11,
+    "reason_label": "기타(+)",
+    "econ_class": "OTHER",
+    "event_date": "20261110",
+    "security": "보통주",
+    "qty_before": 64595984,
+    "qty_delta": 396,
+    "qty_after": 64596380,
+    "unit_price": 4705,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 12,
+    "reason_label": "장내매도(-)",
+    "econ_class": "OPEN_MARKET_SELL",
+    "event_date": "20261111",
+    "security": "보통주",
+    "qty_before": 64596380,
+    "qty_delta": -36419,
+    "qty_after": 64559961,
+    "unit_price": 4620,
+    "is_discretionary_open_market_buy": false
+   }
+  ]
+ },
+ "20261112000600": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "298020",
+  "shares_outstanding": 4327682,
+  "report_kind": "변동",
+  "registered_officer": null,
+  "officer_title": null,
+  "main_shareholder": "10%이상주주",
+  "net_delta": 16545,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261106",
+    "security": "보통주",
+    "qty_before": 917563,
+    "qty_delta": 4171,
+    "qty_after": 921734,
+    "unit_price": 286342,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 2,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261109",
+    "security": "보통주",
+    "qty_before": 921734,
+    "qty_delta": 4000,
+    "qty_after": 925734,
+    "unit_price": 288210,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 3,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261110",
+    "security": "보통주",
+    "qty_before": 925734,
+    "qty_delta": 4123,
+    "qty_after": 929857,
+    "unit_price": 284468,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 4,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261111",
+    "security": "보통주",
+    "qty_before": 929857,
+    "qty_delta": 3000,
+    "qty_after": 932857,
+    "unit_price": 289705,
+    "is_discretionary_open_market_buy": true
+   },
+   {
+    "seq": 5,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261112",
+    "security": "보통주",
+    "qty_before": 932857,
+    "qty_delta": 1251,
+    "qty_after": 934108,
+    "unit_price": 300604,
+    "is_discretionary_open_market_buy": true
+   }
+  ]
+ },
+ "20240530001385": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "004800",
+  "shares_outstanding": 20466334,
+  "report_kind": "변동",
+  "registered_officer": "등기임원",
+  "officer_title": "대표이사 회장",
+  "main_shareholder": "10%이상주주",
+  "net_delta": 2135823,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "상속(+)",
+    "econ_class": "INHERITANCE",
+    "event_date": "20240524",
+    "security": "보통주",
+    "qty_before": 4623736,
+    "qty_delta": 1132879,
+    "qty_after": 5756615,
+    "unit_price": null,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 2,
+    "reason_label": "상속(+)",
+    "econ_class": "INHERITANCE",
+    "event_date": "20240527",
+    "security": "보통주",
+    "qty_before": 5756615,
+    "qty_delta": 1002944,
+    "qty_after": 6759559,
+    "unit_price": null,
+    "is_discretionary_open_market_buy": false
+   }
+  ]
+ },
+ "20261201000422": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "052400",
+  "shares_outstanding": 21322556,
+  "report_kind": "변동",
+  "registered_officer": "비등기임원",
+  "officer_title": "상 무",
+  "main_shareholder": null,
+  "net_delta": 400,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "무상신주취득(+)",
+    "econ_class": "BONUS_OR_DIVIDEND",
+    "event_date": "20261123",
+    "security": "보통주",
+    "qty_before": 400,
+    "qty_delta": 200,
+    "qty_after": 600,
+    "unit_price": 500,
+    "is_discretionary_open_market_buy": false
+   },
+   {
+    "seq": 2,
+    "reason_label": "장내매수(+)",
+    "econ_class": "OPEN_MARKET_BUY",
+    "event_date": "20261130",
+    "security": "보통주",
+    "qty_before": 600,
+    "qty_delta": 200,
+    "qty_after": 800,
+    "unit_price": 17230,
+    "is_discretionary_open_market_buy": true
+   }
+  ]
+ },
+ "20250909000288": {
+  "form": "D002",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "298380",
+  "shares_outstanding": 55125165,
+  "report_kind": "변동",
+  "registered_officer": "비등기임원",
+  "officer_title": "부사장",
+  "main_shareholder": null,
+  "net_delta": 50000,
+  "txs": [
+   {
+    "seq": 1,
+    "reason_label": "주식매수청구권 행사(+)",
+    "econ_class": "OPTION_EXERCISE",
+    "event_date": "20250909",
+    "security": "보통주",
+    "qty_before": 4000,
+    "qty_delta": 50000,
+    "qty_after": 54000,
+    "unit_price": 18400,
+    "is_discretionary_open_market_buy": false
+   }
+  ]
+ },
+ "20261113000271": {
+  "form": "D001",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "112040",
+  "shares_outstanding": 33948483,
+  "report_kind": "변경",
+  "registered_officer": null,
+  "officer_title": null,
+  "main_shareholder": null,
+  "net_delta": 0,
+  "txs": []
+ },
+ "20261112000486": {
+  "form": "D001",
+  "is_correction": false,
+  "orig_first_filed": null,
+  "stock_code": "441270",
+  "shares_outstanding": 42756275,
+  "report_kind": "변경",
+  "registered_officer": null,
+  "officer_title": null,
+  "main_shareholder": null,
+  "net_delta": 0,
+  "txs": []
+ },
+ "20250304000196": {
+  "events": [
+   {
+    "instrument": "PAID_IN",
+    "action": "NEW_ISSUE",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": null,
+    "allotment_method": "제3자배정증자",
+    "new_shares": 6095620,
+    "shares_before": 28180793,
+    "issue_or_new_price": 1306,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 7174544740,
+    "payment_date": "20250312",
+    "board_date": "20250304",
+    "effective_date": null,
+    "listing_date": "20250325",
+    "remaining_principal": null,
+    "is_new_potential_dilution": true,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20250714000153": {
+  "events": [
+   {
+    "instrument": "PAID_IN",
+    "action": "AMENDED_ISSUE",
+    "is_correction": true,
+    "orig_first_filed": "20240816",
+    "series": null,
+    "allotment_method": "제3자배정증자",
+    "new_shares": 12500000,
+    "shares_before": 135567675,
+    "issue_or_new_price": 400,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 5000000000,
+    "payment_date": "20251031",
+    "board_date": "20240816",
+    "effective_date": null,
+    "listing_date": "20251125",
+    "remaining_principal": null,
+    "is_new_potential_dilution": true,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20260610000383": {
+  "events": [
+   {
+    "instrument": "CB",
+    "action": "AMENDED_ISSUE",
+    "is_correction": true,
+    "orig_first_filed": "20260513",
+    "series": 17,
+    "allotment_method": "사모",
+    "new_shares": 601742,
+    "shares_before": 34573731,
+    "issue_or_new_price": 41546,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 25000000000,
+    "payment_date": "20260710",
+    "board_date": "20260513",
+    "effective_date": null,
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": true,
+    "dilution_pct_reported": 1.74
+   }
+  ]
+ },
+ "20240521000183": {
+  "events": [
+   {
+    "instrument": "BW",
+    "action": "NEW_ISSUE",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 10,
+    "allotment_method": "사모",
+    "new_shares": 4065040,
+    "shares_before": 25503364,
+    "issue_or_new_price": 861,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 3500000000,
+    "payment_date": "20240523",
+    "board_date": "20240521",
+    "effective_date": null,
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": true,
+    "dilution_pct_reported": 15.94
+   }
+  ]
+ },
+ "20240904000100": {
+  "events": [
+   {
+    "instrument": "BW",
+    "action": "AMENDED_ISSUE",
+    "is_correction": true,
+    "orig_first_filed": "20240829",
+    "series": 16,
+    "allotment_method": "사모",
+    "new_shares": 24038461,
+    "shares_before": 140255662,
+    "issue_or_new_price": 520,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 12500000000,
+    "payment_date": "20240910",
+    "board_date": "20240829",
+    "effective_date": null,
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": true,
+    "dilution_pct_reported": 17.14
+   }
+  ]
+ },
+ "20250930000617": {
+  "events": [
+   {
+    "instrument": "EB",
+    "action": "NEW_ISSUE",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 3,
+    "allotment_method": "사모",
+    "new_shares": 626712,
+    "shares_before": null,
+    "issue_or_new_price": 97500,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 61104420000,
+    "payment_date": "20251014",
+    "board_date": "20250930",
+    "effective_date": null,
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": 4.54
+   }
+  ]
+ },
+ "20260626900269": {
+  "events": [
+   {
+    "instrument": "CB",
+    "action": "REPRICE_MARKET",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 2,
+    "allotment_method": null,
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 1264,
+    "prev_price": 1694,
+    "convertible_shares_before": 9383463,
+    "convertible_shares_after": 12575622,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20260626",
+    "listing_date": null,
+    "remaining_principal": 15895587000,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20260910900380": {
+  "events": [
+   {
+    "instrument": "CB",
+    "action": "REPRICE_MARKET",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 3,
+    "allotment_method": null,
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 3923,
+    "prev_price": 5604,
+    "convertible_shares_before": 892219,
+    "convertible_shares_after": 1274534,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20260910",
+    "listing_date": null,
+    "remaining_principal": 5000000000,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20260911900450": {
+  "events": [
+   {
+    "instrument": "CB",
+    "action": "REPRICE_MARKET",
+    "is_correction": true,
+    "orig_first_filed": "20260910",
+    "series": 3,
+    "allotment_method": null,
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 3872,
+    "prev_price": 5531,
+    "convertible_shares_before": 903995,
+    "convertible_shares_after": 1291322,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20260910",
+    "listing_date": null,
+    "remaining_principal": 5000000000,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20261110900357": {
+  "events": [
+   {
+    "instrument": "PAID_IN",
+    "action": "WITHDRAWN",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": null,
+    "allotment_method": "제3자 배정",
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 2126,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20261110",
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20261015900428": {
+  "events": [
+   {
+    "instrument": "CB",
+    "action": "WITHDRAWN",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 6,
+    "allotment_method": null,
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": null,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 10000000000,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20261015",
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   },
+   {
+    "instrument": "CB",
+    "action": "WITHDRAWN",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": 8,
+    "allotment_method": null,
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": null,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": 3000000000,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20261015",
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ },
+ "20251027900619": {
+  "events": [
+   {
+    "instrument": "PREFERRED",
+    "action": "WITHDRAWN",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": null,
+    "allotment_method": "제3자배정증자",
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 1959,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20251027",
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   },
+   {
+    "instrument": "PREFERRED",
+    "action": "WITHDRAWN",
+    "is_correction": false,
+    "orig_first_filed": null,
+    "series": null,
+    "allotment_method": "제3자배정증자",
+    "new_shares": null,
+    "shares_before": null,
+    "issue_or_new_price": 1959,
+    "prev_price": null,
+    "convertible_shares_before": null,
+    "convertible_shares_after": null,
+    "proceeds_total": null,
+    "payment_date": null,
+    "board_date": null,
+    "effective_date": "20251027",
+    "listing_date": null,
+    "remaining_principal": null,
+    "is_new_potential_dilution": false,
+    "dilution_pct_reported": null
+   }
+  ]
+ }
+}

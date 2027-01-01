@@ -1,0 +1,439 @@
+<DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="dart4.xsd">
+<DOCUMENT-NAME ACODE="00636">주식등의 대량보유상황보고서(일반)</DOCUMENT-NAME>
+<FORMULA-VERSION ADATE="20260723">6.1</FORMULA-VERSION>
+<COMPANY-NAME AREGCIK="00203023">주식회사 시노펙스</COMPANY-NAME>
+<BODY>
+<LIBRARY><CORRECTION><TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD></TD>
+</TR>
+<TR>
+<TD>2026년 12월 31일</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>1. 정정대상 공시서류 :</TD>
+<TD>주식등의 대량보유상황보고서</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>2. 정정대상 공시서류의 최초제출일 :</TD>
+<TD>2026년 07월 10일</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD>3. 정정사항</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<THEAD>
+<TR>
+<TH>항  목</TH>
+<TH>정정요구ㆍ명령관련 여부</TH>
+<TH>정정사유</TH>
+<TH>정 정 전</TH>
+<TH>정 정 후</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD>요약정보보유주식등의 수 및 보유비율</TD>
+<TD>부</TD>
+<TD>기재정정</TD>
+<TD>
+<P USERMARK="A-C"></P>
+<TABLE ACLASS="NORMAL">
+<TBODY>
+<TR>
+<TD ROWSPAN="3">보유주식등의 수 및 보유비율</TD>
+<TD></TD>
+<TD>보유주식등의 수</TD>
+<TD>보유비율</TD>
+</TR>
+<TR>
+<TD>직전 보고서</TD>
+<TD>11,051,658</TD>
+<TD>12.02</TD>
+</TR>
+<TR>
+<TD>이번 보고서</TD>
+<TD>11,051,658</TD>
+<TD>12.02</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<THEAD>
+<TR>
+<TH ROWSPAN="2">성명(명칭)</TH>
+<TH ROWSPAN="2">생년월일 또는사업자등록번호 등</TH>
+<TH ROWSPAN="2">변동일*</TH>
+<TH ROWSPAN="2">취득/처분방법</TH>
+<TH ROWSPAN="2">주식등의종류</TH>
+<TH COLSPAN="3">변동 내역</TH>
+<TH ROWSPAN="2" COLSPAN="2">취득/처분단가**</TH>
+<TH ROWSPAN="2">비 고</TH>
+</TR>
+<TR>
+<TH>변동전</TH>
+<TH>증감</TH>
+<TH>변동후</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL">
+<THEAD>
+<TR>
+<TH ROWSPAN="2">성명(명칭)</TH>
+<TH ROWSPAN="2">생년월일 또는사업자등록번호 등</TH>
+<TH ROWSPAN="2">변동일*</TH>
+<TH ROWSPAN="2">취득/처분방법</TH>
+<TH ROWSPAN="2">주식등의종류</TH>
+<TH COLSPAN="3">변동 내역</TH>
+<TH ROWSPAN="2" COLSPAN="2">취득/처분단가**</TH>
+<TH ROWSPAN="2">비 고</TH>
+</TR>
+<TR>
+<TH>변동전</TH>
+<TH>증감</TH>
+<TH>변동후</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD>가명09</TD>
+<TD>900008</TD>
+<TD>2026.01.02</TD>
+<TD>
+<P USERMARK="A-C">주식매수선택권행사(-)</P>
+</TD>
+<TD>기타</TD>
+<TD>20,000</TD>
+<TD>-20,000</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>3,805</TD>
+<TD>-</TD>
+</TR>
+<TR>
+<TD>가명09</TD>
+<TD>900008</TD>
+<TD>2026.03.01</TD>
+<TD>임원퇴임(-)</TD>
+<TD>의결권있는 주식</TD>
+<TD>49,668</TD>
+<TD>-49,668</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>-</TD>
+<TD>퇴사</TD>
+</TR>
+</TBODY>
+</TABLE></CORRECTION></LIBRARY>
+<TABLE-GROUP ACLASS="SUM_INF">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD COLSPAN="4">요약정보</TD>
+</TR>
+<TR>
+<TD>발행회사명</TD>
+<TE ACODE="CRP_NM">주식회사 시노펙스</TE>
+<TD>발행회사와의 관계</TD>
+<TU AUNIT="FLT_CRP_RLT" AUNITVALUE="10">최대주주</TU>
+</TR>
+<TR>
+<TD>보고구분</TD>
+<TU COLSPAN="3" AUNIT="RPT_DST1" AUNITVALUE="3">변경</TU>
+</TR>
+<TR>
+<TD ROWSPAN="3">보유주식등의 수 및 보유비율</TD>
+<TD></TD>
+<TD>보유주식등의 수</TD>
+<TD>보유비율</TD>
+</TR>
+<TR>
+<TD>직전 보고서</TD>
+<TE ACODE="SUM_BMT_CNT">11,051,658</TE>
+<TE ACODE="SUM_BMT_RT">12.02</TE>
+</TR>
+<TR>
+<TD>이번 보고서</TD>
+<TE ACODE="SUM_TMT_CNT">10,981,990</TE>
+<TE ACODE="SUM_TMT_RT">11.92</TE>
+</TR>
+<TR>
+<TD ROWSPAN="3">주요계약체결 주식등의 수 및 비율</TD>
+<TD></TD>
+<TD>주식등의 수</TD>
+<TD>비율</TD>
+</TR>
+<TR>
+<TD>직전 보고서</TD>
+<TE ACODE="CTR_BMT_CNT">5,900,000</TE>
+<TE ACODE="CTR_BMT_RT">6.40</TE>
+</TR>
+<TR>
+<TD>이번 보고서</TD>
+<TE ACODE="CTR_TMT_CNT">5,900,000</TE>
+<TE ACODE="CTR_TMT_RT">6.40</TE>
+</TR>
+<TR>
+<TD ROWSPAN="3">의결권의 수 및 보유비율</TD>
+<TD></TD>
+<TD>의결권의 수</TD>
+<TD>보유비율</TD>
+</TR>
+<TR>
+<TD>직전 보고서</TD>
+<TE ACODE="VR_BMT_CNT">-</TE>
+<TE ACODE="VR_BMT_RT">-</TE>
+</TR>
+<TR>
+<TD>이번 보고서</TD>
+<TE ACODE="VR_TMT_CNT">-</TE>
+<TE ACODE="VR_TMT_RT">-</TE>
+</TR>
+<TR>
+<TD ROWSPAN="3">주요계약체결 의결권의 수 및비율</TD>
+<TD></TD>
+<TD>의결권의 수</TD>
+<TD>비율</TD>
+</TR>
+<TR>
+<TD>직전 보고서</TD>
+<TE ACODE="CVR_BMT_CNT">-</TE>
+<TE ACODE="CVR_BMT_RT">-</TE>
+</TR>
+<TR>
+<TD>이번 보고서</TD>
+<TE ACODE="CVR_TMT_CNT">-</TE>
+<TE ACODE="CVR_TMT_RT">-</TE>
+</TR>
+<TR>
+<TD>보고사유</TD>
+<TE COLSPAN="3" ACODE="SUM_CHN_RWN">
+<SPAN>- 주식담보대출 계약내용 변경(만기연장 등)</SPAN>- 임원 퇴임에 따른 특별관계자 감소 등
+</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="CRP_NM">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD>회사명</TD>
+<TE ACODE="CRP_NM">주식회사 시노펙스</TE>
+<TD>회사코드</TD>
+<TE ACODE="CRP_CD">025320</TE>
+</TR>
+<TR>
+<TD>법인구분</TD>
+<TU AUNIT="CRP_DST" AUNITVALUE="2">코스닥상장법인</TU>
+<TD>의결권있는 발행주식 총수(주)</TD>
+<TE ACODE="FLT_STK_CNT">92,162,453</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="RPT_DST1">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD>보고구분</TD>
+<TU COLSPAN="2" AUNIT="RPT_DST1" AUNITVALUE="3">변경</TU>
+<TU COLSPAN="3" AUNIT="RPT_DST2" AUNITVALUE="2">연명</TU>
+</TR>
+<TR>
+<TD>보고자 구분</TD>
+<TU COLSPAN="2" AUNIT="CRP_TP" AUNITVALUE="I">국내법인</TU>
+<TD COLSPAN="2">국 적</TD>
+<TE ACODE="IFR_NT">대한민국</TE>
+</TR>
+<TR>
+<TD COLSPAN="3">보고자 구분 기재 근거(법령상 조합 또는 기타단체로 기재한 경우만 기재)</TD>
+<TE COLSPAN="3" ACODE="IFR_BASE">-</TE>
+</TR>
+<TR>
+<TD>성명(명칭)</TD>
+<TD>한글</TD>
+<TE ACODE="IFR_NM">가명01</TE>
+<TD>한자(영문)</TD>
+<TE COLSPAN="2" ACODE="IFR_NM_HJ">-</TE>
+</TR>
+<TR>
+<TD>주소(본점소재지)[읍ㆍ면ㆍ동까지만 기재]</TD>
+<TE COLSPAN="2" ACODE="IFR_ADR2">-</TE>
+<TD COLSPAN="2">생년월일 또는사업자등록번호 등</TD>
+<TE ACODE="IFR_ID">900001</TE>
+</TR>
+<TR>
+<TD>직업(사업내용)</TD>
+<TE COLSPAN="2" ACODE="IFR_JOB">-</TE>
+<TD COLSPAN="2">발행회사와의 관계</TD>
+<TU AUNIT="FLT_CRP_RLT" AUNITVALUE="10">최대주주</TU>
+</TR>
+<TR>
+<TD ROWSPAN="4">업무상 연락처및 담당자</TD>
+<TD>소속회사</TD>
+<TE ACODE="RSP_MAN_ADR2">-</TE>
+<TD COLSPAN="2">부서</TD>
+<TE ACODE="RSP_MAN_DPT">-</TE>
+</TR>
+<TR>
+<TD>직위</TD>
+<TE ACODE="RSP_MAN_PST">-</TE>
+<TD COLSPAN="2">전화번호</TD>
+<TE ACODE="RSP_MAN_PHN2">-</TE>
+</TR>
+<TR>
+<TD>성명</TD>
+<TE ACODE="RSP_MAN">가명02</TE>
+<TD COLSPAN="2">팩스번호</TD>
+<TE ACODE="RSP_MAN_FAX">-</TE>
+</TR>
+<TR>
+<TD>이메일 주소</TD>
+<TE ACODE="RSP_MAN_EML" COLSPAN="4">-</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="BFR_IFR">
+<TABLE ACLASS="EXTRACTION">
+<THEAD>
+<TR>
+<TH ROWSPAN="2"></TH>
+<TH ROWSPAN="2">보고서작성기준일</TH>
+<TH COLSPAN="2">보고자</TH>
+<TH COLSPAN="2">주식등</TH>
+<TH COLSPAN="2">주권</TH>
+<TH ROWSPAN="2">의결권 있는 발행주식총수(주)</TH>
+</TR>
+<TR>
+<TH>본인 성명</TH>
+<TH>특별관계자수</TH>
+<TH>주식등의 수(주)</TH>
+<TH>비율(%)</TH>
+<TH>주식수(주)</TH>
+<TH>비율(%)</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD>직전보고서</TD>
+<TU AUNIT="BFR_RPT_DT" AUNITVALUE="20260204">2026년 02월 04일</TU>
+<TE ACODE="BFR_IFR">가명01</TE>
+<TE ACODE="BFR_RPT_CNT">20</TE>
+<TE ACODE="BFR_STK_CNT">11,051,658</TE>
+<TE ACODE="BFR_STK_RT">12.02</TE>
+<TE ACODE="BFR_CMT_CNT">10,691,058</TE>
+<TE ACODE="BFR_CMT_RT">11.60</TE>
+<TE ACODE="BFR_STK_CT">92,119,503</TE>
+</TR>
+<TR>
+<TD>이번보고서</TD>
+<TU AUNIT="THS_RPT_DT" AUNITVALUE="20260710">2026년 07월 10일</TU>
+<TE ACODE="THS_IFR">가명01</TE>
+<TE ACODE="THS_RPT_CNT">19</TE>
+<TE ACODE="THS_STK_CNT">10,981,990</TE>
+<TE ACODE="THS_STK_RT">11.92</TE>
+<TE ACODE="THS_CMT_CNT">10,641,390</TE>
+<TE ACODE="THS_CMT_RT">11.55</TE>
+<TE ACODE="THS_STK_CT">92,162,453</TE>
+</TR>
+<TR>
+<TD COLSPAN="4">증    감</TD>
+<TE ACODE="MDF_STK_CNT">       -69,668</TE>
+<TE ACODE="MDF_STK_RT">-0.10</TE>
+<TE ACODE="MDF_CMT_CNT">-49,668</TE>
+<TE ACODE="MDF_CMT_RT">-0.05</TE>
+<TE ACODE="MDF_STK_CT">42,950</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<TABLE-GROUP ACLASS="HLD_MTH">
+<TABLE ACLASS="EXTRACTION">
+<TBODY>
+<TR>
+<TD>(단위 : 주, 원)</TD>
+</TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="EXTRACTION">
+<THEAD>
+<TR>
+<TH ROWSPAN="2">성명(명칭)</TH>
+<TH ROWSPAN="2">생년월일 또는사업자등록번호 등</TH>
+<TH ROWSPAN="2">변동일*</TH>
+<TH ROWSPAN="2">취득/처분방법</TH>
+<TH ROWSPAN="2">주식등의종류</TH>
+<TH COLSPAN="3">변동 내역</TH>
+<TH ROWSPAN="2" COLSPAN="2">취득/처분단가**</TH>
+<TH ROWSPAN="2">비 고</TH>
+</TR>
+<TR>
+<TH>변동전</TH>
+<TH>증감</TH>
+<TH>변동후</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TE ACODE="SPC_NM">가명09</TE>
+<TE ACODE="SPC_ID2">900008</TE>
+<TU AUNIT="MDF_DT" AUNITVALUE="20260102">2026.01.02</TU>
+<TU AUNIT="HLD_MTH" AUNITVALUE="69">주식매수선택권행사(-)</TU>
+<TU AUNIT="STK_KND" AUNITVALUE="10">기타</TU>
+<TE ACODE="BFR_MDF_CNT">20,000</TE>
+<TE ACODE="MDF_SDK_CNT">-20,000</TE>
+<TE ACODE="AFR_MDF_CNT">-</TE>
+<TE ACODE="HLD_UNT_PRJ">-</TE>
+<TE ACODE="HLD_UNT_PRG">3,805</TE>
+<TE ACODE="RMK">-</TE>
+</TR>
+<TR>
+<TE ACODE="SPC_NM">가명09</TE>
+<TE ACODE="SPC_ID2">900008</TE>
+<TU AUNIT="MDF_DT" AUNITVALUE="20260301">2026.03.01</TU>
+<TU AUNIT="HLD_MTH" AUNITVALUE="97">임원퇴임(-)</TU>
+<TU AUNIT="STK_KND" AUNITVALUE="11">의결권있는 주식</TU>
+<TE ACODE="BFR_MDF_CNT">49,668</TE>
+<TE ACODE="MDF_SDK_CNT">-49,668</TE>
+<TE ACODE="AFR_MDF_CNT">-</TE>
+<TE ACODE="HLD_UNT_PRJ">-</TE>
+<TE ACODE="HLD_UNT_PRG">-</TE>
+<TE ACODE="RMK">퇴사</TE>
+</TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+</BODY></DOCUMENT>
