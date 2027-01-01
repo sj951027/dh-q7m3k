@@ -50,6 +50,11 @@ def test_find_events():
     k = np.array([5.0] * 8 + [1.0] * 8)
     vol = np.array([10] * 5 + [0] * 3 + [10] * 8)
     assert find_events(k, vol) == [(8, 5.0, True)]
+    late = np.array([1.0] * 4 + [.5] * 6 + [1.0] * 6)                  # 수정종가가 4번째 날부터만 고쳐져 있다(끊긴 행) · 진짜 사건은 10번째 날
+    br = np.zeros(16, bool); br[4] = True
+    assert find_events(late, np.ones(16), br) == [(10, .5, False)]
+    dim = np.array([5.13] * 8 + [1.0] * 8)
+    assert find_events(dim, np.ones(16), pb=np.full(16, .2))[0][1] == 5.0 and find_events(dim, np.ones(16), pb=np.full(16, 5.))[0][1] == 5.13
     spike = np.ones(12); spike[5] = 1.25
     assert find_events(spike, np.ones(12)) == []                       # 하루 튄 값은 사건이 아니다
 

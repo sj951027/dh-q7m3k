@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from d101 import KRX_COLS, build_anchor, build_valuation, carry, dart_per_share, dart_refresh, event_factor, krx_round, pbr, per, per_share, snap_factor, write_valuation_csv
+from d101 import KRX_COLS, build_anchor, build_valuation, carry, dart_per_share, dart_refresh, event_factor, krx_round, pbr, per, per_share, roll, snap_factor, write_valuation_csv
 
 
 def krx(rows):
@@ -30,25 +30,21 @@ def test_loss_and_impairment_become_zero():
     assert per_share(-500.0) == 0 and per_share(0.4) == 0 and per_share(499.5) == 500 and np.isnan(per_share(np.nan))
 
 
-@pytest.mark.parametrize("saved,now,halt,want", [
-    (209, 1045, True, 5.0),          # 5주 → 1주 병합
-    (50000, 10000, True, 0.2),       # 1주 → 5주 분할
-    (201, 1010, True, 5.0),          # 싼 주식의 1원 반올림
-    (10000, 9700, True, 1.0),        # 배당락 정도는 사건이 아니다
-    (10000, 5000, False, 1.0),       # 정지도 주식수 확인도 없으면 건드리지 않는다
+@pytest.mark.parametrize("saved,now,want", [
+    (209, 1045, 5.0),          # 5주 → 1주 병합
+    (50000, 10000, 0.2),       # 1주 → 5주 분할
+    (201, 1010, 5.0),          # 싼 주식의 1원 반올림
+    (10000, 5000, 0.5),        # 1:1 무상증자(거래정지 없음)
+    (10000, 7692, 10 / 13),    # 30% 무상증자
+    (10000, 9700, 1.0),        # 배당락 정도는 사건이 아니다
 ])
-def test_event_factor(saved, now, halt, want):
-    k, _ = event_factor(saved, now, halt)
-    assert k == pytest.approx(want)
-
-
-def test_event_factor_bonus_issue_needs_share_count():
-    k, why = event_factor([10000, 10000], [5000, 5000], False, [100, 100], [200, 100])
-    assert list(k) == [0.5, 1.0] and list(why) == ["주식수 확인", "확인 안 됨"]
+def test_event_factor(saved, now, want):
+    k, _ = event_factor(saved, now)
+    assert k == pytest.approx(want, rel=2e-3)
 
 
 def test_event_factor_missing_close():
-    k, why = event_factor([np.nan, 0], [5000, 5000], True)
+    k, why = event_factor([np.nan, 0], [5000, 5000])
     assert list(k) == [1.0, 1.0] and set(why) == {"종가 없음"}
 
 
@@ -75,6 +71,15 @@ def test_carry_split_scales_every_per_share_value():
     r = one(t, "000010")
     assert (r.PBR, r.PER, r.DIV, r.BPS, r.EPS, r.src) == (0.8, 8.0, 2.0, 50000, 5000, "이월+배수")
     assert one(t, "000020").src == "이월"
+
+
+def test_roll_applies_split_once_and_moves_reference():
+    a = roll(base(), {"000010": 40000, "000020": 6000, "000030": 700}, {"000010": 41000, "000020": 6100, "000030": 710}, "20260901").set_index("ticker")
+    assert a.bps["000010"] == 50000 and a.ref_close["000010"] == 41000 and a.src["000010"] == "이월+배수"
+    b = roll(a.reset_index(), {"000010": 41000, "000020": 6100, "000030": 710}, {"000010": 42000, "000020": 6000, "000030": 700}, "20260902").set_index("ticker")
+    assert b.bps["000010"] == 50000 and b.src["000010"] == "이월+배수" and b.ref_date["000010"] == "20260902"       # 두 번 곱하지 않는다
+    c = roll(base(), {"000020": 6000}, {"000010": 9000, "000020": 6100}, "20260901").set_index("ticker")
+    assert c.ref_close["000010"] == 8000 and c.ref_date["000010"] == "20260831"                                    # 다시 못 받은 종목은 기준을 그대로 둔다
 
 
 def test_new_listing_spac_and_optional_fill():

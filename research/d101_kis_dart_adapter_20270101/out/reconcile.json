@@ -1,0 +1,3278 @@
+{
+ "valuation": {
+  "formula": {
+   "dev": {
+    "all": {
+     "pbr_n": 95646,
+     "pbr_exact": 0.91593,
+     "pbr_ok": 0.917843,
+     "pbr": {
+      "n": 95646,
+      "missing": 4947,
+      "missing_rate": 0.051722,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 2.65,
+       "max": 53.48
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 4.0,
+       "max": 14.175
+      },
+      "within_1pct": 0.916254,
+      "within_5pct": 0.920153,
+      "exact": 0.91593
+     },
+     "per_n": 58675,
+     "per_exact": 0.933191,
+     "per_ok": 0.933396,
+     "per": {
+      "n": 58675,
+      "missing": 2792,
+      "missing_rate": 0.047584,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 13.11,
+       "max": 858.66
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 3.995883,
+       "max": 9.025478
+      },
+      "within_1pct": 0.93418,
+      "within_5pct": 0.935986,
+      "exact": 0.933191
+     }
+    },
+    "no_later_event": {
+     "pbr_n": 91141,
+     "pbr_exact": 0.942825,
+     "pbr_ok": 0.943615,
+     "pbr": {
+      "n": 91141,
+      "missing": 4706,
+      "missing_rate": 0.051634,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 5.33
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 9.121951
+      },
+      "within_1pct": 0.943066,
+      "within_5pct": 0.944855,
+      "exact": 0.942825
+     },
+     "per_n": 57120,
+     "per_exact": 0.949422,
+     "per_ok": 0.949492,
+     "per": {
+      "n": 57120,
+      "missing": 2722,
+      "missing_rate": 0.047654,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 21.94
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 9.017391
+      },
+      "within_1pct": 0.94986,
+      "within_5pct": 0.950665,
+      "exact": 0.949422
+     }
+    }
+   },
+   "conf": {
+    "all": {
+     "pbr_n": 103102,
+     "pbr_exact": 0.977576,
+     "pbr_ok": 0.980262,
+     "pbr": {
+      "n": 103101,
+      "missing": 4,
+      "missing_rate": 3.9e-05,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 1.0004,
+       "max": 47.67
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 3.770744,
+       "max": 10.204545
+      },
+      "within_1pct": 0.978041,
+      "within_5pct": 0.982144,
+      "exact": 0.977575
+     },
+     "per_n": 63364,
+     "per_exact": 0.987375,
+     "per_ok": 0.987532,
+     "per": {
+      "n": 63362,
+      "missing": 2,
+      "missing_rate": 3.2e-05,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.42,
+       "max": 616.0
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.025033,
+       "max": 9.012821
+      },
+      "within_1pct": 0.988952,
+      "within_5pct": 0.990815,
+      "exact": 0.98739
+     }
+    },
+    "no_later_event": {
+     "pbr_n": 101869,
+     "pbr_exact": 0.988711,
+     "pbr_ok": 0.991126,
+     "pbr": {
+      "n": 101868,
+      "missing": 4,
+      "missing_rate": 3.9e-05,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.01,
+       "max": 11.98
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.018411,
+       "max": 5.461538
+      },
+      "within_1pct": 0.989172,
+      "within_5pct": 0.99303,
+      "exact": 0.988711
+     },
+     "per_n": 62991,
+     "per_exact": 0.993031,
+     "per_ok": 0.99319,
+     "per": {
+      "n": 62989,
+      "missing": 2,
+      "missing_rate": 3.2e-05,
+      "abs": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 508.0
+      },
+      "rel": {
+       "p50": 0.0,
+       "p90": 0.0,
+       "p95": 0.0,
+       "p99": 0.0,
+       "max": 4.002878
+      },
+      "within_1pct": 0.994602,
+      "within_5pct": 0.996349,
+      "exact": 0.993046
+     }
+    }
+   }
+  },
+  "carry": {
+   "dev": {
+    "BPS": {
+     "n": 93126,
+     "missing": 81,
+     "missing_rate": 0.00087,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 36262.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 3.999779
+     },
+     "within_1pct": 0.993836,
+     "within_5pct": 0.995812,
+     "exact": 0.991517
+    },
+    "EPS": {
+     "n": 57131,
+     "missing": 77,
+     "missing_rate": 0.001348,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 3926.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 3.997963
+     },
+     "within_1pct": 0.996919,
+     "within_5pct": 0.997199,
+     "exact": 0.995834
+    },
+    "PBR": {
+     "n": 93126,
+     "missing": 2595,
+     "missing_rate": 0.027865,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.03,
+      "max": 5.33
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.033333,
+      "max": 9.121951
+     },
+     "within_1pct": 0.957337,
+     "within_5pct": 0.963984,
+     "exact": 0.955265
+    },
+    "PER": {
+     "n": 57131,
+     "missing": 1619,
+     "missing_rate": 0.028338,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.01,
+      "max": 28.03
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 8.3e-05,
+      "max": 9.017391
+     },
+     "within_1pct": 0.96536,
+     "within_5pct": 0.968143,
+     "exact": 0.961895
+    },
+    "DIV": {
+     "n": 49329,
+     "missing": 3621,
+     "missing_rate": 0.073405,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "max": 5.01
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.004762,
+      "p95": 0.009709,
+      "p99": 0.052632,
+      "max": 0.801153
+     },
+     "within_1pct": 0.881307,
+     "within_5pct": 0.917189,
+     "exact": 0.680371
+    },
+    "flags": {
+     "PBR<1": 0.016453,
+     "PER>0": 0.016105,
+     "DIV>2": 0.018651
+    },
+    "krx_zero_but_filled": {
+     "BPS": 0,
+     "EPS": 0
+    },
+    "cells": 100530,
+    "tickers": 2729
+   },
+   "conf": {
+    "BPS": {
+     "n": 103102,
+     "missing": 197,
+     "missing_rate": 0.001911,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 15584.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.8
+     },
+     "within_1pct": 0.99131,
+     "within_5pct": 0.994132,
+     "exact": 0.989011
+    },
+    "EPS": {
+     "n": 63364,
+     "missing": 159,
+     "missing_rate": 0.002509,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 4987.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.633987
+     },
+     "within_1pct": 0.994098,
+     "within_5pct": 0.994745,
+     "exact": 0.993703
+    },
+    "PBR": {
+     "n": 103101,
+     "missing": 198,
+     "missing_rate": 0.00192,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.05,
+      "max": 11.98
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.060606,
+      "max": 5.461538
+     },
+     "within_1pct": 0.980291,
+     "within_5pct": 0.98741,
+     "exact": 0.978613
+    },
+    "PER": {
+     "n": 63362,
+     "missing": 159,
+     "missing_rate": 0.002509,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.1198,
+      "max": 508.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.007691,
+      "max": 4.002878
+     },
+     "within_1pct": 0.988147,
+     "within_5pct": 0.99113,
+     "exact": 0.985275
+    },
+    "DIV": {
+     "n": 54685,
+     "missing": 32,
+     "missing_rate": 0.000585,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "max": 5.69
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.005051,
+      "p95": 0.01087,
+      "p99": 0.052941,
+      "max": 1.961326
+     },
+     "within_1pct": 0.94397,
+     "within_5pct": 0.988479,
+     "exact": 0.723398
+    },
+    "flags": {
+     "PBR<1": 0.0022,
+     "PER>0": 0.001688,
+     "DIV>2": 0.001033
+    },
+    "krx_zero_but_filled": {
+     "BPS": 0,
+     "EPS": 29
+    },
+    "cells": 111352,
+    "tickers": 2739
+   },
+   "long": {
+    "BPS": {
+     "n": 103102,
+     "missing": 402,
+     "missing_rate": 0.003899,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 248.0,
+      "max": 36262.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.058413,
+      "max": 3.999779
+     },
+     "within_1pct": 0.979661,
+     "within_5pct": 0.985665,
+     "exact": 0.973677
+    },
+    "EPS": {
+     "n": 63364,
+     "missing": 323,
+     "missing_rate": 0.005098,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 1.0,
+      "max": 4987.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.000993,
+      "max": 3.997963
+     },
+     "within_1pct": 0.98698,
+     "within_5pct": 0.988274,
+     "exact": 0.984644
+    },
+    "PBR": {
+     "n": 103101,
+     "missing": 403,
+     "missing_rate": 0.003909,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.22,
+      "max": 11.98
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.259308,
+      "max": 9.102041
+     },
+     "within_1pct": 0.968972,
+     "within_5pct": 0.979215,
+     "exact": 0.966082
+    },
+    "PER": {
+     "n": 63362,
+     "missing": 323,
+     "missing_rate": 0.005098,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.9362,
+      "max": 508.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.076716,
+      "max": 9.018116
+     },
+     "within_1pct": 0.98103,
+     "within_5pct": 0.98466,
+     "exact": 0.976216
+    },
+    "DIV": {
+     "n": 54685,
+     "missing": 2656,
+     "missing_rate": 0.048569,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.01,
+      "p95": 0.01,
+      "p99": 0.93,
+      "max": 6.26
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.005051,
+      "p95": 0.012048,
+      "p99": 0.332263,
+      "max": 1.961326
+     },
+     "within_1pct": 0.896516,
+     "within_5pct": 0.934351,
+     "exact": 0.692914
+    },
+    "flags": {
+     "PBR<1": 0.005092,
+     "PER>0": 0.003161,
+     "DIV>2": 0.011513
+    },
+    "krx_zero_but_filled": {
+     "BPS": 0,
+     "EPS": 29
+    },
+    "cells": 111352,
+    "tickers": 2739
+   },
+   "conf_no_factor": {
+    "BPS": {
+     "n": 103102,
+     "missing": 197,
+     "missing_rate": 0.001911,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 3956.0,
+      "max": 30635.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.8,
+      "max": 4.000155
+     },
+     "within_1pct": 0.976868,
+     "within_5pct": 0.97936,
+     "exact": 0.976664
+    },
+    "EPS": {
+     "n": 63364,
+     "missing": 159,
+     "missing_rate": 0.002509,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 116.0,
+      "max": 6102.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.502165,
+      "max": 4.0
+     },
+     "within_1pct": 0.984471,
+     "within_5pct": 0.985086,
+     "exact": 0.984139
+    }
+   },
+   "src_cells": {
+    "이월": 109260,
+    "이월+배수": 1741,
+    "없음(0)": 351
+   },
+   "close_src_cells": {
+    "KIS": 111348,
+    "없음": 3,
+    "시세표": 1
+   },
+   "bps_miss_causes": {
+    "가격 조정 없이 KRX 가 바꿈(재무 갱신·소폭 증자 등)": {
+     "cells": 499,
+     "tickers": 17
+    },
+    "주식 수 사건 종목(배수·시점 어긋남)": {
+     "cells": 200,
+     "tickers": 9
+    },
+    "기준일 뒤 새로 상장·새로 산출": {
+     "cells": 197,
+     "tickers": 13
+    }
+   },
+   "long_last_day": {
+    "BPS": {
+     "n": 2519,
+     "missing": 18,
+     "missing_rate": 0.007146,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 278.0,
+      "max": 36262.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.068053,
+      "max": 3.999779
+     },
+     "within_1pct": 0.973005,
+     "within_5pct": 0.980945,
+     "exact": 0.965066
+    },
+    "EPS": {
+     "n": 1552,
+     "missing": 16,
+     "missing_rate": 0.010309,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 8.6,
+      "max": 4987.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.006917,
+      "max": 3.997963
+     },
+     "within_1pct": 0.980026,
+     "within_5pct": 0.981959,
+     "exact": 0.976804
+    },
+    "PBR": {
+     "n": 2519,
+     "missing": 18,
+     "missing_rate": 0.007146,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.56,
+      "max": 9.69
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 1.0,
+      "max": 9.102041
+     },
+     "within_1pct": 0.960302,
+     "within_5pct": 0.969829,
+     "exact": 0.95792
+    },
+    "PER": {
+     "n": 1552,
+     "missing": 16,
+     "missing_rate": 0.010309,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 3.07,
+      "max": 461.34
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.742649,
+      "max": 9.0
+     },
+     "within_1pct": 0.971005,
+     "within_5pct": 0.974227,
+     "exact": 0.967784
+    },
+    "DIV": {
+     "n": 1335,
+     "missing": 66,
+     "missing_rate": 0.049438,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.01,
+      "p95": 0.01,
+      "p99": 2.1572,
+      "max": 6.2
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.005862,
+      "p95": 0.013714,
+      "p99": 0.5,
+      "max": 1.961326
+     },
+     "within_1pct": 0.88764,
+     "within_5pct": 0.928839,
+     "exact": 0.636704
+    },
+    "flags": {
+     "PBR<1": 0.007353,
+     "PER>0": 0.00625,
+     "DIV>2": 0.013603
+    },
+    "krx_zero_but_filled": {
+     "BPS": 0,
+     "EPS": 1
+    },
+    "cells": 2720,
+    "tickers": 2720
+   }
+  },
+  "subsets": {
+   "코스피": {
+    "cells": 37451,
+    "tickers": 915,
+    "krx_bps_zero": 0.1258,
+    "krx_eps_zero": 0.3535,
+    "BPS": {
+     "n": 32739,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 15584.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.5
+     },
+     "within_1pct": 0.99438,
+     "within_5pct": 0.995327,
+     "exact": 0.992119
+    },
+    "EPS": {
+     "n": 24212,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 4987.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.457485
+     },
+     "within_1pct": 0.997604,
+     "within_5pct": 0.997604,
+     "exact": 0.996737
+    },
+    "PBR": {
+     "n": 32739,
+     "missing": 1,
+     "missing_rate": 3.1e-05,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.01,
+      "max": 7.82
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.007483,
+      "max": 4.011905
+     },
+     "within_1pct": 0.990776,
+     "within_5pct": 0.992272,
+     "exact": 0.989432
+    },
+    "PER": {
+     "n": 24210,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 61.9
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 4.001744
+     },
+     "within_1pct": 0.994506,
+     "within_5pct": 0.99525,
+     "exact": 0.991822
+    },
+    "flags": {
+     "PBR<1": 0.000267,
+     "PER>0": 0.000774,
+     "DIV>2": 0.000347
+    }
+   },
+   "코스닥": {
+    "cells": 73901,
+    "tickers": 1824,
+    "krx_bps_zero": 0.0479,
+    "krx_eps_zero": 0.4702,
+    "BPS": {
+     "n": 70363,
+     "missing": 197,
+     "missing_rate": 0.0028,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 3468.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.8
+     },
+     "within_1pct": 0.989881,
+     "within_5pct": 0.993576,
+     "exact": 0.987564
+    },
+    "EPS": {
+     "n": 39152,
+     "missing": 159,
+     "missing_rate": 0.004061,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 895.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.633987
+     },
+     "within_1pct": 0.991929,
+     "within_5pct": 0.992976,
+     "exact": 0.991827
+    },
+    "PBR": {
+     "n": 70362,
+     "missing": 197,
+     "missing_rate": 0.0028,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.09,
+      "max": 11.98
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.090909,
+      "max": 5.461538
+     },
+     "within_1pct": 0.975413,
+     "within_5pct": 0.985148,
+     "exact": 0.973579
+    },
+    "PER": {
+     "n": 39152,
+     "missing": 159,
+     "missing_rate": 0.004061,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.4,
+      "max": 508.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.01575,
+      "max": 4.002878
+     },
+     "within_1pct": 0.984215,
+     "within_5pct": 0.988583,
+     "exact": 0.981227
+    },
+    "flags": {
+     "PBR<1": 0.00318,
+     "PER>0": 0.002152,
+     "DIV>2": 0.00138
+    }
+   },
+   "적자(KRX EPS 0·BPS>0)": {
+    "cells": 39820,
+    "tickers": 976,
+    "krx_bps_zero": 0.0,
+    "krx_eps_zero": 1.0,
+    "BPS": {
+     "n": 39820,
+     "missing": 38,
+     "missing_rate": 0.000954,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 108.0,
+      "max": 3468.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.020202,
+      "max": 0.8
+     },
+     "within_1pct": 0.986891,
+     "within_5pct": 0.991713,
+     "exact": 0.983777
+    },
+    "EPS": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "PBR": {
+     "n": 39819,
+     "missing": 38,
+     "missing_rate": 0.000954,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.25,
+      "max": 11.98
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.242589,
+      "max": 5.461538
+     },
+     "within_1pct": 0.967855,
+     "within_5pct": 0.98011,
+     "exact": 0.965745
+    },
+    "PER": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "flags": {
+     "PBR<1": 0.003968,
+     "PER>0": 0.000728,
+     "DIV>2": 0.000151
+    }
+   },
+   "자본잠식 완전(지배주주 자본≤0)": {
+    "cells": 391,
+    "tickers": 10,
+    "krx_bps_zero": 1.0,
+    "krx_eps_zero": 0.8951,
+    "BPS": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "EPS": {
+     "n": 41,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "within_1pct": 1.0,
+     "within_5pct": 1.0,
+     "exact": 1.0
+    },
+    "PBR": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "PER": {
+     "n": 41,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "within_1pct": 1.0,
+     "within_5pct": 1.0,
+     "exact": 1.0
+    },
+    "flags": {
+     "PBR<1": 0.0,
+     "PER>0": 0.0,
+     "DIV>2": 0.0
+    }
+   },
+   "자본잠식 부분(자본총계<자본금)": {
+    "cells": 2644,
+    "tickers": 68,
+    "krx_bps_zero": 0.0,
+    "krx_eps_zero": 0.9187,
+    "BPS": {
+     "n": 2644,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 403.0,
+      "max": 403.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.399802,
+      "max": 0.399802
+     },
+     "within_1pct": 0.976172,
+     "within_5pct": 0.976172,
+     "exact": 0.976172
+    },
+    "EPS": {
+     "n": 215,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "within_1pct": 1.0,
+     "within_5pct": 1.0,
+     "exact": 1.0
+    },
+    "PBR": {
+     "n": 2644,
+     "missing": 1,
+     "missing_rate": 0.000378,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.12,
+      "p99": 9.69,
+      "max": 11.98
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.246818,
+      "p99": 4.005866,
+      "max": 4.018692
+     },
+     "within_1pct": 0.908094,
+     "within_5pct": 0.926248,
+     "exact": 0.903555
+    },
+    "PER": {
+     "n": 213,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 295.5,
+      "p95": 295.5,
+      "p99": 320.72,
+      "max": 334.5
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 3.999759,
+      "p95": 4.001387,
+      "p99": 4.001582,
+      "max": 4.001744
+     },
+     "within_1pct": 0.704225,
+     "within_5pct": 0.755869,
+     "exact": 0.647887
+    },
+    "flags": {
+     "PBR<1": 0.00416,
+     "PER>0": 0.0,
+     "DIV>2": 0.0
+    }
+   },
+   "분할·병합·증자(KRX BPS 가 바뀐 종목)": {
+    "cells": 3580,
+    "tickers": 88,
+    "krx_bps_zero": 0.0,
+    "krx_eps_zero": 0.6302,
+    "BPS": {
+     "n": 3580,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 278.0,
+      "p95": 1000.0,
+      "p99": 3468.0,
+      "max": 15584.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.038755,
+      "p95": 0.169104,
+      "p99": 0.5,
+      "max": 0.8
+     },
+     "within_1pct": 0.828771,
+     "within_5pct": 0.910056,
+     "exact": 0.76257
+    },
+    "EPS": {
+     "n": 1324,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 278.0,
+      "p95": 382.0,
+      "p99": 4987.0,
+      "max": 4987.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.318083,
+      "p95": 0.545732,
+      "p99": 0.633987,
+      "max": 0.633987
+     },
+     "within_1pct": 0.837613,
+     "within_5pct": 0.86858,
+     "exact": 0.818731
+    },
+    "PBR": {
+     "n": 3580,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.08,
+      "p95": 0.23,
+      "p99": 3.05,
+      "max": 4.43
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.051815,
+      "p95": 0.278689,
+      "p99": 3.986913,
+      "max": 4.027778
+     },
+     "within_1pct": 0.787151,
+     "within_5pct": 0.897765,
+     "exact": 0.74581
+    },
+    "PER": {
+     "n": 1324,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 2.731,
+      "p95": 4.3085,
+      "p99": 28.5762,
+      "max": 29.77
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.366139,
+      "p95": 1.204125,
+      "p99": 1.73224,
+      "max": 1.733061
+     },
+     "within_1pct": 0.806647,
+     "within_5pct": 0.867825,
+     "exact": 0.728097
+    },
+    "flags": {
+     "PBR<1": 0.011732,
+     "PER>0": 0.008101,
+     "DIV>2": 0.015922
+    }
+   },
+   "스팩": {
+    "cells": 2551,
+    "tickers": 64,
+    "krx_bps_zero": 0.9839,
+    "krx_eps_zero": 1.0,
+    "BPS": {
+     "n": 41,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "within_1pct": 1.0,
+     "within_5pct": 1.0,
+     "exact": 1.0
+    },
+    "EPS": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "PBR": {
+     "n": 41,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.32,
+      "p90": 0.36,
+      "p95": 0.36,
+      "p99": 0.416,
+      "max": 0.44
+     },
+     "rel": {
+      "p50": 1.0,
+      "p90": 1.028571,
+      "p95": 1.028571,
+      "p99": 1.028571,
+      "max": 1.028571
+     },
+     "within_1pct": 0.243902,
+     "within_5pct": 0.365854,
+     "exact": 0.243902
+    },
+    "PER": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "flags": {
+     "PBR<1": 0.0,
+     "PER>0": 0.0,
+     "DIV>2": 0.0
+    }
+   },
+   "우선주": {
+    "cells": 4666,
+    "tickers": 114,
+    "krx_bps_zero": 1.0,
+    "krx_eps_zero": 1.0,
+    "BPS": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "EPS": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "PBR": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "PER": {
+     "n": 0,
+     "missing": 0,
+     "missing_rate": null,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": null,
+     "within_5pct": null,
+     "exact": null
+    },
+    "flags": {
+     "PBR<1": 0.0,
+     "PER>0": 0.0,
+     "DIV>2": 0.000214
+    }
+   },
+   "새로 상장(기준일에 없음)": {
+    "cells": 351,
+    "tickers": 22,
+    "krx_bps_zero": 0.4387,
+    "krx_eps_zero": 0.547,
+    "BPS": {
+     "n": 197,
+     "missing": 197,
+     "missing_rate": 1.0,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": 0.0,
+     "within_5pct": 0.0,
+     "exact": 0.0
+    },
+    "EPS": {
+     "n": 159,
+     "missing": 159,
+     "missing_rate": 1.0,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": 0.0,
+     "within_5pct": 0.0,
+     "exact": 0.0
+    },
+    "PBR": {
+     "n": 197,
+     "missing": 197,
+     "missing_rate": 1.0,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": 0.0,
+     "within_5pct": 0.0,
+     "exact": 0.0
+    },
+    "PER": {
+     "n": 159,
+     "missing": 159,
+     "missing_rate": 1.0,
+     "abs": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "rel": {
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "within_1pct": 0.0,
+     "within_5pct": 0.0,
+     "exact": 0.0
+    },
+    "flags": {
+     "PBR<1": 0.008547,
+     "PER>0": 0.452991,
+     "DIV>2": 0.002849
+    }
+   },
+   "거래 없는 날": {
+    "cells": 4602,
+    "tickers": 223,
+    "krx_bps_zero": 0.1415,
+    "krx_eps_zero": 0.8227,
+    "BPS": {
+     "n": 3951,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 589.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.205338
+     },
+     "within_1pct": 0.992154,
+     "within_5pct": 0.99266,
+     "exact": 0.991141
+    },
+    "EPS": {
+     "n": 816,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+     },
+     "within_1pct": 1.0,
+     "within_5pct": 1.0,
+     "exact": 1.0
+    },
+    "PBR": {
+     "n": 3951,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.5,
+      "p99": 4.93,
+      "max": 9.69
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 1.0,
+      "p99": 4.018182,
+      "max": 4.117647
+     },
+     "within_1pct": 0.927866,
+     "within_5pct": 0.940521,
+     "exact": 0.92078
+    },
+    "PER": {
+     "n": 816,
+     "missing": 0,
+     "missing_rate": 0.0,
+     "abs": {
+      "p50": 0.0,
+      "p90": 0.625,
+      "p95": 28.85,
+      "p99": 461.34,
+      "max": 461.34
+     },
+     "rel": {
+      "p50": 0.0,
+      "p90": 0.105967,
+      "p95": 3.999729,
+      "p99": 4.001387,
+      "max": 4.001582
+     },
+     "within_1pct": 0.866422,
+     "within_5pct": 0.898284,
+     "exact": 0.866422
+    },
+    "flags": {
+     "PBR<1": 0.019774,
+     "PER>0": 0.0,
+     "DIV>2": 0.003911
+    }
+   }
+  },
+  "events": {
+   "dev": {
+    "n": 92,
+    "big_n": 87,
+    "big_follow": 69,
+    "big_seen_in_prices": 81,
+    "big_seen_halt": 67,
+    "small_n": 5,
+    "small_follow": 1,
+    "missed": [
+     {
+      "ticker": "004870",
+      "date": "20260724",
+      "ratio": 5.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "007720",
+      "date": "20260714",
+      "ratio": 5.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "012170",
+      "date": "20260828",
+      "ratio": 5.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "013720",
+      "date": "20260728",
+      "ratio": 5.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "021880",
+      "date": "20260709",
+      "ratio": 10.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "036800",
+      "date": "20260818",
+      "ratio": 0.2,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "051360",
+      "date": "20260727",
+      "ratio": 1.113,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "066790",
+      "date": "20260804",
+      "ratio": 1.476,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "079190",
+      "date": "20260723",
+      "ratio": 2.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "090150",
+      "date": "20260818",
+      "ratio": 10.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "101000",
+      "date": "20260818",
+      "ratio": 4.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "153490",
+      "date": "20260821",
+      "ratio": 5.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "177350",
+      "date": "20260818",
+      "ratio": 2.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "210120",
+      "date": "20260821",
+      "ratio": 2.501,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "214330",
+      "date": "20260708",
+      "ratio": 2.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "340570",
+      "date": "20260806",
+      "ratio": 0.506,
+      "seen": true,
+      "halt": false
+     },
+     {
+      "ticker": "348080",
+      "date": "20260722",
+      "ratio": 9.013,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "354200",
+      "date": "20260721",
+      "ratio": 0.841,
+      "seen": true,
+      "halt": false
+     }
+    ]
+   },
+   "conf": {
+    "n": 90,
+    "big_n": 78,
+    "big_follow": 64,
+    "big_seen_in_prices": 70,
+    "big_seen_halt": 60,
+    "small_n": 12,
+    "small_follow": 1,
+    "missed": [
+     {
+      "ticker": "002630",
+      "date": "20260922",
+      "ratio": 2.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "006490",
+      "date": "20260911",
+      "ratio": 1.666,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "018500",
+      "date": "20260918",
+      "ratio": 1.352,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "019680",
+      "date": "20260911",
+      "ratio": 2.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "020180",
+      "date": "20260918",
+      "ratio": 1.294,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "021880",
+      "date": "20260918",
+      "ratio": 1.089,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "033340",
+      "date": "20261014",
+      "ratio": 5.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "060310",
+      "date": "20260918",
+      "ratio": 0.901,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "099520",
+      "date": "20261021",
+      "ratio": 0.853,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "099750",
+      "date": "20260918",
+      "ratio": 1.204,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "131400",
+      "date": "20261007",
+      "ratio": 10.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "205100",
+      "date": "20261102",
+      "ratio": 5.0,
+      "seen": true,
+      "halt": true
+     },
+     {
+      "ticker": "214680",
+      "date": "20260911",
+      "ratio": 5.0,
+      "seen": false,
+      "halt": null
+     },
+     {
+      "ticker": "290650",
+      "date": "20261026",
+      "ratio": 0.503,
+      "seen": true,
+      "halt": false
+     }
+    ]
+   },
+   "conf_price_steps": {
+    "n": 75,
+    "halt": 61,
+    "halt_without_krx_change_same_day": 1
+   }
+  },
+  "gates": {
+   "① 산식 PBR": [
+    0.991126,
+    ">=",
+    0.99
+   ],
+   "① 산식 PER": [
+    0.99319,
+    ">=",
+    0.98
+   ],
+   "② 이월 BPS 1% 안": [
+    0.99131,
+    ">=",
+    0.99
+   ],
+   "② 이월 EPS 1% 안": [
+    0.994098,
+    ">=",
+    0.99
+   ],
+   "③ PBR<1 다른 칸": [
+    0.0022,
+    "<=",
+    0.005
+   ],
+   "③ PER>0 다른 칸": [
+    0.001688,
+    "<=",
+    0.005
+   ],
+   "③ DIV>2 다른 칸": [
+    0.001033,
+    "<=",
+    0.005
+   ],
+   "⑦ BPS 결측": [
+    0.001911,
+    "<=",
+    0.005
+   ],
+   "⑦ EPS 결측": [
+    0.002509,
+    "<=",
+    0.005
+   ],
+   "⑦ PBR 결측": [
+    0.00192,
+    "<=",
+    0.005
+   ],
+   "⑦ PER 결측": [
+    0.002509,
+    "<=",
+    0.005
+   ]
+  }
+ },
+ "dart": {
+  "day": "20261103",
+  "BPS": {
+   "n": 2519,
+   "missing": 27,
+   "missing_rate": 0.010719,
+   "abs": {
+    "p50": 82.0,
+    "p90": 1892.3,
+    "p95": 4481.1,
+    "p99": 25991.23,
+    "max": 1139789.0
+   },
+   "rel": {
+    "p50": 0.014221,
+    "p90": 0.161555,
+    "p95": 0.259391,
+    "p99": 0.570053,
+    "max": 4.001086
+   },
+   "within_1pct": 0.453355,
+   "within_5pct": 0.707027,
+   "exact": 0.249305
+  },
+  "EPS": {
+   "n": 1552,
+   "missing": 20,
+   "missing_rate": 0.012887,
+   "abs": {
+    "p50": 12.0,
+    "p90": 261.8,
+    "p95": 657.05,
+    "p99": 2745.7,
+    "max": 30158.0
+   },
+   "rel": {
+    "p50": 0.022702,
+    "p90": 0.159223,
+    "p95": 0.26877,
+    "p99": 0.700257,
+    "max": 6.117647
+   },
+   "within_1pct": 0.384021,
+   "within_5pct": 0.66366,
+   "exact": 0.253222
+  },
+  "bias": {
+   "bps_lower_share": 0.9016,
+   "off_10pct": 427
+  },
+  "effective_shares_ratio": {
+   "p05": 0.7696,
+   "p25": 0.9463,
+   "p50": 0.9908,
+   "p75": 1.0,
+   "p95": 1.0097
+  },
+  "sign": {
+   "krx_profit_dart_loss": 0,
+   "krx_zero_dart_profit": 6,
+   "krx_zero_dart_loss": 953
+  },
+  "impaired": {
+   "full": 9,
+   "full_krx_bps_zero": 9,
+   "partial": 62
+  },
+  "gates": {
+   "④ DART 직접 BPS 1% 안": [
+    0.453355,
+    ">=",
+    0.95
+   ]
+  }
+ },
+ "shadow": {
+  "20261229": {
+   "BPS": {
+    "n": 2526,
+    "missing": 149,
+    "missing_rate": 0.058987,
+    "abs": {
+     "p50": 0.0,
+     "p90": 389.4,
+     "p95": 1271.4,
+     "p99": 6812.0,
+     "max": 125255.0
+    },
+    "rel": {
+     "p50": 0.0,
+     "p90": 0.065872,
+     "p95": 0.217195,
+     "p99": 0.809435,
+     "max": 12.492896
+    },
+    "within_1pct": 0.783452,
+    "within_5pct": 0.834125,
+    "exact": 0.671813
+   },
+   "EPS": {
+    "n": 1563,
+    "missing": 144,
+    "missing_rate": 0.092131,
+    "abs": {
+     "p50": 17.0,
+     "p90": 391.6,
+     "p95": 836.5,
+     "p99": 3885.66,
+     "max": 36073.0
+    },
+    "rel": {
+     "p50": 0.026573,
+     "p90": 0.227369,
+     "p95": 0.465251,
+     "p99": 2.712834,
+     "max": 23.397436
+    },
+    "within_1pct": 0.334613,
+    "within_5pct": 0.582214,
+    "exact": 0.204095
+   },
+   "no_kis_row": 17,
+   "krx_bps0_kis_pos": 31,
+   "krx_bps0_kis_pos_spac": 29,
+   "krx_eps0_kis_neg": 894,
+   "krx_eps0_kis_pos": 50,
+   "krx_eps_pos_kis_le0": 138,
+   "kis_bps_neg": 15,
+   "BPS_dec": {
+    "n": 2493,
+    "missing": 140,
+    "missing_rate": 0.056157,
+    "abs": {
+     "p50": 0.0,
+     "p90": 367.8,
+     "p95": 1238.2,
+     "p99": 6484.24,
+     "max": 125255.0
+    },
+    "rel": {
+     "p50": 0.0,
+     "p90": 0.06388,
+     "p95": 0.215836,
+     "p99": 0.808471,
+     "max": 12.492896
+    },
+    "within_1pct": 0.789009,
+    "within_5pct": 0.838748,
+    "exact": 0.676695
+   },
+   "BPS_nondec": {
+    "n": 33,
+    "missing": 9,
+    "missing_rate": 0.272727,
+    "abs": {
+     "p50": 73.0,
+     "p90": 4299.7,
+     "p95": 9077.15,
+     "p99": 22526.12,
+     "max": 26357.0
+    },
+    "rel": {
+     "p50": 0.01099,
+     "p90": 0.244242,
+     "p95": 0.46177,
+     "p99": 0.764918,
+     "max": 0.845461
+    },
+    "within_1pct": 0.363636,
+    "within_5pct": 0.484848,
+    "exact": 0.30303
+   }
+  },
+  "20261230": {
+   "BPS": {
+    "n": 2526,
+    "missing": 149,
+    "missing_rate": 0.058987,
+    "abs": {
+     "p50": 0.0,
+     "p90": 380.6,
+     "p95": 1283.0,
+     "p99": 6785.4,
+     "max": 125255.0
+    },
+    "rel": {
+     "p50": 0.0,
+     "p90": 0.066151,
+     "p95": 0.218767,
+     "p99": 0.809565,
+     "max": 12.492896
+    },
+    "within_1pct": 0.783452,
+    "within_5pct": 0.833729,
+    "exact": 0.67023
+   },
+   "EPS": {
+    "n": 1563,
+    "missing": 144,
+    "missing_rate": 0.092131,
+    "abs": {
+     "p50": 17.0,
+     "p90": 391.6,
+     "p95": 836.5,
+     "p99": 3885.66,
+     "max": 36073.0
+    },
+    "rel": {
+     "p50": 0.026573,
+     "p90": 0.227369,
+     "p95": 0.465251,
+     "p99": 2.712834,
+     "max": 23.397436
+    },
+    "within_1pct": 0.334613,
+    "within_5pct": 0.582853,
+    "exact": 0.204734
+   },
+   "no_kis_row": 17,
+   "krx_bps0_kis_pos": 31,
+   "krx_bps0_kis_pos_spac": 29,
+   "krx_eps0_kis_neg": 894,
+   "krx_eps0_kis_pos": 50,
+   "krx_eps_pos_kis_le0": 138,
+   "kis_bps_neg": 15,
+   "BPS_dec": {
+    "n": 2493,
+    "missing": 140,
+    "missing_rate": 0.056157,
+    "abs": {
+     "p50": 0.0,
+     "p90": 366.0,
+     "p95": 1248.2,
+     "p99": 6303.28,
+     "max": 125255.0
+    },
+    "rel": {
+     "p50": 0.0,
+     "p90": 0.063948,
+     "p95": 0.216786,
+     "p99": 0.80947,
+     "max": 12.492896
+    },
+    "within_1pct": 0.789009,
+    "within_5pct": 0.838347,
+    "exact": 0.67509
+   },
+   "BPS_nondec": {
+    "n": 33,
+    "missing": 9,
+    "missing_rate": 0.272727,
+    "abs": {
+     "p50": 73.0,
+     "p90": 4299.7,
+     "p95": 9077.15,
+     "p99": 22526.12,
+     "max": 26357.0
+    },
+    "rel": {
+     "p50": 0.01099,
+     "p90": 0.244242,
+     "p95": 0.46177,
+     "p99": 0.764918,
+     "max": 0.845461
+    },
+    "within_1pct": 0.363636,
+    "within_5pct": 0.484848,
+    "exact": 0.30303
+   }
+  },
+  "gates": {
+   "⑤ KIS 현재가 BPS 1% 안": [
+    0.783452,
+    ">=",
+    0.95
+   ],
+   "⑤ KIS 현재가 EPS 1% 안": [
+    0.334613,
+    ">=",
+    0.95
+   ]
+  }
+ },
+ "flows": {
+  "days_krx": 117,
+  "unmapped": 138,
+  "bad_dates": [
+   "20260513",
+   "20260514",
+   "20260626"
+  ],
+  "cells": {
+   "KOSPI 금융투자": {
+    "n": 114,
+    "rel_p50": 5.3e-05,
+    "rel_p95": 0.003293,
+    "abs_p50_억": 0.208,
+    "abs_max_억": 92.86,
+    "pct_of_turnover_max": 0.0221,
+    "corr": 0.999999,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 보험": {
+    "n": 114,
+    "rel_p50": 0.000221,
+    "rel_p95": 0.00419,
+    "abs_p50_억": 0.06,
+    "abs_max_억": 3.35,
+    "pct_of_turnover_max": 0.0008,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 투신": {
+    "n": 114,
+    "rel_p50": 0.000111,
+    "rel_p95": 0.002679,
+    "abs_p50_억": 0.191,
+    "abs_max_억": 20.05,
+    "pct_of_turnover_max": 0.005,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 사모": {
+    "n": 114,
+    "rel_p50": 0.000273,
+    "rel_p95": 0.018735,
+    "abs_p50_억": 0.235,
+    "abs_max_억": 49.94,
+    "pct_of_turnover_max": 0.0123,
+    "corr": 0.999996,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 은행": {
+    "n": 114,
+    "rel_p50": 0.000496,
+    "rel_p95": 0.006405,
+    "abs_p50_억": 0.025,
+    "abs_max_억": 0.13,
+    "pct_of_turnover_max": 0.0001,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 기타금융": {
+    "n": 114,
+    "rel_p50": 0.001298,
+    "rel_p95": 0.043661,
+    "abs_p50_억": 0.18,
+    "abs_max_억": 1.11,
+    "pct_of_turnover_max": 0.0003,
+    "corr": 0.999998,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 연기금": {
+    "n": 114,
+    "rel_p50": 0.000109,
+    "rel_p95": 0.013501,
+    "abs_p50_억": 0.061,
+    "abs_max_억": 55.17,
+    "pct_of_turnover_max": 0.0118,
+    "corr": 0.999991,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 기타법인": {
+    "n": 114,
+    "rel_p50": 0.000293,
+    "rel_p95": 0.031104,
+    "abs_p50_억": 0.191,
+    "abs_max_억": 32.2,
+    "pct_of_turnover_max": 0.0093,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 개인": {
+    "n": 114,
+    "rel_p50": 1.7e-05,
+    "rel_p95": 0.004507,
+    "abs_p50_억": 0.133,
+    "abs_max_억": 125.98,
+    "pct_of_turnover_max": 0.0394,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 외국인합계": {
+    "n": 114,
+    "rel_p50": 3.9e-05,
+    "rel_p95": 0.007337,
+    "abs_p50_억": 0.132,
+    "abs_max_억": 177.34,
+    "pct_of_turnover_max": 0.0504,
+    "corr": 0.999999,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 금융투자": {
+    "n": 114,
+    "rel_p50": 0.000671,
+    "rel_p95": 0.572574,
+    "abs_p50_억": 0.255,
+    "abs_max_억": 1047.77,
+    "pct_of_turnover_max": 1.9722,
+    "corr": 0.988647,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.001203
+   },
+   "KOSDAQ 보험": {
+    "n": 114,
+    "rel_p50": 0.001357,
+    "rel_p95": 0.664823,
+    "abs_p50_억": 0.052,
+    "abs_max_억": 57.27,
+    "pct_of_turnover_max": 0.0977,
+    "corr": 0.98422,
+    "sign_diff": 0.0263,
+    "sign_diff_days": 3,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 투신": {
+    "n": 114,
+    "rel_p50": 0.00044,
+    "rel_p95": 0.629352,
+    "abs_p50_억": 0.131,
+    "abs_max_억": 3269.58,
+    "pct_of_turnover_max": 2.768,
+    "corr": 0.976176,
+    "sign_diff": 0.0175,
+    "sign_diff_days": 2,
+    "qty_rel_p50": 0.000283
+   },
+   "KOSDAQ 사모": {
+    "n": 114,
+    "rel_p50": 0.003468,
+    "rel_p95": 1.36141,
+    "abs_p50_억": 0.497,
+    "abs_max_억": 966.96,
+    "pct_of_turnover_max": 1.1799,
+    "corr": 0.934085,
+    "sign_diff": 0.0526,
+    "sign_diff_days": 6,
+    "qty_rel_p50": 0.005057
+   },
+   "KOSDAQ 은행": {
+    "n": 114,
+    "rel_p50": 0.001408,
+    "rel_p95": 0.998212,
+    "abs_p50_억": 0.011,
+    "abs_max_억": 19.66,
+    "pct_of_turnover_max": 0.0365,
+    "corr": 0.994666,
+    "sign_diff": 0.0263,
+    "sign_diff_days": 3,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 기타금융": {
+    "n": 114,
+    "rel_p50": 0.012352,
+    "rel_p95": 0.978278,
+    "abs_p50_억": 0.197,
+    "abs_max_억": 164.66,
+    "pct_of_turnover_max": 0.1844,
+    "corr": 0.995526,
+    "sign_diff": 0.0263,
+    "sign_diff_days": 3,
+    "qty_rel_p50": 0.001511
+   },
+   "KOSDAQ 연기금": {
+    "n": 114,
+    "rel_p50": 0.000223,
+    "rel_p95": 0.712533,
+    "abs_p50_억": 0.036,
+    "abs_max_억": 309.6,
+    "pct_of_turnover_max": 0.5247,
+    "corr": 0.979997,
+    "sign_diff": 0.0175,
+    "sign_diff_days": 2,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 기타법인": {
+    "n": 114,
+    "rel_p50": 0.006773,
+    "rel_p95": 1.542775,
+    "abs_p50_억": 0.378,
+    "abs_max_억": 365.05,
+    "pct_of_turnover_max": 0.4088,
+    "corr": 0.984314,
+    "sign_diff": 0.0263,
+    "sign_diff_days": 3,
+    "qty_rel_p50": 0.000775
+   },
+   "KOSDAQ 개인": {
+    "n": 114,
+    "rel_p50": 0.001108,
+    "rel_p95": 0.572348,
+    "abs_p50_억": 1.14,
+    "abs_max_억": 2094.0,
+    "pct_of_turnover_max": 3.2889,
+    "corr": 0.986397,
+    "sign_diff": 0.0175,
+    "sign_diff_days": 2,
+    "qty_rel_p50": 0.000677
+   },
+   "KOSDAQ 외국인합계": {
+    "n": 114,
+    "rel_p50": 0.000338,
+    "rel_p95": 0.746125,
+    "abs_p50_억": 0.25,
+    "abs_max_억": 2305.53,
+    "pct_of_turnover_max": 2.9721,
+    "corr": 0.986698,
+    "sign_diff": 0.0351,
+    "sign_diff_days": 4,
+    "qty_rel_p50": 5e-06
+   }
+  },
+  "gates": {
+   "⑥ KOSPI 금융투자 상대차 중앙": [
+    5.3e-05,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 금융투자 상관": [
+    0.999999,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 금융투자 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 보험 상대차 중앙": [
+    0.000221,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 보험 상관": [
+    1.0,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 보험 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 투신 상대차 중앙": [
+    0.000111,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 투신 상관": [
+    1.0,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 투신 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 사모 상대차 중앙": [
+    0.000273,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 사모 상관": [
+    0.999996,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 사모 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 은행 상대차 중앙": [
+    0.000496,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 은행 상관": [
+    1.0,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 은행 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 기타금융 상대차 중앙": [
+    0.001298,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 기타금융 상관": [
+    0.999998,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 기타금융 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 연기금 상대차 중앙": [
+    0.000109,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 연기금 상관": [
+    0.999991,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 연기금 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 기타법인 상대차 중앙": [
+    0.000293,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 기타법인 상관": [
+    1.0,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 기타법인 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 개인 상대차 중앙": [
+    1.7e-05,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 개인 상관": [
+    1.0,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 개인 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSPI 외국인합계 상대차 중앙": [
+    3.9e-05,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSPI 외국인합계 상관": [
+    0.999999,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSPI 외국인합계 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 금융투자 상대차 중앙": [
+    0.000206,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 금융투자 상관": [
+    0.999994,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 금융투자 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 보험 상대차 중앙": [
+    0.000794,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 보험 상관": [
+    0.999764,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 보험 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 투신 상대차 중앙": [
+    0.000164,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 투신 상관": [
+    0.999986,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 투신 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 사모 상대차 중앙": [
+    0.000786,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 사모 상관": [
+    0.998724,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 사모 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 은행 상대차 중앙": [
+    0.000991,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 은행 상관": [
+    0.996989,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 은행 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 기타금융 상대차 중앙": [
+    0.006298,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 기타금융 상관": [
+    0.999727,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 기타금융 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 연기금 상대차 중앙": [
+    0.000169,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 연기금 상관": [
+    0.999983,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 연기금 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 기타법인 상대차 중앙": [
+    0.002532,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 기타법인 상관": [
+    0.999348,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 기타법인 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 개인 상대차 중앙": [
+    0.000229,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 개인 상관": [
+    0.999873,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 개인 부호 다름": [
+    0.0,
+    "<=",
+    0.02
+   ],
+   "⑥ KOSDAQ 외국인합계 상대차 중앙": [
+    0.000137,
+    "<=",
+    0.01
+   ],
+   "⑥ KOSDAQ 외국인합계 상관": [
+    0.999968,
+    ">=",
+    0.99
+   ],
+   "⑥ KOSDAQ 외국인합계 부호 다름": [
+    0.0116,
+    "<=",
+    0.02
+   ]
+  },
+  "coverage": {
+   "KOSPI": {
+    "min": 0.9545,
+    "days": 117,
+    "full_days": 115,
+    "not_full": [
+     "20260513",
+     "20260514"
+    ]
+   },
+   "KOSDAQ": {
+    "min": 0.4754,
+    "days": 117,
+    "full_days": 87,
+    "not_full": [
+     "20260513",
+     "20260514",
+     "20260605",
+     "20260608",
+     "20260609",
+     "20260610",
+     "20260616",
+     "20260619",
+     "20260630",
+     "20260701",
+     "20260702",
+     "20260703",
+     "20260706",
+     "20260707",
+     "20260708",
+     "20260709",
+     "20260710",
+     "20260713",
+     "20260714",
+     "20260715",
+     "20260716",
+     "20260720",
+     "20260721",
+     "20260722",
+     "20260723",
+     "20260724",
+     "20260727",
+     "20260728",
+     "20260729",
+     "20260730"
+    ]
+   }
+  },
+  "cells_full": {
+   "KOSPI 금융투자": {
+    "n": 114,
+    "rel_p50": 5.3e-05,
+    "rel_p95": 0.003293,
+    "abs_p50_억": 0.208,
+    "abs_max_억": 92.86,
+    "pct_of_turnover_max": 0.0221,
+    "corr": 0.999999,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 보험": {
+    "n": 114,
+    "rel_p50": 0.000221,
+    "rel_p95": 0.00419,
+    "abs_p50_억": 0.06,
+    "abs_max_억": 3.35,
+    "pct_of_turnover_max": 0.0008,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 투신": {
+    "n": 114,
+    "rel_p50": 0.000111,
+    "rel_p95": 0.002679,
+    "abs_p50_억": 0.191,
+    "abs_max_억": 20.05,
+    "pct_of_turnover_max": 0.005,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 사모": {
+    "n": 114,
+    "rel_p50": 0.000273,
+    "rel_p95": 0.018735,
+    "abs_p50_억": 0.235,
+    "abs_max_억": 49.94,
+    "pct_of_turnover_max": 0.0123,
+    "corr": 0.999996,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 은행": {
+    "n": 114,
+    "rel_p50": 0.000496,
+    "rel_p95": 0.006405,
+    "abs_p50_억": 0.025,
+    "abs_max_억": 0.13,
+    "pct_of_turnover_max": 0.0001,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 기타금융": {
+    "n": 114,
+    "rel_p50": 0.001298,
+    "rel_p95": 0.043661,
+    "abs_p50_억": 0.18,
+    "abs_max_억": 1.11,
+    "pct_of_turnover_max": 0.0003,
+    "corr": 0.999998,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 연기금": {
+    "n": 114,
+    "rel_p50": 0.000109,
+    "rel_p95": 0.013501,
+    "abs_p50_억": 0.061,
+    "abs_max_억": 55.17,
+    "pct_of_turnover_max": 0.0118,
+    "corr": 0.999991,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 기타법인": {
+    "n": 114,
+    "rel_p50": 0.000293,
+    "rel_p95": 0.031104,
+    "abs_p50_억": 0.191,
+    "abs_max_억": 32.2,
+    "pct_of_turnover_max": 0.0093,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 개인": {
+    "n": 114,
+    "rel_p50": 1.7e-05,
+    "rel_p95": 0.004507,
+    "abs_p50_억": 0.133,
+    "abs_max_억": 125.98,
+    "pct_of_turnover_max": 0.0394,
+    "corr": 1.0,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSPI 외국인합계": {
+    "n": 114,
+    "rel_p50": 3.9e-05,
+    "rel_p95": 0.007337,
+    "abs_p50_억": 0.132,
+    "abs_max_억": 177.34,
+    "pct_of_turnover_max": 0.0504,
+    "corr": 0.999999,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 금융투자": {
+    "n": 86,
+    "rel_p50": 0.000206,
+    "rel_p95": 0.007366,
+    "abs_p50_억": 0.121,
+    "abs_max_억": 53.49,
+    "pct_of_turnover_max": 0.0994,
+    "corr": 0.999994,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 3.6e-05
+   },
+   "KOSDAQ 보험": {
+    "n": 86,
+    "rel_p50": 0.000794,
+    "rel_p95": 0.010027,
+    "abs_p50_억": 0.034,
+    "abs_max_억": 15.71,
+    "pct_of_turnover_max": 0.0292,
+    "corr": 0.999764,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 투신": {
+    "n": 86,
+    "rel_p50": 0.000164,
+    "rel_p95": 0.024767,
+    "abs_p50_억": 0.063,
+    "abs_max_억": 96.28,
+    "pct_of_turnover_max": 0.1789,
+    "corr": 0.999986,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 사모": {
+    "n": 86,
+    "rel_p50": 0.000786,
+    "rel_p95": 0.073714,
+    "abs_p50_억": 0.103,
+    "abs_max_억": 134.98,
+    "pct_of_turnover_max": 0.2508,
+    "corr": 0.998724,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.000147
+   },
+   "KOSDAQ 은행": {
+    "n": 86,
+    "rel_p50": 0.000991,
+    "rel_p95": 0.013191,
+    "abs_p50_억": 0.009,
+    "abs_max_억": 19.66,
+    "pct_of_turnover_max": 0.0365,
+    "corr": 0.996989,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 기타금융": {
+    "n": 86,
+    "rel_p50": 0.006298,
+    "rel_p95": 0.096852,
+    "abs_p50_억": 0.124,
+    "abs_max_억": 50.72,
+    "pct_of_turnover_max": 0.0942,
+    "corr": 0.999727,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 연기금": {
+    "n": 86,
+    "rel_p50": 0.000169,
+    "rel_p95": 0.003743,
+    "abs_p50_억": 0.029,
+    "abs_max_억": 17.08,
+    "pct_of_turnover_max": 0.0317,
+    "corr": 0.999983,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 기타법인": {
+    "n": 86,
+    "rel_p50": 0.002532,
+    "rel_p95": 0.415958,
+    "abs_p50_억": 0.189,
+    "abs_max_억": 83.75,
+    "pct_of_turnover_max": 0.1586,
+    "corr": 0.999348,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 0.0
+   },
+   "KOSDAQ 개인": {
+    "n": 86,
+    "rel_p50": 0.000229,
+    "rel_p95": 0.039255,
+    "abs_p50_억": 0.28,
+    "abs_max_억": 463.57,
+    "pct_of_turnover_max": 0.8615,
+    "corr": 0.999873,
+    "sign_diff": 0.0,
+    "sign_diff_days": 0,
+    "qty_rel_p50": 9.4e-05
+   },
+   "KOSDAQ 외국인합계": {
+    "n": 86,
+    "rel_p50": 0.000137,
+    "rel_p95": 0.048973,
+    "abs_p50_억": 0.147,
+    "abs_max_억": 139.6,
+    "pct_of_turnover_max": 0.1602,
+    "corr": 0.999968,
+    "sign_diff": 0.0116,
+    "sign_diff_days": 1,
+    "qty_rel_p50": 0.0
+   }
+  },
+  "missing_days": {
+   "KOSPI": [
+    "20260513",
+    "20260514",
+    "20260626"
+   ],
+   "KOSDAQ": [
+    "20260513",
+    "20260514",
+    "20260626"
+   ]
+  },
+  "roll20_pct": {
+   "KOSPI 개인": {
+    "n": 76,
+    "max_abs_pp": 0.0039
+   },
+   "KOSPI 외국인합계": {
+    "n": 76,
+    "max_abs_pp": 0.0098
+   },
+   "KOSPI 연기금": {
+    "n": 76,
+    "max_abs_pp": 0.001
+   },
+   "KOSPI 금융투자": {
+    "n": 76,
+    "max_abs_pp": 0.006
+   },
+   "KOSDAQ 개인": {
+    "n": 76,
+    "max_abs_pp": 0.4619
+   },
+   "KOSDAQ 외국인합계": {
+    "n": 76,
+    "max_abs_pp": 0.3052
+   },
+   "KOSDAQ 연기금": {
+    "n": 76,
+    "max_abs_pp": 0.07
+   },
+   "KOSDAQ 금융투자": {
+    "n": 76,
+    "max_abs_pp": 0.1719
+   }
+  },
+  "turnover_ratio_to_krx": {
+   "KOSPI 종가×거래량": {
+    "min": 0.9413,
+    "p50": 1.0002,
+    "max": 1.0447
+   },
+   "KOSPI 시고저종평균×거래량": {
+    "min": 0.9805,
+    "p50": 0.9989,
+    "max": 1.0254
+   },
+   "KOSDAQ 종가×거래량": {
+    "min": 0.7032,
+    "p50": 0.9886,
+    "max": 1.0575
+   },
+   "KOSDAQ 시고저종평균×거래량": {
+    "min": 0.7174,
+    "p50": 0.9921,
+    "max": 1.0184
+   }
+  }
+ }
+}

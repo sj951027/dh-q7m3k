@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """가치 표 어댑터 — KRX 마지막 값 이월 + 분할·병합 보정 + 새 사업보고서 비율 갱신 (순수 · 네트워크·DB 없음)
 
-상태(anchor) 한 줄 = 종목의 기준일 값: ticker, market, ref_date, bps, eps, dps, ref_close, shares
-  ref_close 는 **기준일에 받은 그대로의** KIS 종가다. 나중에 같은 날짜 종가를 다시 받아 달라졌으면 그 사이에 주식 수가 바뀐 것이다
+상태(anchor) 한 줄 = 종목의 지금 주당 값과 견줄 종가: ticker, market, bps, eps, dps, ref_date, ref_close
+  ref_close 는 **기준일 종가가 확정된 뒤 처음 받은** KIS 종가다(다음 거래일 배치에서 다시 받은 값). 나중에 같은 날짜 종가를 다시 받아 달라졌으면 그 사이에 주식 수가 바뀐 것이다
   (KIS·네이버는 분할·병합이 있으면 지난 종가를 거슬러 고친다 → 저장된 지난 종가만 보면 흔적이 남지 않으므로 그때 값을 따로 둬야 한다)."""
 import os
 from pathlib import Path
@@ -14,7 +14,6 @@ from .conventions import KRX_COLS, div_yield, pbr, per, per_share
 
 MIN_EVENT = 0.08      # 이보다 작은 종가 수정은 주식 수 사건으로 보지 않는다(배당락·확정 전 종가 차이)
 SNAP_TOL = 0.015      # 깨끗한 배수로 맞추는 폭 — 싼 주식은 1원 반올림만으로 0.5% 가 어긋난다
-SHARES_TOL = 0.03     # 상장주식수 변화와 배수가 같다고 볼 폭
 
 
 def snap_factor(k):
@@ -26,38 +25,50 @@ def snap_factor(k):
         return np.where(np.abs(k / near - 1) <= SNAP_TOL, near, k)
 
 
-def event_factor(saved_close, refetched_close, suspended, shares_ref=np.nan, shares_now=np.nan):
-    """주당 값에 곱할 배수(5주를 1주로 병합 = 5.0). 사건이 없거나 확인이 안 되면 1.0.
-    suspended: 기준일 뒤 거래정지가 있었나 — 분할·병합은 정지를 끼고, 무상증자는 끼지 않는다.
-    정지가 없으면 상장주식수가 같은 배수로 바뀐 것까지 확인될 때만 적용한다. 반환 (배수, 이유)."""
-    a, b = np.asarray(saved_close, dtype=float), np.asarray(refetched_close, dtype=float)
-    a, b, sus, s0, s1 = np.broadcast_arrays(a, b, np.asarray(suspended, dtype=bool), np.asarray(shares_ref, dtype=float), np.asarray(shares_now, dtype=float))
+def event_factor(saved_close, refetched_close):
+    """주당 값에 곱할 배수(5주를 1주로 병합 = 5.0 · 1주를 2주로 무상증자 = 0.5). 사건이 없으면 1.0. 반환 (배수, 이유).
+    KRX 는 분할·병합뿐 아니라 무상증자 등도 **가격을 조정한 바로 그날** BPS·EPS 를 같은 배수로 바꾼다(거래정지 여부와 무관 — REPORT §3).
+    saved_close 는 반드시 **확정된 뒤의** 종가여야 한다: 당일 저녁에 받은 KIS 종가는 다음 날 다른 값으로 바뀔 수 있고 그 폭이 8% 를 넘는 날도 있다.
+    못 가리는 것: 인적분할(가격은 조정되지만 KRX 는 BPS 를 그대로 둔 예가 있다)."""
+    a, b = np.broadcast_arrays(np.asarray(saved_close, dtype=float), np.asarray(refetched_close, dtype=float))
     with np.errstate(invalid="ignore", divide="ignore"):
         k = np.where((a > 0) & (b > 0), b / a, np.nan)
-        big = np.abs(np.log(k)) > np.log1p(MIN_EVENT)
-        confirmed = np.abs(k * (s1 / s0) - 1) <= SHARES_TOL
-    use = big & (sus | confirmed)
-    why = np.select([np.isnan(k), ~big, use & sus, use], ["종가 없음", "", "분할·병합", "주식수 확인"], default="확인 안 됨")
-    return np.where(use, snap_factor(k), 1.0), why
+        use = np.abs(np.log(k)) > np.log1p(MIN_EVENT)
+    return np.where(use, snap_factor(k), 1.0), np.select([np.isnan(k), use], ["종가 없음", "주식 수 사건"], default="")
 
 
-def build_anchor(krx, close, shares=None):
-    """KRX 가치 표 하루치 + 같은 날 KIS 종가 → anchor. krx: ticker, market, date, bps, eps, div · close/shares: {ticker: 값}"""
-    a = krx[["ticker", "market", "date", "bps", "eps", "div"]].rename(columns={"date": "ref_date"}).copy()
-    a["ref_close"] = a.ticker.map(close).astype(float)
-    a["dps"] = a.pop("div") / 100 * a.ref_close
-    a["shares"] = a.ticker.map(shares).astype(float) if shares is not None else np.nan
-    return a.reset_index(drop=True)
+def build_anchor(krx, close, settled=None, settled_date=None):
+    """KRX 가치 표 하루치 → anchor. krx: ticker, market, date, bps, eps, div · close: {ticker: 그날 종가}(배당수익률을 주당배당으로 되돌릴 때 쓴다)
+    settled/settled_date: 배수를 잴 때 견줄 **확정된** 종가와 그 날짜(보통 전 거래일). 안 주면 close 를 쓴다."""
+    a = krx[["ticker", "market", "date", "bps", "eps", "div"]].copy()
+    a["dps"] = a.pop("div") / 100 * a.ticker.map(close).astype(float)
+    a["ref_close"] = a.ticker.map(settled if settled is not None else close).astype(float)
+    a["ref_date"] = settled_date if settled is not None else a.date
+    return a.drop(columns="date").reset_index(drop=True)
 
 
 def carry(anchor, factor=None):
     """주당 값을 이어 쓴다. factor: {ticker: 배수}(없으면 1)."""
     a = anchor.copy()
-    k = a.ticker.map(factor).fillna(1.0).astype(float) if factor is not None else 1.0
+    k = a.ticker.map(factor or {}).fillna(1.0).astype(float)
     for c in ("bps", "eps"):
         a[c] = per_share(a[c] * k)
     a["dps"] = a.dps * k
-    a["src"] = np.where(np.broadcast_to(np.asarray(k) != 1.0, len(a)), "이월+배수", "이월")
+    a["src"] = np.where(k != 1.0, "이월+배수", a["src"] if "src" in a else "이월")
+    return a
+
+
+def roll(anchor, refetched, new_settled, new_date):
+    """하루 굴리기 — KRX 가 막힌 동안 배치마다 한 번. 기준일(ref_date) 종가를 오늘 다시 받은 값(refetched)과 견줘 배수를 적용하고,
+    기준을 새로 확정된 날(new_date · 보통 전 거래일)의 종가로 옮긴다. KIS 는 지난 30거래일쯤만 다시 주므로 한 기준일에 오래 머물면 안 된다.
+    다시 받은 값이 없는 종목은 기준을 옮기지 않고 남긴다(다음 배치에서 다시 견준다)."""
+    a = anchor.copy()
+    k, _ = event_factor(a.ref_close, a.ticker.map(refetched).astype(float))
+    a = carry(a, dict(zip(a.ticker, k)))
+    seen, new = a.ticker.map(refetched).notna() | a.ref_close.isna(), a.ticker.map(new_settled).astype(float)
+    move = seen & (new > 0)
+    a.loc[move, "ref_close"] = new[move]
+    a.loc[move, "ref_date"] = new_date
     return a
 
 

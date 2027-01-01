@@ -70,7 +70,7 @@ def kis_flows(d1, d2):
 
 def ohlcv(d1, d2):
     """본표 + 보충표(본표 우선)."""
-    q = "SELECT ticker,date,open,high,low,close,volume,shares,UPPER(market) market FROM {} WHERE date BETWEEN ? AND ?"
+    q = "SELECT ticker,date,open,high,low,close,volume,shares,change_pct,UPPER(market) market FROM {} WHERE date BETWEEN ? AND ?"
     with connect(OHLCV) as c:
         d = pd.concat([pd.read_sql(q.format(t), c, params=_range(d1, d2)) for t in ("daily_ohlcv", "daily_ohlcv_extra")], ignore_index=True)
     return d.drop_duplicates(["ticker", "date"])

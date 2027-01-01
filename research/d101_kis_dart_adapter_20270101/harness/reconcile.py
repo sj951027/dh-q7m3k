@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """KRX 저장값 대 어댑터 1:1 검수 — python harness/reconcile.py (네 부분을 따로 띄워 동시에 돌린다)
-결과: out/reconcile.json · out/reconcile.md. 기준은 SPEC.md §5 를 그대로 옮긴 GATES — 결과를 보고 고치지 않는다."""
+결과: out/reconcile.json · out/reconcile.md. 기준은 SPEC.md §5 를 그대로 옮긴 GATES — 결과를 보고 고치지 않는다.
+
+**이 파일은 첫 결과(out/locked_*)를 본 뒤 고친 판이다**(REPORT §2) — 공식 성적은 잠근 판이고, 이 판의 통과는 참고값이다. 잠근 판 코드는 커밋 0b97e34."""
 import json
 import subprocess
 import sys
@@ -11,7 +13,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
-from d101 import aggregate_flows, build_anchor, build_valuation, carry, dart_per_share, event_factor, pbr, per   # noqa: E402
+from d101 import aggregate_flows, build_anchor, build_valuation, carry, dart_per_share, event_factor, pbr, per, turnover_coverage   # noqa: E402
 from d101.flows import FOREIGN, MERGED      # noqa: E402
 from harness import guard                   # noqa: E402
 
@@ -43,15 +45,28 @@ def flag_diff(got, want, f):
 
 
 # ---------------------------------------------------------------- 주식 수 사건(과거 재구성)
-def find_events(k, vol):
-    """k = 수정종가 ÷ 그날 종가 (날짜순 배열). 계단처럼 바뀌어 그대로 이어지는 날만 사건으로 본다. 반환 [(위치, 배수, 정지 여부)]."""
+def find_events(k, vol, broken=None, pb=None):
+    """k = 수정종가 ÷ 그날 종가 (날짜순 배열). 계단처럼 바뀌어 그대로 이어지는 날만 사건으로 본다. 반환 [(위치, 배수, 정지 여부)].
+    broken: 저장된 수정종가가 그날 끊긴 자리(사건이 아니라 적재 흔적) → 사건으로 세지 않는다.
+    pb: 그날 PBR. 그날 종가를 PBR×BPS 로 되살리면 PBR 반올림만큼(0.005 ÷ PBR) 배수가 흐려진다 → 그 폭 안의 정수배로 맞춘다."""
     out, n = [], len(k)
     with np.errstate(invalid="ignore", divide="ignore"):
         jump = np.abs(np.diff(np.log(k))) > np.log(1.08)
     for i in np.flatnonzero(jump) + 1:
-        a, b = np.nanmedian(k[max(0, i - 5):i]), np.nanmedian(k[i:min(n, i + 5)])
-        if abs(np.log(a / b)) > np.log(1.08) and not (out and i - out[-1][0] < 5):
-            out.append((int(i), float(a / b), bool(vol[i - 1] == 0)))
+        if broken is not None and broken[i]:
+            continue
+        halt = bool(vol[i - 1] == 0)
+        if n - i < 3 and not halt:                                # 끝자락 하루이틀의 튐은 계단인지 알 수 없다
+            continue
+        lo = max(0, i - 5)
+        if broken is not None and broken[lo + 1:i].any():
+            lo = lo + 1 + int(np.flatnonzero(broken[lo + 1:i])[-1])
+        m = np.nanmedian(k[lo:i]) / np.nanmedian(k[i:min(n, i + 5)])
+        if abs(np.log(m)) > np.log(1.08) and not (out and i - out[-1][0] < 5):
+            if pb is not None and pb[i - 1] > 0:
+                c = float(round(m)) if m > 1 else 1 / round(1 / m)
+                m = c if c != 1 and abs(m / c - 1) <= .015 + .005 / pb[i - 1] else m
+            out.append((int(i), float(m), halt))
     return out
 
 
@@ -59,7 +74,7 @@ def load_valuation():
     """KRX 가치 표에 그날 종가·사건 정보를 붙인 긴 표."""
     v = guard.krx_valuation(DEV[0], CONF[1]).sort_values(["ticker", "date"]).reset_index(drop=True)
     f = guard.kis_flows(DEV[0], CONF[1])[["ticker", "date", "close"]].rename(columns={"close": "kis"})
-    o = guard.ohlcv(DEV[0], CONF[1])[["ticker", "date", "close", "volume", "shares"]].rename(columns={"close": "adj"})
+    o = guard.ohlcv(DEV[0], CONF[1])[["ticker", "date", "close", "volume", "change_pct"]].rename(columns={"close": "adj"})
     v = v.merge(f, on=["ticker", "date"], how="left").merge(o, on=["ticker", "date"], how="left")
     # 그날 밤 종가: KRX 값이 가리키는 종가(PER×EPS, 없으면 PBR×BPS)와 반올림 폭 안에서 같으면 KIS 종가가 그때 값 그대로다
     base, mult = np.where(v.eps > 0, v.eps, v.bps), np.where(v.eps > 0, v.per, v.pbr)
@@ -67,19 +82,22 @@ def load_valuation():
     same = np.abs(v.kis - implied) <= .0051 * base + 1
     raw = np.where(same, v.kis, implied)
     v["k"] = v.adj / raw
+    prev = v.groupby("ticker").adj.shift()
+    v["broken"] = ((v.adj / (1 + v.change_pct)) / prev - 1).abs() > .05          # 등락률이 가리키는 전날 종가와 저장된 전날 종가가 다르다
     v["later"], v["fac"] = 1.0, 1.0
     ev = []
     for t, g in v.groupby("ticker", sort=False):
         k = g.k.to_numpy()
         if np.isfinite(k).sum() < 2 or np.nanmax(k) / np.nanmin(k) < 1.08:
             continue
-        for i, m, sus in find_events(k, g.volume.to_numpy()):
+        for i, m, sus in find_events(k, g.volume.to_numpy(), g.broken.to_numpy(), g.pbr.to_numpy()):
             ev.append((t, g.date.iloc[i], m, sus))
             v.loc[g.index[:i], "later"] *= m
     ev = pd.DataFrame(ev, columns=["ticker", "date", "mult", "suspended"])
-    # 나중에 거슬러 고쳐진 KIS 종가를 그날 밤 값으로 되돌린다(고쳐진 행 = 수정종가와 8% 안)
-    redone = (v.later != 1) & ((v.kis / v.adj - 1).abs() < .08)
-    v["night"] = np.where(redone, v.kis / v.later, v.kis)
+    # 나중에 거슬러 고쳐진 KIS 종가를 그날 밤 값으로 되돌린다 — 되돌린 쪽이 KRX 가 가리키는 종가에 더 가까울 때만
+    back = v.kis / v.later
+    redone = (v.later != 1) & ((back / raw - 1).abs() < (v.kis / raw - 1).abs())
+    v["night"] = np.where(redone, back, v.kis)
     return v, ev
 
 
@@ -88,8 +106,8 @@ def factor_at(anchor, ev, d0, d1):
     e = ev[(ev.date > d0) & (ev.date <= d1)]
     if e.empty:
         return {}, {}
-    g = e.groupby("ticker").agg(mult=("mult", "prod"), sus=("suspended", "all"))
-    k, why = event_factor(1000.0, 1000.0 * g.mult.to_numpy(), g.sus.to_numpy())
+    g = e.groupby("ticker").agg(mult=("mult", "prod"))
+    k, why = event_factor(1000.0, 1000.0 * g.mult.to_numpy())
     return dict(zip(g.index, k)), dict(zip(g.index, why))
 
 
@@ -137,6 +155,10 @@ def sec_valuation():
     res["carry"]["conf_no_factor"] = {k: err_stats(c.ticker.map(naive[k.lower()]), c[k.lower()]) for k in ("BPS", "EPS")}
     res["carry"]["src_cells"] = c.src.value_counts().to_dict()
     res["carry"]["close_src_cells"] = c.close_src.value_counts().to_dict()
+    bad = c[(c.bps > 0) & ~((c.BPS / c.bps - 1).abs() <= .01)]
+    stepped = set(ev[ev.date >= CONF[0]].ticker)
+    cause = np.select([bad.src == "없음(0)", bad.ticker.isin(stepped)], ["기준일 뒤 새로 상장·새로 산출", "주식 수 사건 종목(배수·시점 어긋남)"], "가격 조정 없이 KRX 가 바꿈(재무 갱신·소폭 증자 등)")
+    res["carry"]["bps_miss_causes"] = {k: {"cells": int(n), "tickers": int(bad[cause == k].ticker.nunique())} for k, n in pd.Series(cause).value_counts().items()}
     last = runs["long"][runs["long"].date == conf[-1]]
     res["carry"]["long_last_day"] = compare(last)
     # 부분집합(확인 구간)
@@ -234,6 +256,17 @@ def market_map():
     return m
 
 
+def flow_cell(a, b, T, qa, qb):
+    """구분 하나의 날짜별 어댑터 a 대 KRX b."""
+    r, sg = (a - b).abs() / b.abs(), np.sign(a) != np.sign(b)
+    return {"n": len(a), "rel_p50": round(float(r.median()), 6), "rel_p95": round(float(r.quantile(.95)), 6), "abs_p50_억": round(float((a - b).abs().median() / 1e8), 3), "abs_max_억": round(float((a - b).abs().max() / 1e8), 2),
+            "pct_of_turnover_max": round(float(((a - b).abs() / T).max() * 100), 4), "corr": round(float(np.corrcoef(a, b)[0, 1]), 6), "sign_diff": round(float(sg.mean()), 4), "sign_diff_days": int(sg.sum()),
+            "qty_rel_p50": round(float(((qa - qb).abs() / qb.abs()).median()), 6)}
+
+
+FULL = .99        # 거래대금 기준으로 이만큼은 수급 행이 있어야 '온전한 날'
+
+
 def sec_flows():
     f = guard.kis_flows(*FLOW)
     mk = market_map()
@@ -247,20 +280,20 @@ def sec_flows():
     g = agg.pivot_table(index=["market", "date"], columns="investor", values="net_val")
     gq = agg.pivot_table(index=["market", "date"], columns="investor", values="net_qty")
     res = {"days_krx": int(len(w) / 2), "unmapped": len(agg.attrs["unmapped"]), "bad_dates": agg.attrs["bad_dates"], "cells": {}, "gates": {}}
+    o = guard.ohlcv(*FLOW)
+    cov = turnover_coverage(f, o, mk)
+    full = cov[cov >= FULL].index
+    res["coverage"] = {m: {"min": round(float(cov.loc[m].min()), 4), "days": len(cov.loc[m]), "full_days": int((cov.loc[m] >= FULL).sum()), "not_full": [d for d, x in cov.loc[m].items() if x < FULL]} for m in ("KOSPI", "KOSDAQ")}
+    res["cells_full"] = {}
     for m in ("KOSPI", "KOSDAQ"):
         idx = w.loc[m].index
-        miss = [d for d in idx if (m, d) not in g.index]
-        res.setdefault("missing_days", {})[m] = miss
+        res.setdefault("missing_days", {})[m] = [d for d in idx if (m, d) not in g.index]
+        have = [d for d in idx if (m, d) in g.index]
         for inv in MERGED:
-            a, b = g.loc[m][inv].reindex(idx), w.loc[m][inv]
-            ok = a.notna()
-            a, b, T = a[ok], b[ok], buy.loc[m].reindex(idx)[ok]
-            r = (a - b).abs() / b.abs()
-            qa, qb = gq.loc[m][inv].reindex(a.index), wq.loc[m][inv].reindex(a.index)
-            s = {"n": len(a), "rel_p50": round(float(r.median()), 6), "rel_p95": round(float(r.quantile(.95)), 6), "abs_p50_억": round(float((a - b).abs().median() / 1e8), 3), "abs_max_억": round(float((a - b).abs().max() / 1e8), 2),
-                 "pct_of_turnover_max": round(float(((a - b).abs() / T).max() * 100), 4), "corr": round(float(np.corrcoef(a, b)[0, 1]), 6), "sign_diff": round(float((np.sign(a) != np.sign(b)).mean()), 4), "sign_diff_days": int((np.sign(a) != np.sign(b)).sum()),
-                 "qty_rel_p50": round(float(((qa - qb).abs() / qb.abs()).median()), 6)}
-            res["cells"][f"{m} {inv}"] = s
+            for name, ds in (("cells", have), ("cells_full", [d for d in have if (m, d) in full])):
+                T = buy.loc[m].reindex(ds)
+                res[name][f"{m} {inv}"] = flow_cell(g.loc[m][inv].reindex(ds), w.loc[m][inv].reindex(ds), T, gq.loc[m][inv].reindex(ds), wq.loc[m][inv].reindex(ds))
+            s = res["cells_full"][f"{m} {inv}"]
             res["gates"][f"⑥ {m} {inv} 상대차 중앙"] = [s["rel_p50"], "<=", GATES["flow_med"]]
             res["gates"][f"⑥ {m} {inv} 상관"] = [s["corr"], ">=", GATES["flow_corr"]]
             res["gates"][f"⑥ {m} {inv} 부호 다름"] = [s["sign_diff"], "<=", GATES["flow_sign"]]
@@ -273,7 +306,6 @@ def sec_flows():
             roll[f"{m} {inv}"] = {"n": int(d.notna().sum()), "max_abs_pp": round(float(d.abs().max()), 4)}
     res["roll20_pct"] = roll
     # 분모 후보: 종가×거래량 · (시고저종 평균)×거래량
-    o = guard.ohlcv(*FLOW)
     o = o.assign(market=o.ticker.map(mk), a=o.close * o.volume, b=(o.open + o.high + o.low + o.close) / 4 * o.volume)
     t = o.groupby(["market", "date"])[["a", "b"]].sum()
     res["turnover_ratio_to_krx"] = {f"{m} {n}": {k: round(float((t.loc[m][c] / buy.loc[m]).quantile(q)), 4) for k, q in (("min", 0), ("p50", .5), ("max", 1))} for m in ("KOSPI", "KOSDAQ") for c, n in (("a", "종가×거래량"), ("b", "시고저종평균×거래량"))}
@@ -289,7 +321,7 @@ def passed(g):
 
 
 def to_md(R):
-    L = ["# 검수 결과(자동 생성 — `python harness/reconcile.py`)", "", "| 기준 | 값 | 기준선 | 결과 |", "|---|---|---|---|"]
+    L = ["# 검수 결과 — 고친 판(참고값 · 자동 생성 `python harness/reconcile.py`)", "", "공식 성적은 잠근 판 `locked_reconcile.md` 다. 이 판은 확인 구간을 본 뒤 규칙과 재구성을 고쳤고, ⑥ 은 거래대금 99% 이상이 수급 표에 있는 날만 센다.", "", "| 기준 | 값 | 기준선 | 결과 |", "|---|---|---|---|"]
     for s in SECTIONS:
         for k, g in R[s]["gates"].items():
             L.append(f"| {k} | {g[0]} | {g[1]} {g[2]} | {'통과' if passed(g) else '**미달**'} |")
@@ -304,8 +336,9 @@ def to_md(R):
     L += [f"| {k} | {s['cells']} | {s['tickers']} | {s['krx_bps_zero']} | {s['krx_eps_zero']} | {s['BPS']['within_1pct']} | {s['EPS']['within_1pct']} | {s['PBR']['within_1pct']} | {s['PER']['within_1pct']} | {s['BPS']['missing_rate']} |" for k, s in V["subsets"].items()]
     L += ["", "## DART 직접 계산(11/03) · KIS 현재가(12/29·12/30)", *head, row("DART BPS", R["dart"]["BPS"]), row("DART EPS", R["dart"]["EPS"])]
     L += [row(f"KIS {d[4:]} {c}", R["shadow"][d][c]) for d in guard.SHADOW_DAYS for c in ("BPS", "EPS")]
-    L += ["", "## 시장 수급(5/13~11/03 · 순매수 대금)", "| 시장·구분 | 날 | 상대차 중앙 | 95% | 차이 중앙(억) | 최대(억) | 거래대금 대비 최대 % | 상관 | 부호 다른 날 |", "|---|---|---|---|---|---|---|---|---|"]
-    L += [f"| {k} | {s['n']} | {s['rel_p50']} | {s['rel_p95']} | {s['abs_p50_억']} | {s['abs_max_억']} | {s['pct_of_turnover_max']} | {s['corr']} | {s['sign_diff_days']} |" for k, s in R["flows"]["cells"].items()]
+    for t, k in (("온전한 날만", "cells_full"), ("모든 날 5/13~11/03", "cells")):
+        L += ["", f"## 시장 수급 · {t} (순매수 대금)", "| 시장·구분 | 날 | 상대차 중앙 | 95% | 차이 중앙(억) | 최대(억) | 거래대금 대비 최대 % | 상관 | 부호 다른 날 |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"| {n} | {s['n']} | {s['rel_p50']} | {s['rel_p95']} | {s['abs_p50_억']} | {s['abs_max_억']} | {s['pct_of_turnover_max']} | {s['corr']} | {s['sign_diff_days']} |" for n, s in R["flows"][k].items()]
     return "\n".join(L) + "\n"
 
 

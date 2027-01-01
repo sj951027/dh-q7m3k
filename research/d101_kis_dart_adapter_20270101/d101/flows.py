@@ -18,6 +18,8 @@ def aggregate_flows(flows, market):
     """종목별 표 → (market, date, investor, net_val 원, net_qty 주, n_tickers). market: {ticker: 'KOSPI'|'KOSDAQ'}.
     시장을 모르는 종목은 빼고 attrs['unmapped'] 에 코드로 남긴다. 세부 칸이 빈 행이 하나라도 있는 날은 빼고 attrs['bad_dates'] 에 남긴다
     (빈 칸을 0 으로 더하면 기타금융·기타법인이 조용히 틀린다)."""
+    if flows.duplicated(["ticker", "date"]).any():
+        raise ValueError("같은 종목·날짜가 두 번 들어 있다 — 두 번 더해진다")
     f = flows.copy()
     f["market"] = f.ticker.map(market)
     unmapped = sorted(f.loc[f.market.isna(), "ticker"].unique())
@@ -45,6 +47,18 @@ def aggregate_flows(flows, market):
     d = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
     d.attrs["unmapped"], d.attrs["bad_dates"] = unmapped, bad
     return d
+
+
+def turnover_coverage(flows, prices, market):
+    """거래된 종목 가운데 수급 행이 있는 종목의 거래대금 비중 — (market, date) 별. prices: ticker, date, close, volume.
+    종목 수로 보면 5% 가 빠진 날이 거래대금으로는 30% 가 빠진 날일 수 있다(큰 종목이 빠지면 합계가 통째로 틀린다)."""
+    p = prices[(prices.volume > 0) & prices.close.notna()].copy()
+    p["market"] = p.ticker.map(market)
+    p["v"] = p.close * p.volume
+    have = set(zip(flows.ticker, flows.date))
+    p["got"] = p.v.where([k in have for k in zip(p.ticker, p.date)], 0.0)
+    g = p.groupby(["market", "date"])[["got", "v"]].sum()
+    return g.got / g.v
 
 
 def coverage(flows, date, prev_date):

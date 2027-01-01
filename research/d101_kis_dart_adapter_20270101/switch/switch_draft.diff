@@ -1,0 +1,143 @@
+diff --git a/krx_fallback.py b/krx_fallback.py
+new file mode 100644
+index 0000000..05b5333
+--- /dev/null
++++ b/krx_fallback.py
+@@ -0,0 +1,111 @@
++# -*- coding: utf-8 -*-
++"""krx_fallback.py — KRX 를 못 받은 날 KIS 종가 + 이월한 주당 값으로 가치 파일을 만든다 (D101 · 스위치 krx_fallback_on.flag)
++
++valuation: 그날 KRX 를 받았으면 상태만 새로 심고, 못 받은 시장이 있으면 상태를 하루 굴려 그 시장 파일만 만든다.
++flows    : KIS 종목별 수급을 시장별로 더해 market_flows_10y.db 의 새 표 investor_daily_kis 에 쌓는다(KRX 표는 안 건드린다)."""
++import argparse
++import json
++import os
++import sqlite3
++import sys
++from datetime import datetime
++from pathlib import Path
++
++import pandas as pd
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE / "research" / "d101_kis_dart_adapter_20270101"))
++from d101 import KRX_COLS, aggregate_flows, build_anchor, build_valuation, roll, to_investor_rows, turnover_coverage   # noqa: E402
++
++DATA = Path(os.environ.get("D101_DATA_DIR", HERE.parent / "dh-q7m3k-data"))
++STATE = DATA / "d101_state.csv"
++
++
++def q(sql, *a):
++    con = sqlite3.connect(f"file:{(DATA / 'ohlcv.db').as_posix()}?mode=ro", uri=True)
++    try:
++        return pd.read_sql(sql, con, params=a)
++    finally:
++        con.close()
++
++
++def closes(day):
++    d = q("SELECT ticker, close FROM daily_flows WHERE date=? AND close>0", day)
++    return dict(zip(d.ticker, d.close))
++
++
++def save(df, path):
++    tmp = path.with_name(path.name + ".tmp")
++    df.to_csv(tmp, index=False, encoding="utf-8-sig")
++    os.replace(tmp, path)
++
++
++def valuation(day):
++    prev = q("SELECT MAX(date) d FROM daily_ohlcv WHERE date<?", day).d[0]
++    now, settled = closes(day), closes(prev)
++    files = {m: HERE / f"valuation_{m}_{day}.csv" for m in ("kospi", "kosdaq")}
++    used = json.loads((HERE / "logs" / "valuation_status.json").read_text(encoding="utf-8"))
++    ok = {m: f.exists() and used.get("run_id") == day and used["markets"][m]["used"] == day for m, f in files.items()}
++    state = pd.read_csv(STATE, dtype={"ticker": str, "ref_date": str, "day": str}, encoding="utf-8-sig") if STATE.exists() else None
++    if state is not None and (state.day == day).all():
++        rolled = state                                               # 같은 날 다시 돌림 — 두 번 굴리지 않는다
++    elif state is not None:
++        old = state.ref_date.dropna().unique()
++        refetched = {t: c for d in old for t, c in closes(d).items() if t in set(state.ticker[state.ref_date == d])}
++        rolled = roll(state, refetched, settled, prev)
++    else:
++        rolled = None
++    parts = [] if rolled is None else [rolled[~rolled.market.str.lower().isin([m for m in ok if ok[m]])]]
++    for m in (m for m in ok if ok[m]):
++        k = pd.read_csv(files[m], dtype={"ticker": str}, encoding="utf-8-sig").rename(columns=str.lower).assign(market=m.upper(), date=day)
++        parts.append(build_anchor(k, now, settled, prev).assign(src="이월"))
++    if not parts:
++        print("[krx_fallback] 이어 쓸 상태가 없음 — 건너뜀")
++        return 1
++    new = pd.concat(parts, ignore_index=True).assign(day=day)
++    todo = [m for m in files if not files[m].exists()]
++    if todo:
++        u = q("SELECT ticker, market, close FROM daily_ohlcv WHERE date=? UNION ALL SELECT ticker, market, close FROM daily_ohlcv_extra WHERE date=?", day, day)
++        u["market"] = u.market.str.upper().where(u.market.str.upper() == "KOSPI", "KOSDAQ")
++        t = build_valuation(u, new, now, dict(zip(u.ticker, u.close)))
++        for m in todo:
++            p = t.loc[t.market == m.upper(), KRX_COLS].dropna(subset=["PBR", "PER"])
++            if (p.PBR > 0).sum() < max(5, len(p) * .5):
++                print(f"[krx_fallback] {m}: 유효한 PBR 이 너무 적어 안 만듦")
++                return 1
++            save(p.astype({"BPS": int, "EPS": int}), files[m])
++            print(f"[krx_fallback] {files[m].name} · {len(p)}종목 · KRX 대신 KIS 종가 + 이월")
++    save(new, STATE)
++    return 0
++
++
++def flows(day, back=25):
++    days = q("SELECT DISTINCT date FROM daily_ohlcv WHERE date<=? ORDER BY date DESC LIMIT ?", day, back).date
++    f = q("SELECT * FROM daily_flows WHERE date BETWEEN ? AND ?", days.min(), day)
++    o = pd.concat([q(f"SELECT ticker, date, close, volume, UPPER(market) market FROM {t} WHERE date BETWEEN ? AND ?", days.min(), day) for t in ("daily_ohlcv", "daily_ohlcv_extra")])
++    o["market"] = o.market.where(o.market == "KOSPI", "KOSDAQ")
++    mk = dict(zip(o.ticker, o.market))
++    cov = turnover_coverage(f, o, mk)
++    a = aggregate_flows(f, mk)
++    full = [cov.get(k, 0) >= .99 for k in zip(a.market, a.date)]     # 덜 들어온 날은 안 쓴다 — 다음 배치에서 채워지면 그때 들어간다
++    rows = to_investor_rows(a[full], f"{datetime.now():%Y-%m-%d %H:%M:%S}")
++    con = sqlite3.connect(DATA / "market_flows_10y.db")
++    with con:
++        con.execute("""CREATE TABLE IF NOT EXISTS investor_daily_kis(market TEXT, date TEXT, investor TEXT, buy_val INTEGER, sell_val INTEGER, net_val INTEGER,
++                       buy_qty INTEGER, sell_qty INTEGER, net_qty INTEGER, is_aggregate INTEGER, fetched_at TEXT, source TEXT, PRIMARY KEY(market,date,investor))""")
++        con.executemany("INSERT OR REPLACE INTO investor_daily_kis VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", rows)
++    con.close()
++    print(f"[krx_fallback] 수급 {len(rows)}행 · 덜 들어와 뺀 시장·날 {int((cov < .99).sum())}")
++    return 0
++
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser()
++    ap.add_argument("what", choices=["valuation", "flows"])
++    ap.add_argument("--date", default=f"{datetime.now():%Y%m%d}")
++    a = ap.parse_args()
++    try:
++        sys.exit({"valuation": valuation, "flows": flows}[a.what](a.date))
++    except Exception as e:
++        print(f"[krx_fallback] 실패(종전대로 진행): {type(e).__name__}: {str(e)[:120]}")
++        sys.exit(1)
+diff --git a/run_all_and_diversify.bat b/run_all_and_diversify.bat
+index 8642124..034348d 100644
+--- a/run_all_and_diversify.bat
++++ b/run_all_and_diversify.bat
+@@ -72,6 +72,8 @@ rem   (Naver item pages now redirect to stock.naver.com app page - no HTML table
+ rem   falls back to supply=0 if daily_flows is missing. Short/credit/loan stay in the Large section.
+ python kis_flows.py --universe all --sleep 0.1 --flows-db ..\dh-q7m3k-data\ohlcv.db --no-short
+ if errorlevel 1 set "FAILED=%FAILED% kis_flows_daily"
++rem [D101] KIS per-ticker flows summed per market -> investor_daily_kis (observation only, non-fatal)
++if exist krx_fallback_on.flag python krx_fallback.py flows
+ 
+ rem [2026-09-12] telegram moved to the end of this batch (after the Large push) so the pages linked
+ rem   in the message (_large_obs.html / _large_test.html) and the ls_t1 counts are already deployed.
+diff --git a/v3_daily.py b/v3_daily.py
+index fe8ddeb..d1644c9 100644
+--- a/v3_daily.py
++++ b/v3_daily.py
+@@ -57,6 +57,8 @@ def main():
+ 
+     # 1) 밸류에이션 (네트워크). pykrx 미설치/네트워크 실패해도 계속 진행.
+     rc = run([sys.executable, "fetch_valuation.py", "--date", run_id])
++    if (HERE / "krx_fallback_on.flag").exists():      # [D101] KRX 를 못 받은 시장만 KIS 종가 + 이월로 채운다
++        rc = run([sys.executable, "krx_fallback.py", "valuation", "--date", run_id])
+     if rc != 0:
+         print("[v3_daily] 밸류에이션 일부 또는 전부 못 받음 — 못 받은 시장만 value_score 없이 진행")
+ 

@@ -2,7 +2,9 @@
 """수급 어댑터 — 지어낸 값으로만"""
 import pandas as pd
 
-from d101 import aggregate_flows, coverage, to_investor_rows
+import pytest
+
+from d101 import aggregate_flows, coverage, to_investor_rows, turnover_coverage
 from d101.flows import FOREIGN, MERGED
 
 PARTS = ["secfirm", "insu", "trust", "prveq", "bank", "pension"]
@@ -44,6 +46,17 @@ def test_hole_drops_the_day_not_silently_zero():
     f.loc[0, "pension_net_val"] = None
     a = aggregate_flows(f, M)
     assert a.attrs["bad_dates"] == ["20261001"] and set(a.date) == {"20261002"}
+
+
+def test_duplicate_rows_refused():
+    with pytest.raises(ValueError):
+        aggregate_flows(pd.concat([F, F.iloc[:1]]), M)
+
+
+def test_turnover_coverage_sees_big_missing_ticker():
+    p = pd.DataFrame({"ticker": ["000010", "000020", "000030"], "date": "20261002", "close": [100, 900, 50], "volume": [10, 10, 10]})
+    c = turnover_coverage(F, p, M)                       # 10/02 에는 000010 만 있다
+    assert c[("KOSPI", "20261002")] == pytest.approx(0.1) and c[("KOSDAQ", "20261002")] == 0
 
 
 def test_coverage():
