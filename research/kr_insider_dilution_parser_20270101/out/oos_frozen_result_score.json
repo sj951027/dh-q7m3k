@@ -1,0 +1,427 @@
+{
+ "parser": "ff771fafb4cc486b",
+ "totals": {
+  "RANDOM": {
+   "filings": 14,
+   "exact": 13,
+   "wrong": 1,
+   "failed": 0,
+   "flagged_review": 1,
+   "cells_all": 451,
+   "cells_ok_all": 446,
+   "cells_parsed": 451,
+   "false_buy": 0,
+   "false_new_dilution": 0
+  },
+  "TARGET": {
+   "filings": 8,
+   "exact": 4,
+   "wrong": 4,
+   "failed": 0,
+   "flagged_review": 4,
+   "cells_all": 220,
+   "cells_ok_all": 204,
+   "cells_parsed": 220,
+   "false_buy": 0,
+   "false_new_dilution": 0
+  }
+ },
+ "filings": [
+  {
+   "rcept_no": "20240521000183",
+   "group": "RANDOM",
+   "why": "BW 원본",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20240530001385",
+   "group": "TARGET",
+   "why": "상속 후보",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 28,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20240904000100",
+   "group": "RANDOM",
+   "why": "BW 정정",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20250304000196",
+   "group": "RANDOM",
+   "why": "유상증자 원본",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20250714000153",
+   "group": "RANDOM",
+   "why": "유상증자 정정",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20250909000288",
+   "group": "TARGET",
+   "why": "스톡옵션 후보",
+   "outcome": "틀림",
+   "needs_review": true,
+   "cells": 19,
+   "wrong": 1,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": [
+    [
+     "tx1.econ_class",
+     "OPTION_EXERCISE",
+     "UNKNOWN"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20250930000617",
+   "group": "RANDOM",
+   "why": "EB 원본",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20251027900619",
+   "group": "TARGET",
+   "why": "거래소 유증 철회(2건)",
+   "outcome": "틀림",
+   "needs_review": true,
+   "cells": 41,
+   "wrong": 11,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": [
+    [
+     "n_event",
+     2,
+     1
+    ],
+    [
+     "e1.instrument",
+     "PREFERRED",
+     "PAID_IN"
+    ],
+    [
+     "e1.allotment_method",
+     "제3자배정증자",
+     null
+    ],
+    [
+     "e1.issue_or_new_price",
+     1959,
+     null
+    ],
+    [
+     "e2.instrument",
+     "PREFERRED",
+     null
+    ],
+    [
+     "e2.action",
+     "WITHDRAWN",
+     null
+    ],
+    [
+     "e2.is_correction",
+     false,
+     null
+    ],
+    [
+     "e2.allotment_method",
+     "제3자배정증자",
+     null
+    ],
+    [
+     "e2.issue_or_new_price",
+     1959,
+     null
+    ],
+    [
+     "e2.effective_date",
+     "20251027",
+     null
+    ],
+    [
+     "e2.is_new_potential_dilution",
+     false,
+     null
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20260610000383",
+   "group": "RANDOM",
+   "why": "CB",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20260626900269",
+   "group": "RANDOM",
+   "why": "가격 조정",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20260910900380",
+   "group": "TARGET",
+   "why": "가격 조정 원본(뒤에 정정)",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20260911900450",
+   "group": "TARGET",
+   "why": "거래소 정정본",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 21,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261015900428",
+   "group": "TARGET",
+   "why": "거래소 CB 철회(두 회차)",
+   "outcome": "틀림",
+   "needs_review": true,
+   "cells": 41,
+   "wrong": 2,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": [
+    [
+     "e1.proceeds_total",
+     10000000000,
+     null
+    ],
+    [
+     "e2.proceeds_total",
+     3000000000,
+     null
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20261110900357",
+   "group": "TARGET",
+   "why": "거래소 유증 철회",
+   "outcome": "틀림",
+   "needs_review": true,
+   "cells": 21,
+   "wrong": 2,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": [
+    [
+     "e1.allotment_method",
+     "제3자 배정",
+     null
+    ],
+    [
+     "e1.issue_or_new_price",
+     2126,
+     null
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20261112000486",
+   "group": "RANDOM",
+   "why": "대량보유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 10,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261112000600",
+   "group": "RANDOM",
+   "why": "임원 소유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 55,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261112000710",
+   "group": "RANDOM",
+   "why": "임원 소유",
+   "outcome": "틀림",
+   "needs_review": true,
+   "cells": 118,
+   "wrong": 5,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": [
+    [
+     "tx4.econ_class",
+     "PLEDGE_OR_LOAN",
+     "UNKNOWN"
+    ],
+    [
+     "tx5.econ_class",
+     "OTHER",
+     "UNKNOWN"
+    ],
+    [
+     "tx7.econ_class",
+     "OTHER",
+     "UNKNOWN"
+    ],
+    [
+     "tx9.econ_class",
+     "OTHER",
+     "UNKNOWN"
+    ],
+    [
+     "tx11.econ_class",
+     "OTHER",
+     "UNKNOWN"
+    ]
+   ]
+  },
+  {
+   "rcept_no": "20261113000271",
+   "group": "RANDOM",
+   "why": "대량보유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 10,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261113000318",
+   "group": "RANDOM",
+   "why": "임원 소유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 19,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261113000320",
+   "group": "RANDOM",
+   "why": "임원 소유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 64,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261113000336",
+   "group": "RANDOM",
+   "why": "임원 소유",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 28,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  },
+  {
+   "rcept_no": "20261201000422",
+   "group": "TARGET",
+   "why": "무상신주 후보",
+   "outcome": "맞음",
+   "needs_review": false,
+   "cells": 28,
+   "wrong": 0,
+   "false_buy": 0,
+   "false_new_dilution": 0,
+   "error": null,
+   "diff": []
+  }
+ ]
+}
