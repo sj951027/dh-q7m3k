@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""이 실험 전용 OpenDART 호출 도구 — 상한 5,000회 · 분당 300 · 응답은 raw/ 에 저장(git 제외)해 두 번 부르지 않는다.
+"""이 실험 전용 OpenDART 호출 도구 — 상한 5,000회 · 분당 540(저장소 상한 600 안쪽) · 응답은 raw/ 에 저장(git 제외)해 두 번 부르지 않는다.
 키는 본 저장소의 기존 로더(catalyst_insider.load_env)로 환경변수에만 올린다 — 출력·기록하지 않는다.
 020(한도 초과)이 오면 그 자리에서 멈춘다. 모든 네트워크 시도(재시도 포함)를 calls.log 에 한 줄씩 적고 그것을 센다."""
 import contextlib
@@ -9,6 +9,7 @@ import os
 import sys
 import threading
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -19,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 LOG = RAW / "calls.log"
 CAP = 5000                                                      # 사용자가 정한 상한 — 시도 수 기준
-GAP = 60 / 300
+GAP = 60 / 540
 BASE = "https://opendart.fss.or.kr/api/"
 KEEP_ALL = ("ifrs-full_Equity", "ifrs-full_EquityAttributableToOwnersOfParent", "ifrs-full_ProfitLoss", "ifrs-full_ProfitLossAttributableToOwnersOfParent", "ifrs-full_IssuedCapital")
 _lock, _next, _stop = threading.Lock(), [0.0], threading.Event()
@@ -109,7 +110,52 @@ def get(api, corp, year, fs=None, reprt="11011"):
     return {"status": f"ERR:{last}", "list": []}
 
 
-def run(jobs, workers=4):
+def _save(f, d):
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, f)
+    return d
+
+
+def listing(corp, bgn, end, ty="I"):
+    """공시 목록 한 쪽(100건 · 거래소 공시). 저장·재사용은 get 과 같다."""
+    f = RAW / "list" / f"{corp}_{ty}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    _slot(f"list\t{corp}\t-\t{ty}")
+    try:
+        js = requests.get(BASE + "list.json", params={"corp_code": corp, "bgn_de": bgn, "end_de": end, "pblntf_ty": ty, "page_count": 100, "crtfc_key": _load()}, timeout=20).json()
+    except (requests.RequestException, ValueError):
+        return {"status": "ERR", "list": []}
+    if js.get("status") == "020":
+        _stop.set()
+        raise Stop("020 한도 초과")
+    d = {"status": js.get("status"), "total": js.get("total_count"), "list": js.get("list", [])}
+    return _save(f, d) if d["status"] in ("000", "013") else d
+
+
+def document(rcept):
+    """공시 원문(압축 안의 첫 파일)을 글자로."""
+    f = RAW / "doc" / f"{rcept}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))["text"]
+    _slot(f"document\t{rcept}\t-\t-")
+    try:
+        b = requests.get(BASE + "document.xml", params={"rcept_no": rcept, "crtfc_key": _load()}, timeout=30).content
+        z = zipfile.ZipFile(io.BytesIO(b))
+        raw = z.read(z.namelist()[0])
+    except (requests.RequestException, zipfile.BadZipFile):
+        return ""
+    for e in ("utf-8", "cp949"):
+        try:
+            return _save(f, {"text": raw.decode(e)})["text"]
+        except UnicodeDecodeError:
+            pass
+    return ""
+
+
+def run(jobs, workers=8):
     """jobs: [(api, corp, year, fs)]. 실패한 것만 모아 돌려준다."""
     RAW.mkdir(exist_ok=True)
     bad = []

@@ -14,7 +14,7 @@ OUT = HERE / "out"
 MAIN = Path(os.environ.get("DHQ_MAIN", HERE.parents[3] / "dh-q7m3k"))
 DATA = MAIN.parent / "dh-q7m3k-data"
 OHLCV, MFLOW, DARTDB = DATA / "ohlcv.db", DATA / "market_flows_10y.db", MAIN / "research/dart_history/dart_hist.db"
-LAST, LAST_TS = "20261103", "2026-11-03 23:59:59"
+LAST = "20261103"
 FLOW = ("20260513", LAST)
 FOREIGN = "외국인합계"
 MERGED = ["금융투자", "보험", "투신", "사모", "은행", "기타금융", "연기금", "기타법인", "개인", FOREIGN]
@@ -59,13 +59,13 @@ def flows(d1=FLOW[0], d2=FLOW[1]):
 
 
 def prices(d1, d2):
-    """본표 + 보충표(본표 우선). 주식 수는 받은 시각이 11/03 뒤면 비운다."""
-    q = "SELECT ticker,date,close,volume,CASE WHEN fetched_at<=? THEN shares END shares,UPPER(market) market FROM {} WHERE date BETWEEN ? AND ?"
+    """본표 + 보충표(본표 우선). 주식 수는 받은 날이 11/03 뒤면 비운다(받은 시각 표기가 본표 '2026-11-03 …' · 보충표 '20261103_…' 로 다르다)."""
+    q = "SELECT ticker,date,close,volume,CASE WHEN substr(replace(fetched_at,'-',''),1,8)<=? THEN shares END shares,UPPER(market) market FROM {} WHERE date BETWEEN ? AND ?"
     if d2 > LAST:
         raise PermissionError("조회 범위 밖")
     c = connect(OHLCV)
     try:
-        d = pd.concat([pd.read_sql(q.format(t), c, params=(LAST_TS, d1, d2)) for t in ("daily_ohlcv", "daily_ohlcv_extra")], ignore_index=True)
+        d = pd.concat([pd.read_sql(q.format(t), c, params=(LAST, d1, d2)) for t in ("daily_ohlcv", "daily_ohlcv_extra")], ignore_index=True)
     finally:
         c.close()
     d = d.drop_duplicates(["ticker", "date"])

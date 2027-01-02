@@ -67,3 +67,9 @@ def test_range_guard():
         C.sql(C.OHLCV, "", "20261103", "20261104")
     with pytest.raises(PermissionError):
         C.connect("history.db")
+
+
+def test_par_split():
+    a = "정정전 1주당 가액 (원) 100 200 <b>구분</b> 병합전 병합후 1주당 가액 (원) 100 500 신주권교부예정일 - 신주권상장예정일 2026-05-26"
+    assert R.par_split(a) == (pytest.approx(.2), "20260526")
+    assert R.par_split("없음") == (None, None)

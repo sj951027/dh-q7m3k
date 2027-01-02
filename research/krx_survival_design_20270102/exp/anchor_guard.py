@@ -190,6 +190,46 @@ def main():
         srt = cl.sort_values()
         R["f5"][m] = {"threshold_억": round(th, 1), "threshold_day": cl.idxmax(), "clean_p50": round(float(cl.median()), 2), "clean_p95": round(float(cl.quantile(.95)), 1), "clean_top5": [[d, round(float(x), 1)] for d, x in srt.tail(5)[::-1].items()],
                       "truth_days": len(tr), "missed": [[d, None if pd.isna(s[d]) else round(float(s[d]), 1)] for d in sorted(tr) if not (pd.isna(s[d]) or s[d] > th)], "truth_min_억": round(float(s[tr].min()), 1), "loo_false_alarm": int((cl > [cl.drop(d).max() for d in cl.index]).sum()), "clean_days": len(cl)}
+
+    # ---- 잠근 뒤 더한 참고(SPEC 밖 · 결과를 본 뒤) ----
+    P = {}
+    seen = ok.groupby("ticker").date.min()
+    grid2 = (34, 50, 75, 100, 130, 140, 150, 200)
+    e1 = (g - w).abs().max(axis=1)
+    # ① 새 상장 종목을 첫 수급 행이 들어올 때까지 앵커로 둔다
+    born = {(t, m, d) for (m, d), x in rk.items() for t in x.ticker[x.new]}
+    wait = {(m, e) for t, m, d in born for e in days if d <= e < seen.get(t, "99999999") and e > d}
+    P["new_until_first_row"] = {"extra_days_caught": sorted(" ".join(k) + f" 오차 {e1[k] / 1e8:.1f}억 {'T' if k in truth else ''}".rstrip() for k in wait)}
+    # 10/21(0158S0 둘째 날)까지 잡아야 한다면 — 첫날 규칙 / 첫 행까지 규칙
+    t34 = truth | {("KOSDAQ", "20261021")}
+    Y = {k: (0 if k in wait else X[k]) for k in X}
+    P["with_1021"] = {"must": len(t34), "N_first_day_rule": None if max(X[k] for k in t34) == float("inf") else max(X[k] for k in t34), "N_until_first_row": max(Y[k] for k in t34), "N_by_market": {m: max(Y[k] for k in t34 if k[0] == m) for m in ("KOSPI", "KOSDAQ")}}
+    ev = {k for k in truth if "20260630" <= k[1] <= "20260730"}
+    P["july_event"] = {"days": len(ev), "fail_cells_without_it": len(cells(gq, wq, [d for d in K if ("KOSDAQ", d) not in ev])), "fail_cells_without_others": len(cells(gq, wq, [d for d in K if ("KOSDAQ", d) not in truth - ev]))}
+    # ② 온전한 날 한 종목이 빠졌을 때의 최대 오차 — 전 거래일 순위만 / 그날 거래대금 순위도 함께
+    today = o[o.volume > 0].assign(r=lambda x: x.groupby(["market", "date"]).tv.rank(ascending=False, method="first")).set_index(["market", "date", "ticker"]).r
+    box = []
+    for k in clean:
+        a = rk[k].set_index("ticker")
+        r = a[["cap_r", "tv_r"]].min(axis=1).where(~a.new, 0)
+        s = fm[k].abs().max(axis=1)
+        box.append(pd.DataFrame({"pct": s * 1e8 / T[k], "eok": s / 100, "r": r.reindex(s.index).fillna(np.inf), "t": today.loc[k].reindex(s.index).fillna(np.inf), "k": " ".join(k)}))
+    D = pd.concat(box)
+    P["single_drop"] = []
+    for n in grid2:
+        a, b = D[D.r > n], D[(D.r > n) & (D.t > n)]
+        i, j = a.pct.to_numpy().argmax(), b.pct.to_numpy().argmax()
+        P["single_drop"].append({"N": n, "prev_day": [round(float(a.pct.iloc[i]), 3), round(float(a.eok.iloc[i]), 1), a.k.iloc[i], a.index[i]], "plus_same_day": [round(float(b.pct.iloc[j]), 3), round(float(b.eok.iloc[j]), 1), b.k.iloc[j], b.index[j]]})
+    # ③ F5 문턱을 구멍 난 기간(~7/30) 뒤의 온전한 날에서만 정하면
+    P["f5_after_0731"] = {}
+    for m in ("KOSPI", "KOSDAQ"):
+        s = d3.loc[m]
+        cl = s[[d for d in s.index if (m, d) not in truth]]
+        late = cl[cl.index >= "20260731"]
+        late = late.drop("20261021", errors="ignore") if m == "KOSDAQ" else late
+        th = float(late.max())
+        P["f5_after_0731"][m] = {"threshold_억": round(th, 2), "days": len(late), "missed": [d for q, d in sorted(truth) if q == m and not (pd.isna(s[d]) or s[d] > th)], "alarms_before_0731_on_clean": int((cl[cl.index < "20260731"] > th).sum()), "clean_before_0731": int((cl.index < "20260731").sum())}
+    R["posthoc"] = P
     C.save("anchor.json", R)
     return R
 

@@ -1,0 +1,1250 @@
+{
+ "days": 117,
+ "holes_days": [
+  "20260513",
+  "20260514",
+  "20260626"
+ ],
+ "truth": {
+  "KOSDAQ 20260513": 0.0,
+  "KOSDAQ 20260514": 0.6694,
+  "KOSDAQ 20260605": 0.9666,
+  "KOSDAQ 20260608": 0.9426,
+  "KOSDAQ 20260609": 0.9873,
+  "KOSDAQ 20260610": 0.972,
+  "KOSDAQ 20260616": 0.9826,
+  "KOSDAQ 20260619": 0.9532,
+  "KOSDAQ 20260630": 0.5691,
+  "KOSDAQ 20260701": 0.4754,
+  "KOSDAQ 20260702": 0.6153,
+  "KOSDAQ 20260703": 0.6257,
+  "KOSDAQ 20260706": 0.7274,
+  "KOSDAQ 20260707": 0.6932,
+  "KOSDAQ 20260708": 0.7146,
+  "KOSDAQ 20260709": 0.6798,
+  "KOSDAQ 20260710": 0.6993,
+  "KOSDAQ 20260713": 0.6971,
+  "KOSDAQ 20260714": 0.6762,
+  "KOSDAQ 20260715": 0.6564,
+  "KOSDAQ 20260716": 0.7294,
+  "KOSDAQ 20260720": 0.7309,
+  "KOSDAQ 20260721": 0.7452,
+  "KOSDAQ 20260722": 0.7567,
+  "KOSDAQ 20260723": 0.7487,
+  "KOSDAQ 20260724": 0.7363,
+  "KOSDAQ 20260727": 0.7361,
+  "KOSDAQ 20260728": 0.7639,
+  "KOSDAQ 20260729": 0.7295,
+  "KOSDAQ 20260730": 0.6782,
+  "KOSDAQ 20261020": null,
+  "KOSPI 20260513": 0.0002,
+  "KOSPI 20260514": 0.9666
+ },
+ "cells_fail_first": {
+  "days": 114,
+  "fail": [
+   "금융투자 상관",
+   "보험 상관",
+   "보험 부호",
+   "투신 상관",
+   "사모 상관",
+   "사모 부호",
+   "은행 부호",
+   "기타금융 상대차 중앙",
+   "기타금융 부호",
+   "연기금 상관",
+   "기타법인 상관",
+   "기타법인 부호",
+   "개인 상관",
+   "외국인합계 상관",
+   "외국인합계 부호"
+  ]
+ },
+ "truth_err": {
+  "n": 21,
+  "drop_order(날, 오차%, 빼기 전 미달 칸)": [
+   [
+    "20260716",
+    3.289,
+    15
+   ],
+   [
+    "20260729",
+    3.227,
+    14
+   ],
+   [
+    "20260730",
+    2.972,
+    13
+   ],
+   [
+    "20260710",
+    2.788,
+    13
+   ],
+   [
+    "20260701",
+    2.768,
+    12
+   ],
+   [
+    "20260720",
+    2.607,
+    8
+   ],
+   [
+    "20260707",
+    2.474,
+    7
+   ],
+   [
+    "20260724",
+    2.407,
+    8
+   ],
+   [
+    "20260702",
+    2.351,
+    6
+   ],
+   [
+    "20260706",
+    2.209,
+    6
+   ],
+   [
+    "20260630",
+    2.008,
+    5
+   ],
+   [
+    "20260727",
+    1.972,
+    5
+   ],
+   [
+    "20260703",
+    1.97,
+    4
+   ],
+   [
+    "20260714",
+    1.959,
+    3
+   ],
+   [
+    "20260723",
+    1.942,
+    2
+   ],
+   [
+    "20260713",
+    1.915,
+    6
+   ],
+   [
+    "20260708",
+    1.79,
+    5
+   ],
+   [
+    "20260709",
+    1.777,
+    5
+   ],
+   [
+    "20260722",
+    1.682,
+    3
+   ],
+   [
+    "20260728",
+    1.157,
+    2
+   ],
+   [
+    "20260715",
+    0.981,
+    1
+   ]
+  ],
+  "not_in_T": [],
+  "T_not_needed": [
+   "20260605",
+   "20260608",
+   "20260609",
+   "20260610",
+   "20260616",
+   "20260619",
+   "20260721",
+   "20261020"
+  ]
+ },
+ "min_n": {
+  "시총∪거래대금∪새상장": {
+   "N": 34.0,
+   "KOSPI": 34.0,
+   "KOSDAQ": 31.0,
+   "never": []
+  },
+  "시총∪거래대금": {
+   "N": null,
+   "KOSPI": 34.0,
+   "KOSDAQ": Infinity,
+   "never": [
+    "KOSDAQ 20261020"
+   ]
+  },
+  "시총∪새상장": {
+   "N": 262.0,
+   "KOSPI": 194.0,
+   "KOSDAQ": 262.0,
+   "never": []
+  },
+  "거래대금∪새상장": {
+   "N": 34.0,
+   "KOSPI": 34.0,
+   "KOSDAQ": 31.0,
+   "never": []
+  },
+  "새상장만": {
+   "N": null,
+   "KOSPI": Infinity,
+   "KOSDAQ": Infinity,
+   "never": [
+    "KOSDAQ 20260513",
+    "KOSDAQ 20260609",
+    "KOSDAQ 20260616",
+    "KOSDAQ 20260702",
+    "KOSDAQ 20260703",
+    "KOSDAQ 20260706",
+    "KOSDAQ 20260707",
+    "KOSDAQ 20260708",
+    "KOSDAQ 20260709",
+    "KOSDAQ 20260710",
+    "KOSDAQ 20260713",
+    "KOSDAQ 20260714",
+    "KOSDAQ 20260715",
+    "KOSDAQ 20260716",
+    "KOSDAQ 20260720",
+    "KOSDAQ 20260721",
+    "KOSDAQ 20260722",
+    "KOSDAQ 20260723",
+    "KOSDAQ 20260728",
+    "KOSDAQ 20260729",
+    "KOSDAQ 20260730",
+    "KOSPI 20260513",
+    "KOSPI 20260514"
+   ]
+  }
+ },
+ "need_by_day": {
+  "KOSDAQ 20260513": 1.0,
+  "KOSDAQ 20260514": 0,
+  "KOSDAQ 20260605": 0,
+  "KOSDAQ 20260608": 0,
+  "KOSDAQ 20260609": 1.0,
+  "KOSDAQ 20260610": 0,
+  "KOSDAQ 20260616": 31.0,
+  "KOSDAQ 20260619": 0,
+  "KOSDAQ 20260630": 0,
+  "KOSDAQ 20260701": 0,
+  "KOSDAQ 20260702": 1.0,
+  "KOSDAQ 20260703": 1.0,
+  "KOSDAQ 20260706": 1.0,
+  "KOSDAQ 20260707": 1.0,
+  "KOSDAQ 20260708": 1.0,
+  "KOSDAQ 20260709": 1.0,
+  "KOSDAQ 20260710": 1.0,
+  "KOSDAQ 20260713": 1.0,
+  "KOSDAQ 20260714": 1.0,
+  "KOSDAQ 20260715": 1.0,
+  "KOSDAQ 20260716": 1.0,
+  "KOSDAQ 20260720": 1.0,
+  "KOSDAQ 20260721": 1.0,
+  "KOSDAQ 20260722": 1.0,
+  "KOSDAQ 20260723": 1.0,
+  "KOSDAQ 20260724": 0,
+  "KOSDAQ 20260727": 0,
+  "KOSDAQ 20260728": 1.0,
+  "KOSDAQ 20260729": 1.0,
+  "KOSDAQ 20260730": 1.0,
+  "KOSDAQ 20261020": 0,
+  "KOSPI 20260513": 1.0,
+  "KOSPI 20260514": 34.0
+ },
+ "curve": [
+  {
+   "N": 1,
+   "missed": 2,
+   "missed_days": [
+    "KOSDAQ 20260616",
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 0,
+   "false_days": [],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 4.2,
+   "anchors_max": 7,
+   "standalone_sec": 4,
+   "retry_calls_max_day": 12,
+   "retry_days": 30,
+   "missing_anchor_median_on_truth": 2.0
+  },
+  {
+   "N": 5,
+   "missed": 2,
+   "missed_days": [
+    "KOSDAQ 20260616",
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 1,
+   "false_days": [
+    "KOSDAQ 20260622"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 14.8,
+   "anchors_max": 18,
+   "standalone_sec": 10,
+   "retry_calls_max_day": 48,
+   "retry_days": 31,
+   "missing_anchor_median_on_truth": 5.0
+  },
+  {
+   "N": 10,
+   "missed": 2,
+   "missed_days": [
+    "KOSDAQ 20260616",
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 2,
+   "false_days": [
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260622"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 31.1,
+   "anchors_max": 36,
+   "standalone_sec": 20,
+   "retry_calls_max_day": 93,
+   "retry_days": 32,
+   "missing_anchor_median_on_truth": 8.0
+  },
+  {
+   "N": 20,
+   "missed": 2,
+   "missed_days": [
+    "KOSDAQ 20260616",
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 3,
+   "false_days": [
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260622"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 60.4,
+   "anchors_max": 69,
+   "standalone_sec": 38,
+   "retry_calls_max_day": 174,
+   "retry_days": 33,
+   "missing_anchor_median_on_truth": 12.0
+  },
+  {
+   "N": 30,
+   "missed": 2,
+   "missed_days": [
+    "KOSDAQ 20260616",
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 5,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 85.2,
+   "anchors_max": 97,
+   "standalone_sec": 53,
+   "retry_calls_max_day": 249,
+   "retry_days": 35,
+   "missing_anchor_median_on_truth": 14.0
+  },
+  {
+   "N": 33,
+   "missed": 1,
+   "missed_days": [
+    "KOSPI 20260514"
+   ],
+   "false_alarm": 5,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 255.4,
+   "anchors_mean": 92.9,
+   "anchors_max": 103,
+   "standalone_sec": 57,
+   "retry_calls_max_day": 276,
+   "retry_days": 36,
+   "missing_anchor_median_on_truth": 15.0
+  },
+  {
+   "N": 34,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 5,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 177.3,
+   "anchors_mean": 95.2,
+   "anchors_max": 106,
+   "standalone_sec": 58,
+   "retry_calls_max_day": 285,
+   "retry_days": 36,
+   "missing_anchor_median_on_truth": 16.0
+  },
+  {
+   "N": 50,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 10,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 177.3,
+   "anchors_mean": 137.1,
+   "anchors_max": 153,
+   "standalone_sec": 84,
+   "retry_calls_max_day": 426,
+   "retry_days": 41,
+   "missing_anchor_median_on_truth": 20.0
+  },
+  {
+   "N": 75,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 33,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260521",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707",
+    "KOSPI 20260708",
+    "KOSPI 20260709",
+    "KOSPI 20260710",
+    "KOSPI 20260713",
+    "KOSPI 20260714",
+    "KOSPI 20260715",
+    "KOSPI 20260716",
+    "KOSPI 20260720",
+    "KOSPI 20260721",
+    "KOSPI 20260722",
+    "KOSPI 20260723",
+    "KOSPI 20260724",
+    "KOSPI 20260727",
+    "KOSPI 20260728",
+    "KOSPI 20260729",
+    "KOSPI 20260730"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 139.6,
+   "anchors_mean": 202.3,
+   "anchors_max": 214,
+   "standalone_sec": 118,
+   "retry_calls_max_day": 612,
+   "retry_days": 41,
+   "missing_anchor_median_on_truth": 27.0
+  },
+  {
+   "N": 100,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 34,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260520",
+    "KOSPI 20260521",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707",
+    "KOSPI 20260708",
+    "KOSPI 20260709",
+    "KOSPI 20260710",
+    "KOSPI 20260713",
+    "KOSPI 20260714",
+    "KOSPI 20260715",
+    "KOSPI 20260716",
+    "KOSPI 20260720",
+    "KOSPI 20260721",
+    "KOSPI 20260722",
+    "KOSPI 20260723",
+    "KOSPI 20260724",
+    "KOSPI 20260727",
+    "KOSPI 20260728",
+    "KOSPI 20260729",
+    "KOSPI 20260730"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 139.6,
+   "anchors_mean": 263.0,
+   "anchors_max": 277,
+   "standalone_sec": 152,
+   "retry_calls_max_day": 816,
+   "retry_days": 42,
+   "missing_anchor_median_on_truth": 32.0
+  },
+  {
+   "N": 150,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 45,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260518",
+    "KOSDAQ 20260519",
+    "KOSDAQ 20260520",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260522",
+    "KOSDAQ 20260527",
+    "KOSDAQ 20260529",
+    "KOSDAQ 20260601",
+    "KOSDAQ 20260602",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260623",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260520",
+    "KOSPI 20260521",
+    "KOSPI 20260522",
+    "KOSPI 20260623",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707",
+    "KOSPI 20260708",
+    "KOSPI 20260709",
+    "KOSPI 20260710",
+    "KOSPI 20260713",
+    "KOSPI 20260714",
+    "KOSPI 20260715",
+    "KOSPI 20260716",
+    "KOSPI 20260720",
+    "KOSPI 20260721",
+    "KOSPI 20260722",
+    "KOSPI 20260723",
+    "KOSPI 20260724",
+    "KOSPI 20260727",
+    "KOSPI 20260728",
+    "KOSPI 20260729",
+    "KOSPI 20260730"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 83.8,
+   "anchors_mean": 386.7,
+   "anchors_max": 408,
+   "standalone_sec": 224,
+   "retry_calls_max_day": 1173,
+   "retry_days": 50,
+   "missing_anchor_median_on_truth": 45.0
+  },
+  {
+   "N": 200,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 55,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260518",
+    "KOSDAQ 20260519",
+    "KOSDAQ 20260520",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260522",
+    "KOSDAQ 20260526",
+    "KOSDAQ 20260527",
+    "KOSDAQ 20260529",
+    "KOSDAQ 20260601",
+    "KOSDAQ 20260602",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260623",
+    "KOSDAQ 20260624",
+    "KOSDAQ 20260625",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260519",
+    "KOSPI 20260520",
+    "KOSPI 20260521",
+    "KOSPI 20260522",
+    "KOSPI 20260526",
+    "KOSPI 20260529",
+    "KOSPI 20260608",
+    "KOSPI 20260623",
+    "KOSPI 20260624",
+    "KOSPI 20260625",
+    "KOSPI 20260626",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707",
+    "KOSPI 20260708",
+    "KOSPI 20260709",
+    "KOSPI 20260710",
+    "KOSPI 20260713",
+    "KOSPI 20260714",
+    "KOSPI 20260715",
+    "KOSPI 20260716",
+    "KOSPI 20260720",
+    "KOSPI 20260721",
+    "KOSPI 20260722",
+    "KOSPI 20260723",
+    "KOSPI 20260724",
+    "KOSPI 20260727",
+    "KOSPI 20260728",
+    "KOSPI 20260729",
+    "KOSPI 20260730"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 83.8,
+   "anchors_mean": 508.4,
+   "anchors_max": 533,
+   "standalone_sec": 293,
+   "retry_calls_max_day": 1560,
+   "retry_days": 53,
+   "missing_anchor_median_on_truth": 49.0
+  },
+  {
+   "N": 300,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 70,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260518",
+    "KOSDAQ 20260519",
+    "KOSDAQ 20260520",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260522",
+    "KOSDAQ 20260526",
+    "KOSDAQ 20260527",
+    "KOSDAQ 20260528",
+    "KOSDAQ 20260529",
+    "KOSDAQ 20260601",
+    "KOSDAQ 20260602",
+    "KOSDAQ 20260604",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260623",
+    "KOSDAQ 20260624",
+    "KOSDAQ 20260625",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260519",
+    "KOSPI 20260520",
+    "KOSPI 20260521",
+    "KOSPI 20260522",
+    "KOSPI 20260526",
+    "KOSPI 20260527",
+    "KOSPI 20260528",
+    "KOSPI 20260529",
+    "KOSPI 20260601",
+    "KOSPI 20260602",
+    "KOSPI 20260604",
+    "KOSPI 20260605",
+    "KOSPI 20260608",
+    "KOSPI 20260609",
+    "KOSPI 20260610",
+    "KOSPI 20260612",
+    "KOSPI 20260616",
+    "KOSPI 20260619",
+    "KOSPI 20260622",
+    "KOSPI 20260623",
+    "KOSPI 20260624",
+    "KOSPI 20260625",
+    "KOSPI 20260626",
+    "KOSPI 20260629",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707",
+    "KOSPI 20260708",
+    "KOSPI 20260709",
+    "KOSPI 20260710",
+    "KOSPI 20260713",
+    "KOSPI 20260714",
+    "KOSPI 20260715"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 83.8,
+   "anchors_mean": 746.7,
+   "anchors_max": 773,
+   "standalone_sec": 425,
+   "retry_calls_max_day": 2271,
+   "retry_days": 55,
+   "missing_anchor_median_on_truth": 53.0
+  },
+  {
+   "N": 500,
+   "missed": 0,
+   "missed_days": [],
+   "false_alarm": 76,
+   "false_days": [
+    "KOSDAQ 20260515",
+    "KOSDAQ 20260518",
+    "KOSDAQ 20260519",
+    "KOSDAQ 20260520",
+    "KOSDAQ 20260521",
+    "KOSDAQ 20260522",
+    "KOSDAQ 20260526",
+    "KOSDAQ 20260527",
+    "KOSDAQ 20260528",
+    "KOSDAQ 20260529",
+    "KOSDAQ 20260601",
+    "KOSDAQ 20260602",
+    "KOSDAQ 20260604",
+    "KOSDAQ 20260611",
+    "KOSDAQ 20260612",
+    "KOSDAQ 20260615",
+    "KOSDAQ 20260617",
+    "KOSDAQ 20260618",
+    "KOSDAQ 20260622",
+    "KOSDAQ 20260623",
+    "KOSDAQ 20260624",
+    "KOSDAQ 20260625",
+    "KOSDAQ 20260626",
+    "KOSDAQ 20260629",
+    "KOSPI 20260515",
+    "KOSPI 20260518",
+    "KOSPI 20260519",
+    "KOSPI 20260520",
+    "KOSPI 20260521",
+    "KOSPI 20260522",
+    "KOSPI 20260526",
+    "KOSPI 20260527",
+    "KOSPI 20260528",
+    "KOSPI 20260529",
+    "KOSPI 20260601",
+    "KOSPI 20260602",
+    "KOSPI 20260604",
+    "KOSPI 20260605",
+    "KOSPI 20260608",
+    "KOSPI 20260609",
+    "KOSPI 20260610",
+    "KOSPI 20260611",
+    "KOSPI 20260612",
+    "KOSPI 20260615",
+    "KOSPI 20260616",
+    "KOSPI 20260617",
+    "KOSPI 20260618",
+    "KOSPI 20260619",
+    "KOSPI 20260622",
+    "KOSPI 20260623",
+    "KOSPI 20260624",
+    "KOSPI 20260625",
+    "KOSPI 20260626",
+    "KOSPI 20260629",
+    "KOSPI 20260630",
+    "KOSPI 20260701",
+    "KOSPI 20260702",
+    "KOSPI 20260703",
+    "KOSPI 20260706",
+    "KOSPI 20260707"
+   ],
+   "uncaught_max_err_pct": 0.159,
+   "uncaught_max_err_억": 83.8,
+   "anchors_mean": 1211.1,
+   "anchors_max": 1236,
+   "standalone_sec": 680,
+   "retry_calls_max_day": 3663,
+   "retry_days": 55,
+   "missing_anchor_median_on_truth": 61.0
+  }
+ ],
+ "min_n_grid_note": "N 은 날마다 필요한 최소 순위의 최대라 1~무한 전부를 본 것과 같다",
+ "blocks": [
+  {
+   "block": "KOSDAQ 20260513~20260514",
+   "days": 2,
+   "need": 1.0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSDAQ 20260605~20260610",
+   "days": 4,
+   "need": 1.0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSDAQ 20260616~20260616",
+   "days": 1,
+   "need": 31.0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSDAQ 20260619~20260619",
+   "days": 1,
+   "need": 0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSDAQ 20260630~20260730",
+   "days": 22,
+   "need": 1.0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSDAQ 20261020~20261020",
+   "days": 1,
+   "need": 0,
+   "N_from_others": 34.0,
+   "missed_if_held_out": 0
+  },
+  {
+   "block": "KOSPI 20260513~20260514",
+   "days": 2,
+   "need": 34.0,
+   "N_from_others": 31.0,
+   "missed_if_held_out": 1
+  }
+ ],
+ "inject": [
+  {
+   "N": 10,
+   "single_worst_pct": 4.288,
+   "single_worst_억": 9505.5,
+   "single_worst_day": "KOSPI 20260903",
+   "detect_1pct_missing": 0.1356,
+   "detect_5pct_missing": 0.5575,
+   "undetected_err_pct_max": 4.515,
+   "undetected_n": 5254
+  },
+  {
+   "N": 20,
+   "single_worst_pct": 4.288,
+   "single_worst_억": 9505.5,
+   "single_worst_day": "KOSPI 20260903",
+   "detect_1pct_missing": 0.2647,
+   "detect_5pct_missing": 0.7846,
+   "undetected_err_pct_max": 2.394,
+   "undetected_n": 3822
+  },
+  {
+   "N": 30,
+   "single_worst_pct": 4.288,
+   "single_worst_억": 9505.5,
+   "single_worst_day": "KOSPI 20260903",
+   "detect_1pct_missing": 0.3398,
+   "detect_5pct_missing": 0.8841,
+   "undetected_err_pct_max": 0.935,
+   "undetected_n": 3120
+  },
+  {
+   "N": 34,
+   "single_worst_pct": 4.288,
+   "single_worst_억": 9505.5,
+   "single_worst_day": "KOSPI 20260903",
+   "detect_1pct_missing": 0.3833,
+   "detect_5pct_missing": 0.9159,
+   "undetected_err_pct_max": 0.916,
+   "undetected_n": 2817
+  },
+  {
+   "N": 50,
+   "single_worst_pct": 4.288,
+   "single_worst_억": 9505.5,
+   "single_worst_day": "KOSPI 20260903",
+   "detect_1pct_missing": 0.5022,
+   "detect_5pct_missing": 0.9739,
+   "undetected_err_pct_max": 0.456,
+   "undetected_n": 2106
+  },
+  {
+   "N": 100,
+   "single_worst_pct": 2.184,
+   "single_worst_억": 3744.6,
+   "single_worst_day": "KOSPI 20260917",
+   "detect_1pct_missing": 0.7403,
+   "detect_5pct_missing": 0.999,
+   "undetected_err_pct_max": 0.16,
+   "undetected_n": 1048
+  },
+  {
+   "N": 150,
+   "single_worst_pct": 0.442,
+   "single_worst_억": 505.3,
+   "single_worst_day": "KOSDAQ 20260910",
+   "detect_1pct_missing": 0.8833,
+   "detect_5pct_missing": 1.0,
+   "undetected_err_pct_max": 0.127,
+   "undetected_n": 469
+  },
+  {
+   "N": 300,
+   "single_worst_pct": 0.324,
+   "single_worst_억": 204.7,
+   "single_worst_day": "KOSDAQ 20260907",
+   "detect_1pct_missing": 0.9866,
+   "detect_5pct_missing": 1.0,
+   "undetected_err_pct_max": 0.025,
+   "undetected_n": 54
+  }
+ ],
+ "f5": {
+  "KOSPI": {
+   "threshold_억": 177.3,
+   "threshold_day": "20260630",
+   "clean_p50": 0.22,
+   "clean_p95": 69.4,
+   "clean_top5": [
+    [
+     "20260630",
+     177.3
+    ],
+    [
+     "20260706",
+     161.4
+    ],
+    [
+     "20260714",
+     91.8
+    ],
+    [
+     "20260702",
+     84.3
+    ],
+    [
+     "20260708",
+     75.2
+    ]
+   ],
+   "truth_days": 2,
+   "missed": [
+    [
+     "20260514",
+     166.2
+    ]
+   ],
+   "truth_min_억": 166.2,
+   "loo_false_alarm": 1,
+   "clean_days": 115
+  },
+  "KOSDAQ": {
+   "threshold_억": 139.6,
+   "threshold_day": "20260529",
+   "clean_p50": 0.32,
+   "clean_p95": 39.8,
+   "clean_top5": [
+    [
+     "20260529",
+     139.6
+    ],
+    [
+     "20260629",
+     58.1
+    ],
+    [
+     "20260527",
+     45.4
+    ],
+    [
+     "20261021",
+     42.4
+    ],
+    [
+     "20260515",
+     40.4
+    ]
+   ],
+   "truth_days": 31,
+   "missed": [
+    [
+     "20260609",
+     49.7
+    ],
+    [
+     "20260616",
+     57.9
+    ]
+   ],
+   "truth_min_억": 49.7,
+   "loo_false_alarm": 1,
+   "clean_days": 86
+  }
+ },
+ "posthoc": {
+  "new_until_first_row": {
+   "extra_days_caught": [
+    "KOSDAQ 20260608 오차 646.6억 T",
+    "KOSDAQ 20260609 오차 49.7억 T",
+    "KOSDAQ 20260610 오차 230.8억 T",
+    "KOSDAQ 20260611 오차 24.6억",
+    "KOSDAQ 20260612 오차 16.6억",
+    "KOSDAQ 20260615 오차 36.8억",
+    "KOSDAQ 20260616 오차 57.9억 T",
+    "KOSDAQ 20260617 오차 17.4억",
+    "KOSDAQ 20260618 오차 34.5억",
+    "KOSDAQ 20260619 오차 196.8억 T",
+    "KOSDAQ 20260622 오차 27.9억",
+    "KOSDAQ 20260623 오차 37.6억",
+    "KOSDAQ 20260624 오차 18.1억",
+    "KOSDAQ 20260625 오차 14.1억",
+    "KOSDAQ 20260626 오차 11.5억",
+    "KOSDAQ 20260629 오차 58.1억",
+    "KOSDAQ 20260630 오차 1596.8억 T",
+    "KOSDAQ 20260701 오차 3269.6억 T",
+    "KOSDAQ 20260702 오차 1876.9억 T",
+    "KOSDAQ 20260703 오차 1356.1억 T",
+    "KOSDAQ 20260706 오차 1359.8억 T",
+    "KOSDAQ 20260707 오차 1566.2억 T",
+    "KOSDAQ 20260708 오차 1099.8억 T",
+    "KOSDAQ 20260709 오차 1048.8억 T",
+    "KOSDAQ 20260710 오차 1924.9억 T",
+    "KOSDAQ 20260713 오차 1420.7억 T",
+    "KOSDAQ 20260714 오차 1319.4억 T",
+    "KOSDAQ 20260715 오차 626.8억 T",
+    "KOSDAQ 20260716 오차 1552.5억 T",
+    "KOSDAQ 20260720 오차 1259.9억 T",
+    "KOSDAQ 20260721 오차 143.7억 T",
+    "KOSDAQ 20260722 오차 911.9억 T",
+    "KOSDAQ 20260723 오차 1061.9억 T",
+    "KOSDAQ 20260724 오차 1246.1억 T",
+    "KOSDAQ 20260727 오차 879.9억 T",
+    "KOSDAQ 20260728 오차 551.9억 T",
+    "KOSDAQ 20260729 오차 2094.0억 T",
+    "KOSDAQ 20260730 오차 1335.3억 T",
+    "KOSDAQ 20261021 오차 83.8억"
+   ]
+  },
+  "with_1021": {
+   "must": 34,
+   "N_first_day_rule": null,
+   "N_until_first_row": 34.0,
+   "N_by_market": {
+    "KOSPI": 34.0,
+    "KOSDAQ": 1.0
+   }
+  },
+  "july_event": {
+   "days": 22,
+   "fail_cells_without_it": 0,
+   "fail_cells_without_others": 11
+  },
+  "single_drop": [
+   {
+    "N": 34,
+    "prev_day": [
+     4.288,
+     9505.5,
+     "KOSPI 20260903",
+     "047050"
+    ],
+    "plus_same_day": [
+     0.442,
+     505.3,
+     "KOSDAQ 20260910",
+     "079940"
+    ]
+   },
+   {
+    "N": 50,
+    "prev_day": [
+     4.288,
+     9505.5,
+     "KOSPI 20260903",
+     "047050"
+    ],
+    "plus_same_day": [
+     0.245,
+     335.4,
+     "KOSDAQ 20260611",
+     "124500"
+    ]
+   },
+   {
+    "N": 75,
+    "prev_day": [
+     2.184,
+     3744.6,
+     "KOSPI 20260917",
+     "251270"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   },
+   {
+    "N": 100,
+    "prev_day": [
+     2.184,
+     3744.6,
+     "KOSPI 20260917",
+     "251270"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   },
+   {
+    "N": 130,
+    "prev_day": [
+     2.184,
+     3744.6,
+     "KOSPI 20260917",
+     "251270"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   },
+   {
+    "N": 140,
+    "prev_day": [
+     0.442,
+     505.3,
+     "KOSDAQ 20260910",
+     "079940"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   },
+   {
+    "N": 150,
+    "prev_day": [
+     0.442,
+     505.3,
+     "KOSDAQ 20260910",
+     "079940"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   },
+   {
+    "N": 200,
+    "prev_day": [
+     0.324,
+     204.7,
+     "KOSDAQ 20260907",
+     "012210"
+    ],
+    "plus_same_day": [
+     0.156,
+     109.8,
+     "KOSDAQ 20261028",
+     "0158S0"
+    ]
+   }
+  ],
+  "f5_after_0731": {
+   "KOSPI": {
+    "threshold_억": 0.32,
+    "days": 63,
+    "missed": [],
+    "alarms_before_0731_on_clean": 52,
+    "clean_before_0731": 52
+   },
+   "KOSDAQ": {
+    "threshold_억": 10.53,
+    "days": 61,
+    "missed": [],
+    "alarms_before_0731_on_clean": 20,
+    "clean_before_0731": 24
+   }
+  }
+ }
+}
