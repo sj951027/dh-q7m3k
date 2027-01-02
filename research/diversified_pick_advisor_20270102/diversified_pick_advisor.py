@@ -10,9 +10,10 @@
     python -X utf8 diversified_pick_advisor.py --input candidates.json --pick 000001,000005   # 직접 조합
 
 입력 JSON (순서 = 기본 순위):
-    {"candidates": [{"ticker": "000001", "name": "A", "score": 0.91, "sector": "반도체",
+    {"candidates": [{"ticker": "000001", "name": "A", "score": 0.91, "bucket": "BUY", "sector": "반도체",
                      "themes": ["HBM"], "returns": {"20261103": 0.012, ...}}, ...],
      "held": ["000001", {"ticker": "000099", "name": "X", "sector": "반도체", "returns": {...}}]}
+bucket 을 적으면 교체안은 BUY 안에서만 찾고, 안 나올 때만 WAIT 을 '참고' 한 줄로 따로 보여 준다.
 returns 는 하루 수익률을 소수로 적는다(1.2% = 0.012). 날짜 없이 배열로 줄 때는 모든 종목의 길이가 같아야 한다.
 
 이 모듈은 DB·네트워크·파일을 스스로 읽거나 쓰지 않는다(명령줄에서 --input 으로 준 파일만 읽는다).
@@ -47,6 +48,7 @@ class Options:
     max_avg_loss: float = 0.10     # 평균 점수를 최대 몇 % 까지 포기하나
     max_swap_drop: float | None = 0.15   # 한 자리를 바꿀 때 그 자리 점수가 최대 몇 % 까지 낮아져도 되나(None = 안 봄)
     max_swaps: int | None = None   # 몇 자리까지 바꾸나(None = 제한 없음)
+    weak_rank_limit: int | None = None   # 상관은 경고선 아래이고 업종·테마만 겹친 것을 풀 때 몇 위까지 내려가나(None = K 의 두 배)
     score_weight: float = 1.0      # 후보를 고를 때 평균 상관 0.01 과 평균 점수 1% 를 같은 값으로 친다
 
     def __post_init__(self):
@@ -62,6 +64,8 @@ class Options:
             raise ValueError("점수 손실 상한은 0~1 사이 비율이다(10% = 0.10)")
         if self.max_swaps is not None and (not whole(self.max_swaps) or self.max_swaps < 0):
             raise ValueError("max_swaps 는 0 이상의 정수여야 한다")
+        if self.weak_rank_limit is not None and (not whole(self.weak_rank_limit) or self.weak_rank_limit < 1):
+            raise ValueError("weak_rank_limit 는 1 이상의 정수여야 한다")
         if not (math.isfinite(self.score_weight) and self.score_weight >= 0):
             raise ValueError("score_weight 는 0 이상이어야 한다")
 
@@ -128,7 +132,11 @@ def _item(raw, where, need_score=True):
     if not isinstance(themes, (list, tuple, set)):
         raise ValueError(f"{where} {t}: themes 는 배열이어야 한다")
     kind, rets = _returns(raw.get("returns"), f"{where} {t}")
-    return {"ticker": t, "name": str(raw.get("name") or t).strip(), "score": score, "sector": _sector(raw.get("sector")),
+    bucket = raw.get("bucket")
+    if bucket is not None and not isinstance(bucket, str):
+        raise ValueError(f"{where} {t}: bucket 은 BUY·WAIT 같은 글자여야 한다")
+    return {"ticker": t, "name": str(raw.get("name") or t).strip(), "score": score,
+            "bucket": (bucket or "").strip().upper() or None, "sector": _sector(raw.get("sector")),
             "themes": sorted({x for x in (_sector(v) for v in themes) if x}), "kind": kind, "returns": rets}
 
 
@@ -161,11 +169,24 @@ class _Book:
         self.items = items + list(held_items.values())
         self.held = list(range(self.n, len(self.items)))
         self.held_tickers = set(held_items)
-        sc = [it["score"] for it in items]
-        if any(b > a + EPS for a, b in zip(sc, sc[1:])):
+        self.bucketed = any(it["bucket"] for it in items)   # 하나라도 적혀 있으면 BUY 로 적힌 종목만 교체 후보다
+        k = min(opt.k, self.n)
+        self.pool = [j for j in range(k, self.n) if not self.bucketed or items[j]["bucket"] == "BUY"]
+        self.weak_limit = opt.weak_rank_limit or 2 * opt.k
+        blank = sum(it["bucket"] is None for it in items[k:])
+        if self.bucketed and blank:
+            self.warnings.append(f"{k + 1}위 아래에서 BUY/WAIT 표시가 없는 후보 {blank}개는 교체안에도 참고에도 쓰지 않았다")
+        bare = [f"{i + 1}위 {it['name']}" for i, it in enumerate(items[:k]) if it["bucket"] is None]
+        if self.bucketed and bare:
+            self.warnings.append(f"상위 {k}개 가운데 BUY/WAIT 표시 없음: {' · '.join(bare)}")
+        waits = [f"{i + 1}위 {it['name']}" for i, it in enumerate(items[:k]) if it["bucket"] == "WAIT"]
+        if waits:
+            self.warnings.append(f"상위 {k}개 가운데 WAIT(반전 미확인 대기): {' · '.join(waits)}")
+        groups = [[it["score"] for it in items if it["bucket"] == b] for b in {it["bucket"] for it in items}]
+        if any(b > a + EPS for sc in groups for a, b in zip(sc, sc[1:])):   # BUY → WAIT 순서로 적힌 목록은 버킷 안에서만 견준다
             self.warnings.append("입력 순서가 점수 순서와 다르다 — 입력 순서를 기본 순위로 그대로 썼다")
         self._matrix()
-        self._pairs, self.unsure = {}, set()
+        self._pairs, self.unsure, self.far = {}, set(), set()
         # 쓸 만한 수익률이 없는 종목. 이런 종목과의 상관은 누구와도 못 잰다
         self.blind = [int(ok.sum()) < opt.min_obs or float(np.ptp(row[ok])) < 1e-12
                       for row, ok in ((row, np.isfinite(row)) for row in self.R)]
@@ -284,7 +305,7 @@ def _comparable(bk, j, rest):
 
 def _seen(bk, orig):
     """어느 한 자리에라도 넣어 견줘 볼 수 있는 K 위 밖 후보."""
-    return [j for j in range(len(orig), bk.n) if any(_comparable(bk, j, [i for i in orig if i != out]) for out in _outs(bk, orig, orig))]
+    return [j for j in bk.pool if any(_comparable(bk, j, [i for i in orig if i != out]) for out in _outs(bk, orig, orig))]
 
 
 def _no_rise(a, b):
@@ -299,7 +320,7 @@ def _outs(bk, cur, orig):
 def _best_swap(bk, cur, orig, capped):
     """지금 묶음에서 겹침을 줄이는 한 자리 교체 중 가장 나은 것. 없으면 None.
 
-    업종을 몰라 판단을 미룬 후보는 bk.unsure 에 적어 둔다.
+    업종을 몰라 판단을 미룬 후보는 bk.unsure 에, 약한 겹침 하나를 풀기엔 순위가 너무 먼 후보는 bk.far 에 적어 둔다.
     capped=False 는 '상한이 없었다면 가장 덜 손해 보는 교체가 무엇인가'를 설명하려고만 쓴다.
     """
     o, it = bk.opt, bk.items
@@ -309,7 +330,7 @@ def _best_swap(bk, cur, orig, capped):
     for out in _outs(bk, cur, orig):
         rest = [i for i in cur if i != out]
         by_sector = any(bk.pair(i, j)["same_sector"] for i, j in bk.links(cur) if out in (i, j))
-        for j in range(len(orig), bk.n):
+        for j in bk.pool:
             if j in cur or not _comparable(bk, j, rest):
                 continue
             new = sorted(rest + [j])
@@ -322,11 +343,16 @@ def _best_swap(bk, cur, orig, capped):
             if by_sector and risk[:2] == risk0[:2] and it[j]["sector"] is None:
                 bk.unsure.add(j)                        # 업종을 모르는 종목으로 '업종 겹침이 풀렸다'고 하지 않는다
                 continue
+            far = j + 1 > bk.weak_limit
+            if far and risk[:2] == risk0[:2]:           # 줄어드는 것이 업종·테마 겹침뿐이면 멀리 내려가지 않는다
+                bk.far.add(j)
+                continue
             drop = (it[out]["score"] - it[j]["score"]) / it[out]["score"]
             loss = (score0 - np.mean([it[i]["score"] for i in new])) / score0
             if capped and (loss > o.max_avg_loss + EPS or (o.max_swap_drop is not None and drop > o.max_swap_drop + EPS)):
                 continue
-            key = ((risk, round((held or 0.0) + o.score_weight * max(loss, 0.0), 12), j, -out) if capped
+            # 강한 겹침을 똑같이 풀면 가까운 쪽 먼저 — 약한 겹침을 하나 더 풀려고 멀리 가지 않는다
+            key = ((risk[:2], far, risk[2], round((held or 0.0) + o.score_weight * max(loss, 0.0), 12), j, -out) if capped
                    else (round(drop, 12), risk, j, -out))
             if best_key is None or key < best_key:
                 best_key, best = key, {"out": out, "in": j, "drop": float(drop), "avg_loss": float(loss), "sel": new}
@@ -342,6 +368,33 @@ def _propose(bk, orig):
         swaps.append(s)
         cur = s["sel"]
     return cur, swaps
+
+
+def _reference(bk, orig, limit=2):
+    """교체안이 안 나온 날 따로 보여 줄 WAIT 종목. 상위 K·보유 종목 어느 것과도 안 겹치고, 상위 K 끼리보다 덜 닮은 것을 순위대로."""
+    base, weak, out = bk.mean_corr(orig), bk.risk(orig)[:2] == (0, 0), []
+    for j in range(len(orig), bk.n):
+        if len(out) == limit or (weak and j + 1 > bk.weak_limit):
+            break
+        if bk.items[j]["bucket"] != "WAIT" or bk.items[j]["sector"] is None or not _comparable(bk, j, orig):
+            continue
+        pairs = [bk.pair(i, j) for i in orig + bk.held]
+        corr = [p["corr"] for p in pairs[:len(orig)] if p["corr"] is not None]
+        if 2 * len(corr) < len(orig) or any(bk.pair(x["i"], j)["issue"] or bk.pair(x["i"], j)["corr"] is None for x in out):
+            continue                                    # 상위 K 의 절반도 못 견줬거나, 먼저 고른 참고 종목과 겹친다
+        if any(p["issue"] for p in pairs) or not _no_rise(base, float(np.mean(corr))):
+            continue
+        out.append({"i": j, "corr": float(np.mean(corr)), "max": max(corr), "n": len(corr)})
+    return out
+
+
+WAIT_LABEL = "참고 · WAIT(반전 미확인 대기)"
+
+
+def _say_reference(bk, orig, refs):
+    who = " / ".join(f"[대기] {r['i'] + 1}위 {bk.items[r['i']]['name']}({bk.items[r['i']]['sector']}, 상위 {len(orig)}개{'' if r['n'] == len(orig) else ' 중 잰 ' + str(r['n']) + '개'}와 평균 상관 {_c(r['corr'])})"
+                     for r in refs)
+    return f"{WAIT_LABEL}: {who} — 교체안이 아니라 지켜볼 종목입니다."
 
 
 # ───────────────────────── 말로 풀기 ─────────────────────────
@@ -449,6 +502,7 @@ def _left_over(bk, i, j, p):
 
 def _message(bk, orig, new, swaps, status, relaxed, m0, m1):
     issues, unknown = _issues(bk, orig), _unknown(m0)
+    cand = "BUY 후보" if bk.bucketed else "후보"
     keep = ["원래대로", "직접 조합"]
     if status == "empty":
         return ["오늘은 살펴볼 후보가 없습니다."], []
@@ -481,7 +535,7 @@ def _message(bk, orig, new, swaps, status, relaxed, m0, m1):
             parts.append(f"업종은 {a}개 그대로이고(모르는 종목 {ua} → {ub}개)")
         elif a != b:
             parts.append(f"업종은 {a} → {b}개" + (f"(모름 {ua} → {ub}개)" if ua or ub else "") + ("로 줄고" if b < a else "가 되고"))
-        what = (f"{_who(bk, outs)} 대신 {_who(bk, ins)}로 바꾸면 " if len(swaps) <= 3 else
+        what = ("BUY 안에서 " if bk.bucketed else "") + (f"{_who(bk, outs)} 대신 {_who(bk, ins)}로 바꾸면 " if len(swaps) <= 3 else
                 f"{len(swaps)}자리를 바꾸면({outs[0] + 1}위 {bk.items[outs[0]]['name']} → {ins[0] + 1}위 {bk.items[ins[0]]['name']} 등) ")
         second = what + "".join(f"{x}, " for x in parts if x) + _say_score(bk, m0["avg_score"], m1["avg_score"])
         left = _issues(bk, new)
@@ -498,21 +552,29 @@ def _message(bk, orig, new, swaps, status, relaxed, m0, m1):
         over = (f"그 자리 점수가 {_s(out['score'], scale)} → {_ro(_s(j['score'], scale))} {relaxed['drop'] * 100:.1f}% 낮아집니다"
                 f"(상한 {o.max_swap_drop * 100:g}%)" if o.max_swap_drop is not None and relaxed["drop"] > o.max_swap_drop + EPS
                 else f"평균 점수가 {relaxed['avg_loss'] * 100:.1f}% 낮아집니다(상한 {o.max_avg_loss * 100:g}%)")
-        second = f"{seen}겹친 쌍에서 순위가 낮은 쪽을 바꾸려면 {_who(bk, [relaxed['out']])} 대신 {_who(bk, [relaxed['in']])}까지 내려가야 하고, {over}. 여기선 그냥 상위권 그대로가 낫습니다."
+        second = f"{seen}{'BUY 안에서 ' if bk.bucketed else ''}겹친 쌍에서 순위가 낮은 쪽을 바꾸려면 {_who(bk, [relaxed['out']])} 대신 {_who(bk, [relaxed['in']])}까지 내려가야 하고, {over}. 여기선 그냥 상위권 그대로가 낫습니다."
     elif status == "keep_no_pool":
         second = f"다만 후보가 {bk.n}개뿐이라 바꿔 넣을 종목이 없습니다."
+    elif status == "keep_no_buy":
+        second = f"{len(orig) + 1}위부터는 매수(BUY) 후보가 없어 교체안은 내지 않았습니다."
+    elif status == "keep_too_far":
+        why = ("업종·테마만 겹쳤고 상관은 못 잰 쌍이 있지만" if any(p["corr"] is None for _, _, p in issues)
+               else "상관은 경고선 아래이고 업종·테마만 겹친 약한 겹침이라")
+        second = f"{why}, 이것을 풀자고 {bk.weak_limit}위보다 아래로 내려가지는 않았습니다. 여기선 그냥 상위권 그대로가 낫습니다."
     elif status == "keep_score_unusable":
         second = "상위권에 점수가 0 이하이거나 제외 표시인 종목이 있어 손실을 비율로 잴 수 없습니다. 분산안은 내지 않았습니다."
     elif status == "keep_swaps_off":
         second = "바꿀 수 있는 자리 수를 0 으로 두어 분산안은 내지 않았습니다."
     elif status == "keep_unmeasurable":
-        second = ("남은 후보는 모두 이미 보유 중이거나, 점수가 0 이하(제외 표시)이거나, 함께 거래된 날이 모자라 견줘 볼 수 없었습니다. "
+        second = (f"남은 {cand}는 모두 이미 보유 중이거나, 점수가 0 이하(제외 표시)이거나, 함께 거래된 날이 모자라 견줘 볼 수 없었습니다. "
                   "그래서 분산안을 내지 못했습니다.")
     else:
-        pool, seen = bk.n - len(orig), len(_seen(bk, orig))
-        second = (f"겹친 쌍에서 순위가 낮은 쪽을 바꿔 봤지만, 견줄 수 있는 후보 {seen}개{f'(못 견준 후보 {pool - seen}개)' if seen < pool else ''} 가운데 "
+        pool, seen = len(bk.pool), len(_seen(bk, orig))
+        second = (f"겹친 쌍에서 순위가 낮은 쪽을 바꿔 봤지만, 견줄 수 있는 {cand} {seen}개{f'(못 견준 {cand} {pool - seen}개)' if seen < pool else ''} 가운데 "
                   f"{'보유 종목까지 넣은 ' if bk.held else ''}평균 상관을 늘리지 않으면서 겹침을 줄이는 종목을 찾지 못했습니다. ")
         second += (f"그중 {len(bk.unsure)}개는 업종을 몰라 판단을 미뤘습니다." if bk.unsure else "여기선 그냥 상위권 그대로가 낫습니다.")
+    if bk.far and status in ("keep_score_gap", "keep_no_better"):
+        second += f" (업종·테마만 겹친 쌍을 풀자고 {bk.weak_limit}위보다 아래로 내려가지는 않았습니다.)"
     return [first, second], keep
 
 
@@ -523,7 +585,7 @@ def _r(v, d=4):
 
 def _picks(bk, sel):
     return [{"rank": i + 1, "ticker": bk.items[i]["ticker"], "name": bk.items[i]["name"], "score": bk.items[i]["score"],
-             "sector": bk.items[i]["sector"]} for i in sorted(sel)]
+             "bucket": bk.items[i]["bucket"], "sector": bk.items[i]["sector"]} for i in sorted(sel)]
 
 
 def _pair_json(bk, i, j, p):
@@ -558,6 +620,10 @@ def _change(a, b):
             "avg_score": score}
 
 
+# 겹침이 있는데 교체안이 안 나온 날. 이때만 WAIT 참고 한 줄을 붙인다
+REFERENCE_ON = {"keep_no_buy", "keep_too_far", "keep_score_gap", "keep_no_better", "keep_unmeasurable", "keep_score_unusable"}
+
+
 def advise(candidates, held=None, pick=None, options=None, **kw):
     """후보 목록(입력 순서 = 기본 순위)을 받아 '그대로 / 분산안 / (있으면) 직접 조합'을 나란히 돌려준다. 입력은 바꾸지 않는다."""
     if options is not None and kw:
@@ -576,6 +642,8 @@ def advise(candidates, held=None, pick=None, options=None, **kw):
         status = "keep_no_pool"
     elif not all(_usable(bk.items[i]["score"]) for i in orig):
         status = "keep_score_unusable"
+    elif not bk.pool:
+        status = "keep_no_buy"
     elif opt.max_swaps == 0:
         status = "keep_swaps_off"
     else:
@@ -584,17 +652,19 @@ def advise(candidates, held=None, pick=None, options=None, **kw):
             status = "proposal"
         else:
             relaxed = _best_swap(bk, orig, orig, False)
-            status = ("keep_score_gap" if relaxed else "keep_no_better" if _seen(bk, orig)
+            status = ("keep_too_far" if bk.far and bk.risk(orig)[:2] == (0, 0) else "keep_score_gap" if relaxed else "keep_no_better" if _seen(bk, orig)
                       else "keep_unmeasurable")
     m0, m1 = bk.metrics(orig), bk.metrics(new)
     lines, choices = _message(bk, orig, new, swaps, status, relaxed, m0, m1)
+    refs = _reference(bk, orig) if status in REFERENCE_ON else []
     question = QUESTION.format(" / ".join(choices)) if choices else None
     custom = None
     if pick is not None:
         custom = _custom(bk, pick, orig, m0)
     return {
         "schema": SCHEMA, "status": status, "asof": bk.asof, "n_candidates": bk.n, "k": len(orig), "settings": asdict(opt),
-        "message": lines + ([question] if question else []), "choices": choices,
+        "message": lines + ([question] if question else []) + ([_say_reference(bk, orig, refs)] if refs else []), "choices": choices,
+        "reference_wait": [{**_picks(bk, [r["i"]])[0], "avg_corr_to_top": _r(r["corr"]), "max_corr_to_top": _r(r["max"]), "n_measured": r["n"]} for r in refs],
         "options": {"original": _option(bk, "원래대로", orig, orig), "diversified": _option(bk, "분산안", new, orig), "custom": custom},
         "change": _change(m0, m1),
         "swaps": [{"out_rank": s["out"] + 1, "out": bk.items[s["out"]]["ticker"], "in_rank": s["in"] + 1, "in": bk.items[s["in"]]["ticker"],
@@ -623,6 +693,9 @@ def _custom(bk, pick, orig, m0):
                       if left else "눈에 띄게 겹치는 쌍은 없습니다." if len(sel) == 1 or m["avg_corr"] is not None
                       else "겹치는지 판단할 자료가 모자랍니다."]
     out["message"][1] += _unknown(m)
+    waits = [i for i in sorted(sel) if bk.items[i]["bucket"] == "WAIT"]
+    if waits:
+        out["message"].append(f"이 가운데 WAIT(반전 미확인 대기) 종목: {_who(bk, waits)}")
     return out
 
 
@@ -632,7 +705,7 @@ def render(result):
     o, d, c = (result["options"][k] for k in ("original", "diversified", "custom"))
     if o["picks"]:
         def names(x):
-            return " · ".join(f"{p['rank']}위 {p['name']}" for p in x["picks"])
+            return " · ".join(f"{p['rank']}위 {p['name']}{'[대기]' if p['bucket'] == 'WAIT' else ''}" for p in x["picks"])
         out += ["", f"[원래대로] {names(o)}"]
         if not d["same_as_original"]:
             out.append(f"[분산안]   {names(d)}")

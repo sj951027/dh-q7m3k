@@ -470,6 +470,137 @@ def test_halt_and_break_edges():
         assert dpa._Book(c, None, dpa.Options(k=2)).pair(0, 1)["n_days"] == n
 
 
+# ── 2단 브리핑: 교체안은 BUY 안에서만 · WAIT 은 참고 한 줄 (2027-01-02 사용자) ──
+def tag(c, buckets):
+    for x, b in zip(c, buckets):
+        x["bucket"] = {"B": "BUY", "W": "WAIT", "O": "OBSERVE", "-": None}[b]
+    return c
+
+
+REF = "참고 · WAIT(반전 미확인 대기)"
+
+
+def test_swap_comes_from_buy_even_if_wait_is_better():
+    r = advise(tag(pair_then([.9, .89, .95, .94, .80]), "BBWWB"), k=2)
+    assert [s["in_rank"] for s in r["swaps"]] == [5] and r["message"][1].startswith("BUY 안에서 2위(종목2) 대신 5위(종목5)로")
+    assert r["reference_wait"] == [] and REF not in render(r) and not r["warnings"]
+
+
+def test_wait_is_only_a_labelled_reference_line():
+    c = tag(pair_then([.9, .89, .88, .87, .86], sectors=["반도체", "반도체", "보험", "통신", "식료품"]), "BBWWW")
+    r = advise(c, k=2)
+    assert r["status"] == "keep_no_buy" and r["swaps"] == [] and "분산안" not in r["choices"]
+    assert r["options"]["diversified"]["same_as_original"] and [x["rank"] for x in r["reference_wait"]] == [3, 4]
+    assert r["message"][1:] == [
+        "3위부터는 매수(BUY) 후보가 없어 교체안은 내지 않았습니다.",
+        "원래대로 / 직접 조합 중 어느 쪽으로 보실래요?",
+        REF + ": [대기] 3위 종목3(보험, 상위 2개와 평균 상관 0.00) / [대기] 4위 종목4(통신, 상위 2개와 평균 상관 0.00) — 교체안이 아니라 지켜볼 종목입니다."]
+
+
+def test_reference_only_when_overlap_remains_without_proposal():
+    ind = ["가", "나", "다", "라"]
+    assert advise(tag(one_factor([.9, .8, .7, .6], 0, ind), "BBWW"), k=2)["reference_wait"] == []          # 겹침이 없다
+    r = advise(tag(pair_then([.9, .89, .2, .5], sectors=ind), "BBBW"), k=2)                               # BUY 는 점수 차가 커서 안 된다
+    assert r["status"] == "keep_score_gap" and [x["rank"] for x in r["reference_wait"]] == [4]
+    assert r["message"][1].startswith("BUY 안에서 ")
+
+
+def test_reference_must_really_differ():
+    """상위권·보유 종목과 겹치거나, 업종을 모르거나, 못 쟀거나, 이미 보유한 WAIT 은 참고로도 안 낸다."""
+    ind = ["가", "나", "가", None, "라", "마", "바", "사"]
+    c = tag(from_corr([.9, .89, .88, .87, .86, .85, .84, .83], {(1, 2): .8, (1, 5): .6, (2, 5): .5}, ind), "BBWWWWWW")
+    c[5]["returns"] = None
+    assert [x["rank"] for x in advise(c, k=2)["reference_wait"]] == [7, 8]
+    assert [x["rank"] for x in advise(c, k=2, held=["000007"])["reference_wait"]] == [8]
+    assert advise(c, k=2, held=[{"ticker": "000099", "sector": "바"}])["reference_wait"][0]["rank"] == 8
+    c = tag(from_corr([.9, .89, .88], {(1, 2): .1, (1, 3): .3, (2, 3): .3}, ["가", "가", "나"]), "BBW")     # 상위권끼리보다 더 닮았다
+    assert advise(c, k=2)["reference_wait"] == []
+
+
+def test_weak_overlap_does_not_go_far():
+    def c(near, buckets=None):
+        ind = ["보험", "보험"] + (["보험"] * 2 if not near else ["통신"] * 2) + ["식료품", "화학"]
+        x = from_corr([.9, .89, .88, .87, .86, .85], {}, ind)
+        return tag(x, buckets) if buckets else x
+    r = advise(c(False), k=2)                            # K=2 → 4위까지만. 풀 수 있는 것은 5·6위뿐
+    assert r["status"] == "keep_too_far" and "4위보다 아래로 내려가지는 않았습니다" in r["message"][1] and "낫습니다" in r["message"][1]
+    assert [s["in_rank"] for s in advise(c(True), k=2)["swaps"]] == [3]
+    assert [s["in_rank"] for s in advise(c(False), k=2, weak_rank_limit=5)["swaps"]] == [5]
+    r = advise(c(False, "BBWWWW"), k=2)                  # 참고 종목도 같은 선을 지킨다
+    assert r["status"] == "keep_no_buy" and r["reference_wait"] == []
+
+
+def test_strong_overlap_may_go_far_but_not_for_an_extra_weak_one():
+    far = from_corr([.9, .89, .88, .87, .86], {(1, 2): .8, (1, 3): .8, (1, 4): .8, (2, 3): .7, (2, 4): .7, (3, 4): .7})
+    assert [s["in_rank"] for s in advise(far, k=2)["swaps"]] == [5]
+    c = from_corr([.9, .89, .88, .87, .86], {(1, 2): .8}, ["보험", "보험", "보험", "보험", "통신"])
+    assert [s["in_rank"] for s in advise(c, k=2)["swaps"]] == [3]               # 5위는 업종 겹침까지 풀지만 멀다
+
+
+def test_bucket_edges():
+    c = tag(pair_then([.9, .89, .88, .87]), "BBO-")
+    r = advise(c, k=2)
+    assert r["status"] == "keep_no_buy" and r["reference_wait"] == [] and any("표시가 없는 후보 1개" in w for w in r["warnings"])
+    c = tag(pair_then([.9, .99, .88]), "BWW")            # 상위 K 안의 WAIT 은 빼지 않고 알린다
+    r = advise(c, k=2, pick=["000001", "000003"])
+    assert ranks(r["options"]["original"]) == [1, 2] and "2위 종목2[대기]" in render(r)
+    assert r["warnings"] == ["상위 2개 가운데 WAIT(반전 미확인 대기): 2위 종목2"]
+    assert r["options"]["custom"]["message"][2] == "이 가운데 WAIT(반전 미확인 대기) 종목: 3위(종목3)"
+    c[0]["bucket"] = 1
+    with pytest.raises(ValueError):
+        advise(c, k=2)
+
+
+def test_too_far_reason_is_true():
+    same = ["보험"] * 4 + ["통신"]
+    assert advise(from_corr([.9, .89, .88, .87, .5], {}, same), k=2)["status"] == "keep_too_far"            # 멀고 점수도 낮다
+    c = from_corr([.9, .89, .88, .87, .86], {}, same)
+    c[0]["returns"] = None                               # 못 잰 상관을 '높지 않다'고 하지 않는다
+    r = advise(c, k=2)
+    assert r["status"] == "keep_too_far" and "상관은 못 잰 쌍이 있지만" in r["message"][1] and "경고선 아래" not in r["message"][1]
+    c = from_corr([1.0, .80, .79, .78, .77, .76, .75], {}, ["가"] + ["보험"] * 5 + ["통신"])                 # 더 센 겹침이 있으면 '약한 겹침'이라 하지 않는다
+    r = advise(c, k=3, held=["000001"])
+    assert r["status"] == "keep_score_gap" and "약한 겹침이라" not in r["message"][1] and "6위보다 아래로" in r["message"][1]
+
+
+def test_two_references_differ_from_each_other():
+    c = tag(from_corr([.9, .89, .88, .87, .86], {(1, 2): .8, (3, 4): .9}, ["가", "가", "나", "다", "라"]), "BBWWW")
+    assert [x["rank"] for x in advise(c, k=2, weak_rank_limit=9)["reference_wait"]] == [3, 5]
+
+
+def test_reference_says_how_many_were_measured():
+    c = tag(from_corr([.95, .94, .93, .92, .91, .90], {}, ["가", "가", "다", "라", "마", "바"]), "BBBBBW")
+    c[1]["returns"] = c[2]["returns"] = None
+    assert "상위 5개 중 잰 3개와 평균 상관" in advise(c, k=5)["message"][-1]
+    c[3]["returns"] = None                               # 절반도 못 쟀으면 내지 않는다
+    assert advise(c, k=5)["reference_wait"] == []
+    c = tag(from_corr([.9, .89, .88], {(1, 2): .8}, ["가", "나", "다"]), "BBW")
+    c[1]["returns"] = c[1]["returns"][:45] + [None] * 15
+    c[2]["returns"] = [None] * 15 + c[2]["returns"][15:]                                                  # 2위와 함께 거래된 날이 30일
+    assert advise(c, k=2)["reference_wait"] == []
+
+
+def test_unlabelled_top_stock_is_named():
+    r = advise(tag(from_corr([.9, .89, .88], {(1, 2): .8}), "-BB"), k=2)
+    assert r["status"] == "proposal" and r["warnings"] == ["상위 2개 가운데 BUY/WAIT 표시 없음: 1위 종목1"]
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_bucket_invariants_on_random_lists(seed):
+    """어떤 목록에서도: 들이는 종목은 BUY 뿐 · WAIT 은 교체안이 없을 때만 최대 2개 · 원래안은 그대로."""
+    g = np.random.default_rng(1000 + seed)
+    n, k = int(g.integers(4, 22)), int(g.integers(2, 6))
+    f, nb = g.normal(size=(3, T)), int(g.integers(0, n + 1))
+    c = [stock(i + 1, float(g.uniform(.7, 1)), .1 * (f[g.integers(3)] * g.uniform(0, 2) + g.normal(size=T)), str(g.integers(6))) for i in range(n)]
+    r = advise(tag(c, "B" * nb + "W" * (n - nb)), k=k)
+    assert ranks(r["options"]["original"]) == list(range(1, min(n, k) + 1))
+    assert all(s["in_rank"] <= nb for s in r["swaps"])
+    ref = r["reference_wait"]
+    assert len(ref) <= 2 and all(x["bucket"] == "WAIT" and x["rank"] > k and x["max_corr_to_top"] < .6 for x in ref)
+    assert not (ref and r["swaps"]) and (REF in r["message"][-1]) == bool(ref) and len(r["message"]) <= 4
+    json.dumps(r, allow_nan=False)
+
+
 # ── 직접 조합 · 문장 · 입력 오류 ─────────────────────────
 def test_custom_pick_is_compared_with_original():
     r = advise(pair_then([.9, .89, .88, .5]), k=2, pick=["000004", "000001"])
