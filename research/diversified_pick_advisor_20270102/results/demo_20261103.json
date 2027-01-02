@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "status": "proposal",
+ "asof": "20261103",
+ "n_candidates": 20,
+ "k": 5,
+ "settings": {
+  "k": 5,
+  "window": 60,
+  "min_obs": 40,
+  "warn_corr": 0.6,
+  "strong_corr": 0.75,
+  "max_avg_loss": 0.1,
+  "max_swap_drop": 0.15,
+  "max_swaps": null,
+  "score_weight": 1.0
+ },
+ "message": [
+  "상위 1·3위(코오롱인더·송원산업)는 같은 업종(화학)입니다(최근 상관 0.45 — 경고선 0.60 아래).",
+  "3위(송원산업) 대신 20위(NHN)로 바꾸면 평균 상관이 0.32 → 0.20으로 줄고, 업종은 4 → 5개가 되고, 평균 점수 차이는 2.2(3.0%)입니다.",
+  "원래대로 / 분산안 / 직접 조합 중 어느 쪽으로 보실래요?"
+ ],
+ "choices": [
+  "원래대로",
+  "분산안",
+  "직접 조합"
+ ],
+ "options": {
+  "original": {
+   "label": "원래대로",
+   "same_as_original": true,
+   "picks": [
+    {
+     "rank": 1,
+     "ticker": "120110",
+     "name": "코오롱인더",
+     "score": 97.0,
+     "sector": "화학"
+    },
+    {
+     "rank": 2,
+     "ticker": "016380",
+     "name": "KG스틸",
+     "score": 77.6,
+     "sector": "철강·1차금속"
+    },
+    {
+     "rank": 3,
+     "ticker": "004430",
+     "name": "송원산업",
+     "score": 76.8,
+     "sector": "화학"
+    },
+    {
+     "rank": 4,
+     "ticker": "003200",
+     "name": "일신방직",
+     "score": 67.6,
+     "sector": "섬유"
+    },
+    {
+     "rank": 5,
+     "ticker": "079430",
+     "name": "현대리바트",
+     "score": 53.3,
+     "sector": "가구"
+    }
+   ],
+   "metrics": {
+    "avg_score": 74.46,
+    "avg_corr": 0.3213,
+    "max_corr": 0.5689,
+    "avg_corr_with_held": null,
+    "pairs": 10,
+    "pairs_unknown": 0,
+    "held_pairs": 0,
+    "held_pairs_unknown": 0,
+    "sector_count": 4,
+    "sector_unknown": 0,
+    "held_same": 0,
+    "strong_pairs": 0,
+    "warn_pairs": 0,
+    "group_only_pairs": 1
+   },
+   "overlaps": [
+    {
+     "a": {
+      "rank": 1,
+      "ticker": "120110",
+      "name": "코오롱인더"
+     },
+     "b": {
+      "rank": 3,
+      "held": false,
+      "ticker": "004430",
+      "name": "송원산업"
+     },
+     "corr": 0.4472,
+     "corr_ci95": [
+      0.22,
+      0.63
+     ],
+     "n_days": 60,
+     "level": null,
+     "same_sector": "화학",
+     "shared_themes": []
+    }
+   ]
+  },
+  "diversified": {
+   "label": "분산안",
+   "same_as_original": false,
+   "picks": [
+    {
+     "rank": 1,
+     "ticker": "120110",
+     "name": "코오롱인더",
+     "score": 97.0,
+     "sector": "화학"
+    },
+    {
+     "rank": 2,
+     "ticker": "016380",
+     "name": "KG스틸",
+     "score": 77.6,
+     "sector": "철강·1차금속"
+    },
+    {
+     "rank": 4,
+     "ticker": "003200",
+     "name": "일신방직",
+     "score": 67.6,
+     "sector": "섬유"
+    },
+    {
+     "rank": 5,
+     "ticker": "079430",
+     "name": "현대리바트",
+     "score": 53.3,
+     "sector": "가구"
+    },
+    {
+     "rank": 20,
+     "ticker": "181710",
+     "name": "NHN",
+     "score": 65.8,
+     "sector": "출판·SW"
+    }
+   ],
+   "metrics": {
+    "avg_score": 72.26,
+    "avg_corr": 0.1996,
+    "max_corr": 0.5689,
+    "avg_corr_with_held": null,
+    "pairs": 10,
+    "pairs_unknown": 0,
+    "held_pairs": 0,
+    "held_pairs_unknown": 0,
+    "sector_count": 5,
+    "sector_unknown": 0,
+    "held_same": 0,
+    "strong_pairs": 0,
+    "warn_pairs": 0,
+    "group_only_pairs": 0
+   },
+   "overlaps": []
+  },
+  "custom": null
+ },
+ "change": {
+  "avg_corr": {
+   "before": 0.3213,
+   "after": 0.1996,
+   "diff": -0.1217
+  },
+  "max_corr": {
+   "before": 0.5689,
+   "after": 0.5689,
+   "diff": 0.0
+  },
+  "avg_corr_with_held": {
+   "before": null,
+   "after": null,
+   "diff": null
+  },
+  "sector_count": {
+   "before": 4,
+   "after": 5,
+   "diff": 1,
+   "unknown_before": 0,
+   "unknown_after": 0
+  },
+  "avg_score": {
+   "before": 74.46,
+   "after": 72.26,
+   "diff": -2.2,
+   "given_up": 2.2,
+   "given_up_pct": 2.95
+  }
+ },
+ "swaps": [
+  {
+   "out_rank": 3,
+   "out": "004430",
+   "in_rank": 20,
+   "in": "181710",
+   "score_drop_pct": 14.32
+  }
+ ],
+ "warnings": [
+  "입력 순서가 점수 순서와 다르다 — 입력 순서를 기본 순위로 그대로 썼다"
+ ],
+ "contains_held": false,
+ "note": "최근 수익률이 같이 움직였는지만 본다. 앞으로의 수익이나 손실을 예측하지 않으며, 분산안이 더 번다는 뜻이 아니다. 기본 순위와 점수는 바꾸지 않는다."
+}
