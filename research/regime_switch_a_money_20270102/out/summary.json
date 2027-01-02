@@ -1,0 +1,2828 @@
+{
+ "cutoff": "20261103",
+ "eval_start": "20160104",
+ "split": "20210101",
+ "stock_first": "20150102",
+ "stock_last": "20261021",
+ "index_first": "20141103",
+ "index_last": "20261022",
+ "universe": 2763,
+ "costs": [
+  0.0025,
+  0.005,
+  0.008
+ ],
+ "cost_main": 0.005,
+ "main_step5": {
+  "info": {
+   "signals": 553,
+   "signals_eval": 529,
+   "os_days_CUR": 56,
+   "os_days_A": 98,
+   "differ_days": 42,
+   "differ_days_front": 12,
+   "differ_days_back": 30,
+   "differ_episodes": {
+    "all": 25,
+    "front": 8,
+    "back": 17
+   },
+   "kind_changes_CUR": 47,
+   "kind_changes_A": 55,
+   "stuck_weight_mean": {
+    "CUR": 0.0075,
+    "A": 0.00778,
+    "OS": 0.01093,
+    "LV": 0.00732
+   },
+   "lv_stale_share_mean": 0.00383
+  },
+  "by_cost": {
+   "0.0000": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 203.86,
+       "cagr_pct": 11.16,
+       "sharpe": 0.743,
+       "mdd_pct": -39.4,
+       "worst_year": "2022",
+       "worst_year_pct": -7.15,
+       "by_year_pct": {
+        "2016": 8.44,
+        "2017": 3.82,
+        "2018": 0.86,
+        "2019": 11.24,
+        "2020": 40.46,
+        "2021": 30.97,
+        "2022": -7.15,
+        "2023": 10.77,
+        "2024": -4.43,
+        "2025": 27.12,
+        "2026": 4.65
+       },
+       "turnover_per_year": 2.991
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 77.42,
+       "cagr_pct": 12.5,
+       "sharpe": 0.849,
+       "mdd_pct": -39.4,
+       "worst_year": "2018",
+       "worst_year_pct": 0.86,
+       "by_year_pct": {
+        "2016": 8.44,
+        "2017": 3.82,
+        "2018": 0.86,
+        "2019": 11.24,
+        "2020": 40.46
+       },
+       "turnover_per_year": 2.803
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 71.27,
+       "cagr_pct": 10.02,
+       "sharpe": 0.659,
+       "mdd_pct": -25.76,
+       "worst_year": "2022",
+       "worst_year_pct": -7.15,
+       "by_year_pct": {
+        "2021": 30.97,
+        "2022": -7.15,
+        "2023": 10.77,
+        "2024": -4.43,
+        "2025": 27.12,
+        "2026": 4.65
+       },
+       "turnover_per_year": 3.154
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 224.82,
+       "cagr_pct": 11.87,
+       "sharpe": 0.749,
+       "mdd_pct": -40.68,
+       "worst_year": "2022",
+       "worst_year_pct": -7.75,
+       "by_year_pct": {
+        "2016": 8.86,
+        "2017": 3.82,
+        "2018": 3.25,
+        "2019": 12.95,
+        "2020": 41.07,
+        "2021": 28.08,
+        "2022": -7.75,
+        "2023": 11.87,
+        "2024": -4.14,
+        "2025": 29.63,
+        "2026": 6.35
+       },
+       "turnover_per_year": 3.551
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 85.93,
+       "cagr_pct": 13.58,
+       "sharpe": 0.878,
+       "mdd_pct": -40.68,
+       "worst_year": "2018",
+       "worst_year_pct": 3.25,
+       "by_year_pct": {
+        "2016": 8.86,
+        "2017": 3.82,
+        "2018": 3.25,
+        "2019": 12.95,
+        "2020": 41.07
+       },
+       "turnover_per_year": 3.155
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 74.7,
+       "cagr_pct": 10.41,
+       "sharpe": 0.65,
+       "mdd_pct": -26.04,
+       "worst_year": "2022",
+       "worst_year_pct": -7.75,
+       "by_year_pct": {
+        "2021": 28.08,
+        "2022": -7.75,
+        "2023": 11.87,
+        "2024": -4.14,
+        "2025": 29.63,
+        "2026": 6.35
+       },
+       "turnover_per_year": 3.894
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 77.35,
+       "cagr_pct": 5.61,
+       "sharpe": 0.347,
+       "mdd_pct": -48.13,
+       "worst_year": "2022",
+       "worst_year_pct": -21.64,
+       "by_year_pct": {
+        "2016": 8.89,
+        "2017": 2.82,
+        "2018": -0.58,
+        "2019": 11.15,
+        "2020": 40.65,
+        "2021": 18.84,
+        "2022": -21.64,
+        "2023": 12.85,
+        "2024": -16.47,
+        "2025": 26.04,
+        "2026": -7.89
+       },
+       "turnover_per_year": 5.1
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 74.02,
+       "cagr_pct": 12.05,
+       "sharpe": 0.616,
+       "mdd_pct": -48.13,
+       "worst_year": "2018",
+       "worst_year_pct": -0.58,
+       "by_year_pct": {
+        "2016": 8.89,
+        "2017": 2.82,
+        "2018": -0.58,
+        "2019": 11.15,
+        "2020": 40.65
+       },
+       "turnover_per_year": 5.115
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 1.91,
+       "cagr_pct": 0.34,
+       "sharpe": 0.141,
+       "mdd_pct": -42.69,
+       "worst_year": "2022",
+       "worst_year_pct": -21.64,
+       "by_year_pct": {
+        "2021": 18.84,
+        "2022": -21.64,
+        "2023": 12.85,
+        "2024": -16.47,
+        "2025": 26.04,
+        "2026": -7.89
+       },
+       "turnover_per_year": 5.087
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 117.58,
+       "cagr_pct": 7.68,
+       "sharpe": 0.602,
+       "mdd_pct": -39.38,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "by_year_pct": {
+        "2016": 7.89,
+        "2017": 3.83,
+        "2018": -1.56,
+        "2019": 8.5,
+        "2020": 25.8,
+        "2021": 29.79,
+        "2022": -9.96,
+        "2023": 8.39,
+        "2024": -5.05,
+        "2025": 26.59,
+        "2026": -5.05
+       },
+       "turnover_per_year": 2.18
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 50.51,
+       "cagr_pct": 8.76,
+       "sharpe": 0.696,
+       "mdd_pct": -39.38,
+       "worst_year": "2018",
+       "worst_year_pct": -1.56,
+       "by_year_pct": {
+        "2016": 7.89,
+        "2017": 3.83,
+        "2018": -1.56,
+        "2019": 8.5,
+        "2020": 25.8
+       },
+       "turnover_per_year": 2.162
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 44.56,
+       "cagr_pct": 6.76,
+       "sharpe": 0.527,
+       "mdd_pct": -24.16,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "by_year_pct": {
+        "2021": 29.79,
+        "2022": -9.96,
+        "2023": 8.39,
+        "2024": -5.05,
+        "2025": 26.59,
+        "2026": -5.05
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.635,
+      "d_ci": [
+       -0.39,
+       1.678
+      ],
+      "d_ci_quarter_block": [
+       -0.486,
+       1.734
+      ],
+      "d_sharpe": 0.006,
+      "d_sharpe_ci": [
+       -0.058,
+       0.067
+      ],
+      "d_mdd_pct": -1.27,
+      "d_worst_year_pct": -0.6,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 20.96,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": 0.443
+     },
+     "front": {
+      "d_ann_pct": 0.963,
+      "d_ci": [
+       0.013,
+       2.006
+      ],
+      "d_ci_quarter_block": [
+       -0.079,
+       2.381
+      ],
+      "d_sharpe": 0.028,
+      "d_sharpe_ci": [
+       -0.039,
+       0.102
+      ],
+      "d_mdd_pct": -1.27,
+      "d_worst_year_pct": 2.39,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 8.52,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.645
+     },
+     "back": {
+      "d_ann_pct": 0.352,
+      "d_ci": [
+       -1.401,
+       2.126
+      ],
+      "d_ci_quarter_block": [
+       -1.453,
+       1.991
+      ],
+      "d_sharpe": -0.009,
+      "d_sharpe_ci": [
+       -0.101,
+       0.086
+      ],
+      "d_mdd_pct": -0.28,
+      "d_worst_year_pct": -0.6,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 3.43,
+      "months": 70,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": -0.012
+     }
+    }
+   },
+   "0.0025": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 180.73,
+       "cagr_pct": 10.33,
+       "sharpe": 0.696,
+       "mdd_pct": -40.23,
+       "worst_year": "2022",
+       "worst_year_pct": -8.02,
+       "by_year_pct": {
+        "2016": 7.84,
+        "2017": 3.29,
+        "2018": 0.05,
+        "2019": 10.36,
+        "2020": 39.4,
+        "2021": 29.99,
+        "2022": -8.02,
+        "2023": 9.97,
+        "2024": -5.04,
+        "2025": 26.28,
+        "2026": 3.85
+       },
+       "turnover_per_year": 2.991
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 71.45,
+       "cagr_pct": 11.71,
+       "sharpe": 0.803,
+       "mdd_pct": -40.23,
+       "worst_year": "2018",
+       "worst_year_pct": 0.05,
+       "by_year_pct": {
+        "2016": 7.84,
+        "2017": 3.29,
+        "2018": 0.05,
+        "2019": 10.36,
+        "2020": 39.4
+       },
+       "turnover_per_year": 2.803
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 63.74,
+       "cagr_pct": 9.15,
+       "sharpe": 0.611,
+       "mdd_pct": -25.93,
+       "worst_year": "2022",
+       "worst_year_pct": -8.02,
+       "by_year_pct": {
+        "2021": 29.99,
+        "2022": -8.02,
+        "2023": 9.97,
+        "2024": -5.04,
+        "2025": 26.28,
+        "2026": 3.85
+       },
+       "turnover_per_year": 3.154
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 195.66,
+       "cagr_pct": 10.87,
+       "sharpe": 0.696,
+       "mdd_pct": -41.1,
+       "worst_year": "2022",
+       "worst_year_pct": -8.88,
+       "by_year_pct": {
+        "2016": 8.21,
+        "2017": 3.3,
+        "2018": 2.19,
+        "2019": 11.91,
+        "2020": 39.97,
+        "2021": 26.81,
+        "2022": -8.88,
+        "2023": 10.96,
+        "2024": -5.03,
+        "2025": 28.68,
+        "2026": 5.46
+       },
+       "turnover_per_year": 3.551
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 78.94,
+       "cagr_pct": 12.69,
+       "sharpe": 0.828,
+       "mdd_pct": -41.1,
+       "worst_year": "2018",
+       "worst_year_pct": 2.19,
+       "by_year_pct": {
+        "2016": 8.21,
+        "2017": 3.3,
+        "2018": 2.19,
+        "2019": 11.91,
+        "2020": 39.97
+       },
+       "turnover_per_year": 3.155
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 65.23,
+       "cagr_pct": 9.32,
+       "sharpe": 0.594,
+       "mdd_pct": -26.22,
+       "worst_year": "2022",
+       "worst_year_pct": -8.88,
+       "by_year_pct": {
+        "2021": 26.81,
+        "2022": -8.88,
+        "2023": 10.96,
+        "2024": -5.03,
+        "2025": 28.68,
+        "2026": 5.46
+       },
+       "turnover_per_year": 3.894
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 55.1,
+       "cagr_pct": 4.27,
+       "sharpe": 0.295,
+       "mdd_pct": -48.97,
+       "worst_year": "2022",
+       "worst_year_pct": -22.6,
+       "by_year_pct": {
+        "2016": 7.55,
+        "2017": 1.58,
+        "2018": -1.81,
+        "2019": 9.77,
+        "2020": 38.87,
+        "2021": 17.32,
+        "2022": -22.6,
+        "2023": 11.48,
+        "2024": -17.48,
+        "2025": 24.53,
+        "2026": -8.82
+       },
+       "turnover_per_year": 5.1
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 63.52,
+       "cagr_pct": 10.63,
+       "sharpe": 0.559,
+       "mdd_pct": -48.97,
+       "worst_year": "2018",
+       "worst_year_pct": -1.81,
+       "by_year_pct": {
+        "2016": 7.55,
+        "2017": 1.58,
+        "2018": -1.81,
+        "2019": 9.77,
+        "2020": 38.87
+       },
+       "turnover_per_year": 5.115
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -5.15,
+       "cagr_pct": -0.93,
+       "sharpe": 0.091,
+       "mdd_pct": -42.86,
+       "worst_year": "2022",
+       "worst_year_pct": -22.6,
+       "by_year_pct": {
+        "2021": 17.32,
+        "2022": -22.6,
+        "2023": 11.48,
+        "2024": -17.48,
+        "2025": 24.53,
+        "2026": -8.82
+       },
+       "turnover_per_year": 5.087
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 105.47,
+       "cagr_pct": 7.1,
+       "sharpe": 0.563,
+       "mdd_pct": -39.95,
+       "worst_year": "2022",
+       "worst_year_pct": -10.41,
+       "by_year_pct": {
+        "2016": 7.33,
+        "2017": 3.3,
+        "2018": -2.06,
+        "2019": 7.94,
+        "2020": 25.07,
+        "2021": 28.95,
+        "2022": -10.41,
+        "2023": 7.82,
+        "2024": -5.54,
+        "2025": 25.95,
+        "2026": -5.41
+       },
+       "turnover_per_year": 2.18
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 46.6,
+       "cagr_pct": 8.17,
+       "sharpe": 0.656,
+       "mdd_pct": -39.95,
+       "worst_year": "2018",
+       "worst_year_pct": -2.06,
+       "by_year_pct": {
+        "2016": 7.33,
+        "2017": 3.3,
+        "2018": -2.06,
+        "2019": 7.94,
+        "2020": 25.07
+       },
+       "turnover_per_year": 2.162
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 40.16,
+       "cagr_pct": 6.17,
+       "sharpe": 0.489,
+       "mdd_pct": -24.66,
+       "worst_year": "2022",
+       "worst_year_pct": -10.41,
+       "by_year_pct": {
+        "2021": 28.95,
+        "2022": -10.41,
+        "2023": 7.82,
+        "2024": -5.54,
+        "2025": 25.95,
+        "2026": -5.41
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.493,
+      "d_ci": [
+       -0.517,
+       1.505
+      ],
+      "d_ci_quarter_block": [
+       -0.548,
+       1.553
+      ],
+      "d_sharpe": 0.0,
+      "d_sharpe_ci": [
+       -0.065,
+       0.063
+      ],
+      "d_mdd_pct": -0.87,
+      "d_worst_year_pct": -0.86,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 14.93,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": 0.302
+     },
+     "front": {
+      "d_ann_pct": 0.878,
+      "d_ci": [
+       -0.077,
+       1.932
+      ],
+      "d_ci_quarter_block": [
+       -0.168,
+       2.231
+      ],
+      "d_sharpe": 0.025,
+      "d_sharpe_ci": [
+       -0.039,
+       0.101
+      ],
+      "d_mdd_pct": -0.87,
+      "d_worst_year_pct": 2.14,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 7.49,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.566
+     },
+     "back": {
+      "d_ann_pct": 0.16,
+      "d_ci": [
+       -1.528,
+       1.832
+      ],
+      "d_ci_quarter_block": [
+       -1.614,
+       1.895
+      ],
+      "d_sharpe": -0.018,
+      "d_sharpe_ci": [
+       -0.118,
+       0.075
+      ],
+      "d_mdd_pct": -0.29,
+      "d_worst_year_pct": -0.86,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 1.49,
+      "months": 70,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": -0.202
+     }
+    }
+   },
+   "0.0050": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 159.34,
+       "cagr_pct": 9.5,
+       "sharpe": 0.649,
+       "mdd_pct": -41.15,
+       "worst_year": "2022",
+       "worst_year_pct": -8.89,
+       "by_year_pct": {
+        "2016": 7.24,
+        "2017": 2.77,
+        "2018": -0.75,
+        "2019": 9.49,
+        "2020": 38.34,
+        "2021": 29.01,
+        "2022": -8.89,
+        "2023": 9.18,
+        "2024": -5.64,
+        "2025": 25.44,
+        "2026": 3.05
+       },
+       "turnover_per_year": 2.991
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 65.67,
+       "cagr_pct": 10.92,
+       "sharpe": 0.757,
+       "mdd_pct": -41.15,
+       "worst_year": "2018",
+       "worst_year_pct": -0.75,
+       "by_year_pct": {
+        "2016": 7.24,
+        "2017": 2.77,
+        "2018": -0.75,
+        "2019": 9.49,
+        "2020": 38.34
+       },
+       "turnover_per_year": 2.803
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 56.54,
+       "cagr_pct": 8.28,
+       "sharpe": 0.563,
+       "mdd_pct": -26.11,
+       "worst_year": "2022",
+       "worst_year_pct": -8.89,
+       "by_year_pct": {
+        "2021": 29.01,
+        "2022": -8.89,
+        "2023": 9.18,
+        "2024": -5.64,
+        "2025": 25.44,
+        "2026": 3.05
+       },
+       "turnover_per_year": 3.154
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 169.08,
+       "cagr_pct": 9.88,
+       "sharpe": 0.643,
+       "mdd_pct": -41.52,
+       "worst_year": "2022",
+       "worst_year_pct": -10.01,
+       "by_year_pct": {
+        "2016": 7.57,
+        "2017": 2.77,
+        "2018": 1.15,
+        "2019": 10.88,
+        "2020": 38.88,
+        "2021": 25.54,
+        "2022": -10.01,
+        "2023": 10.05,
+        "2024": -5.92,
+        "2025": 27.73,
+        "2026": 4.58
+       },
+       "turnover_per_year": 3.551
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 72.2,
+       "cagr_pct": 11.81,
+       "sharpe": 0.779,
+       "mdd_pct": -41.52,
+       "worst_year": "2018",
+       "worst_year_pct": 1.15,
+       "by_year_pct": {
+        "2016": 7.57,
+        "2017": 2.77,
+        "2018": 1.15,
+        "2019": 10.88,
+        "2020": 38.88
+       },
+       "turnover_per_year": 3.155
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 56.26,
+       "cagr_pct": 8.24,
+       "sharpe": 0.538,
+       "mdd_pct": -26.41,
+       "worst_year": "2022",
+       "worst_year_pct": -10.01,
+       "by_year_pct": {
+        "2021": 25.54,
+        "2022": -10.01,
+        "2023": 10.05,
+        "2024": -5.92,
+        "2025": 27.73,
+        "2026": 4.58
+       },
+       "turnover_per_year": 3.894
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 35.61,
+       "cagr_pct": 2.94,
+       "sharpe": 0.242,
+       "mdd_pct": -50.09,
+       "worst_year": "2022",
+       "worst_year_pct": -23.55,
+       "by_year_pct": {
+        "2016": 6.22,
+        "2017": 0.35,
+        "2018": -3.03,
+        "2019": 8.4,
+        "2020": 37.11,
+        "2021": 15.81,
+        "2022": -23.55,
+        "2023": 10.12,
+        "2024": -18.47,
+        "2025": 23.02,
+        "2026": -9.73
+       },
+       "turnover_per_year": 5.1
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 53.63,
+       "cagr_pct": 9.22,
+       "sharpe": 0.503,
+       "mdd_pct": -50.09,
+       "worst_year": "2018",
+       "worst_year_pct": -3.03,
+       "by_year_pct": {
+        "2016": 6.22,
+        "2017": 0.35,
+        "2018": -3.03,
+        "2019": 8.4,
+        "2020": 37.11
+       },
+       "turnover_per_year": 5.115
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -11.73,
+       "cagr_pct": -2.19,
+       "sharpe": 0.041,
+       "mdd_pct": -44.88,
+       "worst_year": "2022",
+       "worst_year_pct": -23.55,
+       "by_year_pct": {
+        "2021": 15.81,
+        "2022": -23.55,
+        "2023": 10.12,
+        "2024": -18.47,
+        "2025": 23.02,
+        "2026": -9.73
+       },
+       "turnover_per_year": 5.087
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 94.02,
+       "cagr_pct": 6.51,
+       "sharpe": 0.524,
+       "mdd_pct": -40.53,
+       "worst_year": "2022",
+       "worst_year_pct": -10.86,
+       "by_year_pct": {
+        "2016": 6.78,
+        "2017": 2.78,
+        "2018": -2.56,
+        "2019": 7.38,
+        "2020": 24.36,
+        "2021": 28.11,
+        "2022": -10.86,
+        "2023": 7.24,
+        "2024": -6.03,
+        "2025": 25.31,
+        "2026": -5.77
+       },
+       "turnover_per_year": 2.18
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 42.79,
+       "cagr_pct": 7.59,
+       "sharpe": 0.615,
+       "mdd_pct": -40.53,
+       "worst_year": "2018",
+       "worst_year_pct": -2.56,
+       "by_year_pct": {
+        "2016": 6.78,
+        "2017": 2.78,
+        "2018": -2.56,
+        "2019": 7.38,
+        "2020": 24.36
+       },
+       "turnover_per_year": 2.162
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 35.88,
+       "cagr_pct": 5.59,
+       "sharpe": 0.451,
+       "mdd_pct": -25.17,
+       "worst_year": "2022",
+       "worst_year_pct": -10.86,
+       "by_year_pct": {
+        "2021": 28.11,
+        "2022": -10.86,
+        "2023": 7.24,
+        "2024": -6.03,
+        "2025": 25.31,
+        "2026": -5.77
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.351,
+      "d_ci": [
+       -0.668,
+       1.406
+      ],
+      "d_ci_quarter_block": [
+       -0.784,
+       1.451
+      ],
+      "d_sharpe": -0.006,
+      "d_sharpe_ci": [
+       -0.07,
+       0.057
+      ],
+      "d_mdd_pct": -0.37,
+      "d_worst_year_pct": -1.11,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 9.74,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": 0.162
+     },
+     "front": {
+      "d_ann_pct": 0.793,
+      "d_ci": [
+       -0.098,
+       1.795
+      ],
+      "d_ci_quarter_block": [
+       -0.286,
+       2.074
+      ],
+      "d_sharpe": 0.022,
+      "d_sharpe_ci": [
+       -0.046,
+       0.092
+      ],
+      "d_mdd_pct": -0.37,
+      "d_worst_year_pct": 1.9,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 6.53,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.487
+     },
+     "back": {
+      "d_ann_pct": -0.032,
+      "d_ci": [
+       -1.718,
+       1.724
+      ],
+      "d_ci_quarter_block": [
+       -1.823,
+       1.715
+      ],
+      "d_sharpe": -0.026,
+      "d_sharpe_ci": [
+       -0.126,
+       0.068
+      ],
+      "d_mdd_pct": -0.3,
+      "d_worst_year_pct": -1.11,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -0.28,
+      "months": 70,
+      "top_month": "202204",
+      "d_ann_ex_top_month_pct": 0.268
+     }
+    }
+   },
+   "0.0080": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 135.78,
+       "cagr_pct": 8.51,
+       "sharpe": 0.592,
+       "mdd_pct": -42.23,
+       "worst_year": "2022",
+       "worst_year_pct": -9.93,
+       "by_year_pct": {
+        "2016": 6.52,
+        "2017": 2.15,
+        "2018": -1.71,
+        "2019": 8.45,
+        "2020": 37.07,
+        "2021": 27.84,
+        "2022": -9.93,
+        "2023": 8.24,
+        "2024": -6.35,
+        "2025": 24.45,
+        "2026": 2.1
+       },
+       "turnover_per_year": 2.991
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 58.99,
+       "cagr_pct": 9.99,
+       "sharpe": 0.702,
+       "mdd_pct": -42.23,
+       "worst_year": "2018",
+       "worst_year_pct": -1.71,
+       "by_year_pct": {
+        "2016": 6.52,
+        "2017": 2.15,
+        "2018": -1.71,
+        "2019": 8.45,
+        "2020": 37.07
+       },
+       "turnover_per_year": 2.803
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 48.3,
+       "cagr_pct": 7.24,
+       "sharpe": 0.505,
+       "mdd_pct": -26.31,
+       "worst_year": "2022",
+       "worst_year_pct": -9.93,
+       "by_year_pct": {
+        "2021": 27.84,
+        "2022": -9.93,
+        "2023": 8.24,
+        "2024": -6.35,
+        "2025": 24.45,
+        "2026": 2.1
+       },
+       "turnover_per_year": 3.154
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 140.26,
+       "cagr_pct": 8.7,
+       "sharpe": 0.579,
+       "mdd_pct": -42.02,
+       "worst_year": "2022",
+       "worst_year_pct": -11.34,
+       "by_year_pct": {
+        "2016": 6.8,
+        "2017": 2.15,
+        "2018": -0.1,
+        "2019": 9.65,
+        "2020": 37.58,
+        "2021": 24.04,
+        "2022": -11.34,
+        "2023": 8.97,
+        "2024": -6.98,
+        "2025": 26.61,
+        "2026": 3.53
+       },
+       "turnover_per_year": 3.551
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 64.43,
+       "cagr_pct": 10.75,
+       "sharpe": 0.72,
+       "mdd_pct": -42.02,
+       "worst_year": "2018",
+       "worst_year_pct": -0.1,
+       "by_year_pct": {
+        "2016": 6.8,
+        "2017": 2.15,
+        "2018": -0.1,
+        "2019": 9.65,
+        "2020": 37.58
+       },
+       "turnover_per_year": 3.155
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 46.12,
+       "cagr_pct": 6.96,
+       "sharpe": 0.47,
+       "mdd_pct": -27.14,
+       "worst_year": "2022",
+       "worst_year_pct": -11.34,
+       "by_year_pct": {
+        "2021": 24.04,
+        "2022": -11.34,
+        "2023": 8.97,
+        "2024": -6.98,
+        "2025": 26.61,
+        "2026": 3.53
+       },
+       "turnover_per_year": 3.894
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 15.38,
+       "cagr_pct": 1.37,
+       "sharpe": 0.179,
+       "mdd_pct": -51.4,
+       "worst_year": "2022",
+       "worst_year_pct": -24.69,
+       "by_year_pct": {
+        "2016": 4.65,
+        "2017": -1.1,
+        "2018": -4.47,
+        "2019": 6.77,
+        "2020": 35.03,
+        "2021": 14.02,
+        "2022": -24.69,
+        "2023": 8.51,
+        "2024": -19.65,
+        "2025": 21.24,
+        "2026": -10.82
+       },
+       "turnover_per_year": 5.1
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 42.53,
+       "cagr_pct": 7.55,
+       "sharpe": 0.435,
+       "mdd_pct": -51.4,
+       "worst_year": "2018",
+       "worst_year_pct": -4.47,
+       "by_year_pct": {
+        "2016": 4.65,
+        "2017": -1.1,
+        "2018": -4.47,
+        "2019": 6.77,
+        "2020": 35.03
+       },
+       "turnover_per_year": 5.115
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -19.05,
+       "cagr_pct": -3.68,
+       "sharpe": -0.02,
+       "mdd_pct": -48.84,
+       "worst_year": "2022",
+       "worst_year_pct": -24.69,
+       "by_year_pct": {
+        "2021": 14.02,
+        "2022": -24.69,
+        "2023": 8.51,
+        "2024": -19.65,
+        "2025": 21.24,
+        "2026": -10.82
+       },
+       "turnover_per_year": 5.087
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 81.11,
+       "cagr_pct": 5.82,
+       "sharpe": 0.477,
+       "mdd_pct": -41.2,
+       "worst_year": "2022",
+       "worst_year_pct": -11.4,
+       "by_year_pct": {
+        "2016": 6.11,
+        "2017": 2.16,
+        "2018": -3.16,
+        "2019": 6.71,
+        "2020": 23.5,
+        "2021": 27.1,
+        "2022": -11.4,
+        "2023": 6.56,
+        "2024": -6.61,
+        "2025": 24.54,
+        "2026": -6.2
+       },
+       "turnover_per_year": 2.18
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 38.34,
+       "cagr_pct": 6.89,
+       "sharpe": 0.566,
+       "mdd_pct": -41.2,
+       "worst_year": "2018",
+       "worst_year_pct": -3.16,
+       "by_year_pct": {
+        "2016": 6.11,
+        "2017": 2.16,
+        "2018": -3.16,
+        "2019": 6.71,
+        "2020": 23.5
+       },
+       "turnover_per_year": 2.162
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 30.92,
+       "cagr_pct": 4.9,
+       "sharpe": 0.405,
+       "mdd_pct": -25.78,
+       "worst_year": "2022",
+       "worst_year_pct": -11.4,
+       "by_year_pct": {
+        "2021": 27.1,
+        "2022": -11.4,
+        "2023": 6.56,
+        "2024": -6.61,
+        "2025": 24.54,
+        "2026": -6.2
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.18,
+      "d_ci": [
+       -0.816,
+       1.197
+      ],
+      "d_ci_quarter_block": [
+       -0.901,
+       1.211
+      ],
+      "d_sharpe": -0.013,
+      "d_sharpe_ci": [
+       -0.077,
+       0.05
+      ],
+      "d_mdd_pct": 0.21,
+      "d_worst_year_pct": -1.41,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 4.49,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": -0.008
+     },
+     "front": {
+      "d_ann_pct": 0.691,
+      "d_ci": [
+       -0.211,
+       1.694
+      ],
+      "d_ci_quarter_block": [
+       -0.337,
+       1.962
+      ],
+      "d_sharpe": 0.018,
+      "d_sharpe_ci": [
+       -0.049,
+       0.091
+      ],
+      "d_mdd_pct": 0.21,
+      "d_worst_year_pct": 1.61,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 5.44,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.392
+     },
+     "back": {
+      "d_ann_pct": -0.263,
+      "d_ci": [
+       -2.031,
+       1.439
+      ],
+      "d_ci_quarter_block": [
+       -2.016,
+       1.476
+      ],
+      "d_sharpe": -0.035,
+      "d_sharpe_ci": [
+       -0.134,
+       0.067
+      ],
+      "d_mdd_pct": -0.83,
+      "d_worst_year_pct": -1.41,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -2.18,
+      "months": 70,
+      "top_month": "202204",
+      "d_ann_ex_top_month_pct": 0.044
+     }
+    }
+   }
+  },
+  "no_netting_reference_cost_main": {
+   "all": {
+    "d_ann_pct": 0.636,
+    "d_ci": [
+     -0.4,
+     1.718
+    ],
+    "d_ci_quarter_block": [
+     -0.396,
+     1.726
+    ],
+    "d_sharpe": 0.017,
+    "d_sharpe_ci": [
+     -0.046,
+     0.077
+    ],
+    "d_mdd_pct": 0.59,
+    "d_worst_year_pct": -0.57,
+    "worst_year_a": "2022",
+    "worst_year_b": "2022",
+    "d_total_pct": 15.06,
+    "months": 130,
+    "top_month": "202501",
+    "d_ann_ex_top_month_pct": 0.445
+   },
+   "front": {
+    "d_ann_pct": 0.961,
+    "d_ci": [
+     0.009,
+     2.088
+    ],
+    "d_ci_quarter_block": [
+     -0.099,
+     2.373
+    ],
+    "d_sharpe": 0.038,
+    "d_sharpe_ci": [
+     -0.029,
+     0.113
+    ],
+    "d_mdd_pct": 0.59,
+    "d_worst_year_pct": 2.32,
+    "worst_year_a": "2018",
+    "worst_year_b": "2018",
+    "d_total_pct": 7.29,
+    "months": 60,
+    "top_month": "201901",
+    "d_ann_ex_top_month_pct": 0.643
+   },
+   "back": {
+    "d_ann_pct": 0.355,
+    "d_ci": [
+     -1.299,
+     2.072
+    ],
+    "d_ci_quarter_block": [
+     -1.448,
+     2.016
+    ],
+    "d_sharpe": 0.002,
+    "d_sharpe_ci": [
+     -0.09,
+     0.103
+    ],
+    "d_mdd_pct": -0.29,
+    "d_worst_year_pct": -0.57,
+    "worst_year_a": "2022",
+    "worst_year_b": "2022",
+    "d_total_pct": 2.89,
+    "months": 70,
+    "top_month": "202501",
+    "d_ann_ex_top_month_pct": -0.007
+   }
+  }
+ },
+ "differ_days_forward_reference": {
+  "all": {
+   "n": 42,
+   "months": 30,
+   "os40": 3.39,
+   "lv40": 1.87,
+   "os_minus_lv": 1.52,
+   "ci": [
+    -0.27,
+    3.39
+   ],
+   "pos_share": 0.643
+  },
+  "front": {
+   "n": 12,
+   "months": 9,
+   "os40": 6.79,
+   "lv40": 3.22,
+   "os_minus_lv": 3.57,
+   "ci": [
+    0.2,
+    6.6
+   ],
+   "pos_share": 0.833
+  },
+  "back": {
+   "n": 30,
+   "months": 21,
+   "os40": 2.02,
+   "lv40": 1.33,
+   "os_minus_lv": 0.69,
+   "ci": [
+    -1.3,
+    2.86
+   ],
+   "pos_share": 0.567
+  }
+ },
+ "ref_step1": {
+  "info": {
+   "signals": 2764,
+   "signals_eval": 2646,
+   "os_days_CUR": 283,
+   "os_days_A": 478,
+   "differ_days": 195,
+   "differ_days_front": 54,
+   "differ_days_back": 141,
+   "differ_episodes": {
+    "all": 45,
+    "front": 13,
+    "back": 32
+   },
+   "kind_changes_CUR": 97,
+   "kind_changes_A": 59,
+   "stuck_weight_mean": {
+    "CUR": 0.00735,
+    "A": 0.00757,
+    "OS": 0.01092,
+    "LV": 0.00715
+   },
+   "lv_stale_share_mean": 0.00379
+  },
+  "by_cost": {
+   "0.0000": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 212.81,
+       "cagr_pct": 11.47,
+       "sharpe": 0.762,
+       "mdd_pct": -40.03,
+       "worst_year": "2022",
+       "worst_year_pct": -6.61,
+       "by_year_pct": {
+        "2016": 8.33,
+        "2017": 3.68,
+        "2018": 0.07,
+        "2019": 11.69,
+        "2020": 40.9,
+        "2021": 31.21,
+        "2022": -6.61,
+        "2023": 11.89,
+        "2024": -3.82,
+        "2025": 27.23,
+        "2026": 5.41
+       },
+       "turnover_per_year": 3.017
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 76.87,
+       "cagr_pct": 12.43,
+       "sharpe": 0.834,
+       "mdd_pct": -40.03,
+       "worst_year": "2018",
+       "worst_year_pct": 0.07,
+       "by_year_pct": {
+        "2016": 8.33,
+        "2017": 3.68,
+        "2018": 0.07,
+        "2019": 11.69,
+        "2020": 40.9
+       },
+       "turnover_per_year": 2.857
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 76.86,
+       "cagr_pct": 10.65,
+       "sharpe": 0.703,
+       "mdd_pct": -24.55,
+       "worst_year": "2022",
+       "worst_year_pct": -6.61,
+       "by_year_pct": {
+        "2021": 31.21,
+        "2022": -6.61,
+        "2023": 11.89,
+        "2024": -3.82,
+        "2025": 27.23,
+        "2026": 5.41
+       },
+       "turnover_per_year": 3.155
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 222.44,
+       "cagr_pct": 11.79,
+       "sharpe": 0.747,
+       "mdd_pct": -41.21,
+       "worst_year": "2022",
+       "worst_year_pct": -7.82,
+       "by_year_pct": {
+        "2016": 8.47,
+        "2017": 3.68,
+        "2018": 3.03,
+        "2019": 13.27,
+        "2020": 41.02,
+        "2021": 28.14,
+        "2022": -7.82,
+        "2023": 12.46,
+        "2024": -4.15,
+        "2025": 29.15,
+        "2026": 5.96
+       },
+       "turnover_per_year": 3.52
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 85.07,
+       "cagr_pct": 13.48,
+       "sharpe": 0.863,
+       "mdd_pct": -41.21,
+       "worst_year": "2018",
+       "worst_year_pct": 3.03,
+       "by_year_pct": {
+        "2016": 8.47,
+        "2017": 3.68,
+        "2018": 3.03,
+        "2019": 13.27,
+        "2020": 41.02
+       },
+       "turnover_per_year": 3.171
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 74.22,
+       "cagr_pct": 10.35,
+       "sharpe": 0.654,
+       "mdd_pct": -25.31,
+       "worst_year": "2022",
+       "worst_year_pct": -7.82,
+       "by_year_pct": {
+        "2021": 28.14,
+        "2022": -7.82,
+        "2023": 12.46,
+        "2024": -4.15,
+        "2025": 29.15,
+        "2026": 5.96
+       },
+       "turnover_per_year": 3.821
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 76.28,
+       "cagr_pct": 5.55,
+       "sharpe": 0.345,
+       "mdd_pct": -47.89,
+       "worst_year": "2022",
+       "worst_year_pct": -21.73,
+       "by_year_pct": {
+        "2016": 8.71,
+        "2017": 2.72,
+        "2018": -0.61,
+        "2019": 11.53,
+        "2020": 40.86,
+        "2021": 18.52,
+        "2022": -21.73,
+        "2023": 13.23,
+        "2024": -16.47,
+        "2025": 25.18,
+        "2026": -7.95
+       },
+       "turnover_per_year": 5.102
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 74.37,
+       "cagr_pct": 12.1,
+       "sharpe": 0.617,
+       "mdd_pct": -47.89,
+       "worst_year": "2018",
+       "worst_year_pct": -0.61,
+       "by_year_pct": {
+        "2016": 8.71,
+        "2017": 2.72,
+        "2018": -0.61,
+        "2019": 11.53,
+        "2020": 40.86
+       },
+       "turnover_per_year": 5.117
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 1.1,
+       "cagr_pct": 0.19,
+       "sharpe": 0.136,
+       "mdd_pct": -43.03,
+       "worst_year": "2022",
+       "worst_year_pct": -21.73,
+       "by_year_pct": {
+        "2021": 18.52,
+        "2022": -21.73,
+        "2023": 13.23,
+        "2024": -16.47,
+        "2025": 25.18,
+        "2026": -7.95
+       },
+       "turnover_per_year": 5.088
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 120.01,
+       "cagr_pct": 7.8,
+       "sharpe": 0.61,
+       "mdd_pct": -39.07,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "by_year_pct": {
+        "2016": 8.02,
+        "2017": 3.69,
+        "2018": -1.4,
+        "2019": 8.77,
+        "2020": 25.96,
+        "2021": 30.48,
+        "2022": -9.96,
+        "2023": 8.6,
+        "2024": -4.96,
+        "2025": 26.12,
+        "2026": -4.92
+       },
+       "turnover_per_year": 2.182
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 51.3,
+       "cagr_pct": 8.88,
+       "sharpe": 0.704,
+       "mdd_pct": -39.07,
+       "worst_year": "2018",
+       "worst_year_pct": -1.4,
+       "by_year_pct": {
+        "2016": 8.02,
+        "2017": 3.69,
+        "2018": -1.4,
+        "2019": 8.77,
+        "2020": 25.96
+       },
+       "turnover_per_year": 2.167
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 45.41,
+       "cagr_pct": 6.87,
+       "sharpe": 0.535,
+       "mdd_pct": -24.0,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "by_year_pct": {
+        "2021": 30.48,
+        "2022": -9.96,
+        "2023": 8.6,
+        "2024": -4.96,
+        "2025": 26.12,
+        "2026": -4.92
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.289,
+      "d_ci": [
+       -0.632,
+       1.183
+      ],
+      "d_ci_quarter_block": [
+       -0.625,
+       1.233
+      ],
+      "d_sharpe": -0.015,
+      "d_sharpe_ci": [
+       -0.076,
+       0.036
+      ],
+      "d_mdd_pct": -1.18,
+      "d_worst_year_pct": -1.22,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 9.63,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": 0.131
+     },
+     "front": {
+      "d_ann_pct": 0.931,
+      "d_ci": [
+       0.008,
+       2.034
+      ],
+      "d_ci_quarter_block": [
+       -0.156,
+       2.408
+      ],
+      "d_sharpe": 0.029,
+      "d_sharpe_ci": [
+       -0.032,
+       0.094
+      ],
+      "d_mdd_pct": -1.18,
+      "d_worst_year_pct": 2.96,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 8.2,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.606
+     },
+     "back": {
+      "d_ann_pct": -0.266,
+      "d_ci": [
+       -1.768,
+       1.177
+      ],
+      "d_ci_quarter_block": [
+       -1.562,
+       0.95
+      ],
+      "d_sharpe": -0.049,
+      "d_sharpe_ci": [
+       -0.13,
+       0.026
+      ],
+      "d_mdd_pct": -0.76,
+      "d_worst_year_pct": -1.22,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -2.63,
+      "months": 70,
+      "top_month": "202206",
+      "d_ann_ex_top_month_pct": 0.051
+     }
+    }
+   },
+   "0.0025": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 188.79,
+       "cagr_pct": 10.62,
+       "sharpe": 0.715,
+       "mdd_pct": -40.57,
+       "worst_year": "2022",
+       "worst_year_pct": -7.56,
+       "by_year_pct": {
+        "2016": 7.73,
+        "2017": 3.16,
+        "2018": -0.73,
+        "2019": 10.76,
+        "2020": 39.79,
+        "2021": 30.26,
+        "2022": -7.56,
+        "2023": 11.1,
+        "2024": -4.47,
+        "2025": 26.41,
+        "2026": 4.66
+       },
+       "turnover_per_year": 3.017
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 70.81,
+       "cagr_pct": 11.62,
+       "sharpe": 0.788,
+       "mdd_pct": -40.57,
+       "worst_year": "2018",
+       "worst_year_pct": -0.73,
+       "by_year_pct": {
+        "2016": 7.73,
+        "2017": 3.16,
+        "2018": -0.73,
+        "2019": 10.76,
+        "2020": 39.79
+       },
+       "turnover_per_year": 2.857
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 69.08,
+       "cagr_pct": 9.77,
+       "sharpe": 0.654,
+       "mdd_pct": -24.71,
+       "worst_year": "2022",
+       "worst_year_pct": -7.56,
+       "by_year_pct": {
+        "2021": 30.26,
+        "2022": -7.56,
+        "2023": 11.1,
+        "2024": -4.47,
+        "2025": 26.41,
+        "2026": 4.66
+       },
+       "turnover_per_year": 3.155
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 193.83,
+       "cagr_pct": 10.81,
+       "sharpe": 0.694,
+       "mdd_pct": -41.62,
+       "worst_year": "2022",
+       "worst_year_pct": -8.94,
+       "by_year_pct": {
+        "2016": 7.84,
+        "2017": 3.16,
+        "2018": 1.97,
+        "2019": 12.22,
+        "2020": 39.89,
+        "2021": 26.87,
+        "2022": -8.94,
+        "2023": 11.55,
+        "2024": -5.04,
+        "2025": 28.21,
+        "2026": 5.15
+       },
+       "turnover_per_year": 3.52
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 78.08,
+       "cagr_pct": 12.58,
+       "sharpe": 0.815,
+       "mdd_pct": -41.62,
+       "worst_year": "2018",
+       "worst_year_pct": 1.97,
+       "by_year_pct": {
+        "2016": 7.84,
+        "2017": 3.16,
+        "2018": 1.97,
+        "2019": 12.22,
+        "2020": 39.89
+       },
+       "turnover_per_year": 3.171
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 64.99,
+       "cagr_pct": 9.29,
+       "sharpe": 0.598,
+       "mdd_pct": -25.48,
+       "worst_year": "2022",
+       "worst_year_pct": -8.94,
+       "by_year_pct": {
+        "2021": 26.87,
+        "2022": -8.94,
+        "2023": 11.55,
+        "2024": -5.04,
+        "2025": 28.21,
+        "2026": 5.15
+       },
+       "turnover_per_year": 3.821
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 54.16,
+       "cagr_pct": 4.21,
+       "sharpe": 0.292,
+       "mdd_pct": -48.84,
+       "worst_year": "2022",
+       "worst_year_pct": -22.7,
+       "by_year_pct": {
+        "2016": 7.36,
+        "2017": 1.49,
+        "2018": -1.86,
+        "2019": 10.17,
+        "2020": 39.07,
+        "2021": 17.01,
+        "2022": -22.7,
+        "2023": 11.85,
+        "2024": -17.47,
+        "2025": 23.66,
+        "2026": -8.88
+       },
+       "turnover_per_year": 5.102
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 63.84,
+       "cagr_pct": 10.67,
+       "sharpe": 0.561,
+       "mdd_pct": -48.84,
+       "worst_year": "2018",
+       "worst_year_pct": -1.86,
+       "by_year_pct": {
+        "2016": 7.36,
+        "2017": 1.49,
+        "2018": -1.86,
+        "2019": 10.17,
+        "2020": 39.07
+       },
+       "turnover_per_year": 5.117
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -5.91,
+       "cagr_pct": -1.07,
+       "sharpe": 0.086,
+       "mdd_pct": -43.22,
+       "worst_year": "2022",
+       "worst_year_pct": -22.7,
+       "by_year_pct": {
+        "2021": 17.01,
+        "2022": -22.7,
+        "2023": 11.85,
+        "2024": -17.47,
+        "2025": 23.66,
+        "2026": -8.88
+       },
+       "turnover_per_year": 5.088
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 107.75,
+       "cagr_pct": 7.21,
+       "sharpe": 0.571,
+       "mdd_pct": -39.65,
+       "worst_year": "2022",
+       "worst_year_pct": -10.42,
+       "by_year_pct": {
+        "2016": 7.45,
+        "2017": 3.17,
+        "2018": -1.91,
+        "2019": 8.22,
+        "2020": 25.23,
+        "2021": 29.64,
+        "2022": -10.42,
+        "2023": 8.02,
+        "2024": -5.45,
+        "2025": 25.47,
+        "2026": -5.28
+       },
+       "turnover_per_year": 2.182
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 47.36,
+       "cagr_pct": 8.29,
+       "sharpe": 0.663,
+       "mdd_pct": -39.65,
+       "worst_year": "2018",
+       "worst_year_pct": -1.91,
+       "by_year_pct": {
+        "2016": 7.45,
+        "2017": 3.17,
+        "2018": -1.91,
+        "2019": 8.22,
+        "2020": 25.23
+       },
+       "turnover_per_year": 2.167
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 40.98,
+       "cagr_pct": 6.28,
+       "sharpe": 0.496,
+       "mdd_pct": -24.5,
+       "worst_year": "2022",
+       "worst_year_pct": -10.42,
+       "by_year_pct": {
+        "2021": 29.64,
+        "2022": -10.42,
+        "2023": 8.02,
+        "2024": -5.45,
+        "2025": 25.47,
+        "2026": -5.28
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.164,
+      "d_ci": [
+       -0.714,
+       1.089
+      ],
+      "d_ci_quarter_block": [
+       -0.803,
+       1.126
+      ],
+      "d_sharpe": -0.02,
+      "d_sharpe_ci": [
+       -0.078,
+       0.032
+      ],
+      "d_mdd_pct": -1.06,
+      "d_worst_year_pct": -1.38,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 5.03,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": 0.008
+     },
+     "front": {
+      "d_ann_pct": 0.857,
+      "d_ci": [
+       -0.036,
+       1.875
+      ],
+      "d_ci_quarter_block": [
+       -0.213,
+       2.254
+      ],
+      "d_sharpe": 0.027,
+      "d_sharpe_ci": [
+       -0.035,
+       0.091
+      ],
+      "d_mdd_pct": -1.06,
+      "d_worst_year_pct": 2.7,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 7.28,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.538
+     },
+     "back": {
+      "d_ann_pct": -0.434,
+      "d_ci": [
+       -1.951,
+       1.004
+      ],
+      "d_ci_quarter_block": [
+       -1.74,
+       0.865
+      ],
+      "d_sharpe": -0.056,
+      "d_sharpe_ci": [
+       -0.139,
+       0.019
+      ],
+      "d_mdd_pct": -0.77,
+      "d_worst_year_pct": -1.38,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -4.08,
+      "months": 70,
+      "top_month": "202206",
+      "d_ann_ex_top_month_pct": -0.116
+     }
+    }
+   },
+   "0.0050": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 166.6,
+       "cagr_pct": 9.78,
+       "sharpe": 0.667,
+       "mdd_pct": -41.5,
+       "worst_year": "2022",
+       "worst_year_pct": -8.5,
+       "by_year_pct": {
+        "2016": 7.12,
+        "2017": 2.65,
+        "2018": -1.52,
+        "2019": 9.83,
+        "2020": 38.69,
+        "2021": 29.31,
+        "2022": -8.5,
+        "2023": 10.32,
+        "2024": -5.12,
+        "2025": 25.6,
+        "2026": 3.91
+       },
+       "turnover_per_year": 3.017
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 64.94,
+       "cagr_pct": 10.82,
+       "sharpe": 0.742,
+       "mdd_pct": -41.5,
+       "worst_year": "2018",
+       "worst_year_pct": -1.52,
+       "by_year_pct": {
+        "2016": 7.12,
+        "2017": 2.65,
+        "2018": -1.52,
+        "2019": 9.83,
+        "2020": 38.69
+       },
+       "turnover_per_year": 2.857
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 61.63,
+       "cagr_pct": 8.89,
+       "sharpe": 0.605,
+       "mdd_pct": -24.87,
+       "worst_year": "2022",
+       "worst_year_pct": -8.5,
+       "by_year_pct": {
+        "2021": 29.31,
+        "2022": -8.5,
+        "2023": 10.32,
+        "2024": -5.12,
+        "2025": 25.6,
+        "2026": 3.91
+       },
+       "turnover_per_year": 3.155
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 167.71,
+       "cagr_pct": 9.83,
+       "sharpe": 0.642,
+       "mdd_pct": -42.04,
+       "worst_year": "2022",
+       "worst_year_pct": -10.05,
+       "by_year_pct": {
+        "2016": 7.21,
+        "2017": 2.64,
+        "2018": 0.93,
+        "2019": 11.18,
+        "2020": 38.76,
+        "2021": 25.62,
+        "2022": -10.05,
+        "2023": 10.65,
+        "2024": -5.92,
+        "2025": 27.29,
+        "2026": 4.36
+       },
+       "turnover_per_year": 3.52
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 71.35,
+       "cagr_pct": 11.7,
+       "sharpe": 0.766,
+       "mdd_pct": -42.04,
+       "worst_year": "2018",
+       "worst_year_pct": 0.93,
+       "by_year_pct": {
+        "2016": 7.21,
+        "2017": 2.64,
+        "2018": 0.93,
+        "2019": 11.18,
+        "2020": 38.76
+       },
+       "turnover_per_year": 3.171
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 56.24,
+       "cagr_pct": 8.24,
+       "sharpe": 0.543,
+       "mdd_pct": -26.5,
+       "worst_year": "2022",
+       "worst_year_pct": -10.05,
+       "by_year_pct": {
+        "2021": 25.62,
+        "2022": -10.05,
+        "2023": 10.65,
+        "2024": -5.92,
+        "2025": 27.29,
+        "2026": 4.36
+       },
+       "turnover_per_year": 3.821
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 34.79,
+       "cagr_pct": 2.88,
+       "sharpe": 0.24,
+       "mdd_pct": -49.96,
+       "worst_year": "2022",
+       "worst_year_pct": -23.65,
+       "by_year_pct": {
+        "2016": 6.04,
+        "2017": 0.28,
+        "2018": -3.09,
+        "2019": 8.81,
+        "2020": 37.29,
+        "2021": 15.52,
+        "2022": -23.65,
+        "2023": 10.49,
+        "2024": -18.46,
+        "2025": 22.16,
+        "2026": -9.79
+       },
+       "turnover_per_year": 5.102
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 53.93,
+       "cagr_pct": 9.26,
+       "sharpe": 0.505,
+       "mdd_pct": -49.96,
+       "worst_year": "2018",
+       "worst_year_pct": -3.09,
+       "by_year_pct": {
+        "2016": 6.04,
+        "2017": 0.28,
+        "2018": -3.09,
+        "2019": 8.81,
+        "2020": 37.29
+       },
+       "turnover_per_year": 5.117
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -12.44,
+       "cagr_pct": -2.33,
+       "sharpe": 0.035,
+       "mdd_pct": -45.64,
+       "worst_year": "2022",
+       "worst_year_pct": -23.65,
+       "by_year_pct": {
+        "2021": 15.52,
+        "2022": -23.65,
+        "2023": 10.49,
+        "2024": -18.46,
+        "2025": 22.16,
+        "2026": -9.79
+       },
+       "turnover_per_year": 5.088
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 96.16,
+       "cagr_pct": 6.62,
+       "sharpe": 0.531,
+       "mdd_pct": -40.22,
+       "worst_year": "2022",
+       "worst_year_pct": -10.87,
+       "by_year_pct": {
+        "2016": 6.89,
+        "2017": 2.66,
+        "2018": -2.42,
+        "2019": 7.66,
+        "2020": 24.5,
+        "2021": 28.8,
+        "2022": -10.87,
+        "2023": 7.45,
+        "2024": -5.93,
+        "2025": 24.83,
+        "2026": -5.64
+       },
+       "turnover_per_year": 2.182
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 43.52,
+       "cagr_pct": 7.7,
+       "sharpe": 0.623,
+       "mdd_pct": -40.22,
+       "worst_year": "2018",
+       "worst_year_pct": -2.42,
+       "by_year_pct": {
+        "2016": 6.89,
+        "2017": 2.66,
+        "2018": -2.42,
+        "2019": 7.66,
+        "2020": 24.5
+       },
+       "turnover_per_year": 2.167
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 36.68,
+       "cagr_pct": 5.7,
+       "sharpe": 0.458,
+       "mdd_pct": -25.01,
+       "worst_year": "2022",
+       "worst_year_pct": -10.87,
+       "by_year_pct": {
+        "2021": 28.8,
+        "2022": -10.87,
+        "2023": 7.45,
+        "2024": -5.93,
+        "2025": 24.83,
+        "2026": -5.64
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": 0.04,
+      "d_ci": [
+       -0.883,
+       0.92
+      ],
+      "d_ci_quarter_block": [
+       -0.863,
+       1.019
+      ],
+      "d_sharpe": -0.025,
+      "d_sharpe_ci": [
+       -0.085,
+       0.029
+      ],
+      "d_mdd_pct": -0.54,
+      "d_worst_year_pct": -1.55,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": 1.12,
+      "months": 130,
+      "top_month": "202501",
+      "d_ann_ex_top_month_pct": -0.115
+     },
+     "front": {
+      "d_ann_pct": 0.782,
+      "d_ci": [
+       -0.145,
+       1.814
+      ],
+      "d_ci_quarter_block": [
+       -0.256,
+       2.048
+      ],
+      "d_sharpe": 0.024,
+      "d_sharpe_ci": [
+       -0.034,
+       0.088
+      ],
+      "d_mdd_pct": -0.54,
+      "d_worst_year_pct": 2.45,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 6.41,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.469
+     },
+     "back": {
+      "d_ann_pct": -0.602,
+      "d_ci": [
+       -2.082,
+       0.957
+      ],
+      "d_ci_quarter_block": [
+       -1.969,
+       0.691
+      ],
+      "d_sharpe": -0.063,
+      "d_sharpe_ci": [
+       -0.146,
+       0.017
+      ],
+      "d_mdd_pct": -1.63,
+      "d_worst_year_pct": -1.55,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -5.39,
+      "months": 70,
+      "top_month": "202206",
+      "d_ann_ex_top_month_pct": -0.285
+     }
+    }
+   },
+   "0.0080": {
+    "metrics": {
+     "CUR": {
+      "all": {
+       "days": 2647,
+       "total_pct": 142.17,
+       "cagr_pct": 8.79,
+       "sharpe": 0.609,
+       "mdd_pct": -42.6,
+       "worst_year": "2022",
+       "worst_year_pct": -9.63,
+       "by_year_pct": {
+        "2016": 6.41,
+        "2017": 2.03,
+        "2018": -2.46,
+        "2019": 8.73,
+        "2020": 37.37,
+        "2021": 28.18,
+        "2022": -9.63,
+        "2023": 9.38,
+        "2024": -5.89,
+        "2025": 24.64,
+        "2026": 3.02
+       },
+       "turnover_per_year": 3.017
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 58.17,
+       "cagr_pct": 9.87,
+       "sharpe": 0.686,
+       "mdd_pct": -42.6,
+       "worst_year": "2018",
+       "worst_year_pct": -2.46,
+       "by_year_pct": {
+        "2016": 6.41,
+        "2017": 2.03,
+        "2018": -2.46,
+        "2019": 8.73,
+        "2020": 37.37
+       },
+       "turnover_per_year": 2.857
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 53.11,
+       "cagr_pct": 7.85,
+       "sharpe": 0.546,
+       "mdd_pct": -25.24,
+       "worst_year": "2022",
+       "worst_year_pct": -9.63,
+       "by_year_pct": {
+        "2021": 28.18,
+        "2022": -9.63,
+        "2023": 9.38,
+        "2024": -5.89,
+        "2025": 24.64,
+        "2026": 3.02
+       },
+       "turnover_per_year": 3.155
+      }
+     },
+     "A": {
+      "all": {
+       "days": 2647,
+       "total_pct": 139.38,
+       "cagr_pct": 8.67,
+       "sharpe": 0.579,
+       "mdd_pct": -42.53,
+       "worst_year": "2022",
+       "worst_year_pct": -11.37,
+       "by_year_pct": {
+        "2016": 6.47,
+        "2017": 2.03,
+        "2018": -0.31,
+        "2019": 9.93,
+        "2020": 37.42,
+        "2021": 24.12,
+        "2022": -11.37,
+        "2023": 9.57,
+        "2024": -6.97,
+        "2025": 26.18,
+        "2026": 3.41
+       },
+       "turnover_per_year": 3.52
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 63.59,
+       "cagr_pct": 10.64,
+       "sharpe": 0.707,
+       "mdd_pct": -42.53,
+       "worst_year": "2018",
+       "worst_year_pct": -0.31,
+       "by_year_pct": {
+        "2016": 6.47,
+        "2017": 2.03,
+        "2018": -0.31,
+        "2019": 9.93,
+        "2020": 37.42
+       },
+       "turnover_per_year": 3.171
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 46.33,
+       "cagr_pct": 6.99,
+       "sharpe": 0.476,
+       "mdd_pct": -27.78,
+       "worst_year": "2022",
+       "worst_year_pct": -11.37,
+       "by_year_pct": {
+        "2021": 24.12,
+        "2022": -11.37,
+        "2023": 9.57,
+        "2024": -6.97,
+        "2025": 26.18,
+        "2026": 3.41
+       },
+       "turnover_per_year": 3.821
+      }
+     },
+     "OS": {
+      "all": {
+       "days": 2647,
+       "total_pct": 14.68,
+       "cagr_pct": 1.31,
+       "sharpe": 0.176,
+       "mdd_pct": -51.28,
+       "worst_year": "2022",
+       "worst_year_pct": -24.78,
+       "by_year_pct": {
+        "2016": 4.46,
+        "2017": -1.16,
+        "2018": -4.56,
+        "2019": 7.21,
+        "2020": 35.18,
+        "2021": 13.75,
+        "2022": -24.78,
+        "2023": 8.87,
+        "2024": -19.63,
+        "2025": 20.38,
+        "2026": -10.88
+       },
+       "turnover_per_year": 5.102
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 42.8,
+       "cagr_pct": 7.59,
+       "sharpe": 0.437,
+       "mdd_pct": -51.28,
+       "worst_year": "2018",
+       "worst_year_pct": -4.56,
+       "by_year_pct": {
+        "2016": 4.46,
+        "2017": -1.16,
+        "2018": -4.56,
+        "2019": 7.21,
+        "2020": 35.18
+       },
+       "turnover_per_year": 5.117
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": -19.69,
+       "cagr_pct": -3.82,
+       "sharpe": -0.025,
+       "mdd_pct": -49.56,
+       "worst_year": "2022",
+       "worst_year_pct": -24.78,
+       "by_year_pct": {
+        "2021": 13.75,
+        "2022": -24.78,
+        "2023": 8.87,
+        "2024": -19.63,
+        "2025": 20.38,
+        "2026": -10.88
+       },
+       "turnover_per_year": 5.088
+      }
+     },
+     "LV": {
+      "all": {
+       "days": 2647,
+       "total_pct": 83.1,
+       "cagr_pct": 5.93,
+       "sharpe": 0.484,
+       "mdd_pct": -40.9,
+       "worst_year": "2022",
+       "worst_year_pct": -11.41,
+       "by_year_pct": {
+        "2016": 6.22,
+        "2017": 2.04,
+        "2018": -3.03,
+        "2019": 7.0,
+        "2020": 23.63,
+        "2021": 27.8,
+        "2022": -11.41,
+        "2023": 6.77,
+        "2024": -6.52,
+        "2025": 24.07,
+        "2026": -6.07
+       },
+       "turnover_per_year": 2.182
+      },
+      "front": {
+       "days": 1227,
+       "total_pct": 39.04,
+       "cagr_pct": 7.0,
+       "sharpe": 0.574,
+       "mdd_pct": -40.9,
+       "worst_year": "2018",
+       "worst_year_pct": -3.03,
+       "by_year_pct": {
+        "2016": 6.22,
+        "2017": 2.04,
+        "2018": -3.03,
+        "2019": 7.0,
+        "2020": 23.63
+       },
+       "turnover_per_year": 2.167
+      },
+      "back": {
+       "days": 1420,
+       "total_pct": 31.69,
+       "cagr_pct": 5.01,
+       "sharpe": 0.412,
+       "mdd_pct": -25.63,
+       "worst_year": "2022",
+       "worst_year_pct": -11.41,
+       "by_year_pct": {
+        "2021": 27.8,
+        "2022": -11.41,
+        "2023": 6.77,
+        "2024": -6.52,
+        "2025": 24.07,
+        "2026": -6.07
+       },
+       "turnover_per_year": 2.195
+      }
+     }
+    },
+    "A_vs_CUR": {
+     "all": {
+      "d_ann_pct": -0.11,
+      "d_ci": [
+       -0.988,
+       0.787
+      ],
+      "d_ci_quarter_block": [
+       -1.007,
+       0.799
+      ],
+      "d_sharpe": -0.031,
+      "d_sharpe_ci": [
+       -0.089,
+       0.023
+      ],
+      "d_mdd_pct": 0.07,
+      "d_worst_year_pct": -1.74,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -2.79,
+      "months": 130,
+      "top_month": "202206",
+      "d_ann_ex_top_month_pct": 0.064
+     },
+     "front": {
+      "d_ann_pct": 0.693,
+      "d_ci": [
+       -0.143,
+       1.66
+      ],
+      "d_ci_quarter_block": [
+       -0.287,
+       1.979
+      ],
+      "d_sharpe": 0.021,
+      "d_sharpe_ci": [
+       -0.037,
+       0.088
+      ],
+      "d_mdd_pct": 0.07,
+      "d_worst_year_pct": 2.15,
+      "worst_year_a": "2018",
+      "worst_year_b": "2018",
+      "d_total_pct": 5.43,
+      "months": 60,
+      "top_month": "201901",
+      "d_ann_ex_top_month_pct": 0.387
+     },
+     "back": {
+      "d_ann_pct": -0.805,
+      "d_ci": [
+       -2.274,
+       0.727
+      ],
+      "d_ci_quarter_block": [
+       -2.042,
+       0.496
+      ],
+      "d_sharpe": -0.07,
+      "d_sharpe_ci": [
+       -0.16,
+       0.008
+      ],
+      "d_mdd_pct": -2.54,
+      "d_worst_year_pct": -1.74,
+      "worst_year_a": "2022",
+      "worst_year_b": "2022",
+      "d_total_pct": -6.79,
+      "months": 70,
+      "top_month": "202206",
+      "d_ann_ex_top_month_pct": -0.487
+     }
+    }
+   }
+  },
+  "no_netting_reference_cost_main": {
+   "all": {
+    "d_ann_pct": 0.289,
+    "d_ci": [
+     -0.724,
+     1.242
+    ],
+    "d_ci_quarter_block": [
+     -0.626,
+     1.268
+    ],
+    "d_sharpe": -0.005,
+    "d_sharpe_ci": [
+     -0.061,
+     0.049
+    ],
+    "d_mdd_pct": 0.39,
+    "d_worst_year_pct": -1.17,
+    "worst_year_a": "2022",
+    "worst_year_b": "2022",
+    "d_total_pct": 6.92,
+    "months": 130,
+    "top_month": "202501",
+    "d_ann_ex_top_month_pct": 0.132
+   },
+   "front": {
+    "d_ann_pct": 0.93,
+    "d_ci": [
+     0.027,
+     2.03
+    ],
+    "d_ci_quarter_block": [
+     -0.101,
+     2.36
+    ],
+    "d_sharpe": 0.038,
+    "d_sharpe_ci": [
+     -0.023,
+     0.107
+    ],
+    "d_mdd_pct": 0.39,
+    "d_worst_year_pct": 2.87,
+    "worst_year_a": "2018",
+    "worst_year_b": "2018",
+    "d_total_pct": 7.03,
+    "months": 60,
+    "top_month": "201901",
+    "d_ann_ex_top_month_pct": 0.605
+   },
+   "back": {
+    "d_ann_pct": -0.265,
+    "d_ci": [
+     -1.808,
+     1.205
+    ],
+    "d_ci_quarter_block": [
+     -1.588,
+     1.031
+    ],
+    "d_sharpe": -0.037,
+    "d_sharpe_ci": [
+     -0.121,
+     0.043
+    ],
+    "d_mdd_pct": -1.77,
+    "d_worst_year_pct": -1.17,
+    "worst_year_a": "2022",
+    "worst_year_b": "2022",
+    "d_total_pct": -2.19,
+    "months": 70,
+    "top_month": "202206",
+    "d_ann_ex_top_month_pct": 0.054
+   }
+  }
+ },
+ "judge": {
+  "verdict": "현행 유지",
+  "tag": "못 가림",
+  "sentence": "바구니 차이를 못 가림(늦게 풀림의 득실 불명) · 비용은 A 가 더 씀",
+  "conditions": {
+   "k1_both_halves_return": false,
+   "k2_ci_lower_above_0_month_and_quarter": false,
+   "k3_all_costs_same_sign": true,
+   "k4_both_halves_sharpe": false,
+   "k5_mdd_worstyear_not_worse": false,
+   "k6_daily_cadence_same_sign": true
+  },
+  "decomp_all_pct_per_year": {
+   "gross_diff": 0.635,
+   "gross_ci": [
+    -0.39,
+    1.678
+   ],
+   "cost_effect": -0.284,
+   "net_diff": 0.351
+  }
+ },
+ "state_days": {
+  "eval_days": 2647,
+  "on_CUR": 284,
+  "on_A": 479
+ },
+ "db": "ohlcv_10y.db"
+}
