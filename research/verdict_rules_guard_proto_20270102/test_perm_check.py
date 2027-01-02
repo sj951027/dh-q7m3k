@@ -78,16 +78,16 @@ def test_answer_does_not_depend_on_chunk_ticker_or_market_order():
 
 def test_fast_path_equals_exact_path(monkeypatch):
     d = small()
-    fast, _ = pc.permuted_anchor_ic(d, 200)
+    fast, _, r1 = pc.permuted_anchor_ic(d, 200)
     pooled = pc.permuted_pooled(d, 200)
     monkeypatch.setattr(pc, "_complete", lambda _: False)
-    slow, _ = pc.permuted_anchor_ic(d, 200)
-    assert np.allclose(fast, slow, atol=1e-12) and np.allclose(pooled, slow.mean(1), atol=1e-12)
+    slow, _, r2 = pc.permuted_anchor_ic(d, 200)
+    assert np.allclose(fast, slow, atol=1e-12) and np.allclose(pooled, slow.mean(1), atol=1e-12) and r1 == 1 and r2 == pytest.approx(1)
 
 
 def test_exact_path_against_plain_loop():
     d = small(missing=.25)
-    got, _ = pc.permuted_anchor_ic(d, 5)
+    got = pc.permuted_anchor_ic(d, 5)[0]
     for r, t in itertools.product(range(5), range(6)):
         ics = []
         for p in d.panels:
@@ -148,7 +148,7 @@ def test_pair_of_identical_models_is_all_ties():
 def test_pair_uses_same_shuffle_for_both_models():
     d, e = small(1), small(2)
     for p, q in zip(d.panels, e.panels): p.score_b = q.score
-    both, _ = pc.permuted_anchor_ic(d, 50)
+    both = pc.permuted_anchor_ic(d, 50)[0]
     a = pc.WindowData(d.anchors, [pc.Panel(p.market, p.tickers, p.score, p.ret) for p in d.panels])
     b = pc.WindowData(d.anchors, [pc.Panel(p.market, p.tickers, p.score_b, p.ret) for p in d.panels])
     assert np.allclose(both, pc.permuted_anchor_ic(a, 50)[0] - pc.permuted_anchor_ic(b, 50)[0])
@@ -188,8 +188,8 @@ def test_strata_change_answer_when_trait_drives_it():
 
 
 # ── 관문 ──
-def fake(p, reps=10_000):
-    return pc.PermResult(reps, 1, 20, 0, .1, 99., p, 1 - p, (p * .9, p * 1.1), (0, 0, 0), .01, 0, False, False)
+def fake(p, reps=10_000, ratio=1.0):
+    return pc.PermResult(reps, 1, 20, 0, .1, 99., p, 1 - p, (p * .9, p * 1.1), (0, 0, 0), .01, ratio, 0, False, False)
 
 
 @pytest.mark.parametrize("label", ["기움", "노이즈", "역작동(유의 아님)", "역작동(유의)", "판정불가"])
@@ -261,3 +261,75 @@ def test_legacy_label_conditions():
     assert pc.legacy_label(up, days, rep_ok=False)["label"] == pc.legacy_label(up, days, pair_ok=False)["label"] == "기움"
     assert pc.legacy_label(up[:3], days[:3])["miss"] == ["주블록 산출 불가"] and pc.legacy_label([np.nan] * 20, days)["label"] == "판정불가"
     assert list(pc.week_ids(["20261230", "20270101", "20270103", "20270104"])) == [pc.week_ids(["20261228"])[0]] * 3 + [pc.week_ids(["20270104"])[0]]
+
+
+# ── 2027-01-02 독립 검토 뒤 덧붙인 시험(검토가 만든 변이 가운데 살아남은 것 + 새 방어) ──
+def turnover(listed_only, seed=4, effect=.11):
+    """날마다 목록이 절반쯤 바뀌는 창. listed_only = 목록에 있던 날의 수익만 넣은 잘못된 입력."""
+    d = pc.make_synthetic(seed, n_names=80, trait=.81, effect=effect); rng = np.random.default_rng(seed)
+    for p in d.panels:
+        off = rng.random(p.score.shape) < .5; p.score[off] = np.nan
+        if listed_only: p.ret[off] = np.nan
+    return d
+
+
+def test_listed_only_returns_are_refused():
+    good, bad = (pc.permutation_test(turnover(x), 300) for x in (False, True))
+    assert good.mean == pytest.approx(bad.mean) and good.pair_ratio == pytest.approx(1, abs=.02) and bad.pair_ratio < .6
+    assert "쓰지 않는다" in pc.report(bad) and "쓰지 않는다" not in pc.report(good)
+    pc.gate("유의", good, 1)
+    with pytest.raises(ValueError, match="수익"): pc.gate("유의", bad, 1)
+    with pytest.raises(ValueError): pc.gate("유의", fake(.0001, ratio=.89), 1)
+    assert pc.gate("유의", fake(.0001, ratio=.90), 1)["status"] == "통과"
+
+
+def test_gate_refuses_unknown_label_text():
+    for bad in ("유의(8/09)", "significant", ""):
+        with pytest.raises(ValueError): pc.gate(bad, fake(.5), 1)
+    assert pc.gate(" 유의 ", fake(.5), 1)["label"] == "기움"
+
+
+def test_per_anchor_values_use_their_own_shuffles():
+    d = small(5, trait=.8, effect=.3); r = pc.permutation_test(d, 300); dist = pc.permuted_anchor_ic(d, 300)[0]
+    for i, row in enumerate(r.per_anchor):
+        t = pc.tail_stats(pc.observed(d)[i], dist[:, i])
+        assert (row["p_upper"], row["p_lower"], row["percentile"]) == (t["p_upper"], t["p_lower"], t["percentile"])
+        one = pc.WindowData(d.anchors[i:i + 1], [pc.Panel(p.market, p.tickers, p.score[i:i + 1], p.ret[i:i + 1]) for p in d.panels])
+        assert pc.permutation_test(one, 300).p_upper == row["p_upper"]
+
+
+def test_markets_and_strata_are_shuffled_separately():
+    p, q = (pc.Panel(m, small().panels[0].tickers, small().panels[0].score, small().panels[0].ret, strata=np.repeat([0, 1], 15)) for m in ("KOSPI", "KOSDAQ"))
+    a, b = pc.make_maps(p, 50), pc.make_maps(q, 50)
+    assert (a != b).any() and (a[:, :15] != a[:, 15:] - 15).any()
+
+
+def test_rule_seed_is_pinned():
+    """시드를 바꾸면 깨진다 — 규약에 적을 값이다."""
+    assert (pc.PERM_SEED, pc.MIN_REPS, pc.BOOT_SEED, pc.BOOT) == (20261012, 10_000, 7, 4_000)
+    assert pc.permutation_test(small(7), 999).p_upper == pytest.approx(0.511, abs=1e-12)
+
+
+def test_more_edges(tmp_path, capsys):
+    assert pc.tail_stats(0., np.r_[np.ones(90), np.full(9, np.nan)])["p_lower"] == pytest.approx(.10)
+    with pytest.raises(ValueError): pc.WindowData(["20300102"] * 6, small().panels)
+    d = small(); d.panels[0].score[2] = np.repeat([0., 1.], 15)                       # 값 2종류 → 그 시장·앵커만 빠진다
+    assert not pc._complete(d) and pc.observed(d)[2] == pytest.approx(pc.spearman_rows(d.panels[1].score[2:3], d.panels[1].ret[2:3])[0])
+    f = to_frame(small()); f["ticker"] = f.ticker.str[3:]; f["stratum"] = np.where(f.ticker == "0000", None, "0")
+    assert "결측" in set(pc.from_frame(f).panels[0].strata)
+    c = tmp_path / "z.csv"; f.drop(columns="stratum").to_csv(c, index=False)
+    pc.main(["--csv", str(c), "--reps", "99", "--label", "기움", "--denom", "2", "--alpha", "0.02", "--json"])
+    assert json.loads(capsys.readouterr().out)["gate"]["threshold"] == pytest.approx(.01)
+    assert pc.from_frame(pd.read_csv(c, dtype={"anchor": str, "market": str, "ticker": str})).panels[0].tickers[0] == "0000"
+
+
+def test_legacy_lean_and_week_edges():
+    days = pc.business_days(20); w = pc.week_ids(days); _, inv = np.unique(w, return_inverse=True)
+    v = np.where(np.isin(inv, [0, 1, 2]), .2, -.02) + np.linspace(-1e-3, 1e-3, 20)      # 5주 중 3주 = 딱 60%
+    r = pc.legacy_label(v, days); assert r["week_pos"] == .6 and "주별 양 60% 미만" not in r["miss"]
+    wave = np.tile([1., -1.], 10)
+    lab = lambda m, s: pc.legacy_label(m + s * wave, days)
+    assert lab(.035, .12)["label"] == "기움" and lab(.025, .09)["label"] == "노이즈" and lab(.04, .165)["label"] == "노이즈"
+    assert lab(.04, .165)["ci"][0] < -.02 < lab(.035, .12)["ci"][0] < 0
+    down = pc.legacy_label([-.1, -.1, -.09, -.1, -.1], pc.business_days(5, "2030-01-07"))
+    assert down["label"] == "노이즈" and down["miss"] == ["주블록 산출 불가"]                # verdict_core 관례(§2 에는 없는 칸)

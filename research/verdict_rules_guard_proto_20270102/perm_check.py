@@ -13,6 +13,8 @@
   python -X utf8 perm_check.py --demo
   python -X utf8 perm_check.py --csv panel.csv --label 유의 --denom 8
   panel.csv 열: anchor(YYYYMMDD), market, ticker, score, ret [, score_b] [, stratum]
+    ⚠ 행은 '창 안에 한 번이라도 나온 종목 × 모든 앵커'를 다 채운다 — 그날 목록에 없던 종목도 score 만 비우고 ret 은 넣는다.
+      점수가 있는 행만 넣으면 섞은 점수가 빈 수익에 붙어 p 가 커진다(그런 입력이면 관문이 거부한다).
     ret = 판정과 같은 수익(점프컷·미완결은 빈칸으로). score_b 를 주면 짝 차이(점수 − score_b)를 본다. stratum = 이 층 안에서만 섞는다(시총 5분위 감도).
 """
 import argparse
@@ -29,6 +31,8 @@ MIN_REPS = 10_000             # 관문으로 쓰려면 최소 이만큼
 BOOT, BOOT_SEED = 4_000, 7    # VERDICT_RULES §1
 MIN_PAIRS, MIN_UNIQUE = 8, 3  # 시장별 최소 조건(판정 도구 공통)
 WEEK_MIN = 0.60
+MIN_PAIR_RATIO = 0.90         # 섞은 뒤 남는 (점수, 수익) 쌍이 실제의 이만큼은 돼야 한다
+LABELS = ("유의", "기움", "노이즈", "역작동(유의 아님)", "역작동(유의)", "판정불가")   # VERDICT_RULES §2
 TIE = 1e-12                   # 같은 값으로 볼 오차(실제 배치와 같은 뒤섞음이 나왔을 때)
 
 
@@ -200,12 +204,12 @@ def permuted_pooled(data, reps, seed=PERM_SEED):
 
 
 def permuted_anchor_ic(data, reps, seed=PERM_SEED, chunk=500):
-    """(횟수 × 앵커) 뒤섞은 앵커별 값 · 제자리에 남은 종목 비율."""
+    """(횟수 × 앵커) 뒤섞은 앵커별 값 · 제자리에 남은 종목 비율 · 섞은 뒤 남은 쌍 ÷ 실제 쌍."""
     na, pair = len(data.anchors), data.panels[0].score_b is not None
     fast = _complete(data)
     sums = np.zeros((2, reps, na))
     cnt = np.zeros((2, reps, na), np.int16)
-    fixed = total = 0
+    fixed = total = kept = real = 0
     for p in data.panels:
         maps = make_maps(p, reps, seed)
         fixed += (maps == np.arange(maps.shape[1])).mean(0).sum()
@@ -213,6 +217,8 @@ def permuted_anchor_ic(data, reps, seed=PERM_SEED, chunk=500):
         for k, sc in enumerate([p.score, p.score_b] if pair else [p.score]):
             if fast:
                 us, ur = _unit_ranks(sc), _unit_ranks(p.ret)
+            real += int((np.isfinite(sc) & np.isfinite(p.ret)).sum())
+            kept += reps * int((np.isfinite(sc) & np.isfinite(p.ret)).sum()) if fast else 0
             for t in range(na):
                 if not fast:
                     use = np.flatnonzero(np.isfinite(sc[t]))
@@ -225,11 +231,12 @@ def permuted_anchor_ic(data, reps, seed=PERM_SEED, chunk=500):
                     else:
                         r = p.ret[t][mp[:, use]]
                         v = spearman_rows(np.broadcast_to(sc[t, use], r.shape), r)
+                        kept += int(np.isfinite(r).sum())
                     ok = np.isfinite(v)
                     sums[k, lo:lo + chunk, t] += np.where(ok, v, 0)
                     cnt[k, lo:lo + chunk, t] += ok
     ic = np.divide(sums, cnt, out=np.full(sums.shape, np.nan), where=cnt > 0)
-    return (ic[0] - ic[1] if pair else ic[0]), fixed / total
+    return (ic[0] - ic[1] if pair else ic[0]), fixed / total, kept / (reps * real) if real else 1.0
 
 
 def tail_stats(obs, dist):
@@ -265,6 +272,7 @@ class PermResult:
     mc_ci: tuple                # p_upper 의 계산 오차 구간
     null_q: tuple               # 뒤섞은 평균의 2.5·50·97.5 백분위
     fixed_share: float          # 제자리에 남은 종목 비율(층이 너무 잘면 커진다)
+    pair_ratio: float           # 섞은 뒤 남은 쌍 ÷ 실제 쌍(1 근처여야 한다)
     n_failed: int               # 합산 값을 못 낸 뒤섞음 수
     pair: bool
     stratified: bool
@@ -277,7 +285,7 @@ def permutation_test(data, reps=MIN_REPS, seed=PERM_SEED, chunk=500):
         raise ValueError("횟수는 1 이상")
     obs = observed(data)
     use = np.isfinite(obs)                                 # 실제 값이 있는 앵커만(뒤섞은 쪽도 같은 앵커)
-    dist, fixed = permuted_anchor_ic(data, reps, seed, chunk)
+    dist, fixed, ratio = permuted_anchor_ic(data, reps, seed, chunk)
     pool = _nanmean(dist[:, use], 1) if use.any() else np.full(reps, np.nan)
     mean = float(obs[use].mean()) if use.any() else float("nan")
     t = tail_stats(mean, pool)
@@ -287,7 +295,7 @@ def permutation_test(data, reps=MIN_REPS, seed=PERM_SEED, chunk=500):
     return PermResult(reps, seed, int(use.sum()), int((~use).sum()), mean, t["percentile"], t["p_upper"], t["p_lower"],
                       None if t["n_ge"] is None else mc_interval(t["n_ge"], reps),
                       tuple(float(q) for q in np.percentile(ok, [2.5, 50, 97.5])) if len(ok) else None,
-                      float(fixed), int(reps - len(ok)), data.panels[0].score_b is not None,
+                      float(fixed), ratio, int(reps - len(ok)), data.panels[0].score_b is not None,
                       any(p.strata is not None for p in data.panels), rows)
 
 
@@ -302,7 +310,13 @@ def reps_needed(denom, alpha=0.05):
 
 def gate(label, perm, denom, alpha=0.05, min_reps=MIN_REPS):
     """'유의' 보조 관문. 통과 못 한 '유의'를 '기움'으로 내리기만 한다 — 어떤 라벨도 올리지 않고 다른 라벨은 건드리지 않는다.
+    label 은 VERDICT_RULES §2 의 여섯 라벨 그대로(날짜를 붙인 '유의(8/09)' 같은 글자는 거부 — 조용히 지나치지 않게).
     반환 dict(label, before, status, threshold, p, borderline)."""
+    label = str(label).strip()
+    if label not in LABELS:
+        raise ValueError(f"라벨은 {' · '.join(LABELS)} 중 하나여야 한다: {label!r}")
+    if perm.pair_ratio < MIN_PAIR_RATIO:
+        raise ValueError(f"섞은 뒤 남는 쌍이 실제의 {perm.pair_ratio:.0%} 뿐이다 — 목록에 없던 날의 수익(ret)이 비어 있는지 본다")
     if denom < 1 or not 0 < alpha < 1:
         raise ValueError("분모는 1 이상, alpha 는 0~1")
     thr = alpha / denom
@@ -351,6 +365,7 @@ def week_means(ic, weeks, boot=BOOT, seed=BOOT_SEED):
 
 def legacy_label(ic, anchors, denom=1, rep_ok=None, pair_ok=None):
     """VERDICT_RULES §2 의 지금 라벨(순위 상관 주지표) — 비교용 재구현. rep_ok·pair_ok = h10 재현·짝 조건(해당 없으면 None).
+    주가 2개 미만이라 주블록을 못 내는 경우는 §2 에 없다 — research/lib/verdict_core.py 의 관례(유의 → 기움 · 역작동(유의) → 노이즈)를 따랐다.
     반환 dict(label, mean, ci, bonf, week_ci, week_pos, miss)."""
     ic = np.asarray(ic, float)
     keep = np.isfinite(ic)
@@ -423,6 +438,8 @@ def report(res, g=None, per_anchor=True):
         out.append("뒤섞은 평균 2.5·50·97.5%: " + " · ".join(f(q) for q in res.null_q) + f" · p(위) 계산 오차 95% [{res.mc_ci[0]:.5f}, {res.mc_ci[1]:.5f}]" if res.mc_ci else "")
     if res.fixed_share > 0.2:
         out.append(f"⚠ 제자리에 남은 종목 {res.fixed_share:.0%} — 층이 너무 잘아 검정이 무디다")
+    if res.pair_ratio < MIN_PAIR_RATIO:
+        out.append(f"⚠ 섞은 뒤 남는 쌍이 실제의 {res.pair_ratio:.0%} — 목록에 없던 날의 수익이 비어 있다. 이 p 는 쓰지 않는다")
     if res.n_failed:
         out.append(f"⚠ 합산 값을 못 낸 뒤섞음 {res.n_failed}회 — p 에 불리한 쪽으로 셌다")
     if g:
@@ -439,7 +456,7 @@ def main(argv=None):
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--csv"); src.add_argument("--demo", action="store_true", help="합성 자료 두 벌로 지금 규칙과 비교")
     ap.add_argument("--reps", type=int, default=MIN_REPS); ap.add_argument("--seed", type=int, default=PERM_SEED)
-    ap.add_argument("--label", help="지금 규칙으로 낸 라벨(안 주면 관문을 적용하지 않는다)"); ap.add_argument("--denom", type=int, default=None)
+    ap.add_argument("--label", choices=LABELS, help="지금 규칙으로 낸 라벨(안 주면 관문을 적용하지 않는다)"); ap.add_argument("--denom", type=int, default=None)
     ap.add_argument("--alpha", type=float, default=0.05); ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.demo:

@@ -68,7 +68,7 @@ def test_refusals():
 
 def test_reading_edges():
     c = ws.combine([A, B])
-    assert [ws.reading({**c, "p_upper": p}) for p in (.0499, .05, .95, .9501)] == ["0보다 큼", "0과 구분 안 됨", "0과 구분 안 됨", "0보다 작음"]
+    assert [ws.reading({**c, "p_upper": p}) for p in (.0249, .025, .975, .9751)] == ["0보다 큼", "0과 구분 안 됨", "0과 구분 안 됨", "0보다 작음"]
     neg = ws.combine([replace(A, mean=-.100), replace(B, mean=-.101)])
     assert ws.reading(neg) == "0보다 작음" and neg["p_upper"] > .99
 
@@ -83,3 +83,29 @@ def test_cli(tmp_path, capsys):
     ws.main(["--json-in", str(f)]); a = capsys.readouterr().out
     ws.main(["--example"]); assert a == capsys.readouterr().out
     ws.main(["--example", "--markdown", "--n-eff", "4"]); assert "| 0.36 |" in capsys.readouterr().out
+
+
+# ── 독립 검토 뒤 덧붙인 시험 ──
+def test_reading_never_contradicts_interval():
+    for v in ((.15, .11), (.04, .14, .10), (.10, .11, .12), (-.10, -.11, -.12), (.2, .19)):
+        c = ws.combine([replace(A, name=str(i), mean=m, start=f"2030-0{i}-01", end=f"2030-0{i}-28") for i, m in enumerate(v, 1)])
+        lo, hi = c["ci"]
+        assert ws.reading(c) == ("0보다 큼" if lo > 0 else "0보다 작음" if hi < 0 else "0과 구분 안 됨")
+
+
+def test_mixed_date_style_does_not_hide_overlap():
+    third = replace(B, name="3차", start="2026-09-01", end="2026-11-16")
+    assert "겹친다" in ws.combine([replace(A, end="20260809"), B, third])["status"]
+    assert replace(A, end="20260809") == A
+
+
+def test_dsr_ceiling_with_two_windows():
+    assert ws.dsr_ceiling(2) == pytest.approx(.9214, abs=1e-4) and ws.dsr_ceiling(3) > .95
+    assert ws.deflated_sharpe(1e6, 2, 1) == pytest.approx(ws.dsr_ceiling(2))
+    two, three = ws.combine([A, B]), ws.combine([A, B, replace(B, name="3차", start="2026-10-17", end="2026-12-30")])
+    assert "최대 0.92" in ws.one_line(two) and "통상 기준" not in ws.markdown(two)
+    assert "최대" not in ws.one_line(three) and "통상 기준" in ws.markdown(three)
+
+
+def test_other_model_is_refused():
+    with pytest.raises(ValueError, match="모델"): ws.combine([A, replace(B, model="lv_b")])

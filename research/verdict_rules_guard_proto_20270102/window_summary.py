@@ -9,7 +9,7 @@
 쓰는 법
   python -X utf8 window_summary.py --example            (공개 판정문의 v30 1·2차)
   python -X utf8 window_summary.py --json-in windows.json [--markdown]
-  windows.json: [{"name":"1차","label":"유의","judged":"2026-08-09","mean":0.1235,"start":"2026-06-06","end":"2026-08-09","metric":"순위상관 h20"}, ...]
+  windows.json: [{"model":"v30","name":"1차","label":"유의","judged":"2026-08-09","mean":0.1235,"start":"2026-06-06","end":"2026-08-09","metric":"순위상관 h20"}, ...]
     start = 첫 앵커 날 · end = 마지막 수익이 확정된 날
 """
 import argparse
@@ -29,6 +29,7 @@ N_EFFS = (1, 4, 15, 28)      # 감사 보고서가 쓴 범위
 
 @dataclass(frozen=True)
 class Window:
+    model: str
     name: str
     label: str
     judged: str
@@ -40,14 +41,15 @@ class Window:
     def __post_init__(self):
         if not math.isfinite(self.mean):
             raise ValueError(f"{self.name}: 평균이 숫자가 아니다")
-        if date.fromisoformat(self.start) > date.fromisoformat(self.end):
+        for k in ("judged", "start", "end"):                 # 20260809 꼴도 받되 한 가지 표기로 맞춘다(안 맞추면 글자 순서로 비교돼 겹침을 놓친다)
+            object.__setattr__(self, k, date.fromisoformat(getattr(self, k)).isoformat())
+        if self.start > self.end:
             raise ValueError(f"{self.name}: 시작이 끝보다 늦다")
-        date.fromisoformat(self.judged)
 
 
 # VERDICT_20261018_v30_w2.md(공개 정본)에 적힌 값
-EXAMPLE = [Window("1차", "유의", "2026-08-09", 0.1235, "2026-06-06", "2026-08-09", "순위상관 h20"),
-           Window("2차", "노이즈", "2026-10-18", -0.0052, "2026-08-10", "2026-10-16", "순위상관 h20")]
+EXAMPLE = [Window("v30", "1차", "유의", "2026-08-09", 0.1235, "2026-06-06", "2026-08-09", "순위상관 h20"),
+           Window("v30", "2차", "노이즈", "2026-10-18", -0.0052, "2026-08-10", "2026-10-16", "순위상관 h20")]
 
 
 def deflated_sharpe(sr, t, n_eff):
@@ -57,17 +59,24 @@ def deflated_sharpe(sr, t, n_eff):
     return float(norm.cdf((sr * math.sqrt(t - 1) - expected_max_z(n_eff)) / math.sqrt(1 + sr * sr / 2)))
 
 
+def dsr_ceiling(t):
+    """단위 T 개에서 DSR 이 닿을 수 있는 가장 큰 값 Φ(√(2(T−1))). 2개면 0.92 라 통상 기준 0.95 에 절대 못 닿는다."""
+    return float(norm.cdf(math.sqrt(2 * (t - 1))))
+
+
 def combine(windows, n_effs=N_EFFS):
     """반환 dict(k, status, mean, sd, t, df, p_upper, ci, dsr{N: 값}, mixed, windows). status 가 '합산'이 아니면 숫자는 None."""
     ws = sorted(windows, key=lambda w: (w.start, w.end))
     if not ws:
         raise ValueError("창이 없다")
+    if len({w.model for w in ws}) > 1:
+        raise ValueError("다른 모델의 창은 합산하지 않는다")
     if len({w.metric for w in ws}) > 1:
         raise ValueError("지표가 다른 창은 합산하지 않는다")
     out = dict(k=len(ws), status="합산", mean=None, sd=None, t=None, df=None, p_upper=None, ci=None, dsr={}, mixed=len({w.label for w in ws}) > 1, windows=ws)
     far = ws[0].end
     for w in ws[1:]:
-        if date.fromisoformat(w.start) < date.fromisoformat(far):
+        if w.start < far:
             return {**out, "status": "합산 불가 — 수익 기간이 겹친다"}
         far = max(far, w.end)
     if len(ws) < 2:
@@ -82,7 +91,8 @@ def combine(windows, n_effs=N_EFFS):
             "dsr": {n: deflated_sharpe(m / sd, k, n) for n in n_effs}}
 
 
-def reading(c, alpha=0.05):
+def reading(c, alpha=0.025):
+    """같이 찍는 양쪽 95% 구간과 같은 기준(한쪽 2.5%) — 구간이 0 을 걸치면 언제나 '0과 구분 안 됨'."""
     if c["p_upper"] is None:
         return c["status"]
     return "0보다 큼" if c["p_upper"] < alpha else "0보다 작음" if c["p_upper"] > 1 - alpha else "0과 구분 안 됨"
@@ -90,6 +100,11 @@ def reading(c, alpha=0.05):
 
 def _p(p):
     return "<0.001" if p < 0.001 else ">0.999" if p > 0.999 else f"{p:.2f}" if p >= 0.1 else f"{p:.3f}"
+
+
+def _cap(c):
+    top = dsr_ceiling(c["k"])
+    return f" · 창 {c['k']}개면 최대 {top:.2f}" if top < 0.95 else ""
 
 
 def labels(c):
@@ -101,7 +116,7 @@ def one_line(c):
     if c["p_upper"] is None:
         return f"{labels(c)} │ {c['status']}"
     n = sorted(c["dsr"])
-    dsr = f" · DSR {c['dsr'][n[0]]:.2f}→{c['dsr'][n[-1]]:.2f}(N {n[0]:g}→{n[-1]:g})" if n else ""
+    dsr = f" · DSR {c['dsr'][n[0]]:.2f}→{c['dsr'][n[-1]]:.2f}(N {n[0]:g}→{n[-1]:g}{_cap(c)})" if n else ""
     return f"{labels(c)} │ {c['k']}창 합산 {c['mean']:+.3f} · 한쪽 p {_p(c['p_upper'])} · {reading(c)}{dsr}"
 
 
@@ -114,8 +129,8 @@ def markdown(c, title="창 합산"):
     L += [f"| **{c['k']}창 합산** | {reading(c)} | — | {c['mean']:+.4f} |", "",
           f"t = {c['t']:.2f}(자유도 {c['df']}) · 한쪽 p {_p(c['p_upper'])} · 95% 구간 [{c['ci'][0]:+.3f}, {c['ci'][1]:+.3f}] · 창 사이 표준편차 {c['sd']:.3f}"]
     if c["dsr"]:
-        L += ["", "| 시행 수 N_eff | " + " | ".join(f"{n:g}" for n in c["dsr"]) + " |", "|---" * (len(c["dsr"]) + 1) + "|", "| DSR(0.95 이상이 통상 기준) | " + " | ".join(f"{v:.2f}" for v in c["dsr"].values()) + " |"]
-    return "\n".join(L + ["", f"창 {c['k']}개를 표본 {c['k']}개로 셌다(앵커 수가 아니다). '0과 구분 안 됨'은 '효과 없음'이 아니라 '못 가렸다'이다."])
+        L += ["", "| 시행 수 N_eff | " + " | ".join(f"{n:g}" for n in c["dsr"]) + " |", "|---" * (len(c["dsr"]) + 1) + "|", ("| DSR(0.95 이상이 통상 기준) | " if not _cap(c) else f"| DSR(창 {c['k']}개면 최대 {dsr_ceiling(c['k']):.2f} — 0.95 기준으로 읽을 수 없다) | ") + " | ".join(f"{v:.2f}" for v in c["dsr"].values()) + " |"]
+    return "\n".join(L + ["", f"창 {c['k']}개를 표본 {c['k']}개로 셌다(앵커 수가 아니다). '0과 구분 안 됨'은 '효과 없음'이 아니라 '못 가렸다'이다. 창끼리 서로 무관하다고 본 값이라, 같은 장세가 이어졌으면 실제보다 좋게 나온다."])
 
 
 def main(argv=None):

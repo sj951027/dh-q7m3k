@@ -67,7 +67,7 @@ def test_t_power_against_simulation():
 
 
 def test_plan_halves_effect_and_counts_this_trial():
-    p = tb.plan(.198, .09, 27)
+    p = tb.plan(.198, .09, 27, new_trials=1)
     assert p["mu"] == pytest.approx(.099) and p["N"] == 28 and p["G"] == 12 and p["G_raw"] == pytest.approx(11.3, abs=.05)
     assert p["years"] == pytest.approx(12 * 40 / 250)
     assert tb.plan(.198, .09, 27, new_trials=3)["N"] == 30
@@ -75,20 +75,20 @@ def test_plan_halves_effect_and_counts_this_trial():
 
 def test_three_year_edge_is_strict():
     """3년 = 180거래일 창이면 딱 창 k 개 — 같으면 초과가 아니다. 창은 올림해서 센다."""
-    p = tb.plan(.2, .09, 27, window_days=40)
+    p = tb.plan(.2, .09, 27, window_days=40, max_windows=None)
     exact = p["G"] * 40 / 250
-    assert tb.plan(.2, .09, 27, max_years=exact)["verdict"] != "기록만"
-    assert tb.plan(.2, .09, 27, max_years=exact - .001)["verdict"] == "기록만"
-    q = next(tb.plan(e, .09, 27) for e in np.linspace(.2, .1, 4000) if 18.75 >= tb.plan(e, .09, 27)["G_raw"] > 18.05)
+    assert tb.plan(.2, .09, 27, max_years=exact, max_windows=None)["verdict"] != "기록만"
+    assert tb.plan(.2, .09, 27, max_years=exact - .001, max_windows=None)["verdict"] == "기록만"
+    q = tb.plan(.1548, .09, 27, new_trials=1); assert 18 < q["G_raw"] <= 18.75
     assert tb.years(q["G_raw"], 40) <= 3 < q["years"] and q["verdict"] == "기록만"     # 18.x 창 = 2.9x년이지만 창은 19개가 필요
 
 
 def test_verdict_words_and_report():
-    weak, mid, strong = tb.plan(.06, .09, 28), tb.plan(.18, .09, 28), tb.plan(.6, .09, 28)
+    weak, mid, strong = (tb.plan(e, .09, 28, new_trials=1, max_windows=None) for e in (.06, .18, .6))
     assert weak["verdict"] == "기록만" and "기록만" in tb.report(weak) and "3년 초과" in tb.report(weak)
-    assert mid["verdict"] in ("경계", "등록 검토") and strong["verdict"] == "등록 검토" and "허락이 아니다" in tb.report(strong)
+    assert mid["verdict"] == "경계" and "보수적 값은 넘는다" in tb.report(mid) and strong["verdict"] == "등록 검토" and "허락이 아니다" in tb.report(strong)
     assert all(p["years_t"] >= p["years"] for p in (weak, mid, strong))
-    assert mid["sigma_flips"] == (len({s["over"] for s in mid["sensitivity"]}) == 2)
+    assert [(s["G"], s["over"]) for s in mid["sensitivity"]] == [(7, False), (14, False), (25, True)] and mid["sigma_flips"] and not weak["sigma_flips"]
 
 
 @pytest.mark.parametrize("kw", [dict(dev_effect=0), dict(dev_effect=-.1), dict(dev_effect=float("nan")), dict(sigma_w=0), dict(prior_trials=-1), dict(new_trials=0),
@@ -115,5 +115,44 @@ def test_cli(capsys):
     o = capsys.readouterr().out
     assert "95% 구간" in o and "연 등록 예산: 4건" in o
     tb.main(["--dev-effect", ".1", "--sigma-w", ".09", "--prior-trials", "28", "--json"])
-    assert json.loads(capsys.readouterr().out)["N"] == 29
+    o = json.loads(capsys.readouterr().out); assert o["N"] == 28 + o["G"]
     with pytest.raises(SystemExit): tb.main(["--dev-effect", ".1", "--sigma-w", ".09"])            # 누적 시행 수는 꼭 넣는다
+
+
+# ── 독립 검토 뒤 덧붙인 시험 ──
+def test_needed_windows_are_counted_as_trials():
+    """답 G 만큼을 시행으로 세면 N 과 G 가 서로 맞는다. 3년 경계에서 결론이 바뀌던 자리."""
+    for e in (.1235, .16, .198, .3):
+        p = tb.plan(e, .09, 28)
+        assert p["new"] >= p["G"] and p["N"] == 28 + p["new"] and p["G"] == max(1, math.ceil(tb.windows_audit(p["mu"], .09, p["N"])))
+    assert tb.plan(.16, .09, 28, new_trials=1, max_windows=None)["verdict"] == "경계" and tb.plan(.16, .09, 28, max_windows=None)["verdict"] == "기록만"
+
+
+def test_three_window_cap_is_reported():
+    p = tb.plan(.198, .09, 28)
+    assert p["years"] < 3 and p["verdict"] == "창 상한 초과" and "3개까지만" in tb.report(p) and "답이 안 나온다" in tb.report(p)
+    assert tb.plan(.198, .09, 28, max_windows=13)["verdict"] == "경계" and tb.plan(.198, .09, 28, max_windows=17)["verdict"] == "등록 검토"
+    late = tb.plan(.06, .09, 28); assert late["verdict"] == "기록만" and "3개까지만" in tb.report(late)
+
+
+def test_conservative_value_uses_effective_trials():
+    assert tb.plan(.1, .09, 27, new_trials=1, rho=.8)["G_t"] == 38 and tb.plan(.1, .09, 27, new_trials=1)["G_t"] > 45
+
+
+def test_edges_found_in_review(capsys):
+    for kw in (dict(max_years=float("nan")), dict(max_years=0), dict(trading_days=0)):
+        with pytest.raises(ValueError): tb.plan(.1, .09, 28, **kw)
+    assert tb.plan(.1, .09, 28, window_days=20, horizon=20)["window_days"] == 20
+    with pytest.raises(ValueError): tb.main(["--dev-effect", ".1", "--sigma-w", ".09", "--prior-trials", "28", "--false-rate", "0"])
+    capsys.readouterr()
+    tb.main(["--dev-effect", ".1", "--sigma-w", ".09", "--prior-trials", "28", "--rho", ".5", "--new-trials", "2", "--json"])
+    o = json.loads(capsys.readouterr().out); assert o["N"] == 30 and o["N_eff"] == pytest.approx(15.5)
+    assert "3.04년" in tb.report(tb.plan(.153, .09, 28, new_trials=1))                 # 3.0년이라고 찍고 '3년 초과'라 하지 않는다
+
+
+def test_extra_numbers_match_saved_file():
+    import extra_after_lock as ex
+    from pathlib import Path
+    d = json.loads((Path(__file__).parent / "results" / "extra_after_lock.json").read_text(encoding="utf-8"))
+    assert d["audit_power"]["power"] == ex.audit_power()
+    assert ex.pooled_rate(4, .3) == d["pooled_false_rate"]["창 4개 · 이웃 상관 0.3"] > .08
