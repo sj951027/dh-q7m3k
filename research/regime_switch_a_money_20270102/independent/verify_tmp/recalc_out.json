@@ -1,0 +1,4648 @@
+{
+ "meta": {
+  "stock_first": "20150102",
+  "stock_last": "20261021",
+  "kospi_last": "20261022",
+  "n_days": 2895,
+  "n_tickers": 2763,
+  "eval_first": "20160104",
+  "front_last": "20201230",
+  "back_first": "20210104",
+  "min_eligible": 1695,
+  "max_eligible": 2376,
+  "seed": 7,
+  "n_boot": 2000,
+  "cutoff": "20261103",
+  "sign_convention": "mdd/worst_year 는 음수(%)로 적음 · 차이 = A - 현행 · diff_pp = 일별 로그수익 차 평균 x 252 x 100"
+ },
+ "main_5day_8slots": {
+  "n_signal_days": 553,
+  "n_slots": 8,
+  "costs": {
+   "0.00%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 203.86,
+       "cagr_pct": 11.16,
+       "sharpe": 0.743,
+       "mdd_pct": -39.4,
+       "worst_year": "2022",
+       "worst_year_pct": -7.15,
+       "turnover_per_year": 2.991,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.44,
+        "2017": 3.82,
+        "2018": 0.86,
+        "2019": 11.24,
+        "2020": 40.46,
+        "2021": 30.97,
+        "2022": -7.15,
+        "2023": 10.77,
+        "2024": -4.43,
+        "2025": 27.12,
+        "2026": 4.65
+       }
+      },
+      "A": {
+       "total_pct": 224.82,
+       "cagr_pct": 11.87,
+       "sharpe": 0.749,
+       "mdd_pct": -40.68,
+       "worst_year": "2022",
+       "worst_year_pct": -7.75,
+       "turnover_per_year": 3.551,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.86,
+        "2017": 3.82,
+        "2018": 3.25,
+        "2019": 12.95,
+        "2020": 41.07,
+        "2021": 28.08,
+        "2022": -7.75,
+        "2023": 11.87,
+        "2024": -4.14,
+        "2025": 29.63,
+        "2026": 6.35
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 77.35,
+       "cagr_pct": 5.61,
+       "sharpe": 0.347,
+       "mdd_pct": -48.13,
+       "worst_year": "2022",
+       "worst_year_pct": -21.64,
+       "turnover_per_year": 5.1,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.89,
+        "2017": 2.82,
+        "2018": -0.58,
+        "2019": 11.15,
+        "2020": 40.65,
+        "2021": 18.84,
+        "2022": -21.64,
+        "2023": 12.85,
+        "2024": -16.47,
+        "2025": 26.04,
+        "2026": -7.89
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 117.58,
+       "cagr_pct": 7.68,
+       "sharpe": 0.602,
+       "mdd_pct": -39.38,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "turnover_per_year": 2.18,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.89,
+        "2017": 3.83,
+        "2018": -1.56,
+        "2019": 8.5,
+        "2020": 25.8,
+        "2021": 29.79,
+        "2022": -9.96,
+        "2023": 8.39,
+        "2024": -5.05,
+        "2025": 26.59,
+        "2026": -5.05
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.635,
+      "ci_month": [
+       -0.39,
+       1.678
+      ],
+      "ci_quarter": [
+       -0.486,
+       1.734
+      ],
+      "sharpe_diff": 0.006,
+      "sharpe_ci_month": [
+       -0.058,
+       0.067
+      ],
+      "mdd_diff_pp": -1.27,
+      "worst_year_diff_pp": -0.6,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": 0.443,
+      "total_diff_pp": 20.96
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 77.42,
+       "cagr_pct": 12.5,
+       "sharpe": 0.849,
+       "mdd_pct": -39.4,
+       "worst_year": "2018",
+       "worst_year_pct": 0.86,
+       "turnover_per_year": 2.803,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.44,
+        "2017": 3.82,
+        "2018": 0.86,
+        "2019": 11.24,
+        "2020": 40.46
+       }
+      },
+      "A": {
+       "total_pct": 85.93,
+       "cagr_pct": 13.58,
+       "sharpe": 0.878,
+       "mdd_pct": -40.68,
+       "worst_year": "2018",
+       "worst_year_pct": 3.25,
+       "turnover_per_year": 3.155,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.86,
+        "2017": 3.82,
+        "2018": 3.25,
+        "2019": 12.95,
+        "2020": 41.07
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 74.02,
+       "cagr_pct": 12.05,
+       "sharpe": 0.616,
+       "mdd_pct": -48.13,
+       "worst_year": "2018",
+       "worst_year_pct": -0.58,
+       "turnover_per_year": 5.115,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.89,
+        "2017": 2.82,
+        "2018": -0.58,
+        "2019": 11.15,
+        "2020": 40.65
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 50.51,
+       "cagr_pct": 8.76,
+       "sharpe": 0.696,
+       "mdd_pct": -39.38,
+       "worst_year": "2018",
+       "worst_year_pct": -1.56,
+       "turnover_per_year": 2.162,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.89,
+        "2017": 3.83,
+        "2018": -1.56,
+        "2019": 8.5,
+        "2020": 25.8
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.963,
+      "ci_month": [
+       0.013,
+       2.006
+      ],
+      "ci_quarter": [
+       -0.079,
+       2.381
+      ],
+      "sharpe_diff": 0.028,
+      "sharpe_ci_month": [
+       -0.039,
+       0.102
+      ],
+      "mdd_diff_pp": -1.27,
+      "worst_year_diff_pp": 2.39,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.645,
+      "total_diff_pp": 8.52
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 71.27,
+       "cagr_pct": 10.02,
+       "sharpe": 0.659,
+       "mdd_pct": -25.76,
+       "worst_year": "2022",
+       "worst_year_pct": -7.15,
+       "turnover_per_year": 3.154,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 30.97,
+        "2022": -7.15,
+        "2023": 10.77,
+        "2024": -4.43,
+        "2025": 27.12,
+        "2026": 4.65
+       }
+      },
+      "A": {
+       "total_pct": 74.7,
+       "cagr_pct": 10.41,
+       "sharpe": 0.65,
+       "mdd_pct": -26.04,
+       "worst_year": "2022",
+       "worst_year_pct": -7.75,
+       "turnover_per_year": 3.894,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.08,
+        "2022": -7.75,
+        "2023": 11.87,
+        "2024": -4.14,
+        "2025": 29.63,
+        "2026": 6.35
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 1.91,
+       "cagr_pct": 0.34,
+       "sharpe": 0.141,
+       "mdd_pct": -42.69,
+       "worst_year": "2022",
+       "worst_year_pct": -21.64,
+       "turnover_per_year": 5.087,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 18.84,
+        "2022": -21.64,
+        "2023": 12.85,
+        "2024": -16.47,
+        "2025": 26.04,
+        "2026": -7.89
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 44.56,
+       "cagr_pct": 6.76,
+       "sharpe": 0.527,
+       "mdd_pct": -24.16,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 29.79,
+        "2022": -9.96,
+        "2023": 8.39,
+        "2024": -5.05,
+        "2025": 26.59,
+        "2026": -5.05
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.352,
+      "ci_month": [
+       -1.401,
+       2.126
+      ],
+      "ci_quarter": [
+       -1.453,
+       1.991
+      ],
+      "sharpe_diff": -0.009,
+      "sharpe_ci_month": [
+       -0.101,
+       0.086
+      ],
+      "mdd_diff_pp": -0.28,
+      "worst_year_diff_pp": -0.6,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": -0.012,
+      "total_diff_pp": 3.43
+     }
+    }
+   },
+   "0.25%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 180.73,
+       "cagr_pct": 10.33,
+       "sharpe": 0.696,
+       "mdd_pct": -40.23,
+       "worst_year": "2022",
+       "worst_year_pct": -8.02,
+       "turnover_per_year": 2.991,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.84,
+        "2017": 3.29,
+        "2018": 0.05,
+        "2019": 10.36,
+        "2020": 39.4,
+        "2021": 29.99,
+        "2022": -8.02,
+        "2023": 9.97,
+        "2024": -5.04,
+        "2025": 26.28,
+        "2026": 3.85
+       }
+      },
+      "A": {
+       "total_pct": 195.66,
+       "cagr_pct": 10.87,
+       "sharpe": 0.696,
+       "mdd_pct": -41.1,
+       "worst_year": "2022",
+       "worst_year_pct": -8.88,
+       "turnover_per_year": 3.551,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.21,
+        "2017": 3.3,
+        "2018": 2.19,
+        "2019": 11.91,
+        "2020": 39.97,
+        "2021": 26.81,
+        "2022": -8.88,
+        "2023": 10.96,
+        "2024": -5.03,
+        "2025": 28.68,
+        "2026": 5.46
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 55.1,
+       "cagr_pct": 4.27,
+       "sharpe": 0.295,
+       "mdd_pct": -48.97,
+       "worst_year": "2022",
+       "worst_year_pct": -22.6,
+       "turnover_per_year": 5.1,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.55,
+        "2017": 1.58,
+        "2018": -1.81,
+        "2019": 9.77,
+        "2020": 38.87,
+        "2021": 17.32,
+        "2022": -22.6,
+        "2023": 11.48,
+        "2024": -17.48,
+        "2025": 24.53,
+        "2026": -8.82
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 105.47,
+       "cagr_pct": 7.1,
+       "sharpe": 0.563,
+       "mdd_pct": -39.95,
+       "worst_year": "2022",
+       "worst_year_pct": -10.41,
+       "turnover_per_year": 2.18,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.33,
+        "2017": 3.3,
+        "2018": -2.06,
+        "2019": 7.94,
+        "2020": 25.07,
+        "2021": 28.95,
+        "2022": -10.41,
+        "2023": 7.82,
+        "2024": -5.54,
+        "2025": 25.95,
+        "2026": -5.41
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.493,
+      "ci_month": [
+       -0.517,
+       1.505
+      ],
+      "ci_quarter": [
+       -0.548,
+       1.553
+      ],
+      "sharpe_diff": 0.0,
+      "sharpe_ci_month": [
+       -0.065,
+       0.063
+      ],
+      "mdd_diff_pp": -0.87,
+      "worst_year_diff_pp": -0.86,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": 0.302,
+      "total_diff_pp": 14.93
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 71.45,
+       "cagr_pct": 11.71,
+       "sharpe": 0.803,
+       "mdd_pct": -40.23,
+       "worst_year": "2018",
+       "worst_year_pct": 0.05,
+       "turnover_per_year": 2.803,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.84,
+        "2017": 3.29,
+        "2018": 0.05,
+        "2019": 10.36,
+        "2020": 39.4
+       }
+      },
+      "A": {
+       "total_pct": 78.94,
+       "cagr_pct": 12.69,
+       "sharpe": 0.828,
+       "mdd_pct": -41.1,
+       "worst_year": "2018",
+       "worst_year_pct": 2.19,
+       "turnover_per_year": 3.155,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.21,
+        "2017": 3.3,
+        "2018": 2.19,
+        "2019": 11.91,
+        "2020": 39.97
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 63.52,
+       "cagr_pct": 10.63,
+       "sharpe": 0.559,
+       "mdd_pct": -48.97,
+       "worst_year": "2018",
+       "worst_year_pct": -1.81,
+       "turnover_per_year": 5.115,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.55,
+        "2017": 1.58,
+        "2018": -1.81,
+        "2019": 9.77,
+        "2020": 38.87
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 46.6,
+       "cagr_pct": 8.17,
+       "sharpe": 0.656,
+       "mdd_pct": -39.95,
+       "worst_year": "2018",
+       "worst_year_pct": -2.06,
+       "turnover_per_year": 2.162,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.33,
+        "2017": 3.3,
+        "2018": -2.06,
+        "2019": 7.94,
+        "2020": 25.07
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.878,
+      "ci_month": [
+       -0.077,
+       1.932
+      ],
+      "ci_quarter": [
+       -0.168,
+       2.231
+      ],
+      "sharpe_diff": 0.025,
+      "sharpe_ci_month": [
+       -0.039,
+       0.101
+      ],
+      "mdd_diff_pp": -0.87,
+      "worst_year_diff_pp": 2.14,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.566,
+      "total_diff_pp": 7.49
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 63.74,
+       "cagr_pct": 9.15,
+       "sharpe": 0.611,
+       "mdd_pct": -25.93,
+       "worst_year": "2022",
+       "worst_year_pct": -8.02,
+       "turnover_per_year": 3.154,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 29.99,
+        "2022": -8.02,
+        "2023": 9.97,
+        "2024": -5.04,
+        "2025": 26.28,
+        "2026": 3.85
+       }
+      },
+      "A": {
+       "total_pct": 65.23,
+       "cagr_pct": 9.32,
+       "sharpe": 0.594,
+       "mdd_pct": -26.22,
+       "worst_year": "2022",
+       "worst_year_pct": -8.88,
+       "turnover_per_year": 3.894,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 26.81,
+        "2022": -8.88,
+        "2023": 10.96,
+        "2024": -5.03,
+        "2025": 28.68,
+        "2026": 5.46
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -5.15,
+       "cagr_pct": -0.93,
+       "sharpe": 0.091,
+       "mdd_pct": -42.86,
+       "worst_year": "2022",
+       "worst_year_pct": -22.6,
+       "turnover_per_year": 5.087,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 17.32,
+        "2022": -22.6,
+        "2023": 11.48,
+        "2024": -17.48,
+        "2025": 24.53,
+        "2026": -8.82
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 40.16,
+       "cagr_pct": 6.17,
+       "sharpe": 0.489,
+       "mdd_pct": -24.66,
+       "worst_year": "2022",
+       "worst_year_pct": -10.41,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.95,
+        "2022": -10.41,
+        "2023": 7.82,
+        "2024": -5.54,
+        "2025": 25.95,
+        "2026": -5.41
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.16,
+      "ci_month": [
+       -1.528,
+       1.832
+      ],
+      "ci_quarter": [
+       -1.614,
+       1.895
+      ],
+      "sharpe_diff": -0.018,
+      "sharpe_ci_month": [
+       -0.118,
+       0.075
+      ],
+      "mdd_diff_pp": -0.29,
+      "worst_year_diff_pp": -0.86,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": -0.202,
+      "total_diff_pp": 1.49
+     }
+    }
+   },
+   "0.50%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 159.34,
+       "cagr_pct": 9.5,
+       "sharpe": 0.649,
+       "mdd_pct": -41.15,
+       "worst_year": "2022",
+       "worst_year_pct": -8.89,
+       "turnover_per_year": 2.991,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.24,
+        "2017": 2.77,
+        "2018": -0.75,
+        "2019": 9.49,
+        "2020": 38.34,
+        "2021": 29.01,
+        "2022": -8.89,
+        "2023": 9.18,
+        "2024": -5.64,
+        "2025": 25.44,
+        "2026": 3.05
+       }
+      },
+      "A": {
+       "total_pct": 169.08,
+       "cagr_pct": 9.88,
+       "sharpe": 0.643,
+       "mdd_pct": -41.52,
+       "worst_year": "2022",
+       "worst_year_pct": -10.01,
+       "turnover_per_year": 3.551,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.57,
+        "2017": 2.77,
+        "2018": 1.15,
+        "2019": 10.88,
+        "2020": 38.88,
+        "2021": 25.54,
+        "2022": -10.01,
+        "2023": 10.05,
+        "2024": -5.92,
+        "2025": 27.73,
+        "2026": 4.58
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 35.61,
+       "cagr_pct": 2.94,
+       "sharpe": 0.242,
+       "mdd_pct": -50.09,
+       "worst_year": "2022",
+       "worst_year_pct": -23.55,
+       "turnover_per_year": 5.1,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.22,
+        "2017": 0.35,
+        "2018": -3.03,
+        "2019": 8.4,
+        "2020": 37.11,
+        "2021": 15.81,
+        "2022": -23.55,
+        "2023": 10.12,
+        "2024": -18.47,
+        "2025": 23.02,
+        "2026": -9.73
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 94.02,
+       "cagr_pct": 6.51,
+       "sharpe": 0.524,
+       "mdd_pct": -40.53,
+       "worst_year": "2022",
+       "worst_year_pct": -10.86,
+       "turnover_per_year": 2.18,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.78,
+        "2017": 2.78,
+        "2018": -2.56,
+        "2019": 7.38,
+        "2020": 24.36,
+        "2021": 28.11,
+        "2022": -10.86,
+        "2023": 7.24,
+        "2024": -6.03,
+        "2025": 25.31,
+        "2026": -5.77
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.351,
+      "ci_month": [
+       -0.668,
+       1.406
+      ],
+      "ci_quarter": [
+       -0.784,
+       1.451
+      ],
+      "sharpe_diff": -0.006,
+      "sharpe_ci_month": [
+       -0.07,
+       0.057
+      ],
+      "mdd_diff_pp": -0.37,
+      "worst_year_diff_pp": -1.11,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": 0.162,
+      "total_diff_pp": 9.74
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 65.67,
+       "cagr_pct": 10.92,
+       "sharpe": 0.757,
+       "mdd_pct": -41.15,
+       "worst_year": "2018",
+       "worst_year_pct": -0.75,
+       "turnover_per_year": 2.803,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.24,
+        "2017": 2.77,
+        "2018": -0.75,
+        "2019": 9.49,
+        "2020": 38.34
+       }
+      },
+      "A": {
+       "total_pct": 72.2,
+       "cagr_pct": 11.81,
+       "sharpe": 0.779,
+       "mdd_pct": -41.52,
+       "worst_year": "2018",
+       "worst_year_pct": 1.15,
+       "turnover_per_year": 3.155,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.57,
+        "2017": 2.77,
+        "2018": 1.15,
+        "2019": 10.88,
+        "2020": 38.88
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 53.63,
+       "cagr_pct": 9.22,
+       "sharpe": 0.503,
+       "mdd_pct": -50.09,
+       "worst_year": "2018",
+       "worst_year_pct": -3.03,
+       "turnover_per_year": 5.115,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.22,
+        "2017": 0.35,
+        "2018": -3.03,
+        "2019": 8.4,
+        "2020": 37.11
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 42.79,
+       "cagr_pct": 7.59,
+       "sharpe": 0.615,
+       "mdd_pct": -40.53,
+       "worst_year": "2018",
+       "worst_year_pct": -2.56,
+       "turnover_per_year": 2.162,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.78,
+        "2017": 2.78,
+        "2018": -2.56,
+        "2019": 7.38,
+        "2020": 24.36
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.793,
+      "ci_month": [
+       -0.098,
+       1.795
+      ],
+      "ci_quarter": [
+       -0.286,
+       2.074
+      ],
+      "sharpe_diff": 0.022,
+      "sharpe_ci_month": [
+       -0.046,
+       0.092
+      ],
+      "mdd_diff_pp": -0.37,
+      "worst_year_diff_pp": 1.9,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.487,
+      "total_diff_pp": 6.53
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 56.54,
+       "cagr_pct": 8.28,
+       "sharpe": 0.563,
+       "mdd_pct": -26.11,
+       "worst_year": "2022",
+       "worst_year_pct": -8.89,
+       "turnover_per_year": 3.154,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 29.01,
+        "2022": -8.89,
+        "2023": 9.18,
+        "2024": -5.64,
+        "2025": 25.44,
+        "2026": 3.05
+       }
+      },
+      "A": {
+       "total_pct": 56.26,
+       "cagr_pct": 8.24,
+       "sharpe": 0.538,
+       "mdd_pct": -26.41,
+       "worst_year": "2022",
+       "worst_year_pct": -10.01,
+       "turnover_per_year": 3.894,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 25.54,
+        "2022": -10.01,
+        "2023": 10.05,
+        "2024": -5.92,
+        "2025": 27.73,
+        "2026": 4.58
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -11.73,
+       "cagr_pct": -2.19,
+       "sharpe": 0.041,
+       "mdd_pct": -44.88,
+       "worst_year": "2022",
+       "worst_year_pct": -23.55,
+       "turnover_per_year": 5.087,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 15.81,
+        "2022": -23.55,
+        "2023": 10.12,
+        "2024": -18.47,
+        "2025": 23.02,
+        "2026": -9.73
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 35.88,
+       "cagr_pct": 5.59,
+       "sharpe": 0.451,
+       "mdd_pct": -25.17,
+       "worst_year": "2022",
+       "worst_year_pct": -10.86,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.11,
+        "2022": -10.86,
+        "2023": 7.24,
+        "2024": -6.03,
+        "2025": 25.31,
+        "2026": -5.77
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.032,
+      "ci_month": [
+       -1.718,
+       1.724
+      ],
+      "ci_quarter": [
+       -1.823,
+       1.715
+      ],
+      "sharpe_diff": -0.026,
+      "sharpe_ci_month": [
+       -0.126,
+       0.068
+      ],
+      "mdd_diff_pp": -0.3,
+      "worst_year_diff_pp": -1.11,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202204",
+      "diff_pp_ex_top_month": 0.268,
+      "total_diff_pp": -0.28
+     }
+    }
+   },
+   "0.80%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 135.78,
+       "cagr_pct": 8.51,
+       "sharpe": 0.592,
+       "mdd_pct": -42.23,
+       "worst_year": "2022",
+       "worst_year_pct": -9.93,
+       "turnover_per_year": 2.991,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.52,
+        "2017": 2.15,
+        "2018": -1.71,
+        "2019": 8.45,
+        "2020": 37.07,
+        "2021": 27.84,
+        "2022": -9.93,
+        "2023": 8.24,
+        "2024": -6.35,
+        "2025": 24.45,
+        "2026": 2.1
+       }
+      },
+      "A": {
+       "total_pct": 140.26,
+       "cagr_pct": 8.7,
+       "sharpe": 0.579,
+       "mdd_pct": -42.02,
+       "worst_year": "2022",
+       "worst_year_pct": -11.34,
+       "turnover_per_year": 3.551,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.8,
+        "2017": 2.15,
+        "2018": -0.1,
+        "2019": 9.65,
+        "2020": 37.58,
+        "2021": 24.04,
+        "2022": -11.34,
+        "2023": 8.97,
+        "2024": -6.98,
+        "2025": 26.61,
+        "2026": 3.53
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 15.38,
+       "cagr_pct": 1.37,
+       "sharpe": 0.179,
+       "mdd_pct": -51.4,
+       "worst_year": "2022",
+       "worst_year_pct": -24.69,
+       "turnover_per_year": 5.1,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 4.65,
+        "2017": -1.1,
+        "2018": -4.47,
+        "2019": 6.77,
+        "2020": 35.03,
+        "2021": 14.02,
+        "2022": -24.69,
+        "2023": 8.51,
+        "2024": -19.65,
+        "2025": 21.24,
+        "2026": -10.82
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 81.11,
+       "cagr_pct": 5.82,
+       "sharpe": 0.477,
+       "mdd_pct": -41.2,
+       "worst_year": "2022",
+       "worst_year_pct": -11.4,
+       "turnover_per_year": 2.18,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.11,
+        "2017": 2.16,
+        "2018": -3.16,
+        "2019": 6.71,
+        "2020": 23.5,
+        "2021": 27.1,
+        "2022": -11.4,
+        "2023": 6.56,
+        "2024": -6.61,
+        "2025": 24.54,
+        "2026": -6.2
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.18,
+      "ci_month": [
+       -0.816,
+       1.197
+      ],
+      "ci_quarter": [
+       -0.901,
+       1.211
+      ],
+      "sharpe_diff": -0.013,
+      "sharpe_ci_month": [
+       -0.077,
+       0.05
+      ],
+      "mdd_diff_pp": 0.21,
+      "worst_year_diff_pp": -1.41,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": -0.008,
+      "total_diff_pp": 4.49
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 58.99,
+       "cagr_pct": 9.99,
+       "sharpe": 0.702,
+       "mdd_pct": -42.23,
+       "worst_year": "2018",
+       "worst_year_pct": -1.71,
+       "turnover_per_year": 2.803,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.52,
+        "2017": 2.15,
+        "2018": -1.71,
+        "2019": 8.45,
+        "2020": 37.07
+       }
+      },
+      "A": {
+       "total_pct": 64.43,
+       "cagr_pct": 10.75,
+       "sharpe": 0.72,
+       "mdd_pct": -42.02,
+       "worst_year": "2018",
+       "worst_year_pct": -0.1,
+       "turnover_per_year": 3.155,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.8,
+        "2017": 2.15,
+        "2018": -0.1,
+        "2019": 9.65,
+        "2020": 37.58
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 42.53,
+       "cagr_pct": 7.55,
+       "sharpe": 0.435,
+       "mdd_pct": -51.4,
+       "worst_year": "2018",
+       "worst_year_pct": -4.47,
+       "turnover_per_year": 5.115,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 4.65,
+        "2017": -1.1,
+        "2018": -4.47,
+        "2019": 6.77,
+        "2020": 35.03
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 38.34,
+       "cagr_pct": 6.89,
+       "sharpe": 0.566,
+       "mdd_pct": -41.2,
+       "worst_year": "2018",
+       "worst_year_pct": -3.16,
+       "turnover_per_year": 2.162,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.11,
+        "2017": 2.16,
+        "2018": -3.16,
+        "2019": 6.71,
+        "2020": 23.5
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.691,
+      "ci_month": [
+       -0.211,
+       1.694
+      ],
+      "ci_quarter": [
+       -0.337,
+       1.962
+      ],
+      "sharpe_diff": 0.018,
+      "sharpe_ci_month": [
+       -0.049,
+       0.091
+      ],
+      "mdd_diff_pp": 0.21,
+      "worst_year_diff_pp": 1.61,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.392,
+      "total_diff_pp": 5.44
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 48.3,
+       "cagr_pct": 7.24,
+       "sharpe": 0.505,
+       "mdd_pct": -26.31,
+       "worst_year": "2022",
+       "worst_year_pct": -9.93,
+       "turnover_per_year": 3.154,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 27.84,
+        "2022": -9.93,
+        "2023": 8.24,
+        "2024": -6.35,
+        "2025": 24.45,
+        "2026": 2.1
+       }
+      },
+      "A": {
+       "total_pct": 46.12,
+       "cagr_pct": 6.96,
+       "sharpe": 0.47,
+       "mdd_pct": -27.14,
+       "worst_year": "2022",
+       "worst_year_pct": -11.34,
+       "turnover_per_year": 3.894,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 24.04,
+        "2022": -11.34,
+        "2023": 8.97,
+        "2024": -6.98,
+        "2025": 26.61,
+        "2026": 3.53
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -19.05,
+       "cagr_pct": -3.68,
+       "sharpe": -0.02,
+       "mdd_pct": -48.84,
+       "worst_year": "2022",
+       "worst_year_pct": -24.69,
+       "turnover_per_year": 5.087,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 14.02,
+        "2022": -24.69,
+        "2023": 8.51,
+        "2024": -19.65,
+        "2025": 21.24,
+        "2026": -10.82
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 30.92,
+       "cagr_pct": 4.9,
+       "sharpe": 0.405,
+       "mdd_pct": -25.78,
+       "worst_year": "2022",
+       "worst_year_pct": -11.4,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 27.1,
+        "2022": -11.4,
+        "2023": 6.56,
+        "2024": -6.61,
+        "2025": 24.54,
+        "2026": -6.2
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.263,
+      "ci_month": [
+       -2.031,
+       1.439
+      ],
+      "ci_quarter": [
+       -2.016,
+       1.476
+      ],
+      "sharpe_diff": -0.035,
+      "sharpe_ci_month": [
+       -0.134,
+       0.067
+      ],
+      "mdd_diff_pp": -0.83,
+      "worst_year_diff_pp": -1.41,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202204",
+      "diff_pp_ex_top_month": 0.044,
+      "total_diff_pp": -2.18
+     }
+    }
+   }
+  },
+  "no_offset_0.50%": {
+   "all": {
+    "diff_pp": 0.636,
+    "ci_month": [
+     -0.4,
+     1.718
+    ],
+    "ci_quarter": [
+     -0.396,
+     1.726
+    ],
+    "sharpe_diff": 0.017,
+    "sharpe_ci_month": [
+     -0.046,
+     0.077
+    ],
+    "mdd_diff_pp": 0.59,
+    "worst_year_diff_pp": -0.57,
+    "worst_year_A": "2022",
+    "worst_year_current": "2022",
+    "drop_month": "202501",
+    "diff_pp_ex_top_month": 0.445,
+    "total_diff_pp": 15.06
+   },
+   "front": {
+    "diff_pp": 0.961,
+    "ci_month": [
+     0.009,
+     2.088
+    ],
+    "ci_quarter": [
+     -0.099,
+     2.373
+    ],
+    "sharpe_diff": 0.038,
+    "sharpe_ci_month": [
+     -0.029,
+     0.113
+    ],
+    "mdd_diff_pp": 0.59,
+    "worst_year_diff_pp": 2.32,
+    "worst_year_A": "2018",
+    "worst_year_current": "2018",
+    "drop_month": "201901",
+    "diff_pp_ex_top_month": 0.643,
+    "total_diff_pp": 7.29
+   },
+   "back": {
+    "diff_pp": 0.355,
+    "ci_month": [
+     -1.299,
+     2.072
+    ],
+    "ci_quarter": [
+     -1.448,
+     2.016
+    ],
+    "sharpe_diff": 0.002,
+    "sharpe_ci_month": [
+     -0.09,
+     0.103
+    ],
+    "mdd_diff_pp": -0.29,
+    "worst_year_diff_pp": -0.57,
+    "worst_year_A": "2022",
+    "worst_year_current": "2022",
+    "drop_month": "202501",
+    "diff_pp_ex_top_month": -0.007,
+    "total_diff_pp": 2.89
+   }
+  },
+  "cost_effect_pp": {
+   "all": -0.284,
+   "front": -0.17,
+   "back": -0.383
+  },
+  "differ": {
+   "all": {
+    "signal_days_in_segment": 529,
+    "differ_signal_days": 42,
+    "runs": 25
+   },
+   "front": {
+    "signal_days_in_segment": 245,
+    "differ_signal_days": 12,
+    "runs": 8
+   },
+   "back": {
+    "signal_days_in_segment": 284,
+    "differ_signal_days": 30,
+    "runs": 17
+   },
+   "whole_data_incl_warmup": {
+    "differ_signal_days": 44,
+    "runs": 27
+   }
+  },
+  "stale_old_weight_mean_pct": {
+   "current": 0.75,
+   "A": 0.778,
+   "fixed_oversold": 1.093,
+   "fixed_lowvol": 0.732
+  },
+  "picks_in_eval": {
+   "current": {
+    "os": 56,
+    "lv": 473
+   },
+   "A": {
+    "os": 98,
+    "lv": 431
+   },
+   "fixed_oversold": {
+    "os": 529,
+    "lv": 0
+   },
+   "fixed_lowvol": {
+    "os": 0,
+    "lv": 529
+   }
+  }
+ },
+ "reference_daily_40slots": {
+  "n_signal_days": 2764,
+  "n_slots": 40,
+  "costs": {
+   "0.00%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 212.81,
+       "cagr_pct": 11.47,
+       "sharpe": 0.762,
+       "mdd_pct": -40.03,
+       "worst_year": "2022",
+       "worst_year_pct": -6.61,
+       "turnover_per_year": 3.017,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.33,
+        "2017": 3.68,
+        "2018": 0.07,
+        "2019": 11.69,
+        "2020": 40.9,
+        "2021": 31.21,
+        "2022": -6.61,
+        "2023": 11.89,
+        "2024": -3.82,
+        "2025": 27.23,
+        "2026": 5.41
+       }
+      },
+      "A": {
+       "total_pct": 222.44,
+       "cagr_pct": 11.79,
+       "sharpe": 0.747,
+       "mdd_pct": -41.21,
+       "worst_year": "2022",
+       "worst_year_pct": -7.82,
+       "turnover_per_year": 3.52,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.47,
+        "2017": 3.68,
+        "2018": 3.03,
+        "2019": 13.27,
+        "2020": 41.02,
+        "2021": 28.14,
+        "2022": -7.82,
+        "2023": 12.46,
+        "2024": -4.15,
+        "2025": 29.15,
+        "2026": 5.96
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 76.28,
+       "cagr_pct": 5.55,
+       "sharpe": 0.345,
+       "mdd_pct": -47.89,
+       "worst_year": "2022",
+       "worst_year_pct": -21.73,
+       "turnover_per_year": 5.102,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.71,
+        "2017": 2.72,
+        "2018": -0.61,
+        "2019": 11.53,
+        "2020": 40.86,
+        "2021": 18.52,
+        "2022": -21.73,
+        "2023": 13.23,
+        "2024": -16.47,
+        "2025": 25.18,
+        "2026": -7.95
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 120.01,
+       "cagr_pct": 7.8,
+       "sharpe": 0.61,
+       "mdd_pct": -39.07,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "turnover_per_year": 2.182,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 8.02,
+        "2017": 3.69,
+        "2018": -1.4,
+        "2019": 8.77,
+        "2020": 25.96,
+        "2021": 30.48,
+        "2022": -9.96,
+        "2023": 8.6,
+        "2024": -4.96,
+        "2025": 26.12,
+        "2026": -4.92
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.289,
+      "ci_month": [
+       -0.632,
+       1.183
+      ],
+      "ci_quarter": [
+       -0.625,
+       1.233
+      ],
+      "sharpe_diff": -0.015,
+      "sharpe_ci_month": [
+       -0.076,
+       0.036
+      ],
+      "mdd_diff_pp": -1.18,
+      "worst_year_diff_pp": -1.22,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": 0.131,
+      "total_diff_pp": 9.63
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 76.87,
+       "cagr_pct": 12.43,
+       "sharpe": 0.834,
+       "mdd_pct": -40.03,
+       "worst_year": "2018",
+       "worst_year_pct": 0.07,
+       "turnover_per_year": 2.857,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.33,
+        "2017": 3.68,
+        "2018": 0.07,
+        "2019": 11.69,
+        "2020": 40.9
+       }
+      },
+      "A": {
+       "total_pct": 85.07,
+       "cagr_pct": 13.48,
+       "sharpe": 0.863,
+       "mdd_pct": -41.21,
+       "worst_year": "2018",
+       "worst_year_pct": 3.03,
+       "turnover_per_year": 3.171,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.47,
+        "2017": 3.68,
+        "2018": 3.03,
+        "2019": 13.27,
+        "2020": 41.02
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 74.37,
+       "cagr_pct": 12.1,
+       "sharpe": 0.617,
+       "mdd_pct": -47.89,
+       "worst_year": "2018",
+       "worst_year_pct": -0.61,
+       "turnover_per_year": 5.117,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.71,
+        "2017": 2.72,
+        "2018": -0.61,
+        "2019": 11.53,
+        "2020": 40.86
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 51.3,
+       "cagr_pct": 8.88,
+       "sharpe": 0.704,
+       "mdd_pct": -39.07,
+       "worst_year": "2018",
+       "worst_year_pct": -1.4,
+       "turnover_per_year": 2.167,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 8.02,
+        "2017": 3.69,
+        "2018": -1.4,
+        "2019": 8.77,
+        "2020": 25.96
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.931,
+      "ci_month": [
+       0.008,
+       2.034
+      ],
+      "ci_quarter": [
+       -0.156,
+       2.408
+      ],
+      "sharpe_diff": 0.029,
+      "sharpe_ci_month": [
+       -0.032,
+       0.094
+      ],
+      "mdd_diff_pp": -1.18,
+      "worst_year_diff_pp": 2.96,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.606,
+      "total_diff_pp": 8.2
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 76.86,
+       "cagr_pct": 10.65,
+       "sharpe": 0.703,
+       "mdd_pct": -24.55,
+       "worst_year": "2022",
+       "worst_year_pct": -6.61,
+       "turnover_per_year": 3.155,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 31.21,
+        "2022": -6.61,
+        "2023": 11.89,
+        "2024": -3.82,
+        "2025": 27.23,
+        "2026": 5.41
+       }
+      },
+      "A": {
+       "total_pct": 74.22,
+       "cagr_pct": 10.35,
+       "sharpe": 0.654,
+       "mdd_pct": -25.31,
+       "worst_year": "2022",
+       "worst_year_pct": -7.82,
+       "turnover_per_year": 3.821,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.14,
+        "2022": -7.82,
+        "2023": 12.46,
+        "2024": -4.15,
+        "2025": 29.15,
+        "2026": 5.96
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 1.1,
+       "cagr_pct": 0.19,
+       "sharpe": 0.136,
+       "mdd_pct": -43.03,
+       "worst_year": "2022",
+       "worst_year_pct": -21.73,
+       "turnover_per_year": 5.088,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 18.52,
+        "2022": -21.73,
+        "2023": 13.23,
+        "2024": -16.47,
+        "2025": 25.18,
+        "2026": -7.95
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 45.41,
+       "cagr_pct": 6.87,
+       "sharpe": 0.535,
+       "mdd_pct": -24.0,
+       "worst_year": "2022",
+       "worst_year_pct": -9.96,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 30.48,
+        "2022": -9.96,
+        "2023": 8.6,
+        "2024": -4.96,
+        "2025": 26.12,
+        "2026": -4.92
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.266,
+      "ci_month": [
+       -1.768,
+       1.177
+      ],
+      "ci_quarter": [
+       -1.562,
+       0.95
+      ],
+      "sharpe_diff": -0.049,
+      "sharpe_ci_month": [
+       -0.13,
+       0.026
+      ],
+      "mdd_diff_pp": -0.76,
+      "worst_year_diff_pp": -1.22,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202206",
+      "diff_pp_ex_top_month": 0.051,
+      "total_diff_pp": -2.63
+     }
+    }
+   },
+   "0.25%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 188.79,
+       "cagr_pct": 10.62,
+       "sharpe": 0.715,
+       "mdd_pct": -40.57,
+       "worst_year": "2022",
+       "worst_year_pct": -7.56,
+       "turnover_per_year": 3.017,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.73,
+        "2017": 3.16,
+        "2018": -0.73,
+        "2019": 10.76,
+        "2020": 39.79,
+        "2021": 30.26,
+        "2022": -7.56,
+        "2023": 11.1,
+        "2024": -4.47,
+        "2025": 26.41,
+        "2026": 4.66
+       }
+      },
+      "A": {
+       "total_pct": 193.83,
+       "cagr_pct": 10.81,
+       "sharpe": 0.694,
+       "mdd_pct": -41.62,
+       "worst_year": "2022",
+       "worst_year_pct": -8.94,
+       "turnover_per_year": 3.52,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.84,
+        "2017": 3.16,
+        "2018": 1.97,
+        "2019": 12.22,
+        "2020": 39.89,
+        "2021": 26.87,
+        "2022": -8.94,
+        "2023": 11.55,
+        "2024": -5.04,
+        "2025": 28.21,
+        "2026": 5.15
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 54.16,
+       "cagr_pct": 4.21,
+       "sharpe": 0.292,
+       "mdd_pct": -48.84,
+       "worst_year": "2022",
+       "worst_year_pct": -22.7,
+       "turnover_per_year": 5.102,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.36,
+        "2017": 1.49,
+        "2018": -1.86,
+        "2019": 10.17,
+        "2020": 39.07,
+        "2021": 17.01,
+        "2022": -22.7,
+        "2023": 11.85,
+        "2024": -17.47,
+        "2025": 23.66,
+        "2026": -8.88
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 107.75,
+       "cagr_pct": 7.21,
+       "sharpe": 0.571,
+       "mdd_pct": -39.65,
+       "worst_year": "2022",
+       "worst_year_pct": -10.42,
+       "turnover_per_year": 2.182,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.45,
+        "2017": 3.17,
+        "2018": -1.91,
+        "2019": 8.22,
+        "2020": 25.23,
+        "2021": 29.64,
+        "2022": -10.42,
+        "2023": 8.02,
+        "2024": -5.45,
+        "2025": 25.47,
+        "2026": -5.28
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.164,
+      "ci_month": [
+       -0.714,
+       1.089
+      ],
+      "ci_quarter": [
+       -0.803,
+       1.126
+      ],
+      "sharpe_diff": -0.02,
+      "sharpe_ci_month": [
+       -0.078,
+       0.032
+      ],
+      "mdd_diff_pp": -1.06,
+      "worst_year_diff_pp": -1.38,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": 0.008,
+      "total_diff_pp": 5.03
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 70.81,
+       "cagr_pct": 11.62,
+       "sharpe": 0.788,
+       "mdd_pct": -40.57,
+       "worst_year": "2018",
+       "worst_year_pct": -0.73,
+       "turnover_per_year": 2.857,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.73,
+        "2017": 3.16,
+        "2018": -0.73,
+        "2019": 10.76,
+        "2020": 39.79
+       }
+      },
+      "A": {
+       "total_pct": 78.08,
+       "cagr_pct": 12.58,
+       "sharpe": 0.815,
+       "mdd_pct": -41.62,
+       "worst_year": "2018",
+       "worst_year_pct": 1.97,
+       "turnover_per_year": 3.171,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.84,
+        "2017": 3.16,
+        "2018": 1.97,
+        "2019": 12.22,
+        "2020": 39.89
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 63.84,
+       "cagr_pct": 10.67,
+       "sharpe": 0.561,
+       "mdd_pct": -48.84,
+       "worst_year": "2018",
+       "worst_year_pct": -1.86,
+       "turnover_per_year": 5.117,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.36,
+        "2017": 1.49,
+        "2018": -1.86,
+        "2019": 10.17,
+        "2020": 39.07
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 47.36,
+       "cagr_pct": 8.29,
+       "sharpe": 0.663,
+       "mdd_pct": -39.65,
+       "worst_year": "2018",
+       "worst_year_pct": -1.91,
+       "turnover_per_year": 2.167,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.45,
+        "2017": 3.17,
+        "2018": -1.91,
+        "2019": 8.22,
+        "2020": 25.23
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.857,
+      "ci_month": [
+       -0.036,
+       1.875
+      ],
+      "ci_quarter": [
+       -0.213,
+       2.254
+      ],
+      "sharpe_diff": 0.027,
+      "sharpe_ci_month": [
+       -0.035,
+       0.091
+      ],
+      "mdd_diff_pp": -1.06,
+      "worst_year_diff_pp": 2.7,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.538,
+      "total_diff_pp": 7.28
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 69.08,
+       "cagr_pct": 9.77,
+       "sharpe": 0.654,
+       "mdd_pct": -24.71,
+       "worst_year": "2022",
+       "worst_year_pct": -7.56,
+       "turnover_per_year": 3.155,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 30.26,
+        "2022": -7.56,
+        "2023": 11.1,
+        "2024": -4.47,
+        "2025": 26.41,
+        "2026": 4.66
+       }
+      },
+      "A": {
+       "total_pct": 64.99,
+       "cagr_pct": 9.29,
+       "sharpe": 0.598,
+       "mdd_pct": -25.48,
+       "worst_year": "2022",
+       "worst_year_pct": -8.94,
+       "turnover_per_year": 3.821,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 26.87,
+        "2022": -8.94,
+        "2023": 11.55,
+        "2024": -5.04,
+        "2025": 28.21,
+        "2026": 5.15
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -5.91,
+       "cagr_pct": -1.07,
+       "sharpe": 0.086,
+       "mdd_pct": -43.22,
+       "worst_year": "2022",
+       "worst_year_pct": -22.7,
+       "turnover_per_year": 5.088,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 17.01,
+        "2022": -22.7,
+        "2023": 11.85,
+        "2024": -17.47,
+        "2025": 23.66,
+        "2026": -8.88
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 40.98,
+       "cagr_pct": 6.28,
+       "sharpe": 0.496,
+       "mdd_pct": -24.5,
+       "worst_year": "2022",
+       "worst_year_pct": -10.42,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 29.64,
+        "2022": -10.42,
+        "2023": 8.02,
+        "2024": -5.45,
+        "2025": 25.47,
+        "2026": -5.28
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.434,
+      "ci_month": [
+       -1.951,
+       1.004
+      ],
+      "ci_quarter": [
+       -1.74,
+       0.865
+      ],
+      "sharpe_diff": -0.056,
+      "sharpe_ci_month": [
+       -0.139,
+       0.019
+      ],
+      "mdd_diff_pp": -0.77,
+      "worst_year_diff_pp": -1.38,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202206",
+      "diff_pp_ex_top_month": -0.116,
+      "total_diff_pp": -4.08
+     }
+    }
+   },
+   "0.50%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 166.6,
+       "cagr_pct": 9.78,
+       "sharpe": 0.667,
+       "mdd_pct": -41.5,
+       "worst_year": "2022",
+       "worst_year_pct": -8.5,
+       "turnover_per_year": 3.017,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.12,
+        "2017": 2.65,
+        "2018": -1.52,
+        "2019": 9.83,
+        "2020": 38.69,
+        "2021": 29.31,
+        "2022": -8.5,
+        "2023": 10.32,
+        "2024": -5.12,
+        "2025": 25.6,
+        "2026": 3.91
+       }
+      },
+      "A": {
+       "total_pct": 167.71,
+       "cagr_pct": 9.83,
+       "sharpe": 0.642,
+       "mdd_pct": -42.04,
+       "worst_year": "2022",
+       "worst_year_pct": -10.05,
+       "turnover_per_year": 3.52,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 7.21,
+        "2017": 2.64,
+        "2018": 0.93,
+        "2019": 11.18,
+        "2020": 38.76,
+        "2021": 25.62,
+        "2022": -10.05,
+        "2023": 10.65,
+        "2024": -5.92,
+        "2025": 27.29,
+        "2026": 4.36
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 34.79,
+       "cagr_pct": 2.88,
+       "sharpe": 0.24,
+       "mdd_pct": -49.96,
+       "worst_year": "2022",
+       "worst_year_pct": -23.65,
+       "turnover_per_year": 5.102,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.04,
+        "2017": 0.28,
+        "2018": -3.09,
+        "2019": 8.81,
+        "2020": 37.29,
+        "2021": 15.52,
+        "2022": -23.65,
+        "2023": 10.49,
+        "2024": -18.46,
+        "2025": 22.16,
+        "2026": -9.79
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 96.16,
+       "cagr_pct": 6.62,
+       "sharpe": 0.531,
+       "mdd_pct": -40.22,
+       "worst_year": "2022",
+       "worst_year_pct": -10.87,
+       "turnover_per_year": 2.182,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.89,
+        "2017": 2.66,
+        "2018": -2.42,
+        "2019": 7.66,
+        "2020": 24.5,
+        "2021": 28.8,
+        "2022": -10.87,
+        "2023": 7.45,
+        "2024": -5.93,
+        "2025": 24.83,
+        "2026": -5.64
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.04,
+      "ci_month": [
+       -0.883,
+       0.92
+      ],
+      "ci_quarter": [
+       -0.863,
+       1.019
+      ],
+      "sharpe_diff": -0.025,
+      "sharpe_ci_month": [
+       -0.085,
+       0.029
+      ],
+      "mdd_diff_pp": -0.54,
+      "worst_year_diff_pp": -1.55,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202501",
+      "diff_pp_ex_top_month": -0.115,
+      "total_diff_pp": 1.12
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 64.94,
+       "cagr_pct": 10.82,
+       "sharpe": 0.742,
+       "mdd_pct": -41.5,
+       "worst_year": "2018",
+       "worst_year_pct": -1.52,
+       "turnover_per_year": 2.857,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.12,
+        "2017": 2.65,
+        "2018": -1.52,
+        "2019": 9.83,
+        "2020": 38.69
+       }
+      },
+      "A": {
+       "total_pct": 71.35,
+       "cagr_pct": 11.7,
+       "sharpe": 0.766,
+       "mdd_pct": -42.04,
+       "worst_year": "2018",
+       "worst_year_pct": 0.93,
+       "turnover_per_year": 3.171,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 7.21,
+        "2017": 2.64,
+        "2018": 0.93,
+        "2019": 11.18,
+        "2020": 38.76
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 53.93,
+       "cagr_pct": 9.26,
+       "sharpe": 0.505,
+       "mdd_pct": -49.96,
+       "worst_year": "2018",
+       "worst_year_pct": -3.09,
+       "turnover_per_year": 5.117,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.04,
+        "2017": 0.28,
+        "2018": -3.09,
+        "2019": 8.81,
+        "2020": 37.29
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 43.52,
+       "cagr_pct": 7.7,
+       "sharpe": 0.623,
+       "mdd_pct": -40.22,
+       "worst_year": "2018",
+       "worst_year_pct": -2.42,
+       "turnover_per_year": 2.167,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.89,
+        "2017": 2.66,
+        "2018": -2.42,
+        "2019": 7.66,
+        "2020": 24.5
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.782,
+      "ci_month": [
+       -0.145,
+       1.814
+      ],
+      "ci_quarter": [
+       -0.256,
+       2.048
+      ],
+      "sharpe_diff": 0.024,
+      "sharpe_ci_month": [
+       -0.034,
+       0.088
+      ],
+      "mdd_diff_pp": -0.54,
+      "worst_year_diff_pp": 2.45,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.469,
+      "total_diff_pp": 6.41
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 61.63,
+       "cagr_pct": 8.89,
+       "sharpe": 0.605,
+       "mdd_pct": -24.87,
+       "worst_year": "2022",
+       "worst_year_pct": -8.5,
+       "turnover_per_year": 3.155,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 29.31,
+        "2022": -8.5,
+        "2023": 10.32,
+        "2024": -5.12,
+        "2025": 25.6,
+        "2026": 3.91
+       }
+      },
+      "A": {
+       "total_pct": 56.24,
+       "cagr_pct": 8.24,
+       "sharpe": 0.543,
+       "mdd_pct": -26.5,
+       "worst_year": "2022",
+       "worst_year_pct": -10.05,
+       "turnover_per_year": 3.821,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 25.62,
+        "2022": -10.05,
+        "2023": 10.65,
+        "2024": -5.92,
+        "2025": 27.29,
+        "2026": 4.36
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -12.44,
+       "cagr_pct": -2.33,
+       "sharpe": 0.035,
+       "mdd_pct": -45.64,
+       "worst_year": "2022",
+       "worst_year_pct": -23.65,
+       "turnover_per_year": 5.088,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 15.52,
+        "2022": -23.65,
+        "2023": 10.49,
+        "2024": -18.46,
+        "2025": 22.16,
+        "2026": -9.79
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 36.68,
+       "cagr_pct": 5.7,
+       "sharpe": 0.458,
+       "mdd_pct": -25.01,
+       "worst_year": "2022",
+       "worst_year_pct": -10.87,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.8,
+        "2022": -10.87,
+        "2023": 7.45,
+        "2024": -5.93,
+        "2025": 24.83,
+        "2026": -5.64
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.602,
+      "ci_month": [
+       -2.082,
+       0.957
+      ],
+      "ci_quarter": [
+       -1.969,
+       0.691
+      ],
+      "sharpe_diff": -0.063,
+      "sharpe_ci_month": [
+       -0.146,
+       0.017
+      ],
+      "mdd_diff_pp": -1.63,
+      "worst_year_diff_pp": -1.55,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202206",
+      "diff_pp_ex_top_month": -0.285,
+      "total_diff_pp": -5.39
+     }
+    }
+   },
+   "0.80%": {
+    "all": {
+     "strategies": {
+      "current": {
+       "total_pct": 142.17,
+       "cagr_pct": 8.79,
+       "sharpe": 0.609,
+       "mdd_pct": -42.6,
+       "worst_year": "2022",
+       "worst_year_pct": -9.63,
+       "turnover_per_year": 3.017,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.41,
+        "2017": 2.03,
+        "2018": -2.46,
+        "2019": 8.73,
+        "2020": 37.37,
+        "2021": 28.18,
+        "2022": -9.63,
+        "2023": 9.38,
+        "2024": -5.89,
+        "2025": 24.64,
+        "2026": 3.02
+       }
+      },
+      "A": {
+       "total_pct": 139.38,
+       "cagr_pct": 8.67,
+       "sharpe": 0.579,
+       "mdd_pct": -42.53,
+       "worst_year": "2022",
+       "worst_year_pct": -11.37,
+       "turnover_per_year": 3.52,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.47,
+        "2017": 2.03,
+        "2018": -0.31,
+        "2019": 9.93,
+        "2020": 37.42,
+        "2021": 24.12,
+        "2022": -11.37,
+        "2023": 9.57,
+        "2024": -6.97,
+        "2025": 26.18,
+        "2026": 3.41
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 14.68,
+       "cagr_pct": 1.31,
+       "sharpe": 0.176,
+       "mdd_pct": -51.28,
+       "worst_year": "2022",
+       "worst_year_pct": -24.78,
+       "turnover_per_year": 5.102,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 4.46,
+        "2017": -1.16,
+        "2018": -4.56,
+        "2019": 7.21,
+        "2020": 35.18,
+        "2021": 13.75,
+        "2022": -24.78,
+        "2023": 8.87,
+        "2024": -19.63,
+        "2025": 20.38,
+        "2026": -10.88
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 83.1,
+       "cagr_pct": 5.93,
+       "sharpe": 0.484,
+       "mdd_pct": -40.9,
+       "worst_year": "2022",
+       "worst_year_pct": -11.41,
+       "turnover_per_year": 2.182,
+       "n_days": 2647,
+       "year_returns_pct": {
+        "2016": 6.22,
+        "2017": 2.04,
+        "2018": -3.03,
+        "2019": 7.0,
+        "2020": 23.63,
+        "2021": 27.8,
+        "2022": -11.41,
+        "2023": 6.77,
+        "2024": -6.52,
+        "2025": 24.07,
+        "2026": -6.07
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.11,
+      "ci_month": [
+       -0.988,
+       0.787
+      ],
+      "ci_quarter": [
+       -1.007,
+       0.799
+      ],
+      "sharpe_diff": -0.031,
+      "sharpe_ci_month": [
+       -0.089,
+       0.023
+      ],
+      "mdd_diff_pp": 0.07,
+      "worst_year_diff_pp": -1.74,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202206",
+      "diff_pp_ex_top_month": 0.064,
+      "total_diff_pp": -2.79
+     }
+    },
+    "front": {
+     "strategies": {
+      "current": {
+       "total_pct": 58.17,
+       "cagr_pct": 9.87,
+       "sharpe": 0.686,
+       "mdd_pct": -42.6,
+       "worst_year": "2018",
+       "worst_year_pct": -2.46,
+       "turnover_per_year": 2.857,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.41,
+        "2017": 2.03,
+        "2018": -2.46,
+        "2019": 8.73,
+        "2020": 37.37
+       }
+      },
+      "A": {
+       "total_pct": 63.59,
+       "cagr_pct": 10.64,
+       "sharpe": 0.707,
+       "mdd_pct": -42.53,
+       "worst_year": "2018",
+       "worst_year_pct": -0.31,
+       "turnover_per_year": 3.171,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.47,
+        "2017": 2.03,
+        "2018": -0.31,
+        "2019": 9.93,
+        "2020": 37.42
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": 42.8,
+       "cagr_pct": 7.59,
+       "sharpe": 0.437,
+       "mdd_pct": -51.28,
+       "worst_year": "2018",
+       "worst_year_pct": -4.56,
+       "turnover_per_year": 5.117,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 4.46,
+        "2017": -1.16,
+        "2018": -4.56,
+        "2019": 7.21,
+        "2020": 35.18
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 39.04,
+       "cagr_pct": 7.0,
+       "sharpe": 0.574,
+       "mdd_pct": -40.9,
+       "worst_year": "2018",
+       "worst_year_pct": -3.03,
+       "turnover_per_year": 2.167,
+       "n_days": 1227,
+       "year_returns_pct": {
+        "2016": 6.22,
+        "2017": 2.04,
+        "2018": -3.03,
+        "2019": 7.0,
+        "2020": 23.63
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": 0.693,
+      "ci_month": [
+       -0.143,
+       1.66
+      ],
+      "ci_quarter": [
+       -0.287,
+       1.979
+      ],
+      "sharpe_diff": 0.021,
+      "sharpe_ci_month": [
+       -0.037,
+       0.088
+      ],
+      "mdd_diff_pp": 0.07,
+      "worst_year_diff_pp": 2.15,
+      "worst_year_A": "2018",
+      "worst_year_current": "2018",
+      "drop_month": "201901",
+      "diff_pp_ex_top_month": 0.387,
+      "total_diff_pp": 5.43
+     }
+    },
+    "back": {
+     "strategies": {
+      "current": {
+       "total_pct": 53.11,
+       "cagr_pct": 7.85,
+       "sharpe": 0.546,
+       "mdd_pct": -25.24,
+       "worst_year": "2022",
+       "worst_year_pct": -9.63,
+       "turnover_per_year": 3.155,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 28.18,
+        "2022": -9.63,
+        "2023": 9.38,
+        "2024": -5.89,
+        "2025": 24.64,
+        "2026": 3.02
+       }
+      },
+      "A": {
+       "total_pct": 46.33,
+       "cagr_pct": 6.99,
+       "sharpe": 0.476,
+       "mdd_pct": -27.78,
+       "worst_year": "2022",
+       "worst_year_pct": -11.37,
+       "turnover_per_year": 3.821,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 24.12,
+        "2022": -11.37,
+        "2023": 9.57,
+        "2024": -6.97,
+        "2025": 26.18,
+        "2026": 3.41
+       }
+      },
+      "fixed_oversold": {
+       "total_pct": -19.69,
+       "cagr_pct": -3.82,
+       "sharpe": -0.025,
+       "mdd_pct": -49.56,
+       "worst_year": "2022",
+       "worst_year_pct": -24.78,
+       "turnover_per_year": 5.088,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 13.75,
+        "2022": -24.78,
+        "2023": 8.87,
+        "2024": -19.63,
+        "2025": 20.38,
+        "2026": -10.88
+       }
+      },
+      "fixed_lowvol": {
+       "total_pct": 31.69,
+       "cagr_pct": 5.01,
+       "sharpe": 0.412,
+       "mdd_pct": -25.63,
+       "worst_year": "2022",
+       "worst_year_pct": -11.41,
+       "turnover_per_year": 2.195,
+       "n_days": 1420,
+       "year_returns_pct": {
+        "2021": 27.8,
+        "2022": -11.41,
+        "2023": 6.77,
+        "2024": -6.52,
+        "2025": 24.07,
+        "2026": -6.07
+       }
+      }
+     },
+     "A_minus_current": {
+      "diff_pp": -0.805,
+      "ci_month": [
+       -2.274,
+       0.727
+      ],
+      "ci_quarter": [
+       -2.042,
+       0.496
+      ],
+      "sharpe_diff": -0.07,
+      "sharpe_ci_month": [
+       -0.16,
+       0.008
+      ],
+      "mdd_diff_pp": -2.54,
+      "worst_year_diff_pp": -1.74,
+      "worst_year_A": "2022",
+      "worst_year_current": "2022",
+      "drop_month": "202206",
+      "diff_pp_ex_top_month": -0.487,
+      "total_diff_pp": -6.79
+     }
+    }
+   }
+  },
+  "no_offset_0.50%": {
+   "all": {
+    "diff_pp": 0.289,
+    "ci_month": [
+     -0.724,
+     1.242
+    ],
+    "ci_quarter": [
+     -0.626,
+     1.268
+    ],
+    "sharpe_diff": -0.005,
+    "sharpe_ci_month": [
+     -0.061,
+     0.049
+    ],
+    "mdd_diff_pp": 0.39,
+    "worst_year_diff_pp": -1.17,
+    "worst_year_A": "2022",
+    "worst_year_current": "2022",
+    "drop_month": "202501",
+    "diff_pp_ex_top_month": 0.132,
+    "total_diff_pp": 6.92
+   },
+   "front": {
+    "diff_pp": 0.93,
+    "ci_month": [
+     0.027,
+     2.03
+    ],
+    "ci_quarter": [
+     -0.101,
+     2.36
+    ],
+    "sharpe_diff": 0.038,
+    "sharpe_ci_month": [
+     -0.023,
+     0.107
+    ],
+    "mdd_diff_pp": 0.39,
+    "worst_year_diff_pp": 2.87,
+    "worst_year_A": "2018",
+    "worst_year_current": "2018",
+    "drop_month": "201901",
+    "diff_pp_ex_top_month": 0.605,
+    "total_diff_pp": 7.03
+   },
+   "back": {
+    "diff_pp": -0.265,
+    "ci_month": [
+     -1.808,
+     1.205
+    ],
+    "ci_quarter": [
+     -1.588,
+     1.031
+    ],
+    "sharpe_diff": -0.037,
+    "sharpe_ci_month": [
+     -0.121,
+     0.043
+    ],
+    "mdd_diff_pp": -1.77,
+    "worst_year_diff_pp": -1.17,
+    "worst_year_A": "2022",
+    "worst_year_current": "2022",
+    "drop_month": "202206",
+    "diff_pp_ex_top_month": 0.054,
+    "total_diff_pp": -2.19
+   }
+  },
+  "cost_effect_pp": {
+   "all": -0.249,
+   "front": -0.149,
+   "back": -0.336
+  },
+  "differ": {
+   "all": {
+    "signal_days_in_segment": 2646,
+    "differ_signal_days": 195,
+    "runs": 45
+   },
+   "front": {
+    "signal_days_in_segment": 1227,
+    "differ_signal_days": 54,
+    "runs": 13
+   },
+   "back": {
+    "signal_days_in_segment": 1419,
+    "differ_signal_days": 141,
+    "runs": 32
+   },
+   "whole_data_incl_warmup": {
+    "differ_signal_days": 203,
+    "runs": 47
+   }
+  },
+  "stale_old_weight_mean_pct": {
+   "current": 0.735,
+   "A": 0.757,
+   "fixed_oversold": 1.093,
+   "fixed_lowvol": 0.715
+  },
+  "picks_in_eval": {
+   "current": {
+    "os": 283,
+    "lv": 2364
+   },
+   "A": {
+    "os": 478,
+    "lv": 2169
+   },
+   "fixed_oversold": {
+    "os": 2647,
+    "lv": 0
+   },
+   "fixed_lowvol": {
+    "os": 0,
+    "lv": 2647
+   }
+  }
+ },
+ "ref4_differ_days_forward_main_grid": {
+  "all": {
+   "n": 42,
+   "os_minus_lv_pp": 1.52,
+   "ci": [
+    -0.27,
+    3.39
+   ]
+  },
+  "front": {
+   "n": 12,
+   "os_minus_lv_pp": 3.57,
+   "ci": [
+    0.2,
+    6.6
+   ]
+  },
+  "back": {
+   "n": 30,
+   "os_minus_lv_pp": 0.69,
+   "ci": [
+    -1.3,
+    2.86
+   ]
+  }
+ },
+ "on_days_eval_window": {
+  "all": {
+   "days": 2647,
+   "current_on": 284,
+   "A_on": 479
+  },
+  "front": {
+   "days": 1227,
+   "current_on": 109,
+   "A_on": 163
+  },
+  "back": {
+   "days": 1420,
+   "current_on": 175,
+   "A_on": 316
+  },
+  "kospi_calendar_all": {
+   "days": 2647,
+   "current_on": 284,
+   "A_on": 479
+  }
+ },
+ "lowvol_halted_share_mean_pct_main_grid": 0.405,
+ "judgement": {
+  "conditions": {
+   "k1": false,
+   "k2": false,
+   "k3": true,
+   "k4": false,
+   "k5": false,
+   "k6": true
+  },
+  "verdict": "현행 유지",
+  "tag": "못 가림",
+  "conclusion_case": "가",
+  "conclusion_sentence": "바구니 차이를 못 가림(늦게 풀림의 득실 불명) · 비용은 A 가 더 씀",
+  "cost_effect_pp_all": -0.284,
+  "basket_diff_cost0_all_pp": 0.635,
+  "basket_diff_cost0_ci_month": [
+   -0.39,
+   1.678
+  ],
+  "events_runs_all": 25
+ },
+ "unrounded": {
+  "main_5day_8slots": {
+   "costs": {
+    "0.00%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.6350472400998409,
+       "ci_month": [
+        -0.3897593081797237,
+        1.678048967353965
+       ],
+       "ci_quarter": [
+        -0.4859151828702312,
+        1.7341101182324368
+       ],
+       "sharpe_diff": 0.0061476480061624095,
+       "sharpe_ci_month": [
+        -0.05775218586845236,
+        0.06680677723449432
+       ],
+       "mdd_diff_pp": -1.2716055209270216,
+       "worst_year_diff_pp": -0.5987936013500339,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": 0.4430469994474967,
+       "total_diff_pp": 20.960593053480814
+      },
+      "strategies": {
+       "current": {
+        "total": 2.038636683318015,
+        "cagr": 0.11160896505353346,
+        "sharpe": 0.7429196816840145,
+        "mdd": -0.3940441222629185,
+        "worst_year": "2022",
+        "worst": -0.07148125740683009,
+        "turnover": 2.99115084113043,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 2.248242613852823,
+        "cagr": 0.11869066939125661,
+        "sharpe": 0.7490673296901769,
+        "mdd": -0.40676017747218873,
+        "worst_year": "2022",
+        "worst": -0.07746919342033043,
+        "turnover": 3.551329219564143,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.7734698493397663,
+        "cagr": 0.056059902132074235,
+        "sharpe": 0.34744476285974857,
+        "mdd": -0.48134081496762804,
+        "worst_year": "2022",
+        "worst": -0.21638072381482099,
+        "turnover": 5.0998370185248705,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 1.1758426976681777,
+        "cagr": 0.07681935187374189,
+        "sharpe": 0.6020211527934722,
+        "mdd": -0.3937906494701454,
+        "worst_year": "2022",
+        "worst": -0.09960017420881595,
+        "turnover": 2.179538058711264,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.9630221431892707,
+       "ci_month": [
+        0.012616765876012077,
+        2.006252412771782
+       ],
+       "ci_quarter": [
+        -0.07948648081959886,
+        2.380528129845903
+       ],
+       "sharpe_diff": 0.02826535555613896,
+       "sharpe_ci_month": [
+        -0.03947950810343746,
+        0.10215710971747569
+       ],
+       "mdd_diff_pp": -1.2716055209270216,
+       "worst_year_diff_pp": 2.392274400747607,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.6447523558087009,
+       "total_diff_pp": 8.517169084675015
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7741615086120299,
+        "cagr": 0.12496227283038719,
+        "sharpe": 0.8493753377657973,
+        "mdd": -0.3940441222629185,
+        "worst_year": "2018",
+        "worst": 0.008577880539641702,
+        "turnover": 2.8027197603204206,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.8593331994587801,
+        "cagr": 0.13584824163398657,
+        "sharpe": 0.8776406933219363,
+        "mdd": -0.40676017747218873,
+        "worst_year": "2018",
+        "worst": 0.032500624547117773,
+        "turnover": 3.154505642853529,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.740226547825561,
+        "cagr": 0.12050905378290011,
+        "sharpe": 0.6155289272783534,
+        "mdd": -0.48134081496762804,
+        "worst_year": "2018",
+        "worst": -0.005824079045820607,
+        "turnover": 5.1152156346340645,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.5051370914316964,
+        "cagr": 0.08760297907272485,
+        "sharpe": 0.6959370687214214,
+        "mdd": -0.3937906494701454,
+        "worst_year": "2018",
+        "worst": -0.015579880139333313,
+        "turnover": 2.161954822029907,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": 0.35164920764158,
+       "ci_month": [
+        -1.4007242337296801,
+        2.12568719434673
+       ],
+       "ci_quarter": [
+        -1.4532373840163118,
+        1.9914047761392049
+       ],
+       "sharpe_diff": -0.009491953238740303,
+       "sharpe_ci_month": [
+        -0.10147547912615434,
+        0.08587013669038315
+       ],
+       "mdd_diff_pp": -0.27905319945393803,
+       "worst_year_diff_pp": -0.5987936013500006,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": -0.012023971573300233,
+       "total_diff_pp": 3.4276224721628834
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7127170601819757,
+        "cagr": 0.10019830072956637,
+        "sharpe": 0.6592284875578749,
+        "mdd": -0.25759471334282713,
+        "worst_year": "2022",
+        "worst": -0.07148125740683031,
+        "turnover": 3.153971218703593,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.7469932849036045,
+        "cagr": 0.10407394968723027,
+        "sharpe": 0.6497365343191346,
+        "mdd": -0.2603852453373665,
+        "worst_year": "2022",
+        "worst": -0.07746919342033032,
+        "turnover": 3.894218324228883,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": 0.019102858507556553,
+        "cagr": 0.0033637559164458875,
+        "sharpe": 0.141170214769311,
+        "mdd": -0.42685018039271283,
+        "worst_year": "2022",
+        "worst": -0.21638072381482087,
+        "turnover": 5.086548594605169,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.4456109746112904,
+        "cagr": 0.06758753499010828,
+        "sharpe": 0.5271302195563533,
+        "mdd": -0.24156912578756107,
+        "worst_year": "2022",
+        "worst": -0.09960017420881606,
+        "turnover": 2.194731461111286,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.25%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.49314809899976875,
+       "ci_month": [
+        -0.5171610133621758,
+        1.5054722949808788
+       ],
+       "ci_quarter": [
+        -0.5479585586595765,
+        1.553303644493876
+       ],
+       "sharpe_diff": 0.0003000828164763103,
+       "sharpe_ci_month": [
+        -0.06489571593959753,
+        0.06294168560148788
+       ],
+       "mdd_diff_pp": -0.8672593783741744,
+       "worst_year_diff_pp": -0.8592443620699552,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": 0.3024795715911286,
+       "total_diff_pp": 14.925332603090746
+      },
+      "strategies": {
+       "current": {
+        "total": 1.8073492651141518,
+        "cagr": 0.10326228014290928,
+        "sharpe": 0.6958624519490415,
+        "mdd": -0.40231512320721896,
+        "worst_year": "2022",
+        "worst": -0.08024410205837307,
+        "turnover": 2.99115084113043,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.9566025911450593,
+        "cagr": 0.10871643458035463,
+        "sharpe": 0.6961625347655178,
+        "mdd": -0.4109877169909607,
+        "worst_year": "2022",
+        "worst": -0.08883654567907262,
+        "turnover": 3.551329219564143,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.5510198980390786,
+        "cagr": 0.04267071728245675,
+        "sharpe": 0.29480769627333225,
+        "mdd": -0.48974536740880137,
+        "worst_year": "2022",
+        "worst": -0.22601390014039402,
+        "turnover": 5.0998370185248705,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 1.0547016332266699,
+        "cagr": 0.07096269730888505,
+        "sharpe": 0.5629024162429347,
+        "mdd": -0.39954721597336906,
+        "worst_year": "2022",
+        "worst": -0.10411395611327534,
+        "turnover": 2.179538058711264,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.8783736026798814,
+       "ci_month": [
+        -0.07735969367129468,
+        1.9316855310552348
+       ],
+       "ci_quarter": [
+        -0.16840378925558858,
+        2.2310957780412335
+       ],
+       "sharpe_diff": 0.025189522555654542,
+       "sharpe_ci_month": [
+        -0.038913857816629614,
+        0.10104234052702739
+       ],
+       "mdd_diff_pp": -0.8672593783741744,
+       "worst_year_diff_pp": 2.1427698056794675,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.5660941356620675,
+       "total_diff_pp": 7.49158634858389
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7144718024627692,
+        "cagr": 0.11708301932175935,
+        "sharpe": 0.8032888779503206,
+        "mdd": -0.40231512320721896,
+        "worst_year": "2018",
+        "worst": 0.0005014139828520836,
+        "turnover": 2.8027197603204206,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.7893876659486081,
+        "cagr": 0.12693840185770466,
+        "sharpe": 0.8284784005059751,
+        "mdd": -0.4109877169909607,
+        "worst_year": "2018",
+        "worst": 0.02192911203964676,
+        "turnover": 3.154505642853529,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.6352134476923821,
+        "cagr": 0.10627653619262212,
+        "sharpe": 0.5593660939238422,
+        "mdd": -0.48974536740880137,
+        "worst_year": "2018",
+        "worst": -0.0181183772410769,
+        "turnover": 5.1152156346340645,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.4660095842664387,
+        "cagr": 0.08173531291195113,
+        "sharpe": 0.655528058977759,
+        "mdd": -0.39954721597336906,
+        "worst_year": "2018",
+        "worst": -0.02059775393682728,
+        "turnover": 2.161954822029907,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": 0.160280709552235,
+       "ci_month": [
+        -1.527568522796108,
+        1.8323967049191194
+       ],
+       "ci_quarter": [
+        -1.6136913811762044,
+        1.8949901187546045
+       ],
+       "sharpe_diff": -0.01750899923215954,
+       "sharpe_ci_month": [
+        -0.11818207248164896,
+        0.07523010721430747
+       ],
+       "mdd_diff_pp": -0.2910782114671884,
+       "worst_year_diff_pp": -0.8592443620699552,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": -0.20153039712919874,
+       "total_diff_pp": 1.4855861539602166
+      },
+      "strategies": {
+       "current": {
+        "total": 0.6374426578970318,
+        "cagr": 0.09145778209420019,
+        "sharpe": 0.6112997411573198,
+        "mdd": -0.2593223927926145,
+        "worst_year": "2022",
+        "worst": -0.08024410205837307,
+        "turnover": 3.153971218703593,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.652298519436634,
+        "cagr": 0.09320858109351815,
+        "sharpe": 0.5937907419251602,
+        "mdd": -0.26223317490728637,
+        "worst_year": "2022",
+        "worst": -0.08883654567907262,
+        "turnover": 3.894218324228883,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.05148780409806297,
+        "cagr": -0.009337037434862805,
+        "sharpe": 0.09107910825342072,
+        "mdd": -0.4286296354668636,
+        "worst_year": "2022",
+        "worst": -0.2260139001403939,
+        "turnover": 5.086548594605169,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.40156084603962583,
+        "cagr": 0.061740686038294745,
+        "sharpe": 0.4890088584393266,
+        "mdd": -0.24663282587467683,
+        "worst_year": "2022",
+        "worst": -0.10411395611327556,
+        "turnover": 2.194731461111286,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.50%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.3508383979585219,
+       "ci_month": [
+        -0.6682952071725972,
+        1.4059415814674365
+       ],
+       "ci_quarter": [
+        -0.7844396260481894,
+        1.450679309183066
+       ],
+       "sharpe_diff": -0.005572599066104411,
+       "sharpe_ci_month": [
+        -0.07011478598178819,
+        0.05746213877230118
+       ],
+       "mdd_diff_pp": -0.37167370534721966,
+       "worst_year_diff_pp": -1.1141841228046845,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": 0.16151524257898153,
+       "total_diff_pp": 9.735482758027425
+      },
+      "strategies": {
+       "current": {
+        "total": 1.5934035282132148,
+        "cagr": 0.09496770141364008,
+        "sharpe": 0.6487002251475295,
+        "mdd": -0.4114757085137316,
+        "worst_year": "2022",
+        "worst": -0.0889430314110553,
+        "turnover": 2.99115084113043,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.690758355793489,
+        "cagr": 0.0988160152894888,
+        "sharpe": 0.643127626081425,
+        "mdd": -0.4151924455672038,
+        "worst_year": "2022",
+        "worst": -0.10008487263910215,
+        "turnover": 3.551329219564143,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.35610386808868655,
+        "cagr": 0.029424663675827523,
+        "sharpe": 0.242047537467612,
+        "mdd": -0.5008894323287834,
+        "worst_year": "2022",
+        "worst": -0.2355480854690727,
+        "turnover": 5.0998370185248705,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 0.9402073331970584,
+        "cagr": 0.06513278377709186,
+        "sharpe": 0.5237285145332876,
+        "mdd": -0.4052540324302458,
+        "worst_year": "2022",
+        "worst": -0.10860890618430386,
+        "turnover": 2.179538058711264,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.793479418867177,
+       "ci_month": [
+        -0.09770368414022249,
+        1.7949530564867773
+       ],
+       "ci_quarter": [
+        -0.2859312016480476,
+        2.073734572684177
+       ],
+       "sharpe_diff": 0.022084172479579167,
+       "sharpe_ci_month": [
+        -0.04589824602777075,
+        0.0920100332900853
+       ],
+       "mdd_diff_pp": -0.37167370534721966,
+       "worst_year_diff_pp": 1.8973135445169764,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.48723914036919297,
+       "total_diff_pp": 6.52598130092743
+      },
+      "strategies": {
+       "current": {
+        "total": 0.6567221032453114,
+        "cagr": 0.10924957590993678,
+        "sharpe": 0.7571197461060198,
+        "mdd": -0.4114757085137316,
+        "worst_year": "2018",
+        "worst": -0.007518219586003627,
+        "turnover": 2.8027197603204206,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.7219819162545857,
+        "cagr": 0.11808625525082661,
+        "sharpe": 0.779203918585599,
+        "mdd": -0.4151924455672038,
+        "worst_year": "2018",
+        "worst": 0.011454915859166137,
+        "turnover": 3.154505642853529,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.5363459602868355,
+        "cagr": 0.09219686092763557,
+        "sharpe": 0.5030729079214151,
+        "mdd": -0.5008894323287834,
+        "worst_year": "2018",
+        "worst": -0.030285507865884354,
+        "turnover": 5.1152156346340645,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.4278667732300845,
+        "cagr": 0.0758942795995754,
+        "sharpe": 0.6150621559044603,
+        "mdd": -0.4052540324302458,
+        "worst_year": "2018",
+        "worst": -0.025594342159787287,
+        "turnover": 2.161954822029907,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.03164085039001317,
+       "ci_month": [
+        -1.7177230000437265,
+        1.7235370313360974
+       ],
+       "ci_quarter": [
+        -1.8228440412806917,
+        1.7147719621539514
+       ],
+       "sharpe_diff": -0.025547257800500156,
+       "sharpe_ci_month": [
+        -0.12575626150241628,
+        0.06751401187428648
+       ],
+       "mdd_diff_pp": -0.3030093387762389,
+       "worst_year_diff_pp": -1.1141841228046956,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202204",
+       "diff_pp_ex_top_month": 0.2683070380626672,
+       "total_diff_pp": -0.2788491207532884
+      },
+      "strategies": {
+       "current": {
+        "total": 0.565382343323036,
+        "cagr": 0.0827751341008458,
+        "sharpe": 0.5632493172523301,
+        "mdd": -0.26105093773016974,
+        "worst_year": "2022",
+        "worst": -0.08894303141105508,
+        "turnover": 3.153971218703593,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.5625938521155032,
+        "cagr": 0.08243258903554773,
+        "sharpe": 0.5377020594518299,
+        "mdd": -0.26408103111793213,
+        "worst_year": "2022",
+        "worst": -0.10008487263910204,
+        "turnover": 3.894218324228883,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.11731868788492006,
+        "cagr": -0.02190259600974076,
+        "sharpe": 0.040869853390308825,
+        "mdd": -0.44875840507036824,
+        "worst_year": "2022",
+        "worst": -0.2355480854690728,
+        "turnover": 5.086548594605169,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.3588153807991272,
+        "cagr": 0.05592067106137977,
+        "sharpe": 0.45083361946354245,
+        "mdd": -0.25173833975020365,
+        "worst_year": "2022",
+        "worst": -0.10860890618430386,
+        "turnover": 2.194731461111286,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.80%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.17952086759555352,
+       "ci_month": [
+        -0.8160639566079446,
+        1.1974347061190964
+       ],
+       "ci_quarter": [
+        -0.9005127028740584,
+        1.2111976023268831
+       ],
+       "sharpe_diff": -0.01264942662685764,
+       "sharpe_ci_month": [
+        -0.07651162883620678,
+        0.050091178838393965
+       ],
+       "mdd_diff_pp": 0.20901752189159684,
+       "worst_year_diff_pp": -1.4129361442801192,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": -0.008169522506409704,
+       "total_diff_pp": 4.488174305090231
+      },
+      "strategies": {
+       "current": {
+        "total": 1.3577634790589506,
+        "cagr": 0.08508262802722277,
+        "sharpe": 0.5919761297967873,
+        "mdd": -0.42229831246931304,
+        "worst_year": "2022",
+        "worst": -0.09929783544155968,
+        "turnover": 2.99115084113043,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.4026452221098529,
+        "cagr": 0.08703232731009969,
+        "sharpe": 0.5793267031699296,
+        "mdd": -0.4202081372503971,
+        "worst_year": "2022",
+        "worst": -0.11342719688436087,
+        "turnover": 3.551329219564143,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.15384442407891985,
+        "cagr": 0.013716581157860785,
+        "sharpe": 0.17858197502949924,
+        "mdd": -0.513969726706814,
+        "worst_year": "2022",
+        "worst": -0.24685958838418176,
+        "turnover": 5.0998370185248705,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 0.8110833372368891,
+        "cagr": 0.058172046528844,
+        "sharpe": 0.47665098304855946,
+        "mdd": -0.41203708736549194,
+        "worst_year": "2022",
+        "worst": -0.1139780766315498,
+        "turnover": 2.179538058711264,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.6912810035194842,
+       "ci_month": [
+        -0.21062037017759186,
+        1.6939261911212853
+       ],
+       "ci_quarter": [
+        -0.33671700829582285,
+        1.9623786421759957
+       ],
+       "sharpe_diff": 0.01832050986427236,
+       "sharpe_ci_month": [
+        -0.049204167771763646,
+        0.09104257518576499
+       ],
+       "mdd_diff_pp": 0.20901752189159684,
+       "worst_year_diff_pp": 1.6080472122732892,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.39235228083285,
+       "total_diff_pp": 5.442485107136874
+      },
+      "strategies": {
+       "current": {
+        "total": 0.5898977266885121,
+        "cagr": 0.0999096115000615,
+        "sharpe": 0.7016161286458763,
+        "mdd": -0.42229831246931304,
+        "worst_year": "2018",
+        "worst": -0.017067220228997315,
+        "turnover": 2.8027197603204206,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.6443225777598809,
+        "cagr": 0.10753941902150621,
+        "sharpe": 0.7199366385101487,
+        "mdd": -0.4202081372503971,
+        "worst_year": "2018",
+        "worst": -0.0009867481062644234,
+        "turnover": 3.154505642853529,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.42532797751553697,
+        "cagr": 0.07550111657899827,
+        "sharpe": 0.435360341353326,
+        "mdd": -0.513969726706814,
+        "worst_year": "2018",
+        "worst": -0.044719689365348536,
+        "turnover": 5.1152156346340645,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.3833614978354625,
+        "cagr": 0.06892005677967972,
+        "sharpe": 0.5664323709415282,
+        "mdd": -0.41203708736549194,
+        "worst_year": "2018",
+        "worst": -0.031562252629558585,
+        "turnover": 2.161954822029907,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.262683137178153,
+       "ci_month": [
+        -2.0306637610045173,
+        1.4387791343944343
+       ],
+       "ci_quarter": [
+        -2.0160166186374497,
+        1.4757545109249317
+       ],
+       "sharpe_diff": -0.035216150298861826,
+       "sharpe_ci_month": [
+        -0.1340454833976779,
+        0.06741991809861266
+       ],
+       "mdd_diff_pp": -0.8284365012616979,
+       "worst_year_diff_pp": -1.412936144280097,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202204",
+       "diff_pp_ex_top_month": 0.04415664412835471,
+       "total_diff_pp": -2.17891756633084
+      },
+      "strategies": {
+       "current": {
+        "total": 0.48296550116451376,
+        "cagr": 0.07243192833423628,
+        "sharpe": 0.5054378890922742,
+        "mdd": -0.26312627987503556,
+        "worst_year": "2022",
+        "worst": -0.0992978354415599,
+        "turnover": 3.153971218703593,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.46117632550120535,
+        "cagr": 0.06961852728362095,
+        "sharpe": 0.47022173879341234,
+        "mdd": -0.27141064488765254,
+        "worst_year": "2022",
+        "worst": -0.11342719688436087,
+        "turnover": 3.894218324228883,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.1904709356156996,
+        "cagr": -0.036804399178802294,
+        "sharpe": -0.019529525610480204,
+        "mdd": -0.4884197628186978,
+        "worst_year": "2022",
+        "worst": -0.24685958838418165,
+        "turnover": 5.086548594605169,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.30919021533466173,
+        "cagr": 0.04897193391671384,
+        "sharpe": 0.40495587101057184,
+        "mdd": -0.2578251686603207,
+        "worst_year": "2022",
+        "worst": -0.11397807663154969,
+        "turnover": 2.194731461111286,
+        "n_days": 1420
+       }
+      }
+     }
+    }
+   },
+   "no_offset_0.50%": {
+    "all": {
+     "diff_pp": 0.6358011686791142,
+     "ci_month": [
+      -0.3999729484285079,
+      1.7181846383448531
+     ],
+     "ci_quarter": [
+      -0.3961014115588254,
+      1.725690860237448
+     ],
+     "sharpe_diff": 0.01691769311818192,
+     "sharpe_ci_month": [
+      -0.04614442456101328,
+      0.07737772485055641
+     ],
+     "mdd_diff_pp": 0.5908977494320955,
+     "worst_year_diff_pp": -0.5705316880582623,
+     "worst_year_A": "2022",
+     "worst_year_current": "2022",
+     "drop_month": "202501",
+     "diff_pp_ex_top_month": 0.4446660082111432,
+     "total_diff_pp": 15.06488968363473
+    },
+    "front": {
+     "diff_pp": 0.9612243752567846,
+     "ci_month": [
+      0.00913647871949803,
+      2.087765761044725
+     ],
+     "ci_quarter": [
+      -0.09856172106323503,
+      2.3732892761797717
+     ],
+     "sharpe_diff": 0.03773881842257132,
+     "sharpe_ci_month": [
+      -0.02855431080299005,
+      0.11348296863389719
+     ],
+     "mdd_diff_pp": 0.5908977494320955,
+     "worst_year_diff_pp": 2.3209185989284675,
+     "worst_year_A": "2018",
+     "worst_year_current": "2018",
+     "drop_month": "201901",
+     "diff_pp_ex_top_month": 0.6429614783776452,
+     "total_diff_pp": 7.29234150823912
+    },
+    "back": {
+     "diff_pp": 0.3546080176433383,
+     "ci_month": [
+      -1.2987303729110116,
+      2.072321736417834
+     ],
+     "ci_quarter": [
+      -1.4482105337823443,
+      2.015847993771315
+     ],
+     "sharpe_diff": 0.002106503856491193,
+     "sharpe_ci_month": [
+      -0.09042701508041145,
+      0.10332107315631583
+     ],
+     "mdd_diff_pp": -0.28938692719105985,
+     "worst_year_diff_pp": -0.5705316880582845,
+     "worst_year_A": "2022",
+     "worst_year_current": "2022",
+     "drop_month": "202501",
+     "diff_pp_ex_top_month": -0.007414673932224889,
+     "total_diff_pp": 2.892647691957495
+    }
+   },
+   "cost_effect_pp": {
+    "all": -0.28420884214131903,
+    "front": -0.16954272432209372,
+    "back": -0.38329005803159316
+   }
+  },
+  "reference_daily_40slots": {
+   "costs": {
+    "0.00%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.2887848042387456,
+       "ci_month": [
+        -0.6323343602873979,
+        1.1829602310157237
+       ],
+       "ci_quarter": [
+        -0.6251546445168218,
+        1.232879477882995
+       ],
+       "sharpe_diff": -0.015371639275952531,
+       "sharpe_ci_month": [
+        -0.07563394487016152,
+        0.03625314722049916
+       ],
+       "mdd_diff_pp": -1.1809423835794308,
+       "worst_year_diff_pp": -1.2153719775377825,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": 0.13137489191949642,
+       "total_diff_pp": 9.63406424889155
+      },
+      "strategies": {
+       "current": {
+        "total": 2.1280827645955944,
+        "cagr": 0.11468340566400337,
+        "sharpe": 0.7622460547794527,
+        "mdd": -0.4002961433448585,
+        "worst_year": "2022",
+        "worst": -0.06608587761837315,
+        "turnover": 3.0169670733359863,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 2.22442340708451,
+        "cagr": 0.11790709447627101,
+        "sharpe": 0.7468744155035002,
+        "mdd": -0.41210556718065283,
+        "worst_year": "2022",
+        "worst": -0.07823959739375097,
+        "turnover": 3.5195691357291135,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.7627616407964866,
+        "cagr": 0.05545118235252611,
+        "sharpe": 0.345028474162414,
+        "mdd": -0.47887472524316943,
+        "worst_year": "2022",
+        "worst": -0.21734017175716935,
+        "turnover": 5.10177001063796,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 1.2001191594533096,
+        "cagr": 0.07795741187675831,
+        "sharpe": 0.6097787745223181,
+        "mdd": -0.39068905238585105,
+        "worst_year": "2022",
+        "worst": -0.0996352581861023,
+        "turnover": 2.182199236823122,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.9311294304548925,
+       "ci_month": [
+        0.007681787121465358,
+        2.033518217704414
+       ],
+       "ci_quarter": [
+        -0.156371639064335,
+        2.407949211495989
+       ],
+       "sharpe_diff": 0.02915914131213937,
+       "sharpe_ci_month": [
+        -0.031934075981291166,
+        0.09403133758065846
+       ],
+       "mdd_diff_pp": -1.1809423835794308,
+       "worst_year_diff_pp": 2.961213121926831,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.6057274826983492,
+       "total_diff_pp": 8.203332516636985
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7687001479242779,
+        "cagr": 0.12425018518055997,
+        "sharpe": 0.834148498581764,
+        "mdd": -0.4002961433448585,
+        "worst_year": "2018",
+        "worst": 0.000676420768378927,
+        "turnover": 2.857495056277794,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.8507334730906477,
+        "cagr": 0.13476729750455863,
+        "sharpe": 0.8633076398939034,
+        "mdd": -0.41210556718065283,
+        "worst_year": "2018",
+        "worst": 0.03028855198764724,
+        "turnover": 3.1708555415023336,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.7436566611737281,
+        "cagr": 0.12096230000129693,
+        "sharpe": 0.6171113821120751,
+        "mdd": -0.47887472524316943,
+        "worst_year": "2018",
+        "worst": -0.006078844186903631,
+        "turnover": 5.117421970026529,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.5130463803711538,
+        "cagr": 0.08877431893237997,
+        "sharpe": 0.7040211474573566,
+        "mdd": -0.39068905238585105,
+        "worst_year": "2018",
+        "worst": -0.014016899954131468,
+        "turnover": 2.1672095059706438,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.2662552354564742,
+       "ci_month": [
+        -1.7680437304622554,
+        1.1767323594597563
+       ],
+       "ci_quarter": [
+        -1.5621095308861896,
+        0.9498062505180143
+       ],
+       "sharpe_diff": -0.04939073533799432,
+       "sharpe_ci_month": [
+        -0.13049996162334174,
+        0.0261851270274718
+       ],
+       "mdd_diff_pp": -0.7561705219582548,
+       "worst_year_diff_pp": -1.2153719775377603,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202206",
+       "diff_pp_ex_top_month": 0.051063625624996056,
+       "total_diff_pp": -2.6336383483848813
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7685772052807647,
+        "cagr": 0.10648248827504925,
+        "sharpe": 0.7032632734411837,
+        "mdd": -0.24552635661583055,
+        "worst_year": "2022",
+        "worst": -0.06608587761837326,
+        "turnover": 3.154764372582748,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.7422408217969159,
+        "cagr": 0.10354033927160544,
+        "sharpe": 0.6538725381031893,
+        "mdd": -0.2530880618354131,
+        "worst_year": "2022",
+        "worst": -0.07823959739375086,
+        "turnover": 3.82088714989549,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": 0.010956847209758758,
+        "cagr": 0.0019357503581363122,
+        "sharpe": 0.1355472007060895,
+        "mdd": -0.4303439931125781,
+        "worst_year": "2022",
+        "worst": -0.21734017175716924,
+        "turnover": 5.088245395025445,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.4540989542657743,
+        "cagr": 0.06869727776206225,
+        "sharpe": 0.5345826318456172,
+        "mdd": -0.24000104037828118,
+        "worst_year": "2022",
+        "worst": -0.0996352581861023,
+        "turnover": 2.195151631017487,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.25%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.16447467463761484,
+       "ci_month": [
+        -0.7136233067339756,
+        1.0887892695212982
+       ],
+       "ci_quarter": [
+        -0.8033062832038504,
+        1.126113390277145
+       ],
+       "sharpe_diff": -0.020156479234378688,
+       "sharpe_ci_month": [
+        -0.07791645239673443,
+        0.031825786577343466
+       ],
+       "mdd_diff_pp": -1.0593523540270322,
+       "worst_year_diff_pp": -1.3825416190200501,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": 0.008441196214784605,
+       "total_diff_pp": 5.0326726539500655
+      },
+      "strategies": {
+       "current": {
+        "total": 1.8879477393462025,
+        "cagr": 0.10623928874310495,
+        "sharpe": 0.714565267774243,
+        "mdd": -0.40565361271226097,
+        "worst_year": "2022",
+        "worst": -0.0756072711045277,
+        "turnover": 3.0169670733359863,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.9382744658857032,
+        "cagr": 0.10806026932941748,
+        "sharpe": 0.6944087885398643,
+        "mdd": -0.4162471362525313,
+        "worst_year": "2022",
+        "worst": -0.0894326872947282,
+        "turnover": 3.5195691357291135,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.5416310857008073,
+        "cagr": 0.0420681863604242,
+        "sharpe": 0.2923944839388817,
+        "mdd": -0.4883695491516268,
+        "worst_year": "2022",
+        "worst": -0.22697657485372602,
+        "turnover": 5.10177001063796,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 1.0775078734672476,
+        "cagr": 0.07208874018318179,
+        "sharpe": 0.5705582343262651,
+        "mdd": -0.39647316433391877,
+        "worst_year": "2022",
+        "worst": -0.10417468204071378,
+        "turnover": 2.182199236823122,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.8568667714530624,
+       "ci_month": [
+        -0.036112491328818455,
+        1.8745986630537559
+       ],
+       "ci_quarter": [
+        -0.21306320840986268,
+        2.2542305816620543
+       ],
+       "sharpe_diff": 0.026597925678590872,
+       "sharpe_ci_month": [
+        -0.035395869062085444,
+        0.09096660148773916
+       ],
+       "mdd_diff_pp": -1.0593523540270322,
+       "worst_year_diff_pp": 2.7046956597208127,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.537556581192876,
+       "total_diff_pp": 7.277022115878706
+      },
+      "strategies": {
+       "current": {
+        "total": 0.7080682453486264,
+        "cagr": 0.11622484047261827,
+        "sharpe": 0.7879146329839195,
+        "mdd": -0.40565361271226097,
+        "worst_year": "2018",
+        "worst": -0.00729972562252168,
+        "turnover": 2.857495056277794,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.7808384665074135,
+        "cagr": 0.12583049528528845,
+        "sharpe": 0.8145125586625104,
+        "mdd": -0.4162471362525313,
+        "worst_year": "2018",
+        "worst": 0.019747230974686447,
+        "turnover": 3.1708555415023336,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.6383897828689071,
+        "cagr": 0.10671753421558239,
+        "sharpe": 0.5609591036360754,
+        "mdd": -0.4883695491516268,
+        "worst_year": "2018",
+        "worst": -0.01857929998637653,
+        "turnover": 5.117421970026529,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.4736300522963188,
+        "cagr": 0.08288777526425872,
+        "sharpe": 0.6634736255843171,
+        "mdd": -0.39647316433391877,
+        "worst_year": "2018",
+        "worst": -0.01913032949471205,
+        "turnover": 2.1672095059706438,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.4338106090191133,
+       "ci_month": [
+        -1.9514323878239823,
+        1.004148688161484
+       ],
+       "ci_quarter": [
+        -1.740287878659113,
+        0.8651613513152838
+       ],
+       "sharpe_diff": -0.05595720559129491,
+       "sharpe_ci_month": [
+        -0.13873391145354047,
+        0.01908523873808948
+       ],
+       "mdd_diff_pp": -0.7729638852519316,
+       "worst_year_diff_pp": -1.3825416190200501,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202206",
+       "diff_pp_ex_top_month": -0.11643368538276709,
+       "total_diff_pp": -4.082956541643545
+      },
+      "strategies": {
+       "current": {
+        "total": 0.6907683561301474,
+        "cagr": 0.09768289972309163,
+        "sharpe": 0.6543602221624975,
+        "mdd": -0.24710843168568108,
+        "worst_year": "2022",
+        "worst": -0.0756072711045277,
+        "turnover": 3.154764372582748,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.649938790713712,
+        "cagr": 0.0929313486686707,
+        "sharpe": 0.5984030165712025,
+        "mdd": -0.2548380705382004,
+        "worst_year": "2022",
+        "worst": -0.0894326872947282,
+        "turnover": 3.82088714989549,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.05905719028512879,
+        "cagr": -0.010744658722724454,
+        "sharpe": 0.08550040007099995,
+        "mdd": -0.4322090697691191,
+        "worst_year": "2022",
+        "worst": -0.22697657485372613,
+        "turnover": 5.088245395025445,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.40978929564440025,
+        "cagr": 0.06284423235836645,
+        "sharpe": 0.4963934510390208,
+        "mdd": -0.24503135004540544,
+        "worst_year": "2022",
+        "worst": -0.10417468204071378,
+        "turnover": 2.195151631017487,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.50%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": 0.039775695421631584,
+       "ci_month": [
+        -0.8833899622965871,
+        0.9204177424849233
+       ],
+       "ci_quarter": [
+        -0.8628324803726898,
+        1.018655973090286
+       ],
+       "sharpe_diff": -0.024962647289030082,
+       "sharpe_ci_month": [
+        -0.0846731598611485,
+        0.02891467480482135
+       ],
+       "mdd_diff_pp": -0.5397320315620457,
+       "worst_year_diff_pp": -1.5463021645043207,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202501",
+       "diff_pp_ex_top_month": -0.11487055341185073,
+       "total_diff_pp": 1.1161852782627601
+      },
+      "strategies": {
+       "current": {
+        "total": 1.66598404174939,
+        "cagr": 0.09784881962256398,
+        "sharpe": 0.6668108356799392,
+        "mdd": -0.41496820479669194,
+        "worst_year": "2022",
+        "worst": -0.08504700188553149,
+        "turnover": 3.0169670733359863,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.6771458945320177,
+        "cagr": 0.09828558348241923,
+        "sharpe": 0.6418481883909091,
+        "mdd": -0.4203655251123124,
+        "worst_year": "2022",
+        "worst": -0.1005100235305747,
+        "turnover": 3.5195691357291135,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.347874099984969,
+        "cagr": 0.028828272620517792,
+        "sharpe": 0.23964873754957425,
+        "mdd": -0.4996200052410289,
+        "worst_year": "2022",
+        "worst": -0.2365137933877529,
+        "turnover": 5.10177001063796,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 0.9616304259711288,
+        "cagr": 0.06624688513642352,
+        "sharpe": 0.531301033173475,
+        "mdd": -0.40220729149088164,
+        "worst_year": "2022",
+        "worst": -0.10869503495747035,
+        "turnover": 2.182199236823122,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.7824566319009084,
+       "ci_month": [
+        -0.14539004298170458,
+        1.8143779463848368
+       ],
+       "ci_quarter": [
+        -0.2561116882013441,
+        2.048110573795356
+       ],
+       "sharpe_diff": 0.024018377658912682,
+       "sharpe_ci_month": [
+        -0.0338091766419751,
+        0.08823810547625349
+       ],
+       "mdd_diff_pp": -0.5397320315620457,
+       "worst_year_diff_pp": 2.4519535257382596,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.469295334930366,
+       "total_diff_pp": 6.405327018394891
+      },
+      "strategies": {
+       "current": {
+        "total": 0.6494449607785191,
+        "cagr": 0.10824714207304909,
+        "sharpe": 0.7416256825894536,
+        "mdd": -0.41496820479669194,
+        "worst_year": "2018",
+        "worst": -0.015216057506419522,
+        "turnover": 2.857495056277794,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.713498230962468,
+        "cagr": 0.11695270956349546,
+        "sharpe": 0.7656440602483663,
+        "mdd": -0.4203655251123124,
+        "worst_year": "2018",
+        "worst": 0.009303477750963074,
+        "turnover": 3.1708555415023336,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.539286008508943,
+        "cagr": 0.09262579681459804,
+        "sharpe": 0.5046887557304807,
+        "mdd": -0.4996200052410289,
+        "worst_year": "2018",
+        "worst": -0.030947336815280835,
+        "turnover": 5.117421970026529,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.43520777933090526,
+        "cagr": 0.07702800576782698,
+        "sharpe": 0.6228894951709022,
+        "mdd": -0.40220729149088164,
+        "worst_year": "2018",
+        "worst": -0.02422155278728877,
+        "turnover": 2.1672095059706438,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.6019633954657438,
+       "ci_month": [
+        -2.081547919815739,
+        0.9573624521801156
+       ],
+       "ci_quarter": [
+        -1.9687311908237441,
+        0.6908728340640408
+       ],
+       "sharpe_diff": -0.06254738773543267,
+       "sharpe_ci_month": [
+        -0.14631410144135515,
+        0.017087814350762086
+       ],
+       "mdd_diff_pp": -1.630592256199881,
+       "worst_year_diff_pp": -1.5463021645043096,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202206",
+       "diff_pp_ex_top_month": -0.28458802627914037,
+       "total_diff_pp": -5.390545981913353
+      },
+      "strategies": {
+       "current": {
+        "total": 0.6162916042321751,
+        "cagr": 0.0889423983083728,
+        "sharpe": 0.6053681649221873,
+        "mdd": -0.24868855452909389,
+        "worst_year": "2022",
+        "worst": -0.08504700188553149,
+        "turnover": 3.154764372582748,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.5623861444130416,
+        "cagr": 0.08240705359885525,
+        "sharpe": 0.5428207771867546,
+        "mdd": -0.2649944770910927,
+        "worst_year": "2022",
+        "worst": -0.10051002353057459,
+        "turnover": 3.82088714989549,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.12435110009827777,
+        "cagr": -0.02329006179373405,
+        "sharpe": 0.0353464097476713,
+        "mdd": -0.4563852023113838,
+        "worst_year": "2022",
+        "worst": -0.2365137933877529,
+        "turnover": 5.088245395025445,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.3667919406663489,
+        "cagr": 0.05701803993889154,
+        "sharpe": 0.4581675867866085,
+        "mdd": -0.25012621068396923,
+        "worst_year": "2022",
+        "worst": -0.10869503495747024,
+        "turnover": 2.195151631017487,
+        "n_days": 1420
+       }
+      }
+     }
+    },
+    "0.80%": {
+     "all": {
+      "A_minus_current": {
+       "diff_pp": -0.11037933928093871,
+       "ci_month": [
+        -0.9877827980642142,
+        0.7865549892394738
+       ],
+       "ci_quarter": [
+        -1.0065975574115473,
+        0.7985160913131479
+       ],
+       "sharpe_diff": -0.030758312413782574,
+       "sharpe_ci_month": [
+        -0.08943069799329538,
+        0.02329845910307797
+       ],
+       "mdd_diff_pp": 0.06912988786682561,
+       "worst_year_diff_pp": -1.7383725586240018,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202206",
+       "diff_pp_ex_top_month": 0.06400055215444114,
+       "total_diff_pp": -2.7915710322512055
+      },
+      "strategies": {
+       "current": {
+        "total": 1.4217132101972516,
+        "cagr": 0.08785069796721179,
+        "sharpe": 0.6094088021282748,
+        "mdd": -0.4259684180506005,
+        "worst_year": "2022",
+        "worst": -0.09626769743017138,
+        "turnover": 3.0169670733359863,
+        "n_days": 2647
+       },
+       "A": {
+        "total": 1.3937974998747396,
+        "cagr": 0.08665059800748187,
+        "sharpe": 0.5786504897144922,
+        "mdd": -0.4252771191719322,
+        "worst_year": "2022",
+        "worst": -0.1136514230164114,
+        "turnover": 3.5195691357291135,
+        "n_days": 2647
+       },
+       "fixed_oversold": {
+        "total": 0.14682073986172672,
+        "cagr": 0.013127493617499209,
+        "sharpe": 0.17620568917599627,
+        "mdd": -0.5128233565506789,
+        "worst_year": "2022",
+        "worst": -0.2478286845074431,
+        "turnover": 5.10177001063796,
+        "n_days": 2647
+       },
+       "fixed_lowvol": {
+        "total": 0.8309545038477717,
+        "cagr": 0.059271917416198194,
+        "sharpe": 0.484143921309218,
+        "mdd": -0.4090228121647428,
+        "worst_year": "2022",
+        "worst": -0.11409437504592246,
+        "turnover": 2.182199236823122,
+        "n_days": 2647
+       }
+      }
+     },
+     "front": {
+      "A_minus_current": {
+       "diff_pp": 0.6929698485496049,
+       "ci_month": [
+        -0.1427425239161064,
+        1.6602213261347134
+       ],
+       "ci_quarter": [
+        -0.2868469040056547,
+        1.9786130059607807
+       ],
+       "sharpe_diff": 0.02089871694623513,
+       "sharpe_ci_month": [
+        -0.037363276749686154,
+        0.08783220360932727
+       ],
+       "mdd_diff_pp": 0.06912988786682561,
+       "worst_year_diff_pp": 2.1535920792704166,
+       "worst_year_A": "2018",
+       "worst_year_current": "2018",
+       "drop_month": "201901",
+       "diff_pp_ex_top_month": 0.3872626233528342,
+       "total_diff_pp": 5.427731217805509
+      },
+      "strategies": {
+       "current": {
+        "total": 0.5816580632661148,
+        "cagr": 0.09873647281264608,
+        "sharpe": 0.6860065641085782,
+        "mdd": -0.4259684180506005,
+        "worst_year": "2018",
+        "worst": -0.024637259065657835,
+        "turnover": 2.857495056277794,
+        "n_days": 1227
+       },
+       "A": {
+        "total": 0.6359353754441699,
+        "cagr": 0.10637682738642718,
+        "sharpe": 0.7069052810548133,
+        "mdd": -0.4252771191719322,
+        "worst_year": "2018",
+        "worst": -0.0031013382729536687,
+        "turnover": 3.1708555415023336,
+        "n_days": 1227
+       },
+       "fixed_oversold": {
+        "total": 0.4280059757697361,
+        "cagr": 0.07591582071691505,
+        "sharpe": 0.4370078386166561,
+        "mdd": -0.5128233565506789,
+        "worst_year": "2018",
+        "worst": -0.045615790279136315,
+        "turnover": 5.117421970026529,
+        "n_days": 1227
+       },
+       "fixed_lowvol": {
+        "total": 0.3903791118207889,
+        "cagr": 0.07003148505646606,
+        "sharpe": 0.5741401444846962,
+        "mdd": -0.4090228121647428,
+        "worst_year": "2018",
+        "worst": -0.030301818069137898,
+        "turnover": 2.1672095059706438,
+        "n_days": 1227
+       }
+      }
+     },
+     "back": {
+      "A_minus_current": {
+       "diff_pp": -0.8045409262302887,
+       "ci_month": [
+        -2.2742556878463853,
+        0.7270900079400248
+       ],
+       "ci_quarter": [
+        -2.042302056091319,
+        0.4962418855747919
+       ],
+       "sharpe_diff": -0.07048711718871958,
+       "sharpe_ci_month": [
+        -0.15994267407980917,
+        0.008435344538273347
+       ],
+       "mdd_diff_pp": -2.5416005631584526,
+       "worst_year_diff_pp": -1.7383725586239906,
+       "worst_year_A": "2022",
+       "worst_year_current": "2022",
+       "drop_month": "202206",
+       "diff_pp_ex_top_month": -0.4872461097576059,
+       "total_diff_pp": -6.786390154811883
+      },
+      "strategies": {
+       "current": {
+        "total": 0.5311231083641605,
+        "cagr": 0.07853136710385655,
+        "sharpe": 0.5464608025970537,
+        "mdd": -0.25236130572270665,
+        "worst_year": "2022",
+        "worst": -0.0962676974301715,
+        "turnover": 3.154764372582748,
+        "n_days": 1420
+       },
+       "A": {
+        "total": 0.4632592068160417,
+        "cagr": 0.06988895334868128,
+        "sharpe": 0.47597368540833407,
+        "mdd": -0.2777773113542912,
+        "worst_year": "2022",
+        "worst": -0.1136514230164114,
+        "turnover": 3.82088714989549,
+        "n_days": 1420
+       },
+       "fixed_oversold": {
+        "total": -0.19690760450525613,
+        "cagr": -0.038167977632169725,
+        "sharpe": -0.024980492832068893,
+        "mdd": -0.4955615462647176,
+        "worst_year": "2022",
+        "worst": -0.2478286845074431,
+        "turnover": 5.088245395025445,
+        "n_days": 1420
+       },
+       "fixed_lowvol": {
+        "total": 0.3168742886607534,
+        "cagr": 0.05006191497276147,
+        "sharpe": 0.4122480441168188,
+        "mdd": -0.25628363661014963,
+        "worst_year": "2022",
+        "worst": -0.11409437504592268,
+        "turnover": 2.195151631017487,
+        "n_days": 1420
+       }
+      }
+     }
+    }
+   },
+   "no_offset_0.50%": {
+    "all": {
+     "diff_pp": 0.28902482810125885,
+     "ci_month": [
+      -0.723513025435993,
+      1.2423933902617306
+     ],
+     "ci_quarter": [
+      -0.6255710581426537,
+      1.2675547862191865
+     ],
+     "sharpe_diff": -0.004560590000951215,
+     "sharpe_ci_month": [
+      -0.06141719501454663,
+      0.04891970355695139
+     ],
+     "mdd_diff_pp": 0.3928659265868273,
+     "worst_year_diff_pp": -1.1681936801429371,
+     "worst_year_A": "2022",
+     "worst_year_current": "2022",
+     "drop_month": "202501",
+     "diff_pp_ex_top_month": 0.1323914137480105,
+     "total_diff_pp": 6.92029583673337
+    },
+    "front": {
+     "diff_pp": 0.9297698330367131,
+     "ci_month": [
+      0.027352033626080123,
+      2.0300943210301425
+     ],
+     "ci_quarter": [
+      -0.10138148947900857,
+      2.35978986857713
+     ],
+     "sharpe_diff": 0.03768887810237387,
+     "sharpe_ci_month": [
+      -0.022947442058249515,
+      0.1072232537822108
+     ],
+     "mdd_diff_pp": 0.3928659265868273,
+     "worst_year_diff_pp": 2.874219942521672,
+     "worst_year_A": "2018",
+     "worst_year_current": "2018",
+     "drop_month": "201901",
+     "diff_pp_ex_top_month": 0.6045647868990431,
+     "total_diff_pp": 7.025158966557776
+    },
+    "back": {
+     "diff_pp": -0.26463300362817926,
+     "ci_month": [
+      -1.808307779878199,
+      1.2050756523019235
+     ],
+     "ci_quarter": [
+      -1.5880166525136397,
+      1.0307391545650397
+     ],
+     "sharpe_diff": -0.03695098205729108,
+     "sharpe_ci_month": [
+      -0.1212524303145703,
+      0.04294883693597657
+     ],
+     "mdd_diff_pp": -1.7737709793755885,
+     "worst_year_diff_pp": -1.168193680142926,
+     "worst_year_A": "2022",
+     "worst_year_current": "2022",
+     "drop_month": "202206",
+     "diff_pp_ex_top_month": 0.05381857063066141,
+     "total_diff_pp": -2.1905625896985637
+    }
+   },
+   "cost_effect_pp": {
+    "all": -0.249009108817114,
+    "front": -0.14867279855398408,
+    "back": -0.3357081600092696
+   }
+  }
+ }
+}
